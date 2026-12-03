@@ -2,6 +2,15 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 20261203_Tokenomics_v22.1.xlsx（取代 v22.0；**次版：Cap_In F 節能力指數換 AA v5.0.2；新增 F2 節 Gemini 4 四款候選與 Price_Frontier A2 續表**）
+
+- 分支 `claude/v22-1-aa-v5-gemini4`；PR 與 SHA 見報告 `docs/reports/20261203_v22.1_AA_v5換版與Gemini4.md`；進度檔 `docs/reports/20261203_v22.1_進度.md`。工作單 `docs/workorders/20261203_v22.1_AA_v5換版與Gemini4四列.md`。
+- builder：新模組 `builder/v22100.py`（F 節 13 列指數改連 SRC_CAP_024–036、Kimi K3 維持空白；F2 節四列；A2 續表與 B 節公式涵蓋 A2；SRC 取代鏈、DB_Evidence E566–E570、Decisions SL71-01、Gov_Map 更新與登錄）。
+- Excel（自 v22.0 產生，LibreOffice 重算存檔；冪等 0 差異）：契約名稱無增刪；新增 `B4_Mkt2*` 10 個、SRC_CAP_024–040、SRC_PRC_078–092；數值改變的契約名稱只有 Astra 前緣相關（`IF_FrontModel_Astra`、`IF_FrontRef_Astra`、`IF_RevGWFront_Astra`、`IF_RevGWFleetFront*`、對應 `IFW_`）與 `GOV_Warnings` 133 → 136。
+- 結果：四層級前緣——Luna GPT-6 Luna（有效 0.0804）、Sol GPT-6.1 Sol（1.568）、Astra **Gemini 4 Neon（2.352，原 Fable 5.1 的 7.742）**、Terra GPT-6.1 Terra（0.784）；中國廠商合格家數 Luna 4、其餘 0。
+- 驗收：錯誤格 0；restore unmatched 0；GOV 0／136／183（W1 +3＝Gemini 4 Argon 三筆牌價為利害關係方、單一來源）；`RNG_StaleFlag` 一致。
+- 文件：區間端點與時效指紋重產；契約快照 `contract_snapshot_v22.1.json`；下游契約 v0.28 加 v22.1 條目；README 補句；builder md 重產（並補入 v21120.py、v22000.py）；`tools/cmp_v22100.py`、`tools/v22100_prerun.py`；`test_v22100.py`；`test_v22000.py` 改看守封存的 v22.0。
+
 ## 20261105_Tokenomics_v22.0.xlsx（取代 v21.12；**主版：v22.0 B3 段「啟用」——GPT-6.1 Terra 成為第四個現行層級；2026 付費組合 Luna 0.40／Sol 0.30／Astra 0.15／Terra 0.15、家族研發計入 Terra；新增 Terra 契約名稱（Interface R 節、L1 末端）；下游契約 v0.28**）
 
 - 分支 `claude/v22-b3`（底稿 B2 `claude/v22-b2`；PR 與 SHA 見報告）。報告：`docs/reports/20261105_v22.0_Terra第四層級.md`；進度檔：`docs/reports/20261105_v22.0_進度.md`。**不合併**。

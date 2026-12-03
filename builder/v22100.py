@@ -13,6 +13,7 @@
 #       cover A and A2 (A first on ties, then the smaller row).
 #   A4  Records: DB_Evidence E566–E570 (+ E564 note), Decisions SL71-01, Gov_Map GM477／GM478 source follow-up and the F2 rows, README, Load_Bearing!C3.
 # Input values are Excel-owned: J column (index version) is written only while it still holds the old value; links come from the formula map.
+from copy import copy
 import re
 
 from openpyxl.utils import get_column_letter as L
@@ -468,7 +469,22 @@ def apply(wb, append_text):
     ws = wb["Decisions"]
     have = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
     log["decisions"] = v1410.decisions_append(wb, [x for x in _decisions() if x[0] not in have])
+    log["purpose"] = mark_a2_purpose(wb)
     return log
+
+
+def mark_a2_purpose(wb):
+    """A2 續表各列的「用途」標記（同 A 節各列的寫法；test_slim 的死格標記看守）。用途欄由標記步驟加在最後一欄之後，故此處依表頭找欄。"""
+    ws = wb["Price_Frontier"]
+    col = next(c for c in range(3, ws.max_column + 2) if ws.cell(3, c).value == "用途")
+    n = 0
+    for r in range(1, ws.max_row + 1):
+        if str(ws.cell(r, 1).value).startswith("=Cap_In!A3") and r > 45:
+            ws.cell(r, col).value = f"顯示用：B{r}:P{r}（同表其他世代／層級欄；A2 續表）"
+            ws.cell(r, col)._style = copy(ws.cell(6, col)._style)
+            n += 1
+    assert n == 4, n
+    return n
 
 
 # ================================================================== Load_Bearing!C3, README

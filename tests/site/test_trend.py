@@ -20,10 +20,10 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "site"))
 
-# 權威版：repo YinchenChang/company-models tools/trend_charts/（2026-12-03，commit b029c36）
+# 權威版：repo YinchenChang/company-models tools/trend_charts/（2026-12-03，分支 trend-charts-core，commit 62b10f6）
 SHARED_SHA256 = {
-    "trend_svg.py": "f301d65d35e366d3266bd5344320758a5546abf8097bff5a3b70b83238d4421d",
-    "trend_xlsx.py": "b0e2ab584ea2d16cda066e89dc6e6511be077cbc785c08edb392124e60e56f6a",
+    "trend_svg.py": "869a7ff8f468bc50d04e2db0732773f98e9fb9be53283676e9e99200f07df989",
+    "trend_xlsx.py": "24605f085b95e030eba9de3ce2ab48d566579761b605844a6eacc3aa2b429a3b",
     "check_trend.py": "445b6c1d9db79e2396347fda0bf1c0f78c145fb0ca4b5b3084a2d5718ddb465d",
 }
 

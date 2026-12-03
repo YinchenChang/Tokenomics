@@ -113,7 +113,7 @@ def ym(y: int, m: int) -> str:
 
 def pct(v: float) -> str:
     """比例 → 帶正負號的百分比文字（顯示用）。"""
-    return f"{v * 100:+.0f}%".replace("-", "−")
+    return (("+" if v > 0 else "") + fmt(v * 100) + "%").replace("-", "−")
 
 
 def pt(chart, series, period, x, value, unit, kind, tag, source, note=""):
@@ -146,28 +146,40 @@ def read_seed(path: Path = SEED) -> list[dict]:
 def chart_t1(b: Base, seed: list[dict]):
     cid, unit = "T1", "倍"
     main = next(r["序列"] for r in seed if r["圖號"] == cid)          # 種子檔第一個序列＝主線（口徑一）
+    l1 = {r[0].value: r for r in b.wb["L1"].iter_rows(min_row=5) if r[0].value}
+    rng_def = f"{l1['L1_HoldFleet25'][2].value}；{l1['L1_HoldFleet25'][18].value}"       # L1 頁「條件」「未能回答的部分」原文
     note25 = ("＝2025 營收（SRC_DEM_007，Interested-party）÷ 全部算力年持有成本 L1_HoldFleet25；"
-              "低／高只隨 2025 平均上線 GW 的端點（L1 頁區間定義欄）；與 OpenAI 個股模型 PxQ!F12 同值")
+              f"區間定義（L1 頁原文）：{l1['L1_PayRatio25'][7].value}；{rng_def}；與 OpenAI 個股模型 PxQ!F12 同值")
     pts = [pt(cid, main, "2025", 2026.0, num(b.one("L1_PayRatio25"), "L1_PayRatio25"), unit, "基準", "Derived", "L1_PayRatio25", note25),
            pt(cid, main, "2025", 2026.0, num(b.one("L1_PayRatio25_Lo"), "L1_PayRatio25_Lo"), unit, "區間低", "Derived", "L1_PayRatio25_Lo", note25),
            pt(cid, main, "2025", 2026.0, num(b.one("L1_PayRatio25_Hi"), "L1_PayRatio25_Hi"), unit, "區間高", "Derived", "L1_PayRatio25_Hi", note25)]
-    mine = [r for r in seed if r["圖號"] == cid]
+    cap = {r["來源"][-3:]: r for r in seed if r["圖號"] == cid and r["性質"] == "圖說"}      # 只供圖說引用的格（不畫）
+    mine = [r for r in seed if r["圖號"] == cid and r["性質"] != "圖說"]
     pts += [dict(r) for r in mine]
     q2 = next(r for r in mine if r["序列"] == main and r["性質"] == "基準")
     q2lo = next(r for r in mine if r["序列"] == main and r["性質"] == "區間低")
     q2hi = next(r for r in mine if r["序列"] == main and r["性質"] == "區間高")
     asof = max(r["期間"] for r in mine if re.fullmatch(r"\d{4}-\d{2}", r["期間"]))
     n_main = len({p["x"] for p in pts if p["序列"] == main})
+    lo25, hi25 = pts[1]["值"], pts[2]["值"]
+    if q2lo["值"] >= lo25 and q2hi["值"] <= hi25:
+        overlap = (f"兩點區間重疊（{q2['期間']} 的 {fmt(q2lo['值'])}–{fmt(q2hi['值'])} 落在 2025 的 {fmt(lo25)}–{fmt(hi25)} 之內），升降分不出來")
+    elif q2lo["值"] <= hi25 and q2hi["值"] >= lo25:
+        overlap = "兩點區間重疊，升降分不出來"
+    else:
+        overlap = "兩點區間不重疊"
+    mult = (f"OpenAI 模型自算的倍數（{q2['期間']} ÷ 2025）為 {fmt(cap['E15']['值'])}（{fmt(cap['F15']['值'])}–{fmt(cap['D15']['值'])}；PxQ!E15、F15、D15）")
     m25, m25lo, m25hi = (num(b.one(n), n) for n in ("L1_M_2025", "L1_M_2025_Lo", "L1_M_2025_Hi"))
     mq2, mq2lo, mq2hi = (num(b.one(n), n) for n in ("L1_M_2026Q2", "L1_M_2026Q2_Lo", "L1_M_2026Q2_Hi"))
     chart = {
         "圖號": cid, "標題": "賣 token 的錢夠付算力嗎？", "原理類別": "A", "屬性": "最重要", "圖型": "line", "單位": unit,
         "讀數": f"{fmt(q2['值'])} 倍",
-        "讀數說明": f"{q2['期間']} 年化（口徑一基準；區間 {fmt(q2lo['值'])}–{fmt(q2hi['值'])}）；2025 年度 {fmt(pts[0]['值'])}",
+        "讀數說明": f"{q2['期間']} 年化（口徑一基準；區間 {fmt(q2lo['值'])}–{fmt(q2hi['值'])}）；2025 年度 {fmt(pts[0]['值'])}，兩者區間重疊" if "重疊" in overlap and "不重疊" not in overlap
+                    else f"{q2['期間']} 年化（口徑一基準；區間 {fmt(q2lo['值'])}–{fmt(q2hi['值'])}）；2025 年度 {fmt(pts[0]['值'])}",
         "資料至": asof,
-        "圖說": (f"回本比值＝OpenAI 營收 ÷ 全部算力持有成本，大於 1 表示蓋得過；主線目前只有 {n_main} 個時間點，口徑二、三含預測，不可與主線連讀。"
-                 f"收入面 m 為 2025 年度 {fmt(m25)}（{fmt(m25lo)}–{fmt(m25hi)}）、2026Q2 {fmt(mq2)}（{fmt(mq2lo)}–{fmt(mq2hi)}），"
-                 "兩年口徑不同，不入圖。"),
+        "圖說": (f"回本比值＝OpenAI 營收 ÷ 全部算力持有成本，大於 1 表示蓋得過。主線只有 {n_main} 個時間點，{overlap}；{mult}。"
+                 "色帶只反映上線 GW 的端點，不含每 GW 持有成本的不確定；口徑二、三含預測，不可與主線連讀。"
+                 f"收入面 m 為 2025 年度 {fmt(m25)}（{fmt(m25lo)}–{fmt(m25hi)}）、2026Q2 {fmt(mq2)}（{fmt(mq2lo)}–{fmt(mq2hi)}），兩年口徑不同，不入圖。"),
         "內頁錨點": None,
     }
     notes = ["T1：2025 點取自基準活頁簿 L1_PayRatio25（含 _Lo／_Hi）；2026 三個口徑取自 company-models OpenAI 個股模型 PxQ 頁「主輸出（一）」"
@@ -190,31 +202,38 @@ def chart_t2(b: Base):
         model = re.search(r"：(.+?)（", label).group(1)
         y, m, _ = parse_date(re.search(r"（(\d{4}-\d{2})", text).group(1), f"Cap_In!G{r}")
         names.append(model)
-        pts.append(pt(cid, hist, ym(y, m)[2:], date_x(y, m), num(ws.cell(r, 3).value, f"Cap_In!C{r}"), unit, "基準",
+        pts.append(pt(cid, hist, model.replace("GPT-", ""), date_x(y, m), num(ws.cell(r, 3).value, f"Cap_In!C{r}"), unit, "基準",
                       tag_of(ws.cell(r, 6).value, f"Cap_In!F{r}"), f"Cap_In!C{r}",
-                      f"{model}；{text}；橫軸放在起售月"))
+                      f"{model}；適用期間：2025 年在線 {fmt(num(ws.cell(r, 4).value, f'Cap_In!D{r}'))} 個月（Cap_In!D{r}）；說明欄原文：{text}。"
+                      "x 取該模型在 2025 觀察窗內的第一個月，不是起售月；橫軸為等距類別。"
+                      "承重輸入：牌價（等級 3）、參考請求形狀與快取命中率（Assumed）；活頁簿沒有輸出層低／高，未畫區間"))
     sol = str(ws.cell(47, 1).value)                         # Cap_In F 節：現行中階層級模型與價格日期
     y0, m0, d0 = parse_date(ws.cell(47, 11).value, "Cap_In!K47")
     p0 = num(ws.cell(261, 3).value, "Cap_In!C261")
     names.append(sol)
-    pts.append(pt(cid, hist, ym(y0, m0)[2:], date_x(y0, m0), p0, unit, "基準", tag_of(ws.cell(261, 6).value, "Cap_In!F261"),
-                  "Cap_In!C261", f"{sol}；{ym(y0, m0)}-{d0:02d} 牌價快照；＝IF_PriceRef_Sol ÷（1 − B4_Disc）；"
-                                 "分項牌價為官方價目（SRC_PRC_006／049／008），請求形狀與快取命中率為 Assumed"))
+    pts.append(pt(cid, hist, sol.replace("GPT-", ""), date_x(y0, m0), p0, unit, "基準", tag_of(ws.cell(261, 6).value, "Cap_In!F261"),
+                  "Cap_In!C261", f"{sol}；適用期間：{ym(y0, m0)}-{d0:02d} 牌價快照（Cap_In!K47；無在線月數）；＝IF_PriceRef_Sol ÷（1 − B4_Disc）。"
+                                 "橫軸為等距類別。承重輸入：分項牌價為官方價目（SRC_PRC_006／049／008，Verified），"
+                                 "請求形狀與快取命中率為 Assumed；活頁簿沒有輸出層低／高，未畫區間"))
     g = {k: num(ws.cell(226, c).value, f"Cap_In!{col}226") for k, c, col in (("基準", 3, "C"), ("區間低", 4, "D"), ("區間高", 5, "E"))}
     ext = f"基準 g 延伸（每年 {pct(g['基準'])}；區間 {pct(g['區間低'])}～{pct(g['區間高'])}）"
     gtag = tag_of(ws.cell(226, 6).value, "Cap_In!F226")
     for n in (1, 2):                                        # 只往後延伸兩年：再遠的點全由假設決定
         for kind, col in (("基準", "C"), ("區間低", "D"), ("區間高", "E")):
-            pts.append(pt(cid, ext, ym(y0 + n, m0)[2:], date_x(y0 + n, m0), p0 * (1 + g[kind]) ** n, unit, kind, "Derived",
+            pts.append(pt(cid, ext, f"+{n} 年", date_x(y0 + n, m0), p0 * (1 + g[kind]) ** n, unit, kind, "Derived",
                           f"算式（build_trend）：Cap_In!C261 ×（1＋Cap_In!{col}226）^{n}",
                           f"不是活頁簿的儲存格：由 {sol} 快照單價依 g 複利延伸 {n} 年；g 的標記為 {gtag}，承重輸入，新牌價出來即以實績取代"))
+    gnote = str(ws.cell(226, 7).value)
+    reg = re.search(r"三家合併各自截距回歸 (−[\d.]+%／年)；分廠商 OpenAI (−[\d.]+%)", gnote)       # Cap_In!G226 原文
     a25, a25lo, a25hi = (num(b.one(n), n) for n in ("CAP_Px25_Astra", "CAP_Px25_Astra_Lo", "CAP_Px25_Astra_Hi"))
     a26 = num(b.cell("Price_Frontier", "E24"), "Price_Frontier!E24")
     chart = {
         "圖號": cid, "標題": "中階 token 的牌價還在跌嗎？", "原理類別": "I", "屬性": "最需追蹤", "圖型": "stack", "單位": unit,
         "讀數": f"{fmt(p0)} $/M", "讀數說明": f"{ym(y0, m0)} 快照（{sol}；參考請求、表列未折扣）", "資料至": ym(y0, m0),
-        "圖說": (f"同一個參考請求在各代中階模型的表列單價（依序為 {'、'.join(names)}；2025 年的 {len(names) - 1} 根為牌價等級 3，待一手確認），"
-                 f"右邊 2 根是基準 g 的延伸，不是實績。旗艦層方向相反：2025 年度 {fmt(a25)}（{fmt(a25lo)}–{fmt(a25hi)}）→ {ym(y0, m0)} 快照 {fmt(a26)}。"),
+        "圖說": (f"同一個參考請求在各代中階模型的表列單價；橫軸是等距類別，不是時間比例。2025 年的 {len(names) - 1} 根為牌價等級 3、待一手確認，"
+                 f"{len(names)} 根都未畫區間（請求形狀是假設），而且本身不單調。右邊 2 根是基準 g 的延伸，不是實績；"
+                 f"g 不是由這 {len(names)} 根推得，是活頁簿的三家合併回歸 {reg.group(1)}（OpenAI 單獨 {reg.group(2)}；Cap_In!G226）。"
+                 f"旗艦層方向相反：2025 年度 {fmt(a25)}（{fmt(a25lo)}–{fmt(a25hi)}）→ {ym(y0, m0)} 快照 {fmt(a26)}。"),
         "內頁錨點": "block4.html",
     }
     notes = ["T2：四根歷史柱取自 Cap_In J-3（第 258–261 列，參考請求混合單價、表列未折扣）；2025 三列活頁簿標「Derived（輸入；牌價等級 3）」，"
@@ -226,16 +245,19 @@ def chart_t2(b: Base):
 
 # ── T3 GPU 租價 ───────────────────────────────────────────────────
 
+# 取哪一家的規則：同機型有多家時一律取 Verda（五個機型都有掛牌、單位本來就是 $/GPU-hr，口徑一致）；
+# Verda 沒有掛牌的 GB200 取 CoreWeave。其他家的同機型值寫在圖說作範圍（T3_OTHERS）。新增月度證據時在此加列。
 T3_ROWS = [("SRC_PRC_057", "數值"), ("SRC_PRC_058", "數值"), ("SRC_PRC_001", "備註欄換算值"), ("SRC_PRC_059", "數值"),
-           ("SRC_PRC_060", "數值"), ("SRC_PRC_061", "數值")]      # 每個機型一家、同為隨需牌價；新增月度證據時在此加列
+           ("SRC_PRC_060", "數值"), ("SRC_PRC_061", "數值")]
+T3_OTHERS = [("SRC_PRC_062", "數值"), ("SRC_PRC_063", "數值"), ("SRC_PRC_052", "口徑欄換算值")]
 
 
 def src_value(row: dict, field: str, src_id: str) -> float:
     """SRC 列的值：數值／低／高欄，或備註欄裡活頁簿已寫好的每 GPU 換算值（本程式不自己除）。"""
-    if field == "備註欄換算值":
-        m = re.search(r"＝\s*([\d.]+)\s*\$/GPU-hr", str(row.get("備註") or ""))
+    if field in ("備註欄換算值", "口徑欄換算值"):
+        m = re.search(r"＝\s*([\d.]+)\s*\$/GPU-hr", str(row.get(field[:2]) or ""))
         if not m:
-            raise ValueError(f"{src_id} 備註欄沒有每 GPU 換算值")
+            raise ValueError(f"{src_id} {field[:3]}沒有每 GPU 換算值")
         return float(m.group(1))
     return num(row[field], f"{src_id} {field}")
 
@@ -246,12 +268,18 @@ def chart_t3(b: Base):
     for src_id, field in T3_ROWS:
         r = b.src(src_id)
         y, m, d = parse_date(r["日期"], src_id)
+        seen = ""
+        if "讀取" in str(r["出處"]) and re.match(r"\d{4}-\d{2}-\d{2}", str(r["審查日"] or "")):
+            ry, rm, rd = parse_date(r["審查日"], src_id)        # 日期欄是轉述時的首見月；出處已改為直接讀官方價目，審查日＝讀取日
+            if (ry, rm) != (y, m) and f"{ry:04d}-{rm:02d}-{rd:02d} 讀取" in str(r["出處"]):
+                seen = f"；{ym(y, m)} 首見於轉述，{ry:04d}-{rm:02d}-{rd:02d} 讀官方價目確認，值不變（依該列出處欄、審查日與備註欄的升級紀錄）"
+                y, m, d = ry, rm, rd
         target = str(r["適用對象"])
         mm = re.match(r"(.+?)（(.+?)）", target)             # 「B300（Verda）」→ 機型、供應商
         model, vendor = (mm.group(1).split()[0], mm.group(2)) if mm else (target, "")
         tag = STANCE_TAG[str(r["立場"])]
         kind = "實績" if r["來源等級"] == 1 else "自揭"        # 官方價目、來源等級 1：牌價本身即事實
-        note = f"{r['指標']}；口徑：{r['口徑']}；來源等級 {r['來源等級']}、立場 {r['立場']}；Evidence {r['Evidence ID']}"
+        note = f"{r['指標']}；口徑：{r['口徑']}；來源等級 {r['來源等級']}、立場 {r['立場']}；Evidence {r['Evidence ID']}{seen}"
         if field == "備註欄換算值":
             tag = "Derived"
             note += f"；原值 {fmt(num(r['數值'], src_id))} {r['單位']}，每 GPU 值取活頁簿備註欄已寫的換算，不是本程式另算"
@@ -259,17 +287,25 @@ def chart_t3(b: Base):
                       f"{src_id}（{field}）", note))
     top = max(pts, key=lambda p: (p["x"], p["值"]))
     per_series = max(sum(1 for q in pts if q["序列"] == p["序列"]) for p in pts)
+    others = []
+    for src_id, field in T3_OTHERS:
+        r = b.src(src_id)
+        mm = re.match(r"(?:HGX )?(.+?)（(.+?)）", str(r["適用對象"]))
+        others.append(f"{mm.group(2)} {mm.group(1)} {fmt(src_value(r, field, src_id))}")
     hop, gb3 = (num(b.one(n), n) for n in ("L1_GPUhr_Hopper", "L1_GPUhr_GB300"))
     sb, sblo, sbhi = (num(b.one(n), n) for n in ("AL_SpendBasis", "AL_SpendBasis_Lo", "AL_SpendBasis_Hi"))
     chart = {
-        "圖號": cid, "標題": "租一顆 GPU 一小時要多少錢？", "原理類別": "I", "屬性": "最需追蹤", "圖型": "line", "單位": unit,
-        "讀數": f"{fmt(top['值'])} $/GPU-hr", "讀數說明": f"{top['序列']}，{top['期間']} 官方牌價", "資料至": max(p["期間"] for p in pts),
-        "圖說": (f"各機型的官方隨需牌價（不含承諾用量與長約折扣）；每個機型目前只有 {per_series} 個時點，還連不成線，之後每月補點。"
+        "圖號": cid, "標題": "租一顆 GPU 一小時要多少錢？", "原理類別": "I", "屬性": "最需追蹤", "圖型": "bar", "單位": unit,
+        "讀數": f"{fmt(top['值'])} $/GPU-hr", "讀數說明": f"{top['序列']}，{top['期間']}；單一供應商的掛牌價", "資料至": max(p["期間"] for p in pts),
+        "圖說": (f"各機型的官方隨需掛牌價（不含承諾用量與長約折扣），每個機型只取一家、只有 {per_series} 個時點，還沒有趨勢，之後每月補點。"
+                 f"同活頁簿其他家的同機型值：{'、'.join(others)}。"
                  f"對照：模型的每 GPU 小時持有成本為 Hopper {fmt(hop)}、GB300 {fmt(gb3)}；計價倍數基準 {fmt(sb)}（{fmt(sblo)}–{fmt(sbhi)}）。"),
         "內頁錨點": "governance.html",
     }
-    notes = ["T3：全部取自 SRC_Price 單位為 $/GPU-hr 的隨需牌價列（每個機型一家）；SRC_PRC_001 原值是 4 顆 GPU 執行個體的 $/hr，"
-             "每 GPU 值取該列備註欄已寫的換算。其餘 $/hr 的 spot 列活頁簿沒有每 GPU 換算值，不畫。"
+    notes = ["T3：取自 SRC_Price 的隨需牌價列。取哪一家的規則：同機型有多家時一律取 Verda（五個機型都有掛牌、單位本來就是 $/GPU-hr，口徑一致），"
+             "Verda 沒有掛牌的 GB200 取 CoreWeave（SRC_PRC_001 原值是 4 顆 GPU 執行個體的 $/hr，每 GPU 值取該列備註欄已寫的換算；"
+             "日期欄 2026-05 是轉述時的首見月，點畫在直接讀官方價目的審查日）。其他家的同機型值（SRC_PRC_062、063 Nebius；"
+             "SRC_PRC_052 CoreWeave H200，每 GPU 值取口徑欄已寫的換算）只寫在圖說作範圍。spot 列（SRC_PRC_053–056）活頁簿沒有每 GPU 換算值，不畫。"
              "圖說的持有成本取自 L1_GPUhr_Hopper、L1_GPUhr_GB300，計價倍數取自 AL_SpendBasis／_Lo／_Hi（倍數，單位不同，不入圖）。"]
     return chart, pts, notes
 
@@ -281,6 +317,9 @@ T4_TIERS = ("Astra", "Sol", "Terra", "Luna")
 
 def chart_t4(b: Base):
     cid, unit = "T4", "$/M tok"
+    a2 = str(b.cell("Interface", "A2"))                     # Interface 頁首說明：各世代吞吐的驗證狀態
+    hop_lim = re.search(r"Hopper 欄的吞吐與營收為保守下界（(模型約為獨立實測的 [\d.–]+ 倍)", a2)
+    oth_lim = re.search(r"(GB200、GB300、VR200、Rubin Ultra 欄的吞吐與營收亦屬『未獨立驗證』)", a2)
     ws = b.wb["Cap_In"]
     gens = [(str(ws.cell(299, c).value), num(ws.cell(300, c).value, f"Cap_In row 300 col {c}")) for c in range(3, 7)]   # 世代服務起點
     xtag = tag_of(ws.cell(300, 7).value, "Cap_In!G300")
@@ -293,23 +332,30 @@ def chart_t4(b: Base):
                 i = next(k for k, (g_, c_) in enumerate(zip(hdr_gen, hdr_cost)) if str(g_).startswith(short) and c_ == case)
                 v = num(vals[i], f"IF_CostDec_{tier}[{i + 1}]")
                 base[(tier, short, kind)] = v
+                lim = (f"Interface!A2 原文：「Hopper 欄的吞吐與營收為保守下界（{hop_lim.group(1)}…）」——吞吐偏低，所以本點的單位成本是偏高的上界"
+                       if short == gens[0][0] else f"Interface!A2 原文：「{oth_lim.group(1)}」")
                 pts.append(pt(cid, f"{tier} 層", short, x, v, unit, kind, "Derived", f"IF_CostDec_{tier}[{i + 1}]（{hdr_gen[i]}／{case}）",
-                              f"decode（含思考 token）每百萬 token 成本，經濟口徑、100% 利用率；橫軸＝世代服務起點（Cap_In 第 300 列，{xtag}）"))
+                              f"decode（含思考 token）每百萬 token 成本，經濟口徑、100% 利用率；橫軸＝世代服務起點（Cap_In 第 300 列，{xtag}）；{lim}"))
     first, last = gens[0][0], gens[-1][0]
     hold = b.name("IF_HoldEcon")
     h = {s: num(hold[next(k for k, (g_, c_) in enumerate(zip(hdr_gen, hdr_cost)) if str(g_).startswith(s) and c_ == "基準")], "IF_HoldEcon")
-         for s in (first, last)}
+         for s, _ in gens}
+    hold_txt = "、".join(f"{s} {fmt(v)}" for s, v in h.items())
     chart = {
         "圖號": cid, "標題": "每一代硬體把每百萬 token 的算力成本壓低多少？", "原理類別": "P", "屬性": "最重要", "圖型": "line-log", "單位": unit,
-        "讀數": f"{fmt(base[('Sol', last, '基準')])} $/M", "讀數說明": f"{last}、Sol 層（基準成本；{first} 為 {fmt(base[('Sol', first, '基準')])}）",
+        "讀數": f"{fmt(base[('Sol', last, '基準')])} {unit}",
+        "讀數說明": f"{last}、Sol 層基準（低／高成本情境 {fmt(base[('Sol', last, '區間低')])}–{fmt(base[('Sol', last, '區間高')])}）",
         "資料至": f"{b.path.name[:4]}-{b.path.name[4:6]}",
-        "圖說": ("同一個模型放在各世代硬體上，每百萬 decode token 的算力成本（100% 利用率、對數軸），色帶是低／高成本情境；"
-                 f"全部是模型推得值，橫軸的世代起點為 {xtag}。同期每 GW 年持有成本由 {fmt(h[first])} 升到 {fmt(h[last])} $B，單位成本下降來自每 GW 產出增加。"),
+        "圖說": (f"限制：{first} 各點是偏高的上界（活頁簿註明 {first} 吞吐為保守下界，{hop_lim.group(1)}），其餘世代未獨立驗證，"
+                 "跨代降幅因此被放大，不可直接讀成「降了幾倍」。"
+                 f"圖為同一個模型放在各世代硬體上的每百萬 decode token 算力成本（{unit}；100% 利用率、對數軸），色帶是低／高成本情境；"
+                 f"全部是模型推得值，橫軸的世代起點為 {xtag}。各代每 GW 年持有成本（$B）為 {hold_txt}，先降後升。"),
         "內頁錨點": "block2.html",
     }
     notes = ["T4：值取自 Interface 的 IF_CostDec_<層級>（世代 × 成本情境 15 欄；取 Hopper、GB200、GB300、VR200 的基準、低成本、高成本欄），"
              "橫軸取自 Cap_In 第 300 列世代服務起點（表頭第 299 列；Assumed，另有較早／較晚兩列未畫）。Rubin Ultra 沒有服務起點，不畫。"
-             "圖說的每 GW 年持有成本取自 IF_HoldEcon 的基準欄。Interface 第 2 列註明 Hopper 欄吞吐為保守下界，所以 Hopper 的單位成本偏高估。"]
+             "圖說的每 GW 年持有成本取自 IF_HoldEcon 四個世代的基準欄。Interface!A2 註明 Hopper 欄吞吐為保守下界、其餘世代未獨立驗證（原文引在各點備註）；"
+             "圖上只放活頁簿的值，不放活頁簿外的修正值。"]
     return chart, pts, notes
 
 
@@ -320,23 +366,27 @@ T5_ROWS = [("OpenAI API", "SRC_DEM_010"), ("OpenAI API", "SRC_DEM_011"), ("Googl
 
 def chart_t5(b: Base):
     cid, unit = "T5", "B tok/min"
-    pts = []
+    pts, qual = [], {}
     for series, src_id in T5_ROWS:
         r = b.src(src_id)
         if r["單位"] != unit:
             raise ValueError(f"{src_id} 單位 {r['單位']} 不是 {unit}：不同單位不可同軸")
         y, m, d = parse_date(r["日期"], src_id)
+        scope = str(r["口徑"])
+        qual[src_id] = "超過 " if "「超過」" in scope else "近 " if "近（nearly）" in scope else ""      # 來源的限定詞（口徑欄原文）
         pts.append(pt(cid, series, ym(y, m), date_x(y, m, d), num(r["數值"], src_id), unit, "自揭", STANCE_TAG[str(r["立場"])],
                       f"{src_id}（數值）", f"{r['指標']}；口徑：{r['口徑']}；出處：{str(r['出處']).split('http')[0].strip('；｜ ')}；"
                                          f"來源等級 {r['來源等級']}；Evidence {r['Evidence ID']}"))
     oa = [p for p in pts if p["序列"] == T5_ROWS[0][0]]
     last, first, other = oa[-1], oa[0], pts[-1]
+    q = lambda p: qual[p["來源"].split("（")[0]] + fmt(p["值"])
     chart = {
         "圖號": cid, "標題": "大家實際用掉多少 token？", "原理類別": "P", "屬性": "最需追蹤", "圖型": "line", "單位": unit,
-        "讀數": f"{fmt(last['值'])} B tok/min", "讀數說明": f"OpenAI API，{last['期間']} 時點值（{first['期間']} 為 {fmt(first['值'])}）",
+        "讀數": f"{q(last)} B tok/min", "讀數說明": f"OpenAI API，{last['期間']} 時點值（{first['期間']} 為 {q(first)}）；限定詞照來源",
         "資料至": max(p["期間"] for p in pts),
-        "圖說": (f"公司自己公布的 API 每分鐘處理量，沒有第二來源。OpenAI 只有 {len(oa)} 個時點，ChatGPT 的 token 量沒有揭露；"
-                 f"Google 只有 {other['期間']} 一點（{fmt(other['值'])}），兩家口徑不同，不可連成一條線。"),
+        "圖說": (f"只涵蓋 OpenAI 與 Google 兩家的 API 每分鐘處理量，都是公司自己公布、沒有第二來源，不代表全市場。"
+                 f"OpenAI 只有 {len(oa)} 個時點（{q(first)} → {q(last)}），ChatGPT 的 token 量沒有揭露；"
+                 f"Google 只有 {other['期間']} 一點（{q(other)}），兩家口徑不同，不可連成一條線。"),
         "內頁錨點": "governance.html",
     }
     notes = ["T5：取自 SRC_Demand 單位為 B tok/min 的三列，單位相同，不做換算。SRC_DEM_013（Epoch 由算力推估的每日 token 區間）是第三方推估、"
@@ -361,8 +411,13 @@ def build(b: Base, seed: list[dict]):
 def check_openai(seed: list[dict], b: Base, path: Path) -> list[str]:
     """種子檔的 T1 點對回 OpenAI 個股模型 PxQ 頁；另核對 2025 主值與每 GW 持有成本和基準活頁簿一致。"""
     errs = []
-    ws = openpyxl.load_workbook(path, data_only=True)["PxQ"]
+    owb = openpyxl.load_workbook(path, data_only=True)
+    ws = owb["PxQ"]
     n = 0
+    snap = str(owb["TK_Link"]["B4"].value)
+    for r in seed:
+        if OPENAI_SRC.match(r["來源"]) and f"Tokenomics 快照為 {snap}（TK_Link!B4）" not in r["備註"]:
+            errs.append(f"{r['圖號']}／{r['序列']}／{r['期間']}／{r['性質']}：備註寫的 Tokenomics 快照版號 ≠ TK_Link!B4 {snap}")
     for r in seed:
         m = OPENAI_SRC.match(r["來源"])
         if not m:
@@ -399,7 +454,7 @@ def locate(b: Base, source: str):
         return "OpenAI 個股模型", None
     if source.startswith("算式"):
         return "算式", None
-    m = re.match(r"(SRC_[A-Z]+_\d+)（(數值|低|高|備註欄換算值)）", source)
+    m = re.match(r"(SRC_[A-Z]+_\d+)（(數值|低|高|備註欄換算值|口徑欄換算值)）", source)
     if m:
         return "SRC 列", src_value(b.src(m.group(1)), m.group(2), m.group(1))
     m = re.match(r"([A-Za-z_0-9]+)!([A-Z]+\d+)", source)

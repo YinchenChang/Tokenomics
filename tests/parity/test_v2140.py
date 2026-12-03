@@ -80,7 +80,7 @@ def test_v2140_all_names_unchanged(lo, pw, wbf):
             bad.append(name)
             if name == "GOV_Table":
                 pairs = {(a, b) for a, b in zip(want, got) if not _eq(a, b)}
-                assert pairs == {(136, 133), (7, 8)}, pairs      # v22.0：D87 127 → 130（W1 +3）      # v21.8：D87 132 → 127（第二來源 5 筆）、D89 7 → 8（test_v2180 看守）      # GOV_Table 範圍 Checks A74:D96 內只有 D87（W1 的 WARN 計數）；D98 是 GOV_Warnings 本身
+                assert pairs == {(7, 8)}, pairs      # v22.1：D87 130 → 133＝v21.3 的 133，與封存版相同（W1 +3 又回到 133）；v22.0：D87 127 → 130（W1 +3）      # v21.8：D87 132 → 127（第二來源 5 筆）、D89 7 → 8（test_v2180 看守）      # GOV_Table 範圍 Checks A74:D96 內只有 D87（W1 的 WARN 計數）；D98 是 GOV_Warnings 本身
     assert n > 1500, n
     bad = [b for b in bad if b not in v21110_allow.B3_CHANGED and not b.startswith("RNG_")]      # v22.0：v22.0 值改變者由 test_v22000 看守
     bad = [b for b in bad if b not in v218_names() or b == "GOV_Table"]      # v21.8

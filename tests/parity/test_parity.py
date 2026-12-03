@@ -343,7 +343,7 @@ def test_alloc_expected_values_and_slo_text(model, lo):
             v = eng.get_name(n)
             assert (isinstance(v, (int, float)) and not isinstance(v, bool)) or v in ("SLO 不可達", "整代不可達"), (sid, n, v)      # v6.3 K2：整代不可達
         if sid == "b_prod_derate":                                                          # v5.30 X15 (a)：C18＝0.7 而 CTL_ProdDerate＝0.85 時，G 節（以 0.85 取代 C18 重解）> D 節（0.7），
-            assert eng.get("Checks", "D120") == 156 and eng.get_name("GOV_Errors") == 156, sid   # v6.0 D8-2：不可達層級排除後重新正規化，K3 單調檢查 57 → 156（見 v6.0 報告「待 Project 判斷」）  # 營收列 _Prod > _Util，K3 單調檢查依工作單計 ERROR（57 格；其餘 ERROR 0）；見 v5.30 報告「待 Project 判斷」第 1 項
+            assert eng.get("Checks", "D120") == 153 and eng.get_name("GOV_Errors") == 153, sid   # v22.1：156 → 153（Astra 前緣改為 Gemini 4 Neon 後，不可達情境下前緣營收列的單調檢查少 3 格；待 Project 判斷）  # v6.0 D8-2：不可達層級排除後重新正規化，K3 單調檢查 57 → 156（見 v6.0 報告「待 Project 判斷」）  # 營收列 _Prod > _Util，K3 單調檢查依工作單計 ERROR（57 格；其餘 ERROR 0）；見 v5.30 報告「待 Project 判斷」第 1 項
         else:
             assert eng.get_name("GOV_Errors") == 6, sid          # v6.0 D8-2：f_registry 的 Hopper 層級排除後重新正規化，Checks K3 計 6 格（v5.36 為 0；見 v6.0 報告「待 Project 判斷」）
         # v6.2 2-1-c：Alloc 排除不可達層級後重新正規化，全不可達的世代排除、世代組合重新正規化——這兩個情境的 Q1、Q2、服務 GW 不再是文字，而是數值（v6.0／v6.1 為文字「SLO 不可達」）

@@ -265,12 +265,19 @@ def test_v1500_decisions_recorded(wbf):
     assert "收斂" not in str(ids["SL46-24"]) and "1.20–1.28" in str(ids["SL46-24"])
 
 
+try:
+    import v21110_allow as _va      # v22.1：Astra 前緣（IF_FrontModel_Astra 等）改為 Gemini 4 Neon，由 test_v22100 看守
+    V22100_CHANGED = set(_va.B31_CHANGED)
+except Exception:  # pragma: no cover
+    V22100_CHANGED = set()
+
+
 def test_v1500_other_contract_names_unchanged_from_v142(lo):
     """與 v14.2 逐值比較：IF_／IFW_／L1_／CHK_／CAP_ 基準名稱除工作單預期（CHK_Verify*、IFC_*（新增第 193 列）、RNG_Version／Current）外全部相同。"""
     prev = REPO / "model" / "archive" / "20261017_Tokenomics_v14.2.xlsx"
     pw = openpyxl.load_workbook(prev, data_only=True)
     v = lo.view(C17_OLD)
-    skip = {"CHK_VerifyTotal", "CHK_VerifyPass", "RNG_Version", "RNG_Current", "RNG_OutCount", "RNG_StaleFlag", "GOV_Info", "GOV_Table"} | V152_CHANGED | _V2130_LABEL      # v15.2：B2／B3 預期變動名單      # v21.3：略過 IF_FrontModel_Sol／B4_MktModel（Cap_In A47 改名 GPT-6.1 Sol 的文字值；數值部分已由 R213_OLD 設回舊值，test_v2130 看守）
+    skip = {"CHK_VerifyTotal", "CHK_VerifyPass", "RNG_Version", "RNG_Current", "RNG_OutCount", "RNG_StaleFlag", "GOV_Info", "GOV_Table"} | V152_CHANGED | _V2130_LABEL | V22100_CHANGED      # v15.2：B2／B3 預期變動名單      # v21.3：略過 IF_FrontModel_Sol／B4_MktModel（Cap_In A47 改名 GPT-6.1 Sol 的文字值；數值部分已由 R213_OLD 設回舊值，test_v2130 看守）
     n_ok = 0
     from openpyxl.utils import range_boundaries
     for n, d in pw.defined_names.items():

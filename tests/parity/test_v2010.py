@@ -67,9 +67,14 @@ def _num(x):
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
+V22100_FRONT_ASTRA = {"IFW_RevGWFleetFront_LifeSelf", "IFW_RevGWFront_Astra_LifeSelf"}
+
+
 # ---------------------------------------------------------------- 1. W1
 @pytest.mark.parametrize("name", sorted(WO))
 def test_v2010_w1_workorder_values(lo, name):
+    if name in V22100_FRONT_ASTRA:      # v22.1：Astra 前緣由 Claude Fable 5.1 改為 Gemini 4 Neon（AA v5.0.2＋F2 節），本檔當年的工作單值不再適用；新值由 test_v22100 與契約快照 v22.1 看守
+        pytest.skip("v22.1：Astra 前緣改變（test_v22100）")
     got = _flat(lo.view({}).get_name(name))
     assert len(got) == 15
     for i, w in zip(BASE_IDX, WO[name]):

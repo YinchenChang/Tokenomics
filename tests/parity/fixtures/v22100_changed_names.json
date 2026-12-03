@@ -1,0 +1,27 @@
+{
+"names": [
+"B4_FrontRef",
+"B4_MktIndex",
+"GOV_Table",
+"GOV_Warnings",
+"IDX_SrcID",
+"IFW_RevGWFleetFront_100",
+"IFW_RevGWFleetFront_Life",
+"IFW_RevGWFleetFront_LifeSelf",
+"IFW_RevGWFleetFront_Prod",
+"IFW_RevGWFleetFront_Util",
+"IFW_RevGWFront_Astra_100",
+"IFW_RevGWFront_Astra_Life",
+"IFW_RevGWFront_Astra_LifeSelf",
+"IFW_RevGWFront_Astra_Prod",
+"IFW_RevGWFront_Astra_Util",
+"IF_FrontModel_Astra",
+"IF_FrontRef_Astra",
+"IF_RevGWFleetFront",
+"IF_RevGWFleetFront_Astra",
+"IF_RevGWFront_Astra",
+"LB_Days",
+"RNG_Current",
+"RNG_Version"
+]
+}

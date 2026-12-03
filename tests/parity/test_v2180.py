@@ -149,7 +149,7 @@ def test_v2180_w1_inputs_and_text(wbf, wbv, pf):
     assert h23 == v2190.H23_NEW and h23.endswith("｜原：" + pf["Inputs"]["H23"].value)      # v21.9 W3 第 3 點改寫 v21.8 句（test_v2190 看守）
     ci = wbf["Cap_In"]
     assert ci["F58"].value == "=SRC_PRC_051" and wbv["Cap_In"]["F58"].value == 0.06 and pf["Cap_In"]["F58"].value is None
-    assert ci["M58"].value == "S54（≤512K 輸入；快取 0.06（E428））；指數未取得"
+    assert ci["M58"].value.startswith("S54（≤512K 輸入；快取 0.06（E428））；指數未取得")      # v22.1：M58 句尾追加 AA v5.0.2 換版說明（test_v22100 看守）
     assert wbv["Price_Frontier"]["F18"].value == 0.06 and abs(wbv["Price_Frontier"]["H18"].value - 0.282666666666667) < 1e-12
     se = wbf["Sensitivity"]
     assert (se["N4"].value, se["O4"].value, se["A72"].value) == ("IT 折舊年限（7 年對 5 年）－低", "IT 折舊年限（7 年對 5 年）－高", "IT 折舊年限（7 年對 5 年）")

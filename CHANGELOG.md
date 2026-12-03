@@ -2,6 +2,16 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-03 首頁趨勢帶（**基準活頁簿未變**：仍為 20261105_Tokenomics_v22.0.xlsx，不升版；工程類，網站展示）
+
+- 分支 `trend-band`。依 company-models `docs/plan/nomics趨勢圖規格.md` v1.0（Andy 2026-12-03 指示）：靜態網站首頁（回本判讀）標題下方加一條趨勢帶，5 張圖——T1 回本比值（A）、T2 中階 token 牌價（I）、T3 GPU 隨需租價（I）、T4 各世代每百萬 token 算力成本（P）、T5 公開揭露的 API token 用量（P）。其他十頁的 HTML 逐位元不變。
+- 新增 `trend/`：`build_trend.py`（產生與 `--verify` 逐點對回）、`seed_actuals.csv`（T1 的 2026 比值 9 點，取自 company-models `openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx` PxQ 頁；展示層並列，不寫進基準）、`20261203_Tokenomics_Trend_v22.0-t1.xlsx`（79 點：具名範圍 51、SRC 列 9、儲存格 4、OpenAI 個股模型 9、算式 6；種子檔另有 3 列只供 T1 圖說引用的 PxQ 倍數）、`CURRENT`。趨勢活頁簿不含公式、不新增具名範圍。
+- 新增 `site/trend_svg.py`、`site/trend_xlsx.py`、`site/check_trend.py`：company-models `tools/trend_charts/`（分支 trend-charts-core，commit 62b10f6）的原樣副本，權威版在該 repo；`tests/site/test_trend.py` 記錄 sha256。
+- `site/build_site.py`：首頁在頁面標題之後插入趨勢帶（讀 `trend/CURRENT`；不存在時不插入；趨勢活頁簿先過 check_trend，有 ERROR 即停）。網站仍不做任何計算。
+- 測試：`tests/site/test_site.py` 加 2 項（首頁有趨勢帶、圖數與讀數＝趨勢活頁簿、位置、其他頁沒有）；`tests/site/test_trend.py` 4 項（副本雜湊、check_trend 0 ERROR、`--verify` 結束碼 0、種子檔有來源且活頁簿無公式）。`tests/site` 28 項全過；parity 全套未跑（未動 `model/`、`builder/`、`app/`）。
+- 同日依獨立核對修正（數值 79／79 相符，改的是說明與標示）：T4 圖說首句寫明 Hopper 為偏高的上界（Interface!A2）、讀數不再拿 Hopper 對比；T1 寫明兩點區間重疊與色帶只含 GW 端點；T2 期間標籤改模型名與「+N 年」、寫明 g 的出處與橫軸為等距類別；T3 的 GB200 點移到直接讀官方價目的 2026-11、寫明取哪一家的規則與其他家的值（圖型改 bar）；T5 保留「超過」「近」限定詞。
+- 未發布（`site/publish_to_company_models_pages.sh` 未執行）。
+
 ## 20261105_Tokenomics_v22.0.xlsx（取代 v21.12；**主版：v22.0 B3 段「啟用」——GPT-6.1 Terra 成為第四個現行層級；2026 付費組合 Luna 0.40／Sol 0.30／Astra 0.15／Terra 0.15、家族研發計入 Terra；新增 Terra 契約名稱（Interface R 節、L1 末端）；下游契約 v0.28**）
 
 - 分支 `claude/v22-b3`（底稿 B2 `claude/v22-b2`；PR 與 SHA 見報告）。報告：`docs/reports/20261105_v22.0_Terra第四層級.md`；進度檔：`docs/reports/20261105_v22.0_進度.md`。**不合併**。

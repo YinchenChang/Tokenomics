@@ -164,7 +164,11 @@ V2000_P = v2000.cap_in_p(wb, V1700_O)      # v20.0 W1／W2／W4: Cap_In P sectio
 V2110_Q = v2110.cap_in_q(wb, V2000_P)      # v21.1 W3: Cap_In Q section (free-share time path, rows 344-348; below P, nothing above moves)
 import v21120
 V21120_R = v21120.cap_in_r(wb, V2110_Q)      # v21.12 (B2) S2: Cap_In R section (2025 tier mix B4_MixPaid25／B4_MixFree25, B4_TerraFam, CAP_TokGWPaidMix25; below Q, nothing above moves)
+import v22100
+V22100_F2 = v22100.cap_in_f2(wb)      # v22.1 A2: Cap_In F2 section (Gemini 4 candidates; below the R section, nothing above moves; names B4_Mkt2*)
 P4 = price_frontier(wb, K4, TR)
+V22100_A2 = v22100.price_frontier_a2(wb, P4, V22100_F2)      # v22.1 A3: Price_Frontier A2 block below the last row; B section covers A and A2 (nothing moves)
+print("v22100 F2:", V22100_F2, "| Price_Frontier A2:", V22100_A2)
 C4 = capability(wb, K4, P4, TRN, TI)
 S4 = cache_store(wb)
 F4 = fleet(wb, K4)
@@ -244,6 +248,7 @@ V518_LOG += v2190.inputs_update(wb)       # v21.9 W1: NonNV B6:D6 0.6/0.8/1.1 ->
 import v21100
 import v22000
 V518_LOG += v22000.inputs_update(wb)       # v22.0 B3 T3: Cap_In D31 0.45 -> 0.30, F31 0 -> 0.15, B4_TerraFam 0 -> 1, Terra prices -> SRC_PRC_066–068 (old-value guards; before gov_all)
+V518_LOG += v22100.inputs_update(wb)       # v22.1 A1: Cap_In J (index version) -> v5.0.2 (old-value guards), M／note texts (links come from gov formula map; before gov_all)
 V518_LOG += v21100.inputs_update(wb)       # v21.10 W1: NonNV B6:D6 0.25/0.35/0.40 -> 0.35/0.66/0.84, B7:D7 0.06/0.14/0.25 -> 0.14/0.28/0.50 (FP8-aligned baseline; old-value guards; after v2190, before gov_all)
 evidence_sheet(wb)
 print("evidence rows added:", evidence_b4(wb), evidence_b5(wb))
@@ -345,7 +350,7 @@ DEPS = Deps(wb); GMC = gov_map_cells(wb)                 # built after every for
 IFC = v529.interface_contract(wb, DEPS, GMC, v530.should_cap)      # v5.30 X15 (c): "上限" flag extended to IFW_ revenue rows and IFW_TokGW_*_100
 LB = v529.load_bearing(wb, DEPS, GMC)
 import v21110
-v22000.load_bearing_date(wb)       # v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
+v22100.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
 CK_K = v530.checks_k(wb, IFC, IFJ, LB)    # v5.29 Checks K with the v5.30 K2／K3 wording
 CK_M = v532.checks_m(wb)                  # v5.32 B3 (J4 (a)): Checks M1, WARN (after K; counted in GOV_Warnings)
 CK_M23 = v533.checks_m23(wb)              # v5.33 B4: Checks M2／M3, WARN (after M1; counted in GOV_Warnings)
@@ -470,6 +475,8 @@ V21120["marks"] = v21120.purpose_marks(wb, {"cache": S4["terra_rows"], "fleet": 
 print("v21120 v21.12:", V21120)
 V22000 = v22000.apply(wb, v518._append_text)       # v22.0: Checks Z4, DB_Evidence E561–E565, SRC_CAP_008 note, Decisions SL70-*
 print("v22000 v22.0:", V22000)
+V22100 = v22100.apply(wb, v518._append_text)       # v22.1: SRC Superseded, SRC_Price tier columns, DB_Evidence E566–E570／E564, Gov_Map GM477／GM478 notes, Decisions SL71-01
+print("v22100 v22.1:", V22100)
 order = [n for n in ["README","Inputs","Spec_Rack","Arch","Serving","Workload","Calib","Tech_Registry","Perf","Sens_Perf","Unit_Cost","DC_Cost",
          "Train_In","Perf_Batch","Training","Sens_Train",
          "Cap_In","Price_Frontier","Cache_Store","Fleet_1GW","Amortize","Theory_Rev","Sens_Rev",

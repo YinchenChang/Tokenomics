@@ -52,3 +52,10 @@ B3_NEW = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v2200
 B2_NEW = B2_NEW | B3_NEW
 # v22.0：v21.12 → v22.0 值改變的既有名稱（fixtures/v22000_changed_names.json）；讀模型存檔值的舊測試「名稱值不變」檢查略過它們
 B3_CHANGED = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v22000_changed_names.json").read_text(encoding="utf-8"))["names"])
+
+# v22.1：新增的 42 個名稱（B4_Mkt2* 10 個、SRC_CAP_024–040、SRC_PRC_078–092；fixtures/v22100_new_names.json，值由 test_v22100 看守）與
+# v22.0 → v22.1 值改變的既有名稱（fixtures/v22100_changed_names.json：Astra 前緣相關、GOV、版本字串等）；舊測試的名稱檢查把它們一併略過。
+B31_NEW = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v22100_new_names.json").read_text(encoding="utf-8"))["names"])
+B31_CHANGED = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v22100_changed_names.json").read_text(encoding="utf-8"))["names"])
+B2_NEW = B2_NEW | B31_NEW
+B3_CHANGED = B3_CHANGED | B31_CHANGED

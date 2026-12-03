@@ -1,4 +1,4 @@
-# Tokenomics 下游資料契約 v0.28（2026-11-05；對應 Tokenomics v22.0）
+# Tokenomics 下游資料契約 v0.28（2026-11-05；對應 Tokenomics v22.1，契約版號未升：v22.1 無名稱增刪）
 
 適用對象：OpenAI、CoreWeave、Nebius、Oracle、Anthropic、MiniMax 等公司模型，以及任何用到 AI 算力數據的產業或個股研究。依據：Decisions G8（邊界）、X13（規模分工）、X14（輸出契約，v5.29 工作單）；整合版評估報告 `docs/reports/20261008_eval_integrated.md`。
 
@@ -174,6 +174,21 @@
 | `L1_RevGW_Terra_VR200` | L1 第 151 列 | $B/GW/年 | 同 `IF_RevGW_Terra`；E／F＝利用率 40%／80% | 240.3（160.2–320.4） |
 
   Terra 架構未公開，以 DeepSeek V4 家族內插（總參數 700B、啟用 30B；Analogy／Assumed，J4）；架構低／高端使 Terra 每 GW 產能約 8.1×10¹¹／3.1×10¹¹、`L1_RevGW_PQ_VR200` 53.3／49.2（報告第 3 節）。下游讀 Terra 名稱時應同時讀區間（`RNG_IF_*_Terra_*` 與報告敏感度），不得把基準值當作已觀測值。
+
+- v22.1（次版；Cap_In F 節能力指數換 Artificial Analysis Intelligence Index v5.0.2，新增 F2 節 Gemini 4 四款前緣比較候選；分支 `claude/v22-1-aa-v5-gemini4`，Decisions SL71-01，工作單 `docs/workorders/20261203_v22.1_AA_v5換版與Gemini4四列.md`）：**契約名稱無新增、無刪除**（IF_／IFW_／L1_／IFC_／CAP_ 皆不增減；活頁簿內另增 `B4_Mkt2*` 10 個內部名稱與 SRC_CAP_024–040、SRC_PRC_078–092 紀錄名稱，不屬契約）。**OpenAI 四層級的名稱、牌價、混合、m、L、持有成本不變**，非 OpenAI 模型仍只進前緣比較、不建層級。**數值改變的契約名稱**（只有 Astra 層級前緣：門檻 Astra 能力指數 57，原前緣 Claude Fable 5.1 在 v5.0.2 為 50〔Xhigh〕不再合格，改由 Gemini 4 Neon〔62；3／0.15／15 $/M〕成為最低價合格者）：
+
+| 名稱 | v22.0 → v22.1 |
+|---|---|
+| `IF_FrontModel_Astra` | Claude Fable 5.1 → Gemini 4 Neon |
+| `IF_FrontRef_Astra`（有效單價，$/M） | 7.742 → 2.352 |
+| `IF_RevGWFront_Astra`（$B/GW/年，100%／Util／Prod／Life／LifeSelf 版本在 `IFW_RevGWFront_Astra_*`） | 首格 31.63 → 9.609 |
+| `IF_RevGWFleetFront_Astra`（首格） | 4.189 → 1.273 |
+| `IF_RevGWFleetFront`（機隊前緣合計，首格） | 6.426 → 3.509 |
+| `IFW_RevGWFront_Astra_100`／`_Util`／`_Prod`／`_Life`／`_LifeSelf`、`IFW_RevGWFleetFront_100`／`_Util`／`_Prod`／`_Life`／`_LifeSelf` | 隨上列改變（首格：Astra_100 52.72 → 16.01；Fleet_100 10.71 → 5.849） |
+| `GOV_Warnings` | 133 → 136（W1 +3：SRC_PRC_078–080 為 Gemini 4 Argon，利害關係方、單一來源） |
+| `RNG_Version`／`RNG_Current` | 20261105_Tokenomics_v22.0 → 20261203_Tokenomics_v22.1 |
+
+  Luna、Sol、Terra 的前緣模型與有效單價不變（Luna GPT-6 Luna 0.0804、Sol GPT-6.1 Sol 1.568、Terra GPT-6.1 Terra 0.784）。**下游注意**：Astra 前緣單價下降使以 `IF_FrontRef_Astra`、`IF_RevGWFront_Astra*`、`IF_RevGWFleetFront*` 計算的前緣口徑營收大幅下降（該口徑是「以最低價合格者重新定價的理論營收」，不是預測）；其他契約名稱逐值不變（契約快照 `contract_snapshot_v22.1.json`）。每任務成本口徑下的結論與每 token 前緣相反，見 DB_Evidence E568。
 
 ## 6. 權威歸屬（v0.24 新增；依《情境卡產生規則》R1.6.1 第 13 條）
 

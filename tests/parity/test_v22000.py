@@ -18,7 +18,6 @@ import openpyxl
 import pytest
 from openpyxl.utils import range_boundaries
 
-from conftest import model_path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "builder"))
@@ -27,6 +26,13 @@ import cmp_v22000  # noqa: E402
 import v22000  # noqa: E402
 
 V2112 = REPO / "model" / "archive" / "20261105_Tokenomics_v21.12.xlsx"
+# v22.1：v22.0 已移到 archive；本檔改為看守封存的 v22.0 檔本身（v21.12 → v22.0 的改變）。現行 v22.1 對 v22.0 的比較由 test_v22100 看守。
+V2200 = REPO / "model" / "archive" / "20261105_Tokenomics_v22.0.xlsx"
+
+
+def model_path() -> Path:
+    return V2200
+
 CSV = REPO / "docs" / "workorders" / "20261105_v22.0_預期變動.csv"
 NEW = set(json.loads((Path(__file__).resolve().parent / "fixtures" / "v22000_new_names.json").read_text(encoding="utf-8"))["names"])
 ANCHORS_2025 = ["L1_MFleet", "L1_MFleet_Hi", "L1_LReqFleet", "L1_LReqFleet_Full", "L1_M_2025", "CAP_Price25Mix", "IF_PxEffMix25",
@@ -203,7 +209,7 @@ def test_v22000_gov_version_records(new):
     assert (val(new, "GOV_Errors"), val(new, "GOV_Warnings"), val(new, "GOV_Info")) == (0, 133, 183)
     assert val(new, "RNG_StaleFlag") == "一致" and val(new, "RNG_OutCount") == 0
     assert str(val(new, "RNG_Version")).endswith("v22.0") and str(val(new, "RNG_Current")).endswith("v22.0")
-    stem = (REPO / "model" / "CURRENT").read_text(encoding="utf-8").strip()
+    stem = V2200.name
     assert v22000.VERSION + ".xlsx" == stem and nf["Load_Bearing"]["C3"].value == "2026-11-05"
     ck = nf["Checks"]
     z4 = {ck.cell(r, 1).value: nv["Checks"].cell(r, 4).value for r in range(1, ck.max_row + 1) if str(ck.cell(r, 1).value).startswith("Z4")}

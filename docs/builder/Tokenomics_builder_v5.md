@@ -46,6 +46,7 @@
 - v5.33（2026-10-13）：新增 v533.py（判斷類，工作單 docs/workorders/20261012_v5.33.md r1：Alloc_In C9／C11／C12／E15 藍字（J8 世代組合 Hopper 60／GB200 40、J9 每則 token 高端 11,000；只在仍為舊值時才寫）；Cap_In H7「機隊口徑」〔第 108–130 列，接在 H6 之後，讀法列改寫移到第 130 列，不新增具名範圍〕；L1_MFleet／L1_TokCeiling〔L1 第 78–79 列〕與判讀欄；Checks M2／M3（WARN）；SRC_Demand SRC_DEM_049–068 與 SRC_DEM_007／009／045 備註；Gov_Map GM590／GM586／GM587／GM594 理由欄與新登錄 2 列（GM612／GM613）；DB_Evidence E302–E324 與 E301 判定；Decisions X27–X34 與 X22／X26 備註；README）。公式 46,471 格、零錯誤；具名範圍 1,140 個；restore matched 983、unmatched 0、Excel kept over code 9（冪等重建 986／0／12，多出的 3 格＝C9、C11、C12）；冪等重建不符 0。
 - v5.34（2026-10-14）：新增 v534.py（Cap_In H8 m 分拆、H9 token 帳三路線、H10 m 季度序列；L1 六列；Checks M4；SRC_DEM_069–071、DB_Evidence E325–E337、Decisions X35–X41；Cap_In E12 0.3 → 0.4）；gov.py、build.py、finish.py 接上。
 - v5.x（v21.1）：新增 v2110.py（NonNV 昇騰／Maia、免費占比時間路徑、Interface IF_NonNV_*）；補入 v2100.py
+- v22.1：Cap_In F 節能力指數改 AA v5.0.2、新增 F2 節 Gemini 4 四款候選與 Price_Frontier A2 續表（builder/v22100.py）；本檔同時補入 v21120.py、v22000.py。
 - v21.11（結構版，v22.0 B1「結構一」）：新增 tiers.py（層級清單單一來源：TIERS＝Luna、Sol、Astra、Terra，NT＝4；NT_LIVE＝3）與 v21110.py；Arch／Serving／Train_In／Har_In 加 Terra 欄 F；Perf、Perf_Batch、Training 與 _Prod 鏡像改 20 欄（索引 4×(g−1)＋t）；讀取端改新索引；preserve 欄位對照（build.py）；Unit_Cost Terra 區；既有值逐值不變。
 v21.3：builder/v2130.py（VR200 機架價低端 7.5、GPT-6.1 Sol 快取價 0.10、Azure 加註、L1 說明修補）
 - v21.2（次版）：新增 v2120.py（AL_SpendBasis 1.8 與四項說明修補）；build.py、finish.py、gov.py 接上 v2120。
@@ -1717,6 +1718,7 @@ import v21100
 import v21110
 import v21120
 import v22000
+import v22100
 
 def interface(wb, PR, U):
     ws = wb["Interface"]
@@ -1823,7 +1825,7 @@ def readme(wb):
     ws = wb["README"]
     rows = [
       ("用途", "回答：每 1 GW IT 電力，各世代可容納多少機架、資本支出與持有成本（Block 1）；各層級 SLO 下的產出與依『世代 × 層級 × token 類型』的每 M token 成本（Block 2）；各層級代表模型的訓練與研發計畫需要多少 GPU 小時、成本與 1 GW 年，其中後訓練占多少（Block 3）；每 GW 的理論營收（理想上限）、含中國廠商的單價前緣、訓練攤提、快取儲存與 1 GW 參考機隊（Block 4）；harness 對每個成功任務的 token、成本與成功率的影響（Block 5）。實際營收（需求、市占、訂閱方案）在下游。"),
-      ("版本", v22000.README_VERSION + "X1：Interface G 節新增七列生產折減並列輸出 IF_FullCost_Luna／Sol／Astra_Prod、IF_RevGW_Luna／Sol／Astra_Prod、IF_RevGWFleet_Prod，由新輸入格 CTL_ProdDerate（Serving!C28，預設 0.85）驅動，推導鏈以 8 個 *_Prod 鏡像頁重算，Checks X1 自我檢查；Serving!C18 維持 1.0（G0-11）；X2：Gov_Map P 欄升段 11 格；Decisions 新增 X1、X2；既有模型頁、Interface 既有列、L1 數值逐格不變；工作單 docs/workorders/20261006_v5.19.md）。以下為 v5.18（Stage 2 第一批寫入，工作單 docs/workorders/20261005_v5.18.md r2：SRC 等級依 S1 (a)、G15、H1 規則升級並登錄 DB_Evidence；Train_In C44、Calib C69 改公式；SRC_PERF_009／010 改為內插值；Arch KV 區間、Hopper 占機隊 0.57、Train_In C21 Hopper 倍數 1.0、SRC_MOD_015 拆為 Flash／Pro 兩筆；VR200 機架功率與價格、GB200／GB300 機架功率更新；Rubin Ultra 欄改為單架 72 封裝並新增 SRC_HW_061–064、SRC_MOD_054；Workload／Serving 區間依 Copilot 追蹤擴大；Gov_Map P 欄改 B 法「O＋L1」分段；Checks 第 21 列改述為 InferenceX 內部常數）。以下為 v5.17（收尾小項：L1!I43 讀法文字改為「依定義 ≥ 1」；數值與公式不變）。以下為 v5.16（L1 Answers 修正：第 5 題新增理論毛利率兩列（L1_Ans5_GM 毛利口徑、L1_Ans5_FullMargin 全成本口徑；毛利口徑附 2025 推論毛利隱含值對照）；第 6 題拆為 FLOPs 口徑（L1_Ans6）與 GPU 小時口徑（L1_Ans6_GPUh）；第 7 題改為 OpenAI 單價 ÷ 前緣單價；第 8 題改連 IF_HarR_Sol（選定 ÷ 標準）；L1 欄位約定：D＝基準、E＝低、F＝高，無區間時 E＝F＝D；Checks 新增 H3（L1 的 E ≤ D ≤ F 檢查，WARN）。模型頁、Interface、SRC、Gov_Map 不動）。以下為 v5.15（Block 6 Alloc：研發與服務的算力配置。新增 Alloc_In（輸入：N_major、N_refresh、k、服務世代組合、g、API 全年平均比例、每則提示 token 數、免費占比；全部 Assumed 或 Decision，附區間，登錄 Gov_Map）與 Alloc（需求 D → 服務 GW → 研發 GW → Q1、Q2 → 校準反推 → 外部對照 → 敏感度表）；Interface F 節新增 IF_AllocQ1、IF_AllocQ1_R2、IF_AllocQ2、IF_AllocServeGW、IF_AllocRDGW、IF_AllocDemand、IF_AllocImpliedNk；L1 新增 Answers 9 題（L1_Ans1–9）與外部對照 3 列；SRC_Demand 新增 SRC_DEM_010–013，DB_Evidence 新增 E166–E169，Decisions 新增 A9、A10 並將 A1–A8 狀態改為「v5.15 已建」；Checks 新增 H 節（H1 世代組合合計、H2 敏感度自我檢查），計入 GOV_Errors；既有模型頁、Interface 既有列、既有 L1 列的數值逐格不變）。以下為 v5.14（L1 第 O、P 欄加檢查 D 欄是否為數字：v5.13 在 SLO 不可達情境（生產折減 0.7、Tech_Registry T07–T09 開啟）下 L1!O35、P35 出現錯誤值，CC 第 13 輪發現；SRC 各頁 X 欄的比對範圍改為與 SRC_Index 相同（最後一筆紀錄＋50 列），全簿重算約減三成；基準數值不變；Block 6 改為 v5.15）。以下為 v5.13（切片二 B–E 包：Source 遷入、Gov_Map 擴及切片二頁、模型邏輯、寫回 Andy 審閱；v5.13 E：v5.11、C 包、D 包審閱檔 Andy 2026-10-03 全部依建議，寫入 Gov_Map 與 Decisions（原話 83 項確認、CV1 維持 4×HGX、G0-9 文字修正、輪數下限與快取命中區間修正）；Block 6 於 v5.14。v5.13 D：Arch 第 21–23 列 KV bytes 改公式（新增「KV 推導輸入」5 列），Arch C9、C10 連結 V4-Flash 官方 config（SRC_MOD_052、053），Cap_In 中國廠商旗標改公式，Checks 的外部比對移入 L1（新增 7 列）、樣本外實測值連結 SRC_Perf；數值不變。v5.13 C：切片二頁 515 個數值藍字格登錄 Gov_Map 129 列（分類、可比 SRC、區間、理由；Andy 2026-10-03 審閱「all ok」），Checks E12 擴及全部範圍。v5.13 B：新增 SRC_Price 44、SRC_Cap 21、SRC_Harness 15、SRC_Demand 9 筆（Stage 0 審閱的等級與立場），S30 一手原文補登 SRC_Perf 11 筆；Cap_In、Har_In、Workload 第 40 列 75 格改連結 SRC（值相等者），Checks C9:C10、最終訓練占研發區間、OpenAI 2025 對帳常數改連結 SRC_Price／SRC_Demand；數值逐格不變。以下為 v5.12（工程基礎）：新增 SRC_Index（各 SRC 頁 ID 依序堆疊），Gov_Map 的 SRC 狀態與等級改為每列 1 次 MATCH；SRC 各頁 X 欄改以 AH 同指標鍵比對；Checks 加 E13；Sources 更名 Sources_Legacy；公式內常數移到具名輸入格（CST_CtxKV、CST_STMult、CST_Eps、CST_MainMin），Sens_Train 情境倍數統一放在第 8 列；數值逐格不變。以下為 v5.11：Block 1＋2＋3＋4＋5＋治理 Stage 1 切片一；v5.11 建第 0 層 Source：SRC_HW、SRC_DC、SRC_Model、SRC_Perf（164 筆），模型頁原始數據改以公式連結 SRC_ID（數值逐格不變），DB_Evidence 加狀態與 SRC_ID 欄並登錄遷移紀錄，新增 Decisions、Gov_Map、L1 與 Checks G 節治理檢查；F14：Interface 與模型頁的每 GW 值除以 Inputs!E5，DC_Cost 改標為設施合計；v5.10 加成功任務成本前緣的可靠度下限 p_min（M1 (b)），Interface E 節增列每次嘗試成本、有效時間範圍與前緣；v5.9 加 Block 5：Har_In、Harness、Sens_Har，Workload 改為 harness 參數組，Block 4 補 SLO 不可達保護、K6 預設 (c)、機隊層級貢獻列、中國廠商旗標；v5.8 加 Block 4：Cap_In、Capability、Price_Frontier、Cache_Store、Fleet_1GW、Amortize、Theory_Rev、Sens_Rev；v5.2 加第二來源驗證與生產折減；v5.3、v5.4 依 CC 回饋補具名範圍與驗證表；v5.5 加 Block 3：Tech_Registry、Train_In、Perf_Batch、Training、Sens_Train，並更正 Hopper FP8 峰值；v5.6 非同步 RL 併入基準、補 TR_ 與訓練世代具名範圍；v5.7 改為 Excel 優先：輸入值由 Excel 擁有，新增 DB_Evidence 證據登錄表）。v4 的 Config／TL_Param／WP_Param／Revenue_Model 由 Arch、Serving、Workload、Calib、Perf、Unit_Cost 取代。"),
+      ("版本", v22100.README_VERSION + "X1：Interface G 節新增七列生產折減並列輸出 IF_FullCost_Luna／Sol／Astra_Prod、IF_RevGW_Luna／Sol／Astra_Prod、IF_RevGWFleet_Prod，由新輸入格 CTL_ProdDerate（Serving!C28，預設 0.85）驅動，推導鏈以 8 個 *_Prod 鏡像頁重算，Checks X1 自我檢查；Serving!C18 維持 1.0（G0-11）；X2：Gov_Map P 欄升段 11 格；Decisions 新增 X1、X2；既有模型頁、Interface 既有列、L1 數值逐格不變；工作單 docs/workorders/20261006_v5.19.md）。以下為 v5.18（Stage 2 第一批寫入，工作單 docs/workorders/20261005_v5.18.md r2：SRC 等級依 S1 (a)、G15、H1 規則升級並登錄 DB_Evidence；Train_In C44、Calib C69 改公式；SRC_PERF_009／010 改為內插值；Arch KV 區間、Hopper 占機隊 0.57、Train_In C21 Hopper 倍數 1.0、SRC_MOD_015 拆為 Flash／Pro 兩筆；VR200 機架功率與價格、GB200／GB300 機架功率更新；Rubin Ultra 欄改為單架 72 封裝並新增 SRC_HW_061–064、SRC_MOD_054；Workload／Serving 區間依 Copilot 追蹤擴大；Gov_Map P 欄改 B 法「O＋L1」分段；Checks 第 21 列改述為 InferenceX 內部常數）。以下為 v5.17（收尾小項：L1!I43 讀法文字改為「依定義 ≥ 1」；數值與公式不變）。以下為 v5.16（L1 Answers 修正：第 5 題新增理論毛利率兩列（L1_Ans5_GM 毛利口徑、L1_Ans5_FullMargin 全成本口徑；毛利口徑附 2025 推論毛利隱含值對照）；第 6 題拆為 FLOPs 口徑（L1_Ans6）與 GPU 小時口徑（L1_Ans6_GPUh）；第 7 題改為 OpenAI 單價 ÷ 前緣單價；第 8 題改連 IF_HarR_Sol（選定 ÷ 標準）；L1 欄位約定：D＝基準、E＝低、F＝高，無區間時 E＝F＝D；Checks 新增 H3（L1 的 E ≤ D ≤ F 檢查，WARN）。模型頁、Interface、SRC、Gov_Map 不動）。以下為 v5.15（Block 6 Alloc：研發與服務的算力配置。新增 Alloc_In（輸入：N_major、N_refresh、k、服務世代組合、g、API 全年平均比例、每則提示 token 數、免費占比；全部 Assumed 或 Decision，附區間，登錄 Gov_Map）與 Alloc（需求 D → 服務 GW → 研發 GW → Q1、Q2 → 校準反推 → 外部對照 → 敏感度表）；Interface F 節新增 IF_AllocQ1、IF_AllocQ1_R2、IF_AllocQ2、IF_AllocServeGW、IF_AllocRDGW、IF_AllocDemand、IF_AllocImpliedNk；L1 新增 Answers 9 題（L1_Ans1–9）與外部對照 3 列；SRC_Demand 新增 SRC_DEM_010–013，DB_Evidence 新增 E166–E169，Decisions 新增 A9、A10 並將 A1–A8 狀態改為「v5.15 已建」；Checks 新增 H 節（H1 世代組合合計、H2 敏感度自我檢查），計入 GOV_Errors；既有模型頁、Interface 既有列、既有 L1 列的數值逐格不變）。以下為 v5.14（L1 第 O、P 欄加檢查 D 欄是否為數字：v5.13 在 SLO 不可達情境（生產折減 0.7、Tech_Registry T07–T09 開啟）下 L1!O35、P35 出現錯誤值，CC 第 13 輪發現；SRC 各頁 X 欄的比對範圍改為與 SRC_Index 相同（最後一筆紀錄＋50 列），全簿重算約減三成；基準數值不變；Block 6 改為 v5.15）。以下為 v5.13（切片二 B–E 包：Source 遷入、Gov_Map 擴及切片二頁、模型邏輯、寫回 Andy 審閱；v5.13 E：v5.11、C 包、D 包審閱檔 Andy 2026-10-03 全部依建議，寫入 Gov_Map 與 Decisions（原話 83 項確認、CV1 維持 4×HGX、G0-9 文字修正、輪數下限與快取命中區間修正）；Block 6 於 v5.14。v5.13 D：Arch 第 21–23 列 KV bytes 改公式（新增「KV 推導輸入」5 列），Arch C9、C10 連結 V4-Flash 官方 config（SRC_MOD_052、053），Cap_In 中國廠商旗標改公式，Checks 的外部比對移入 L1（新增 7 列）、樣本外實測值連結 SRC_Perf；數值不變。v5.13 C：切片二頁 515 個數值藍字格登錄 Gov_Map 129 列（分類、可比 SRC、區間、理由；Andy 2026-10-03 審閱「all ok」），Checks E12 擴及全部範圍。v5.13 B：新增 SRC_Price 44、SRC_Cap 21、SRC_Harness 15、SRC_Demand 9 筆（Stage 0 審閱的等級與立場），S30 一手原文補登 SRC_Perf 11 筆；Cap_In、Har_In、Workload 第 40 列 75 格改連結 SRC（值相等者），Checks C9:C10、最終訓練占研發區間、OpenAI 2025 對帳常數改連結 SRC_Price／SRC_Demand；數值逐格不變。以下為 v5.12（工程基礎）：新增 SRC_Index（各 SRC 頁 ID 依序堆疊），Gov_Map 的 SRC 狀態與等級改為每列 1 次 MATCH；SRC 各頁 X 欄改以 AH 同指標鍵比對；Checks 加 E13；Sources 更名 Sources_Legacy；公式內常數移到具名輸入格（CST_CtxKV、CST_STMult、CST_Eps、CST_MainMin），Sens_Train 情境倍數統一放在第 8 列；數值逐格不變。以下為 v5.11：Block 1＋2＋3＋4＋5＋治理 Stage 1 切片一；v5.11 建第 0 層 Source：SRC_HW、SRC_DC、SRC_Model、SRC_Perf（164 筆），模型頁原始數據改以公式連結 SRC_ID（數值逐格不變），DB_Evidence 加狀態與 SRC_ID 欄並登錄遷移紀錄，新增 Decisions、Gov_Map、L1 與 Checks G 節治理檢查；F14：Interface 與模型頁的每 GW 值除以 Inputs!E5，DC_Cost 改標為設施合計；v5.10 加成功任務成本前緣的可靠度下限 p_min（M1 (b)），Interface E 節增列每次嘗試成本、有效時間範圍與前緣；v5.9 加 Block 5：Har_In、Harness、Sens_Har，Workload 改為 harness 參數組，Block 4 補 SLO 不可達保護、K6 預設 (c)、機隊層級貢獻列、中國廠商旗標；v5.8 加 Block 4：Cap_In、Capability、Price_Frontier、Cache_Store、Fleet_1GW、Amortize、Theory_Rev、Sens_Rev；v5.2 加第二來源驗證與生產折減；v5.3、v5.4 依 CC 回饋補具名範圍與驗證表；v5.5 加 Block 3：Tech_Registry、Train_In、Perf_Batch、Training、Sens_Train，並更正 Hopper FP8 峰值；v5.6 非同步 RL 併入基準、補 TR_ 與訓練世代具名範圍；v5.7 改為 Excel 優先：輸入值由 Excel 擁有，新增 DB_Evidence 證據登錄表）。v4 的 Config／TL_Param／WP_Param／Revenue_Model 由 Arch、Serving、Workload、Calib、Perf、Unit_Cost 取代。"),
       ("電力口徑", "GW＝IT 關鍵電力（Andy 2026-09-30 確認）。設施電力＝IT × PUE，於 DC_Cost 與 Interface 並列。v5.11 起 DC_Cost 為設施合計（Inputs!E5 GW）；Interface、L1 與模型頁的每 GW 值一律除以 E5（F14）。"),
       ("資料架構（v5.11）", "DB_Evidence（所有新訊息入口）→ 擇優 → SRC_*（第 0 層：只存原始訊息；SRC_ID 具名範圍）→ 模型頁（原始數據以公式連結 SRC；Analogy、Assumed、Decision 留在模型頁並登錄於 Gov_Map）→ Checks G 節（治理檢查，ERROR 必須為 0）→ L1（常用推算值，即時公式，附外部對照）／Interface（推算構件）→ 下游。規劃書：repo docs/plan/Tokenomics_governance_plan.md。"),
       ("Excel 擁有的治理頁（v5.11）", "SRC_HW、SRC_DC、SRC_Model、SRC_Perf、SRC_Price、SRC_Cap、SRC_Harness、SRC_Demand（v5.13）、Decisions、DB_Evidence，以及 Gov_Map 的 A–P 欄：builder 只在不存在時建立，之後不覆寫（v5.13 起既有 SRC 頁的新紀錄只在 ID 不存在時附加；Gov_Map 判斷欄的更新只在該格仍為舊值時寫入）。builder 每次重建：模型頁的 SRC 連結（gov_seed.FORMULA_MAP、gov_seed2.FORMULA_MAP2）、SRC 的 X–Z 與 AH 檢查欄、Gov_Map 的 Q–AF 欄、SRC_Index（v5.12）、L1、Checks G 節，以及 SRC_／L1_／GOV_／IDX_ 具名範圍；v5.12 起新輸入格的 Gov_Map 列只在未登錄時附加。"),
@@ -1898,7 +1900,7 @@ def readme(wb):
     for i, (a, b) in enumerate(rows):
         r = 4 + i
         put(ws, f"A{r}", a, F_BOLD); put(ws, f"B{r}", b, wrap=True)
-    put(ws, "A1", "Tokenomics " + v22000.README_TITLE, F_TITLE)     # v5.35; v5.34; v5.33; v5.32; v5.31; v5.30; v5.29: version from v527.VERSION (same source as B5); Block 6, L1, Interface added
+    put(ws, "A1", "Tokenomics " + v22100.README_TITLE, F_TITLE)     # v5.35; v5.34; v5.33; v5.32; v5.31; v5.30; v5.29: version from v527.VERSION (same source as B5); Block 6, L1, Interface added
     put(ws, "A2", "第 0 層規格來源。理論營收為理想上限；實際營收在下游模型。", F_NOTE)
 
 # ---------------------------------------------------------------- Block 3 additions (v5.5)
@@ -37503,6 +37505,1464 @@ README_VERSION = (VERSION + "（結構版，底版 v21.10：" + WO + "——v21.
 README_TITLE = V + v21100.README_TITLE[len(v21100.V):]
 ```
 
+## v21120.py
+
+```python
+# v21.12 (= v22.0 segment B2「結構二」; design docs/plan/20261105_v22.0_Terra第四層級_設計.md, section 6.1 row B2; branch claude/v22-b2).
+# Module name v21120 (= v21.12.0): builder/v2112*.py would read as v21.1.x (same rule as v21100／v21110).
+# Andy's authorization (2026-11-05): 「完整第四層級」; the J1–J15 recommendations of the design are adopted as defaults (「照建議」).
+#
+# STRUCTURAL version: every existing value stays the same because the Terra paid／free mix shares are 0 and the Terra family-R&D switch is 0.
+# No IF_／IFW_／L1_／RNG_／CAP_Px25_ Terra name is created (v22.0 B3). What changes:
+#   S1  Cap_In rows 5–8／21–24／30–32: Terra in F (prices 1.00／0.05／5.00, life 9 (4–18), mixes 0); 標記／說明 F／G -> G／H on these rows only (J2 (a));
+#       B4_PriceIn／_PriceCache／_PriceOut／_Life／_MixPaid／_MixFree, B4_ISL／_OSL (Serving), B5_H50／_Lo／_Hi (Har_In) become 1×4.
+#       F section: row 59 = GPT-6.1 Terra candidate, capability index blank (J7 (b)); note 59 -> 60.
+#   S2  Cap_In R section (below Q; nothing above moves): B4_MixPaid25／B4_MixFree25 (2025 tier mix, Terra 0, = the v21.11 values; J5), B4_TerraFam
+#       (Terra in the 2026 family R&D, 0 = not counted; J9), CAP_TokGWPaidMix25 (2025-basis paid capacity per GW, same formula as IF_TokGWPaidMix on
+#       B4_MixPaid25; read by Cap_In row 333 -> L1_TokPaid_GW25).
+#   S3  Price_Frontier: Terra column (A: H–K mixed, L–O qualified, P–S China-qualified; B–D: F); thresholds through a tier → candidate-row map (R6);
+#       a tier with no qualifying candidate falls back to its own OpenAI model (R7).
+#   S4  Cache_Store／Fleet_1GW／Amortize Terra blocks (block4); Theory_Rev／Harness／Sens_Har Terra blocks (terra_late, below every existing row).
+#       Four-term sums: Fleet_1GW Σ／weight sums／closure／family R&D (COUNT 4, Terra × B4_TerraFam); Amortize K6 totals (Terra BU × B4_TerraFam);
+#       Theory_Rev fleet revenue (OpenAI and front); Interface J IFW_RevGWFleetFront_Prod; Cap_In row 90; Checks Block 4 fleet closure row.
+#   S5  2025 basis (J5): Alloc B／I／K sections read B4_MixPaid25／B4_MixFree25; CAP_Price25Mix (Cap_In 281); Cap_In 333 reads CAP_TokGWPaidMix25;
+#       Alloc K row 153 (AL_RevGW25) = paid share × 2025-mix paid capacity × 2025 price (v21.11: IF_RevGWFleet × 2025 price ÷ 2026 price; equal when
+#       the two mixes are equal).
+#   S6  Checks Z3: four-tier mix sums = 1 (2026 paid, 2026 free, 2025 paid, 2025 free); ERROR, counted in GOV_Errors.
+#   S7  Version files: README B5／A1, Load_Bearing!C3, Decisions SL69-01; 用途 marks 「預備」 on the Terra blocks (R8).
+from openpyxl.utils import get_column_letter as L
+from openpyxl.workbook.defined_name import DefinedName
+
+from common import put, section, F_IN, F_CALC, F_NOTE, F_BOLD, FILL_KEY
+import tiers
+import v1410
+import v21110
+
+VERSION = "20261105_Tokenomics_v21.12"      # single source of the version string: README!B5 and README!A1 (finish.readme); Load_Bearing!C3 (load_bearing_date)
+DATE = "2026-11-05"
+DASH = "—"
+V = "v21.12"
+DESIGN = v21110.DESIGN
+WO = f"v22.0 B2 段（結構二）：設計文件 {DESIGN} 第 6.1 節 B2 列（chat 端派工）"
+DEC_ID = "SL69-01"
+DEC_BY = v21110.DEC_BY.replace("本段（B1）為結構變更", "本段（B2）為結構變更（Terra 付費組合＝0、家族研發計入開關＝0）")
+PREP = tiers.PREP_B2
+NA = '"SLO 不可達"'
+TK, TL = tiers.TERRA_KEY, tiers.TERRA_LAB
+TT = tiers.TERRA
+
+
+def _nm(wb, n, ref):
+    if n in wb.defined_names:
+        del wb.defined_names[n]
+    wb.defined_names[n] = DefinedName(n, attr_text=ref)
+
+
+# ---------------------------------------------------------------- S2 Cap_In R section
+CAP_R0 = 350
+MIX25 = {"paid": (0.40, 0.45, 0.15, 0.0), "free": (0.90, 0.10, 0.0, 0.0)}      # = Cap_In C31:E32 of v21.10／v21.11 (J5: 逐字等於 v21.10), Terra 0
+GEN_COLS = (2, 5, 8, 11)      # Interface base-cost columns of Hopper, GB200, GB300, VR200 (as Cap_In row 333 and Alloc B)
+
+
+def cap_in_r(wb, prev):
+    ws = wb["Cap_In"]
+    assert ws.max_row == CAP_R0 - 2, f"Cap_In ends at row {ws.max_row}; R section expects it to start at row {CAP_R0}"
+    r = CAP_R0
+    section(ws, r, "R. 2025 口徑層級組合與 Terra 開關（v21.12，v22.0 B2；J5／J9）：Alloc（2025 基準年）、CAP_Price25Mix 與 L1_TokPaid_GW25 讀本節，"
+                   "不讀 D 節 2026 組合，使 Terra（2026-10 上市）不進 2025 錨點", 8); r += 1
+    put(ws, f"A{r}", "項目", F_BOLD); put(ws, f"B{r}", "單位", F_BOLD)
+    for c, h in zip("CDEFGH", ("Luna", "Sol", "Astra", "Terra", "標記", "說明")): put(ws, f"{c}{r}", h, F_BOLD)
+    r += 1
+    K = {}
+    for key, lab, vals, note in [
+        ("paid", "2025 付費服務 token 層級組合　→ B4_MixPaid25", MIX25["paid"],
+         "J5 (a)：2025 校準口徑不含 Terra（Terra＝0）；數值逐字等於 v21.10 的 D 節付費組合（Cap_In C31:E31）。四項合計須為 1（Checks Z3）"),
+        ("free", "2025 免費服務 token 層級組合　→ B4_MixFree25", MIX25["free"],
+         "J5 (a)：同上，等於 v21.10 的 D 節免費組合（Cap_In C32:E32）；Terra＝0")]:
+        put(ws, f"A{r}", lab, wrap=True); put(ws, f"B{r}", "%")
+        for c, v in zip("CDEF", vals): put(ws, f"{c}{r}", v, F_IN, fmt="0%")
+        put(ws, f"G{r}", "Decision（J5）", F_NOTE); put(ws, f"H{r}", note, F_NOTE, wrap=True)
+        K[key] = r; r += 1
+    _nm(wb, "B4_MixPaid25", f"Cap_In!$C${K['paid']}:$F${K['paid']}")
+    _nm(wb, "B4_MixFree25", f"Cap_In!$C${K['free']}:$F${K['free']}")
+    put(ws, f"A{r}", "Terra 計入 2026 起的家族研發（1＝計入；0＝不計入）　→ B4_TerraFam", wrap=True); put(ws, f"B{r}", "選擇")
+    put(ws, f"C{r}", 0, F_IN, fmt="0")
+    put(ws, f"G{r}", "Decision（J9）", F_NOTE)
+    put(ws, f"H{r}", "J9 (a)：2026 起家族含 Terra（四層）、2025 Alloc 家族三層。v21.12 先設 0（既有值不變）；v22.0 B3 啟用時改 1。"
+                     "作用在 Fleet_1GW 第 33 列（家族研發計畫占 1 GW 年）與 Amortize K6 自下而上年化總額的 Terra 項", F_NOTE, wrap=True)
+    _nm(wb, "B4_TerraFam", f"Cap_In!$C${r}"); K["fam"] = r; r += 1
+    put(ws, f"A{r}", "項目", F_BOLD); put(ws, f"B{r}", "單位", F_BOLD)
+    for c, g in zip("CDEF", ("Hopper", "GB200", "GB300", "VR200")): put(ws, f"{c}{r}", g, F_BOLD)
+    r += 1
+    tiers3 = [k for k, _ in tiers.TIERS_ROWS]      # v22.0: 2025 basis stays three-tier (J5)
+    for i, c in enumerate("CDEF"):
+        k = GEN_COLS[i]
+        tg = {t: f"INDEX(IF_TokGW_{t},1,{k})" for t in tiers3}
+        mx = {t: f"INDEX(B4_MixPaid25,1,{j})" for j, t in enumerate(tiers3, 1)}
+        ok = ",".join([f"ISNUMBER({mx[t]})" for t in tiers3] + [f"ISNUMBER({tg[t]})" for t in tiers3])
+        pos = ",".join(f"{tg[t]}>0" for t in tiers3)
+        den = "+".join(f"{mx[t]}/{tg[t]}" for t in tiers3)
+        put(ws, f"{c}{r}", f"=IF(AND({ok}),IF(AND({pos}),1/({den}),AL_UnavailTxt),AL_UnavailTxt)", F_CALC, fmt="#,##0")
+    put(ws, f"A{r}", "2025 口徑層級組合下每 GW 年付費產能（100% 利用、全部付費；B4_MixPaid25 調和平均，三層級；同 IF_TokGWPaidMix 寫法）　→ CAP_TokGWPaidMix25", wrap=True)
+    put(ws, f"B{r}", "M tok/GW/年")
+    put(ws, f"G{r}", "Derived", F_NOTE)
+    put(ws, f"H{r}", "J5：第 333 列（L1_TokPaid_GW25 的 Σ）讀本列，不讀 IF_TokGWPaidMix（2026 組合，v22.0 起含 Terra）。欄＝Interface 基準成本欄第 2、5、8、11 欄；"
+                     "2025 組合與 2026 組合相同時兩者逐值相等（v21.12）", F_NOTE, wrap=True)
+    _nm(wb, "CAP_TokGWPaidMix25", f"Cap_In!$C${r}:$F${r}"); K["cap25"] = r
+    return K
+
+
+# ---------------------------------------------------------------- S4 late Terra blocks (Theory_Rev, Harness, Sens_Har) and the Checks closure row
+def _row15(ws, r, lab, unit, tpl, fmt, key=False):
+    from block4 import row15
+    row15(ws, r, lab, unit, tpl, fmt, key=key)
+
+
+def theory_rev_terra(wb, F, A, T):
+    ws = wb["Theory_Rev"]
+    from block4 import IF as IFX
+    r0 = max(c.row for row in ws.iter_rows() for c in row if c.value is not None) + 2
+    r = r0
+    section(ws, r, f"F. {TL}（v21.12 建置；v22.0 啟用：契約名稱 IF_RevGW_Terra、IF_FullCost_Terra 等在 Interface R 節；1 GW 只服務本層級）", 17); r += 1
+    t3 = TT - 1
+    tg = tiers.terra_src("TokGW", "{X}$6")
+    _row15(ws, r, "每 GW 產出（基準利用率；SLO 不可達時為文字）", "M tok/年", f"=IF(ISNUMBER({tg}),{tg}*IF_Util,{tg})", "#,##0"); tok = r; r += 1
+    _row15(ws, r, "理論營收 — OpenAI 有效單價（→ IF_RevGW_Terra）", "$B/年", f"=IF(ISNUMBER({{X}}{tok}),{{X}}{tok}*INDEX(B4_EffRef,1,{TT})/1E9,{{X}}{tok})", "#,##0.0", key=True)
+    rev = r; r += 1
+    _row15(ws, r, "理論營收 — 前緣單價（→ IF_RevGWFront_Terra）", "$B/年", f"=IF(ISNUMBER({{X}}{tok}),{{X}}{tok}*INDEX(B4_FrontRef,1,{TT})/1E9,{{X}}{tok})", "#,##0.0")
+    revf = r; r += 1
+    _row15(ws, r, "年持有成本 — 經濟（IF_HoldEcon）", "$B/年", f"={IFX('IF_HoldEcon')}", "#,##0.0"); hold = r; r += 1
+    _row15(ws, r, "理論營收 ÷ 持有成本", "x", f"=IF(ISNUMBER({{X}}{rev}),{{X}}{rev}/{{X}}{hold},{{X}}{rev})", "0.0", key=True); r += 1
+    _row15(ws, r, "前緣營收 ÷ 持有成本", "x", f"=IF(ISNUMBER({{X}}{revf}),{{X}}{revf}/{{X}}{hold},{{X}}{revf})", "0.0"); r += 1
+    _row15(ws, r, "服務成本 $/M（參考請求，含快取儲存，基準利用率）", "$/M", f"=Amortize!{{X}}{A[f'sc{t3}']}", "#,##0.0000"); sc = r; r += 1
+    g = lambda am: f"=IF(AND(ISNUMBER({{X}}{sc}),ISNUMBER(Amortize!{{X}}{am})),{{X}}{sc}+Amortize!{{X}}{am},{NA})"
+    _row15(ws, r, "全成本 $/M（服務＋自下而上攤提；→ IF_FullCost_Terra）", "$/M", g(A[f'bu{t3}']), "#,##0.0000", key=True); fc = r; r += 1
+    _row15(ws, r, "全成本 $/M（服務＋由上而下攤提）", "$/M", g(A[f'td{t3}']), "#,##0.0000"); fct = r; r += 1
+    _row15(ws, r, "全成本 $/M（服務＋K6 預設 (c) 攤提；→ IF_FullCostDefault_Terra）", "$/M", g(A[f'dc{t3}']), "#,##0.0000", key=True); fcd = r; r += 1
+    gm = lambda x, price: f"=IF(ISNUMBER({{X}}{x}),1-{{X}}{x}/INDEX({price},1,{TT}),{NA})"
+    _row15(ws, r, "理論毛利率（OpenAI 單價；不含攤提，可與公司揭露毛利率比較）", "%", gm(sc, "B4_EffRef"), "0%"); r += 1
+    _row15(ws, r, "理論毛利率（OpenAI 單價；自下而上全成本）", "%", gm(fc, "B4_EffRef"), "0%"); r += 1
+    _row15(ws, r, "理論毛利率（OpenAI 單價；由上而下全成本）", "%", gm(fct, "B4_EffRef"), "0%"); r += 1
+    _row15(ws, r, "理論毛利率（OpenAI 單價；K6 預設 (c) 全成本）", "%", gm(fcd, "B4_EffRef"), "0%", key=True); gmd = r; r += 1
+    _row15(ws, r, "理論毛利率（前緣單價；由上而下全成本）", "%", gm(fct, "B4_FrontRef"), "0%"); r += 1
+    ok = f"Fleet_1GW!{{X}}{F['ok']}=1"
+    p3 = f"Fleet_1GW!{{X}}{F['p3']}"
+    _row15(ws, r, f"機隊付費服務營收 {TL} 貢獻 — OpenAI 有效單價（→ IF_RevGWFleet_Terra；已計入 B 節第 {T['fl']} 列合計）", "$B/年",
+           f"=IF(AND({ok},ISNUMBER({p3})),{p3}*INDEX(B4_EffRef,1,{TT})/1E9,{NA})", "#,##0.00"); flt = r; r += 1
+    _row15(ws, r, f"機隊付費服務營收 {TL} 貢獻 — 前緣單價（→ IF_RevGWFleetFront_Terra；已計入 B 節第 {T['flf']} 列合計）", "$B/年",
+           f"=IF(AND({ok},ISNUMBER({p3})),{p3}*INDEX(B4_FrontRef,1,{TT})/1E9,{NA})", "#,##0.00"); flft = r; r += 1
+    put(ws, f"A{r}", "註：本節不建「理論營收 — 100% 利用率」與 C 節每任務營收列（既有三層級的同類列於 v14.0 刪除，Workload 亦無 Terra 每任務成本）", F_NOTE)
+    return {"first": r0, "last": r, "tok": tok, "rev": rev, "revf": revf, "fc": fc, "fcd": fcd, "gmd": gmd, "flt": flt, "flft": flft}
+
+
+def checks_closure(wb, T, TT_rows):
+    """Checks Block 4『機隊各層級貢獻合計 − 機隊合計』: add the Terra contribution (0 while the Terra paid share is 0)."""
+    ws = wb["Checks"]
+    lab = "機隊各層級貢獻合計 − 機隊合計（VR200；應為 0）"
+    rows = [r for r in range(1, ws.max_row + 1) if ws.cell(r, 1).value == lab]
+    assert len(rows) == 1, rows
+    c = ws.cell(rows[0], 2)
+    old = f"=Theory_Rev!M{T['flt0']}+Theory_Rev!M{T['flt1']}+Theory_Rev!M{T['flt2']}-Theory_Rev!M{T['fl']}"
+    new = f"=Theory_Rev!M{T['flt0']}+Theory_Rev!M{T['flt1']}+Theory_Rev!M{T['flt2']}+Theory_Rev!M{TT_rows['flt']}-Theory_Rev!M{T['fl']}"
+    assert c.value in (old, new), c.value
+    c.value = new
+    ws.cell(rows[0], 1).value = lab.replace("機隊各層級貢獻合計", "機隊各層級貢獻合計（Luna＋Sol＋Astra＋Terra，v21.12 起四項）")
+    return rows[0]
+
+
+def harness_terra(wb, U, S, R):
+    """Harness section J (below every existing row): Terra success rate, attempt／success cost, revenue, R, effective horizon (columns C–G = tasks)."""
+    import block5
+    ws = wb["Harness"]
+    r0 = max(c.row for row in ws.iter_rows() for c in row if c.value is not None) + 2
+    r = r0
+    section(ws, r, f"J. {TL}（v21.12 建置；v22.0 啟用：契約名稱 IF_TaskSucc_Terra、IF_CostSucc*_Terra、IF_HarR_Terra 等在 Interface R 節；H 節成功任務成本前緣仍只比較 Luna／Sol／Astra）", 8); r += 1
+    out = {}
+    for sk, sn in block5.SETS:
+        out[f"p_{sk}"] = r
+        block5.trow(ws, r, f"成功率 p：{TL}｜{sn}", "%",
+                    f"=IF(ISNUMBER(INDEX(B5_SuccOvr_{TK},1,{{k}})),INDEX(B5_SuccOvr_{TK},1,{{k}}),"
+                    f"1/(1+(INDEX(B5_TaskLen,1,{{k}})/(INDEX(B5_H50,1,{TT})*{{c}}{R[sk+'_hz']}))^B5_Beta))", "0.0%", key=(sk == "cur")); r += 1
+    cf, cc, cd = U[(TT, "cfu")], U[(TT, "ccu")], U[(TT, "cdu")]
+    for gname, col in block5.GENS:
+        for sk, sn in block5.SETS:
+            out[f"c_{gname}{sk}"] = r
+            block5.trow(ws, r, f"每次嘗試成本：{gname} × {TL}｜{sn}", "$",
+                        f"=IF(ISNUMBER(Unit_Cost!{col}{cd}),({{c}}{R[sk+'_fp']}*Unit_Cost!{col}{cf}+{{c}}{R[sk+'_cp']}*(Unit_Cost!{col}{cc}"
+                        f"+Cache_Store!{col}{S[TK]}*{{c}}{R[sk+'_ret']}/B4_Retain)+{{c}}{R[sk+'_dp']}*Unit_Cost!{col}{cd})/1E6,{NA})", "$#,##0.0000"); r += 1
+    for gname, col in block5.GENS:
+        for sk, sn in block5.SETS:
+            cref, pref = f"{{c}}{out[f'c_{gname}{sk}']}", f"{{c}}{out[f'p_{sk}']}"
+            out[f"cs_{gname}{sk}"] = r
+            block5.trow(ws, r, f"每成功任務成本：{gname} × {TL}｜{sn}", "$", f"=IF(AND(ISNUMBER({cref}),{pref}>0),{cref}/{pref},{NA})", "$#,##0.0000",
+                        key=(sk == "cur" and gname == "VR200")); r += 1
+    out["rv_cur"] = r
+    block5.trow(ws, r, f"每次嘗試營收：{TL}｜現行（依 T12 混合）", "$",
+                f"=({{c}}{R['cur_fp']}*INDEX(B4_EffIn,1,{TT})+{{c}}{R['cur_cp']}*INDEX(B4_EffCache,1,{TT})+{{c}}{R['cur_dp']}*INDEX(B4_EffOut,1,{TT}))/1E6", "$#,##0.0000"); r += 1
+    out["rs_cur"] = r
+    block5.trow(ws, r, f"每成功任務營收：{TL}｜現行（依 T12 混合）", "$", f"=IF({{c}}{out['p_cur']}>0,{{c}}{out['rv_cur']}/{{c}}{out['p_cur']},0)", "$#,##0.0000"); r += 1
+    for gname, col in block5.GENS:
+        a, b = f"{{c}}{out[f'cs_{gname}sel']}", f"{{c}}{out[f'cs_{gname}std']}"
+        out[f"R_{gname}"] = r
+        block5.trow(ws, r, f"R（選定 ÷ 標準）：{gname} × {TL}", "x", f"=IF(AND(ISNUMBER({a}),ISNUMBER({b})),{a}/{b},{NA})", "0.00", key=(gname == "VR200")); r += 1
+    out["hz"] = r
+    block5.trow(ws, r, f"有效 50% 時間範圍：{TL}｜現行", "hr", f"=INDEX(B5_H50,1,{TT})*{{c}}{R['cur_hz']}", "0.00"); r += 1
+    put(ws, f"A{r}", "註：每成功任務 token、標準／選定檔案的營收列與成功率比不建（既有三層級的同類列於 v14.0 刪除）", F_NOTE)
+    out["first"], out["last"] = r0, r
+    return out
+
+
+def sens_har_terra(wb, U, S, SH, HT):
+    """Sens_Har Terra rows (below every existing row): 50% horizon, attempt cost, p, R for the Coding agent column set."""
+    ws = wb["Sens_Har"]
+    cols = []
+    for c in range(3, ws.max_column + 1):
+        if ws.cell(4, c).value not in (None, ""):
+            cols.append(c)
+    r0 = max(c.row for row in ws.iter_rows() for c in row if c.value is not None) + 2
+    r = r0
+    put(ws, f"A{r}", f"{TL}（v21.12 建置，v22.0 啟用；各欄同上方情境）", F_BOLD); r += 1
+    rows = {}
+    k = 5
+    col = "M"
+    cf, cc, cd = U[(TT, "cfu")], U[(TT, "ccu")], U[(TT, "cdu")]
+    g = lambda key, X: f"{X}{SH[key]}"
+
+    def drow(key, lab, fx, fmt, fill=False):
+        nonlocal r
+        put(ws, f"A{r}", lab)
+        for ci in cols:
+            X = L(ci)
+            put(ws, f"{X}{r}", fx(X), fmt=fmt, fill=FILL_KEY if fill else None)
+        rows[key] = r; r += 1
+
+    def h50(X):
+        lab = ws[f"{X}4"].value
+        n = {"50% 時間範圍 低": "B5_H50Lo", "50% 時間範圍 高": "B5_H50Hi"}.get(lab, "B5_H50")
+        return f"=INDEX({n},1,{TT})"
+    drow("h", f"50% 時間範圍：{TL}（hr）", h50, "0.0")
+    drow("cs", f"{TL}：選定每次嘗試成本 $",
+         lambda X: f"=IF(ISNUMBER(Unit_Cost!${col}${cd}),({g('fp', X)}*Unit_Cost!${col}${cf}+{g('cp', X)}*(Unit_Cost!${col}${cc}+Cache_Store!${col}${S[TK]}*{g('Ret', X)}/B4_Retain)"
+                   f"+{g('dp', X)}*Unit_Cost!${col}${cd})/1E6,{NA})", "$#,##0.0000")
+    L_ = f"INDEX(B5_TaskLen,1,{k})"
+    drow("p0", f"{TL}：p 標準", lambda X: f"=IF(ISNUMBER(INDEX(B5_SuccOvr_{TK},1,{k})),INDEX(B5_SuccOvr_{TK},1,{k}),1/(1+({L_}/{X}{rows['h']})^{g('beta', X)}))", "0.0%")
+    drow("p1", f"{TL}：p 選定", lambda X: f"=IF(ISNUMBER(INDEX(B5_SuccOvr_{TK},1,{k})),INDEX(B5_SuccOvr_{TK},1,{k}),1/(1+({L_}/({X}{rows['h']}*{g('Hz', X)}))^{g('beta', X)}))", "0.0%")
+    std = f"Harness!$G${HT['c_VR200std']}"
+    drow("R", f"{TL}：R（每成功任務成本 選定 ÷ 標準）",
+         lambda X: f"=IF(AND(ISNUMBER({X}{rows['cs']}),ISNUMBER({std})),({X}{rows['cs']}/{X}{rows['p1']})/({std}/{X}{rows['p0']}),{NA})", "0.00")
+    rows["first"], rows["last"] = r0, r - 1
+    return rows
+
+
+def terra_late(wb, F, A, T, U, S, R5, SH5):
+    tr = theory_rev_terra(wb, F, A, T)
+    ck = checks_closure(wb, T, tr)
+    ht = harness_terra(wb, U, S, R5)
+    sh = sens_har_terra(wb, U, S, SH5, ht)
+    return {"theory_rev": tr, "checks_row": ck, "harness": ht, "sens_har": sh}
+
+
+# ---------------------------------------------------------------- S6 Checks Z3
+def checks_z3(wb):
+    ws = wb["Checks"]
+    r = max(c.row for row in ws.iter_rows() for c in row if c.value is not None) + 2
+    section(ws, r, "Z3. 四層級組合合計檢查（v21.12，v22.0 B2 R4）：Z3 為 ERROR 計入 GOV_Errors", 6); r += 1
+    for i, h in enumerate(["編號", "檢查", "等級", "筆數", "範圍與算法"]): put(ws, f"{'ABCDE'[i]}{r}", h, F_BOLD)
+    r += 1
+    rows = []
+    for code, lab, name in [("Z3a", "2026 付費 token 層級組合 Luna＋Sol＋Astra＋Terra 合計 ≠ 1（容差 1e-9）", "B4_MixPaid"),
+                            ("Z3b", "2026 免費 token 層級組合四項合計 ≠ 1", "B4_MixFree"),
+                            ("Z3c", "2025 付費 token 層級組合四項合計 ≠ 1（2025 口徑，J5）", "B4_MixPaid25"),
+                            ("Z3d", "2025 免費 token 層級組合四項合計 ≠ 1（2025 口徑，J5）", "B4_MixFree25")]:
+        put(ws, f"A{r}", code); put(ws, f"B{r}", lab); put(ws, f"C{r}", "ERROR", F_BOLD)
+        terms = "+".join(f"INDEX({name},1,{t})" for t in range(1, tiers.NT + 1))
+        put(ws, f"D{r}", f"=IF(ABS({terms}-1)>1E-9,1,0)", fmt="0")
+        put(ws, f"E{r}", f"{name}（1×4：Luna、Sol、Astra、Terra）", F_NOTE)
+        rows.append(r); r += 1
+    ref = wb.defined_names["GOV_Errors"].attr_text.split("!")[1].replace("$", "")
+    cell = ws[ref]
+    for x in rows:
+        if f"D{x}" not in str(cell.value):
+            cell.value = f"{cell.value}+D{x}"
+    b = ws[f"B{int(ref[1:])}"]
+    if "Z3" not in str(b.value):
+        b.value = str(b.value).replace("Z2 節）", "Z2、Z3 節）")
+    return rows
+
+
+# ---------------------------------------------------------------- S7 用途 marks (R8)
+def purpose_marks(wb, terra):
+    """「預備」 marks on every formula row of the Terra blocks that no contract name reads yet. Existing marks are kept (the mark is appended)."""
+    import v1400
+    spans = {"Cache_Store": terra["cache"], "Fleet_1GW": terra["fleet"], "Amortize": terra["amort"],
+             "Theory_Rev": (terra["late"]["theory_rev"]["first"], terra["late"]["theory_rev"]["last"]),
+             "Harness": (terra["late"]["harness"]["first"], terra["late"]["harness"]["last"]),
+             "Sens_Har": (terra["late"]["sens_har"]["first"], terra["late"]["sens_har"]["last"])}
+    n = 0
+    for sh, (a, b) in spans.items():
+        ws = wb[sh]
+        pc = v1400._purpose_col(ws)
+        for r in range(a, b + 1):
+            if not any(isinstance(ws.cell(r, c).value, str) and str(ws.cell(r, c).value).startswith("=") for c in range(3, pc)):
+                continue
+            c = ws.cell(r, pc)
+            if c.value in (None, ""):
+                put(ws, f"{L(pc)}{r}", PREP, F_NOTE); n += 1
+            elif PREP not in str(c.value):
+                c.value = f"{c.value} ｜{PREP}"; n += 1
+    # Sens_Har: the Terra horizon row carries the yellow fill of the Astra horizon row on the scenario cells that differ from the base column
+    #           (the live rows get their fill late in the build, so this runs at the end)
+    from copy import copy
+    ws = wb["Sens_Har"]
+    sh = terra["late"]["sens_har"]
+    src_r = next(r for r in range(1, sh["first"]) if str(ws.cell(r, 1).value).startswith("50% 時間範圍：Astra"))
+    for ci in range(3, ws.max_column + 1):
+        if ws.cell(src_r, ci).fill.fill_type and ws.cell(sh["h"], ci).value is not None:
+            ws.cell(sh["h"], ci).fill = copy(ws.cell(src_r, ci).fill)
+    # Price_Frontier: Terra candidate row (A section) and the Terra cells of B／D rows that only the live tiers' readers use (frontier model, thinking price)
+    P = terra["pf"]
+    ws = wb["Price_Frontier"]
+    pc = v1400._purpose_col(ws)
+    for r, txt in ((P["t1"], PREP + "（Terra 候選列：能力指數空白，不參與其他層級前緣，J7 (b)）"),
+                   (P["frm"], PREP + f"（{tiers.TC[-1]}{P['frm']}：Terra 前緣模型）"), (P["eth"], PREP + f"（{tiers.TC[-1]}{P['eth']}：Terra 思考有效價）")):
+        c = ws.cell(r, pc)
+        if c.value in (None, ""):
+            put(ws, f"{L(pc)}{r}", txt, F_NOTE); n += 1
+        elif PREP not in str(c.value):
+            c.value = f"{c.value} ｜{txt}"; n += 1
+    return n
+
+
+# ---------------------------------------------------------------- Load_Bearing!C3 (same rule as v21.10／v21.11)
+def load_bearing_date(wb):
+    ws = wb["Load_Bearing"]
+    assert str(ws["A3"].value).startswith("建置日"), ws["A3"].value
+    d = VERSION.split("_", 1)[0]
+    put(ws, "C3", f"{d[:4]}-{d[4:6]}-{d[6:]}", F_CALC)
+
+
+# ---------------------------------------------------------------- Decisions SL69-01
+def _decisions():
+    return [[DEC_ID, V, "v22.0 B2（結構二）：GPT-6.1 Terra 第四層級進入 Block 4–6（價格、壽命、組合、前緣、機隊、攤提、營收、harness），付費組合 Terra＝0，既有值逐值不變",
+             "依設計文件 " + DESIGN + "（J2 (a)、J5 (a)、J6、J7 (b)、J9 (a)、J10、J14 (a)；R3–R8、R12）：Cap_In 第 5–8／21–24／30–32 列 F 欄放 Terra（牌價 1.00／0.05／5.00，"
+             "商業壽命 9（4–18），付費／免費組合 Terra＝0、Sol 維持 0.45），標記／說明移 G／H（只限這些列；藍字格不移位）；B4_PriceIn／_PriceCache／_PriceOut／_Life／_MixPaid／_MixFree、"
+             "B4_ISL／_OSL、B4_EffIn／_EffCache／_EffOut／_EffRef／_FrontRef、B5_H50／_Lo／_Hi 改 1×4。F 節第 59 列 GPT-6.1 Terra 候選（能力指數空白，J7 (b)），註記移第 60 列。"
+             "新增 Cap_In R 節：B4_MixPaid25／B4_MixFree25（2025 口徑，Terra＝0，數值等於 v21.10）、B4_TerraFam（家族研發 Terra 計入開關，0）、CAP_TokGWPaidMix25。"
+             "Price_Frontier 加 Terra 欄與第 14 列候選；門檻改由層級 → 候選列對照（R6）；無合格者取該層級 OpenAI 模型本身（R7）。"
+             "Cache_Store、Fleet_1GW（E 節）、Amortize、Theory_Rev（E 節）、Harness（J 節）、Sens_Har 加 Terra 區（用途標「預備」，R8）；Har_In 第 58 列 Terra 成功率覆寫（B5_SuccOvr_Terra）。"
+             "加總改四項（Fleet_1GW Σ、權重合計、閉合；家族研發 COUNT＝4、Terra × B4_TerraFam；Amortize K6 總額；Theory_Rev 機隊營收；Interface J 前緣機隊 _Prod；Cap_In 第 90 列；Checks 機隊閉合）。"
+             "2025 口徑（J5）：Alloc B／I／K 節改讀 B4_MixPaid25／B4_MixFree25；CAP_Price25Mix；Cap_In 第 333 列讀 CAP_TokGWPaidMix25（→ L1_TokPaid_GW25）；"
+             "Alloc K 節第 153 列（AL_RevGW25）改為付費服務占比 × 2025 口徑每 GW 付費產能 × 2025 單價（組合相同時與原式相等）。Checks Z3：四層組合合計＝1（2026／2025 × 付費／免費）。"
+             "不建立 Terra 的 IF_／IFW_／L1_／RNG_ 名稱；Interface N 節 IF_TokGWPaidMix／IF_PxEffMix 與 L1 第 127 列 L1_TokGW_PaidCap_VR200 需 IF_TokGW_Terra 等名稱，仍三項（v22.0 B3）。依據：" + DEC_BY,
+             DATE, DEC_BY, "v21.12 已建",
+             "Cap_In F5:H8、F21:H24、F30:H32、第 59–60 列、R 節（第 350–356 列）；Price_Frontier；Cache_Store／Fleet_1GW／Amortize／Theory_Rev／Harness／Sens_Har Terra 區；Har_In 第 58 列；Alloc 第 22–28、119、148–150、153 列；Checks Z3",
+             WO, "否"]]
+
+
+def apply(wb, append_text):
+    log = {"z3": checks_z3(wb)}
+    ws = wb["Decisions"]
+    if not any(ws.cell(r, 1).value == DEC_ID for r in range(5, ws.max_row + 1)):
+        log["decisions"] = v1410.decisions_append(wb, _decisions())
+    return log
+
+
+# ---------------------------------------------------------------- README
+_prev = v21110.README_VERSION.split("_Tokenomics_", 1)[1]
+README_VERSION = (VERSION + "（結構版，底版 v21.11：" + WO + "——v21.12：GPT-6.1 Terra 第四層級進入 Block 4–6；Terra 付費、免費組合＝0、家族研發計入開關＝0，"
+                  "所有既有具名範圍與契約名稱的值不變；B4_Price*／_Life／_Mix*／_ISL／_OSL／_Eff*／_FrontRef、B5_H50* 由 1×3 改 1×4；新增 B4_MixPaid25／B4_MixFree25（2025 口徑，J5）、"
+                  "B4_TerraFam、CAP_TokGWPaidMix25、B5_SuccOvr_Terra；Price_Frontier 第 14 列 Terra 候選（能力指數空白，J7 (b)）；Alloc 與 2025 錨點改讀 2025 口徑組合；Checks Z3；"
+                  "Terra 尚無 IF_／L1_ 名稱（v22.0 啟用）；Decisions SL69-01。）以下為 " + _prev)
+README_TITLE = V + v21110.README_TITLE[len(v21110.V):]
+```
+
+## v22000.py
+
+```python
+# v22.0 (= v22.0 segment B3「啟用」; design docs/plan/20261105_v22.0_Terra第四層級_設計.md, section 6.1 row B3; branch claude/v22-b3).
+# Module name v22000 (= v22.0.00): same five-digit rule as v21100／v21110／v21120.
+# Andy's authorization (2026-11-05): 「完整第四層級」; the J1–J15 recommendations of the design are adopted as defaults (「照建議」).
+#
+# MAJOR version: GPT-6.1 Terra becomes the fourth live model tier; the contract gains the Terra names.
+#   T1  builder/tiers.py NT_LIVE 3 -> 4 (Checks energy closure, unreachable count and V23 now include Terra; V23 comparison 32 -> 42).
+#       The pre-v22.0 row layouts keep their three tier blocks (tiers.TIERS_ROWS); Terra rows are separate blocks (J14).
+#   T2  Before the mix changes, the three-term readers become four-term: Interface N IF_TokGWPaidMix (v1900.TIERS_MIX), L1 row 127
+#       L1_TokGW_PaidCap_VR200 (v1800); IF_PxEffMix reads Cap_In row 90 (four-term since v21.12).
+#   T3  Inputs (Excel-owned, old-value guards): Cap_In D31 Sol 0.45 -> 0.30, F31 Terra 0 -> 0.15 (J6 (a)); B4_TerraFam 0 -> 1 (J9 (a));
+#       Terra list prices Cap_In F6:F8 and E59:G59 -> =SRC_PRC_066／067／068 (status Alt -> Active).
+#   T4  Contract names: Interface R section (IF_*_Terra, IFW_*_Terra_*, IF_MixPaid_Terra／IF_MixFree_Terra) below every existing row; L1 end
+#       (L1_CostDec_Terra_VR200／_GB300, L1_RevGW_Terra_VR200, each with _Lo／_Hi). No CAP_Px25_Terra*, L1_RLshare_Terra*, L1_PretrainFLOP_Terra* (J13).
+#       The Terra *_Prod chain (Theory_Rev F rows) is mirrored onto the *_Prod sheets by a second v5.19 X1 pass (mirror_terra).
+#   T5  SRC: SRC_PERF_088／089 (AA 77, OpenRouter P50 59 tok/s), SRC_CAP_022／023 (Terra v5.0.1 51; v4.3.2 48, grade 3) — recorded, not linked (J7 (b));
+#       SRC_CAP_008 note (Sol 48 may be the GPT-6 Sol score; 12-01 monthly 1-C). Gov_Map: Cap_In R inputs and the Cap_In Terra cells.
+#   T6  Records: Checks Z4, DB_Evidence E561–E565, Decisions SL70-01 and SL70-J01…J15, README, Load_Bearing!C3.
+import re
+
+from openpyxl.formula import Tokenizer
+from openpyxl.utils import get_column_letter as L, range_boundaries
+from openpyxl.workbook.defined_name import DefinedName
+
+from common import put, section, F_IN, F_CALC, F_NOTE, F_BOLD, F_LINK, FILL_KEY
+import tiers
+import v1000
+import v1410
+import v21110
+import v21120
+
+VERSION = "20261105_Tokenomics_v22.0"      # single source of the version string: README!B5 and README!A1 (finish.readme); Load_Bearing!C3
+DATE = "2026-11-05"
+DASH = "—"
+V = "v22.0"
+DESIGN = v21110.DESIGN
+WO = f"v22.0 B3 段（啟用）：設計文件 {DESIGN} 第 6.1 節 B3 列（chat 端派工）"
+DEC_ID = "SL70-01"
+DEC_BY = ("Andy 2026-11-05：「完整第四層級」；設計文件第 4 節 J1–J15 依建議預設值執行（「照建議」）。"
+          "本段（B3）啟用 Terra：付費組合 Luna 0.40／Sol 0.30／Astra 0.15／Terra 0.15、家族研發計入 Terra")
+TK, TL = tiers.TERRA_KEY, tiers.TERRA_LAB
+TT = tiers.TERRA
+EID = ["E561", "E562", "E563", "E564", "E565"]
+SRC_SPD_AA, SRC_SPD_OR = "SRC_PERF_088", "SRC_PERF_089"
+SRC_CAP_V5, SRC_CAP_V4 = "SRC_CAP_022", "SRC_CAP_023"
+NA = '"SLO 不可達"'
+
+
+def _nm(wb, n, ref):
+    if n in wb.defined_names:
+        del wb.defined_names[n]
+    wb.defined_names[n] = DefinedName(n, attr_text=ref)
+
+
+def _row_of_label(ws, label, col=1):
+    rows = [r for r in range(1, ws.max_row + 1) if ws.cell(r, col).value == label]
+    assert len(rows) == 1, (ws.title, label, rows)
+    return rows[0]
+
+
+# ================================================================== T3 inputs (after restore, before gov_all; old-value guards)
+MIX_NOTE = (" ｜v22.0 B3（J6 (a)，Andy 2026-11-05「完整第四層級」、J1–J15 照建議）：Terra 0.15 全部取自 Sol（Sol 0.45 → 0.30），"
+            "Luna 0.40、Astra 0.15 不變；Terra 區間 0.05–0.30（同量由 Sol 增減）；四項合計須為 1（Checks Z3a）。GPT-5.6 時代 Terra 本身就是中層，"
+            "現行 Sol 0.45 原本就含 Terra 類用量；Terra 半價且性能接近 Sol，主要替代 Sol")
+FREE_NOTE = " ｜v22.0 B3：Terra 免費組合 0（ChatGPT 免費方案未見 Terra，設計 T9；Interested-party），區間 0–0.05"
+PRICE_NOTE = " ｜v22.0 B3：Terra（F 欄）＝SRC_PRC_066／067／068（gpt-6.1-terra 官方牌價 1.00／0.05／5.00，2026-10-26 發布；v21.12 為同值藍字，狀態 Alt → Active）"
+
+
+def _guard(cell, old, new, log, tag):
+    if cell.value == old or (isinstance(old, float) and isinstance(cell.value, (int, float)) and abs(cell.value - old) < 1e-12):
+        cell.value = new
+        log.append(f"{tag} {cell.parent.title}!{cell.coordinate}: {old!r} -> {new!r}")
+        return True
+    return False
+
+
+def inputs_update(wb):
+    log = []
+    ws = wb["Cap_In"]
+    ref = wb.defined_names["B4_MixPaid"].attr_text.split("!")[1].replace("$", "")
+    c1, r1, c2, r2 = range_boundaries(ref)
+    assert (c1, c2, r1) == (3, 6, 31), ref
+    _guard(ws.cell(31, 4), 0.45, 0.30, log, "v22.0 T3 (J6)")
+    _guard(ws.cell(31, 6), 0, 0.15, log, "v22.0 T3 (J6)")
+    fam = wb.defined_names["B4_TerraFam"].attr_text.split("!")[1].replace("$", "")
+    _guard(ws[fam], 0, 1, log, "v22.0 T3 (J9)")
+    for r, sid, v in ((6, "SRC_PRC_066", 1), (7, "SRC_PRC_067", 0.05), (8, "SRC_PRC_068", 5)):
+        if _guard(ws.cell(r, 6), v, f"={sid}", log, "v22.0 T3 (SRC link)"):
+            ws.cell(r, 6).font = F_LINK
+    r59 = 59
+    assert ws.cell(r59, 1).value == "GPT-6.1 Terra", ws.cell(r59, 1).value
+    for c, sid, v in ((5, "SRC_PRC_066", 1), (6, "SRC_PRC_067", 0.05), (7, "SRC_PRC_068", 5)):
+        if _guard(ws.cell(r59, c), v, f"={sid}", log, "v22.0 T3 (SRC link)"):
+            ws.cell(r59, c).font = F_LINK
+    import v518
+    for r, txt in ((31, MIX_NOTE), (32, FREE_NOTE), (6, PRICE_NOTE)):
+        if v518._append_text(ws.cell(r, 8), txt):
+            log.append(f"v22.0 T3 note Cap_In!H{r}")
+    # SRC_PRC_066–068: Alt -> Active (they now feed Cap_In F6:F8 / E59:G59); the old status and use text stay in the note column W
+    sp = wb["SRC_Price"]
+    for r in range(5, sp.max_row + 1):
+        sid = sp.cell(r, 1).value
+        if sid in ("SRC_PRC_066", "SRC_PRC_067", "SRC_PRC_068") and sp.cell(r, 15).value == "Alt":
+            old_use = sp.cell(r, 22).value
+            sp.cell(r, 15).value = "Active"
+            row = {"SRC_PRC_066": 6, "SRC_PRC_067": 7, "SRC_PRC_068": 8}[sid]
+            col = {"SRC_PRC_066": "E", "SRC_PRC_067": "F", "SRC_PRC_068": "G"}[sid]
+            sp.cell(r, 22).value = f"Cap_In!F{row}｜直接；Cap_In!{col}59｜直接（F 節 Terra 候選列）"
+            v518._append_text(sp.cell(r, 23), f" ｜{V}：狀態 Alt → Active，連結 Cap_In F 欄（Terra 第四層級啟用；原狀態 Alt、原使用位置「{old_use}」；{WO}）")
+            log.append(f"v22.0 T3 {sid} Alt -> Active")
+    return log
+
+
+# ================================================================== T5 SRC records (appended by gov.src_append)
+AA_URL = "https://artificialanalysis.ai/models/gpt-6-1-terra"
+OR_URL = "https://openrouter.ai/openai/gpt-6.1-terra"
+
+
+def src_new_records(wb):
+    from v1720 import _rec
+    recs = []
+    for sid, metric, val, basis, src, stance_note, note in (
+        (SRC_SPD_AA, "GPT-6.1 Terra 每用戶輸出速度（Artificial Analysis；Max）", 77, "第三方量測；模型頁中位數；GPT-6.1 Terra (Max)", AA_URL + "（2026-11-05 讀取）",
+         "Artificial Analysis：獨立量測（探測請求）",
+         f"{V} B3（設計 T10）：同一來源一週內 77–97 浮動（10-27 為 91、11-01 為 97，二手轉述），只作區間；Serving!F21 基準 67.4＝√(77×59)（v21.11 以數值寫入，本紀錄不連結）"),
+        (SRC_SPD_OR, "GPT-6.1 Terra 每用戶輸出速度（OpenRouter，OpenAI 供應商 P50）", 59, "第三方量測；實際流量 P50；供應商 OpenAI", OR_URL + "（2026-11-05 讀取）",
+         "OpenRouter：路由服務實測（實際流量）",
+         f"{V} B3（設計 T10）：同頁 Azure 55、Bedrock 75、OpenAI Fast 70、Flex 48；Serving!F21 基準 67.4＝√(77×59)（本紀錄不連結）")):
+        rec = _rec(sid, "SRC_Perf", metric, val, None, None, "tok/s", basis, "GPT-6.1 Terra", "2026-11-05", src, 1, "中立", stance_note, "一手（已讀）",
+                   "—（Serving!F21 的依據；未以公式連結）", note)
+        rec.update(status="Alt", s="U-V2200", ev=EID[1])
+        recs.append(rec)
+    for sid, metric, val, basis, src, grade, hand, note in (
+        (SRC_CAP_V5, "AA Intelligence Index v5.0.1：GPT-6.1 Terra", 51, "v5.0.1（Max）", AA_URL + "（2026-11-05 讀取）", 1, "一手（已讀）",
+         f"{V} B3（設計 T13，J7 (b)）：同一版本 v5.0.1 下 Luna 28／Terra 51／Sol 55／Astra 57；只登錄、不連結（Cap_In F 節 Terra 能力指數暫空白），12-01 月度 1-C 以 v5.0 重基準時填入"),
+        (SRC_CAP_V4, "AA Intelligence Index v4.3.2：GPT-6.1 Terra（發布時）", 48, "v4.3.2（二手轉述）", "https://aiwiki.ai/wiki/gpt_6_1_terra（轉述 AA 發布文；2026-11-05 讀取）", 3, "二手",
+         f"{V} B3（設計 T14，J7 (b)）：二手稱「比 Sol 低 4 分、比 Luna 高 10 分」，與 TK 現值 Sol 48（SRC_CAP_008）、Luna 37 不一致——版本混用的產物；只登錄、不連結")):
+        rec = _rec(sid, "SRC_Cap", metric, val, None, None, "指數", basis, "GPT-6.1 Terra", "2026-11-05", src, grade, "中立",
+                   "Artificial Analysis：獨立評測" + ("" if grade == 1 else "（經二手轉述）"), hand, "—（未連結模型格；J7 (b)）", note)
+        rec.update(status="Alt", s="U-V2200", ev=EID[2])
+        recs.append(rec)
+    return recs
+
+
+CAP008_NOTE = (f" ｜{V} B3 待核（12-01 月度 1-C）：二手稱 v4.3.2 下 GPT-6.1 Terra 48「比 Sol 低 4 分」，暗示 v4.3.2 的 GPT-6.1 Sol 為 52；"
+               "本筆 48 可能是 GPT-6 Sol 而非 GPT-6.1 Sol 的分數（見 SRC_CAP_023、DB_Evidence E564）")
+
+
+def src_notes(wb, append_text):
+    ws = wb["SRC_Cap"]
+    for r in range(5, ws.max_row + 1):
+        if ws.cell(r, 1).value == "SRC_CAP_008":
+            return int(bool(append_text(ws.cell(r, 23), CAP008_NOTE)))
+    return 0
+
+
+# ================================================================== T5 Gov_Map (gov.gm_append_c)
+def gov_map_rows(wb):
+    out = []
+    sc = "v22.0 B3（Terra 第四層級）"
+    ws = wb["Cap_In"]
+
+    def ent(row, cell, role, cls, lo, hi, rtext, reason, src="", rel="", dec=DEC_ID):
+        lab = ws[f"A{row}"].value
+        out.append({'scope': sc, 'sheet': "Cap_In", 'cell': cell, 'label': lab, 'check': lab, 'cls': cls, 'role': role, 'src': src, 'rel': rel, 'dec': dec,
+                    'lo': lo, 'hi': hi, 'rtext': rtext, 'reason': reason, 'retag': '', 'seg': '無'})
+    for r, sid in ((6, "SRC_PRC_066"), (7, "SRC_PRC_067"), (8, "SRC_PRC_068")):
+        ent(r, f"F{r}", "單值", "原始數據", None, None, DASH, "連結 SRC（G1）：gpt-6.1-terra 官方牌價（設計 T1）", src=sid, rel="直接", dec="")
+    ent(22, "F22:F24", "群組", "Assumed", None, None, "低＝第 23 列 4、高＝第 24 列 18（月）",
+        "J10：Terra 商業壽命 9 個月（4–18）——GPT-5.6 Terra（2026-07-09）到 6.1 Terra（10-26）約 3.5 個月；只影響 Terra 訓練攤提")
+    ent(31, "F31", "單值", "Assumed", 0.05, 0.30, "0.05–0.30（同量由 Sol 增減；四項合計維持 1）",
+        "J6 (a)：Terra 2026 付費 token 占比 0.15，全部取自 Sol（0.45 → 0.30）；GPT-5.6 時代 Terra 即中層，Terra 半價且性能接近 Sol")
+    ent(32, "F32", "單值", "Interested-party", 0, 0.05, "0–0.05", "設計 T9：ChatGPT 免費方案未見 Terra；Terra 免費組合 0")
+    k = wb.defined_names["B4_MixPaid25"].attr_text.split("!")[1].replace("$", "").split(":")[0]
+    rp = int(re.sub(r"[A-Z]+", "", k))
+    ent(rp, f"C{rp}:F{rp}", "群組", "Decision", None, None, "結構選擇（無數值區間）",
+        "J5 (a)：2025 校準口徑不含 Terra（Terra＝0），數值逐字等於 v21.10 的 D 節付費組合（0.40／0.45／0.15）；Alloc、CAP_Price25Mix、L1_TokPaid_GW25 讀本列")
+    ent(rp + 1, f"C{rp + 1}:F{rp + 1}", "群組", "Decision", None, None, "結構選擇（無數值區間）",
+        "J5 (a)：2025 免費組合（0.90／0.10／0／0），等於 v21.10 的 D 節免費組合；Terra＝0")
+    ent(rp + 2, f"C{rp + 2}", "單值", "Decision", None, None, "結構選擇（0／1）",
+        "J9 (a)：2026 起家族研發含 Terra（1）；作用在 Fleet_1GW 家族研發計畫與 Amortize K6 自下而上總額的 Terra 項")
+    return out
+
+
+# ================================================================== T4 L1 rows (appended at the end of L1, J14)
+COST_RNG = "成本情境 低／高（Interface 第 5 列）"
+UTIL_RNG = "利用率 40–80%（Sens_Rev 情境值；J6 區間）"
+
+
+def l1_rows_new():
+    R = []
+    for g, c0 in (("VR200", 10), ("GB300", 7)):
+        R.append((f"CostDec_{TK}_{g}", f"decode（含思考）每 M token 成本 — {TK}（{g}；v22.0 第四層級）", "經濟口徑、100% 利用率、SLO 下", f"=INDEX(IF_CostDec_{TK},1,{c0+1})",
+                  f"=INDEX(IF_CostDec_{TK},1,{c0})", f"=INDEX(IF_CostDec_{TK},1,{c0+2})", "$/M", COST_RNG,
+                  "基準利用率版＝100% 版 ÷ 利用率（IF_Util）；Terra 架構未公開（V4 家族內插 700B／30B，Analogy；J4）", "η_d、每層延遲、SLO、Terra 架構（Arch F 欄）",
+                  "Terra 架構：Analogy（低／高端每 GW 產能約 ±60%，見 v22.0 報告）",
+                  DASH, None, None, f"IF_CostDec_{TK}", "Interface R 節", "VR200 無實測，η_d 沿用 GB300" if g == "VR200" else DASH))
+    R.append((f"RevGW_{TK}_VR200", f"每 GW 理論營收（理想上限）— {TK}（VR200；v22.0 第四層級）", "OpenAI 有效單價、基準成本、基準利用率", f"=INDEX(IF_RevGW_{TK},1,11)",
+              f"=INDEX(IF_RevGW_{TK},1,11)*(Sens_Rev!$B$6/IF_Util)", f"=INDEX(IF_RevGW_{TK},1,11)*(Sens_Rev!$B$7/IF_Util)", "$B/GW/年", UTIL_RNG,
+              "單一層級滿載的上限；實際營收（需求、市占）在下游", "利用率、折扣、快取命中 χ（Sens_Rev）；Terra 架構與 SLO",
+              "利用率 60%：Assumed（K11）；Terra 架構：Analogy", DASH, None, None, f"IF_RevGW_{TK}", "Interface R 節", "需求與市占不在第 0 層（D7）"))
+    return R
+
+
+v1000._n(v1000.E_, "roofline 推導的每 token 成本（自下而上；v22.0 Terra 第四層級）", f"CostDec_{TK}_VR200", f"CostDec_{TK}_GB300")
+v1000._n(v1000.E_, "理論營收上限＝每 GW 產出 × 牌價（物理量 × 單價），不含 L、m（v22.0 Terra 第四層級）", f"RevGW_{TK}_VR200")
+
+
+# ================================================================== T4 Terra *_Prod chain (second v5.19 X1 pass)
+def mirror_terra(wb, terra_late):
+    """Mirror the cells behind the Terra Theory_Rev F rows (理論營收、全成本) onto the existing *_Prod sheets at the same addresses (v5.19 X1 rules:
+    references to chain cells point to *_Prod, the seed reads CTL_ProdDerate; check copy at +SHIFT reads Serving!C18). Cells already mirrored by
+    v519.x1 are not rewritten (the old chain does not read the new cells: a cell in both cones of the old targets is already in the old chain)."""
+    import collections
+    import v519
+    tr = terra_late["theory_rev"]
+    names = {n: wb.defined_names[n].attr_text for n in wb.defined_names}
+    cells = v519._formula_cells(wb)
+    refs = v519._refs(wb, names, cells)
+    by_sheet = collections.defaultdict(list)
+    for key, rl in refs.items():
+        for (sh, c1, r1, c2, r2) in rl:
+            by_sheet[sh].append((key, c1, r1, c2, r2))
+    seeds = [k for k, rl in refs.items() if any(sh == "Serving" and c1 <= 3 <= c2 and r1 <= 18 <= r2 for (sh, c1, r1, c2, r2) in rl)]
+    fwd, frontier = set(seeds), list(seeds)
+    while frontier:
+        nxt = []
+        grid = collections.defaultdict(set)
+        for sh, c, r in frontier:
+            grid[sh].add((c, r))
+        for sh, pts in grid.items():
+            for key, c1, r1, c2, r2 in by_sheet[sh]:
+                if key not in fwd and any(c1 <= c <= c2 and r1 <= r <= r2 for c, r in pts):
+                    fwd.add(key); nxt.append(key)
+        frontier = nxt
+
+    def back(targets):
+        bwd, stack = set(targets), list(targets)
+        while stack:
+            key = stack.pop()
+            for (sh, c1, r1, c2, r2) in refs.get(key, []):
+                for c in range(c1, c2 + 1):
+                    for r in range(r1, r2 + 1):
+                        k = (sh, c, r)
+                        if k in cells and k not in bwd:
+                            bwd.add(k); stack.append(k)
+        return bwd
+    old_t = [("Theory_Rev", c, r) for r, _ in v519.TARGETS for c in v519.SEED_COLS]
+    new_t = [("Theory_Rev", c, r) for r in (tr["rev"], tr["fc"]) for c in v519.SEED_COLS]
+    S_old = fwd & back(old_t)
+    S_new = fwd & back(new_t)
+    S = S_old | S_new
+    add = sorted(S_new - S_old)
+    seeds = set(seeds)
+    assert all(k[0] in v519.SRC_SHEETS for k in add), sorted({k[0] for k in add})
+    rows_new = collections.defaultdict(set)
+    from copy import copy
+    for key in add:
+        s, c, r = key
+        src = wb[s]; ws = wb[s + v519.SUFFIX]
+        assert c in v519.span(s), key
+        sc = src.cell(r, c)
+        for shift in (0, v519.SHIFT):
+            if key in seeds:
+                f = "=CTL_ProdDerate" if shift == 0 else v519.C18
+            else:
+                f = v519.mirror_formula(cells[key], s, S, names, shift)
+            assert ws.cell(r, c + shift).value is None, (s, r, c + shift, ws.cell(r, c + shift).value)
+            put(ws, f"{L(c + shift)}{r}", f, fmt=sc.number_format, fill=copy(sc.fill) if sc.fill.fill_type else None)
+        rows_new[s].add(r)
+    for s, rows in rows_new.items():
+        src = wb[s]; ws = wb[s + v519.SUFFIX]
+        for r in rows:
+            for c in (1, 2):
+                v = src.cell(r, c).value
+                if v is None or ws.cell(r, c).value is not None:
+                    continue
+                put(ws, f"{L(c)}{r}", f"={v519._qs(s)}!{L(c)}{r}" if isinstance(v, str) and v.startswith("=") else v, F_NOTE if c == 2 else None)
+    return {"cells": len(add), "rows": {s: sorted(v) for s, v in rows_new.items()}}
+
+
+# ================================================================== T4 Interface R section
+R_TITLE = (f"R. {TL}第四層級（v22.0；J1 (a) 計算索引 4、J14 (a) 集中於本節，既有各節列不位移）：GPT-6.1 Terra 的契約名稱。每列口徑同列名「對應 X 節」的 Luna／Sol／Astra 列"
+           "（欄位同該節：C–Q＝5 世代 × 3 成本情境；對應 E 節者 C–G＝Workload 任務；單格者只用 C）。閱讀順序依價格 Luna < Terra < Sol < Astra。"
+           "Terra 架構未公開（V4 家族內插 700B／30B，Analogy／Assumed，J4）；能力指數暫空白，不參與其他層級前緣（J7 (b)）")
+SUB = {"B": "Block 2 產出（100%＝理想上限）", "C": "Block 3 產出（訓練與研發計畫）", "D": "Block 4 產出（牌價、前緣、壽命、攤提、全成本、理論營收、機隊貢獻）",
+       "E": "Block 5 產出（每任務：成功率、每成功任務成本與營收、R、有效時間範圍）", "G": "生產折減並列（CTL_ProdDerate；*_Prod 鏡像）", "H": "營收實現過渡別名（下一個主版刪除，J15）",
+       "J": "四層瀑布（_100 → _Util → _Prod → _Life）", "L": "情境：自算 L、m（IFW_*_LifeSelf）", "M": "契約補名（訓練 FLOPs、推論占比、預設毛利率）",
+       "N": "P×Q 取數：層級組合（v22.0 起四項合計 1；三個 IF_MixPaid_Luna／Sol／Astra 不再合計 1）"}
+TIER4 = ("B4_Life", "B4_MixPaid", "B4_MixFree", "B4_FrontRef", "B4_EffRef", "B4_EffIn", "B4_EffCache", "B4_EffOut", "B4_PriceIn", "B4_PriceCache", "B4_PriceOut",
+         "B4_ISL", "B4_OSL")
+TAG = re.compile(r"　\[([A-Za-z0-9_]+)\]")
+
+
+def _sec_of_rows(ws):
+    """Interface row -> section letter (A. … P. titles)."""
+    sec, out = None, {}
+    for r in range(1, ws.max_row + 1):
+        a = ws.cell(r, 1).value
+        m = re.match(r"^([A-Z])\. ", a) if isinstance(a, str) else None
+        if m:
+            sec = m.group(1)
+        out[r] = sec
+    return out
+
+
+def _cells_of(ref):
+    sh, rg = ref.split("!")
+    c1, r1, c2, r2 = range_boundaries(rg.replace("$", ""))
+    return sh, c1, r1, c2, r2
+
+
+def interface_r(wb, S4, A4, terra_late):
+    ws = wb["Interface"]
+    sec_of = _sec_of_rows(ws)
+    tr, ht = terra_late["theory_rev"], terra_late["harness"]
+    # Luna contract names on Interface (in row order) -> their Terra counterparts
+    luna = []
+    for n in wb.defined_names:
+        if not re.match(r"^IFW?_.*(_Luna$|_Luna_)", n):
+            continue
+        sh, c1, r1, c2, r2 = _cells_of(wb.defined_names[n].attr_text)
+        if sh != "Interface":
+            continue
+        luna.append((r1, n, c1, c2))
+    luna.sort()
+    assert len(luna) == 66, len(luna)
+    # per-sheet row maps Luna -> Terra (single-reference rows), Price_Frontier column map C -> F
+    stem = lambda n: n.replace("_Luna", "_{T}")
+    single = {}
+    for r, n, c1, c2 in luna:
+        f = ws.cell(r, 3).value
+        m = re.fullmatch(r"=(\w+)!C(\d+)", f) if isinstance(f, str) else None
+        if m:
+            single[stem(n)] = (m.group(1), int(m.group(2)))
+    TGT = {      # Terra row of each single-reference stem (sheet must match the Luna row's sheet)
+        "IF_CacheStore_{T}": ("Cache_Store", S4[TK]),
+        "IF_AmortBU_{T}": ("Amortize", A4[f"bu{TT - 1}"]), "IF_AmortTD_{T}": ("Amortize", A4[f"td{TT - 1}"]),
+        "IF_AmortDefault_{T}": ("Amortize", A4[f"dc{TT - 1}"]), "IF_AmortRev_{T}": ("Amortize", A4[f"dd{TT - 1}"]),
+        "IF_FullCost_{T}": ("Theory_Rev", tr["fc"]), "IF_FullCostDefault_{T}": ("Theory_Rev", tr["fcd"]), "IF_RevGW_{T}": ("Theory_Rev", tr["rev"]),
+        "IF_RevGWFront_{T}": ("Theory_Rev", tr["revf"]), "IF_GMDefault_{T}": ("Theory_Rev", tr["gmd"]),
+        "IF_RevGWFleet_{T}": ("Theory_Rev", tr["flt"]), "IF_RevGWFleetFront_{T}": ("Theory_Rev", tr["flft"]),
+        "IF_FullCost_{T}_Prod": ("Theory_Rev_Prod", tr["fc"]), "IF_RevGW_{T}_Prod": ("Theory_Rev_Prod", tr["rev"]),
+        "IF_TaskSucc_{T}": ("Harness", ht["p_cur"]), "IF_TaskSuccSel_{T}": ("Harness", ht["p_sel"]), "IF_CostSuccVR_{T}": ("Harness", ht["cs_VR200cur"]),
+        "IF_CostSuccGB_{T}": ("Harness", ht["cs_GB300cur"]), "IF_RevSucc_{T}": ("Harness", ht["rs_cur"]), "IF_HarR_{T}": ("Harness", ht["R_VR200"]),
+        "IF_CostAttVR_{T}": ("Harness", ht["c_VR200cur"]), "IF_HzEff_{T}": ("Harness", ht["hz"]),
+    }
+    U = tiers.SRC["U"]
+    for key in ("cf", "cc", "cd", "cda"):
+        nm = {"cf": "IF_CostPre_{T}", "cc": "IF_CostCache_{T}", "cd": "IF_CostDec_{T}", "cda": "IF_CostDecAcct_{T}"}[key]
+        assert single[nm] == ("Unit_Cost", U[(1, key)]), (nm, single[nm])
+        TGT[nm] = ("Unit_Cost", U[(TT, key)])
+    rowmap = {}      # (sheet, luna row) -> terra row
+    for nm, (sh, r) in TGT.items():
+        lsh, lr = single[nm]
+        assert lsh == sh, (nm, lsh, sh)
+        rowmap[(sh, lr)] = r
+    lr_rev = single["IF_RevGW_{T}"][1]
+    rowmap[("Theory_Rev_Prod", lr_rev - 1)] = tr["tok"]      # 每 GW 產出（IFW_TokGW_*_Prod reads it）
+    assert ("Theory_Rev", lr_rev - 1) not in rowmap
+    # layout: one block per source section, rows in the Luna order
+    r0 = max(c.row for row in ws.iter_rows() for c in row if c.value is not None) + 2
+    plan = []
+    r = r0 + 1
+    cur = None
+    for lr, n, c1, c2 in luna:
+        s = sec_of[lr]
+        if s != cur:
+            plan.append(("sub", s, r)); r += 1; cur = s
+        plan.append(("row", (lr, n, c1, c2, s), r)); r += 1
+    plan.append(("sub", "N", r)); r += 1      # IF_MixPaid_Terra／IF_MixFree_Terra already in plan (N rows of Luna) — the extra sub row holds the note
+    ifmap = {lr: rr for kind, x, rr in plan if kind == "row" for lr in [x[0]]}
+    # the Terra alias IF_RevGW_Terra_Life points at IFW_RevGW_Terra_Life (no Theory_Rev alias row for Terra)
+    life_row = next(rr for kind, x, rr in plan if kind == "row" and x[1] == "IFW_RevGW_Luna_Life")
+
+    def tf(f, lr):
+        if not (isinstance(f, str) and f.startswith("=")):
+            return f
+        f = re.sub(r"(\d\*\(Unit_Cost!\$?[A-Z]+\$?6-1\))\+1(?!\d)", rf"\g<1>+{TT}", f)
+        f = re.sub(r"INDEX\((" + "|".join(TIER4) + r"),1,1\)", rf"INDEX(\1,1,{TT})", f)
+        out = ["="]
+        for t in Tokenizer(f).items:
+            v = t.value
+            if t.type == "OPERAND" and t.subtype == "RANGE":
+                if "!" in v:
+                    sh, rg = v.rsplit("!", 1)
+                    sh = sh.strip("'")
+                    m = re.fullmatch(r"(\$?)([A-Z]{1,3})(\$?)(\d+)", rg)
+                    if sh == "Price_Frontier" and m and m.group(2) == "C":
+                        v = f"Price_Frontier!{m.group(1)}{tiers.TC[TT - 1]}{m.group(3)}{m.group(4)}"
+                    elif m and (sh, int(m.group(4))) in rowmap:
+                        v = f"{sh}!{m.group(1)}{m.group(2)}{m.group(3)}{rowmap[(sh, int(m.group(4)))]}"
+                    elif sh in ("Perf", "Training") and re.fullmatch(r"\$C\$(\d+):\$[A-Z]+\$\1", rg):
+                        pass
+                    elif sh == "Unit_Cost" and m and int(m.group(4)) in (6, 8):
+                        pass
+                    else:
+                        raise AssertionError(f"unmapped tier reference {v!r} in {f!r} (Interface row {lr})")
+                elif re.fullmatch(r"\$?[A-Z]{1,3}\$?\d+", v):
+                    m = re.fullmatch(r"(\$?)([A-Z]{1,3})(\$?)(\d+)", v)
+                    rr = int(m.group(4))
+                    assert rr in ifmap, f"unmapped Interface reference {v!r} in {f!r} (row {lr})"
+                    v = f"{m.group(1)}{m.group(2)}{m.group(3)}{ifmap[rr]}"
+                elif "Luna" in v:
+                    v = v.replace("Luna", TK)
+            out.append(v)
+        g = "".join(out)
+        assert "Luna" not in g, g
+        return g
+
+    section(ws, r0, R_TITLE, 17)
+    made = []
+    from copy import copy
+    for kind, x, rr in plan:
+        if kind == "sub":
+            s = x
+            put(ws, f"A{rr}", f"R-{s}　{TL}｜{SUB.get(s, '')}（對應 {s} 節）", F_BOLD)
+            if s == "N" and rr == plan[-1][2]:
+                put(ws, f"A{rr}", f"註：{V} 起付費組合四項（IF_MixPaid_Luna＋_Sol＋_Astra＋_Terra）合計＝1、免費組合四項合計＝1（Checks Z3／Z4）；"
+                                  "下游以三個 IF_MixPaid_* 合計當 1 者須加讀 IF_MixPaid_Terra（下游契約 v0.28）", F_NOTE)
+            continue
+        lr, n, c1, c2, s = x
+        tn = n.replace("_Luna", f"_{TK}")
+        lab = TAG.sub("", str(ws.cell(lr, 1).value)).split("｜v15.0 O12")[0]
+        lab = lab.replace("Luna（低層）", TL).replace("Luna", TK)
+        if TK not in lab:
+            lab = f"{TL}｜{lab}"
+        put(ws, f"A{rr}", f"{lab}（對應 {s} 節）　[{tn}]"); put(ws, f"B{rr}", ws.cell(lr, 2).value)
+        for c in range(c1, c2 + 1):
+            src = ws.cell(lr, c)
+            if tn == f"IF_RevGW_{TK}_Life":
+                f = f"={L(c)}{life_row}"
+            else:
+                f = tf(src.value, lr)
+            put(ws, f"{L(c)}{rr}", f, fmt=src.number_format, fill=copy(src.fill) if src.fill.fill_type else None)
+        ref = f"Interface!${L(c1)}${rr}" if c1 == c2 else f"Interface!${L(c1)}${rr}:${L(c2)}${rr}"
+        _nm(wb, tn, ref)
+        made.append((tn, ref, rr))
+    return {"start": r0, "end": plan[-1][2], "made": made}
+
+
+# ================================================================== T6 Checks Z4 (after Z3)
+def checks_z4(wb):
+    ws = wb["Checks"]
+    r = max(c.row for row in ws.iter_rows() for c in row if c.value is not None) + 2
+    section(ws, r, f"Z4. Terra 第四層級（{V} B3）：Z4a／Z4b 為 ERROR 計入 GOV_Errors；Z4c／Z4d 為 WARN 計入 GOV_Warnings（設計 V6）；Z4e 為對照（不計數）", 6); r += 1
+    for i, h in enumerate(["編號", "檢查", "等級", "筆數", "範圍與算法"]):
+        put(ws, f"{'ABCDE'[i]}{r}", h, F_BOLD)
+    r += 1
+    tg = lambda t, k: f"INDEX(IF_TokGW_{t},1,{k})"
+    cd = lambda t, k: f"INDEX(IF_CostDec_{t},1,{k})"
+    base = (2, 5, 8, 11, 14)      # base-cost column of each generation inside C:Q
+    between = lambda f: "+".join(f"IF(AND(ISNUMBER({f(TK, k)}),ISNUMBER({f('Sol', k)}),ISNUMBER({f('Luna', k)})),"
+                                 f"IF(AND({f(TK, k)}>=MIN({f('Sol', k)},{f('Luna', k)}),{f(TK, k)}<=MAX({f('Sol', k)},{f('Luna', k)})),0,1),1)" for k in base)
+    rows = [("Z4a", "契約名稱付費組合 IF_MixPaid_Luna＋_Sol＋_Astra＋_Terra 合計 ≠ 1（容差 1e-9）", "ERROR",
+             "=IF(ABS(IF_MixPaid_Luna+IF_MixPaid_Sol+IF_MixPaid_Astra+IF_MixPaid_Terra-1)>1E-9,1,0)", "Interface N 節＋R 節（v22.0 起三個 IF_MixPaid_* 不再合計 1）"),
+            ("Z4b", "契約名稱免費組合 IF_MixFree_* 四項合計 ≠ 1（容差 1e-9）", "ERROR",
+             "=IF(ABS(IF_MixFree_Luna+IF_MixFree_Sol+IF_MixFree_Astra+IF_MixFree_Terra-1)>1E-9,1,0)", "Interface N 節＋R 節"),
+            ("Z4c", "Terra 每 GW 產能（IF_TokGW_Terra，基準成本欄）不在 Sol 與 Luna 之間的世代數（或不可達）", "WARN", "=" + between(tg),
+             "5 世代 × 基準成本欄；高端架構時 Terra 可略低於 Sol（設計 V6）"),
+            ("Z4d", "Terra decode 成本（IF_CostDec_Terra，基準成本欄）不在 Luna 與 Sol 之間的世代數（或不可達）", "WARN", "=" + between(cd), "同上"),
+            ("Z4e", "單價前緣模型：Terra（J7 (b)：能力指數空白，前緣＝自身）", "—", "=Price_Frontier!F26", "Price_Frontier F26（對照；第 47–49 列為 Luna／Sol／Astra）")]
+    out = {}
+    for code, lab, lvl, f, note in rows:
+        put(ws, f"A{r}", code); put(ws, f"B{r}", lab); put(ws, f"C{r}", lvl, F_BOLD if lvl == "ERROR" else None)
+        put(ws, f"D{r}", f, fmt="0" if code != "Z4e" else None); put(ws, f"E{r}", note, F_NOTE)
+        out[code] = r; r += 1
+    for nm, codes in (("GOV_Errors", ("Z4a", "Z4b")), ("GOV_Warnings", ("Z4c", "Z4d"))):
+        ref = wb.defined_names[nm].attr_text.split("!")[1].replace("$", "")
+        cell = ws[ref]
+        for c in codes:
+            if f"D{out[c]}" not in str(cell.value):
+                cell.value = f"{cell.value}+D{out[c]}"
+    b = ws[f"B{int(wb.defined_names['GOV_Errors'].attr_text.split('$')[-1])}"]
+    if "Z4" not in str(b.value):
+        b.value = str(b.value).replace("Z2、Z3 節）", "Z2、Z3、Z4 節）")
+    return out
+
+
+# ================================================================== T6 DB_Evidence, Decisions
+def _ev(eid, claim, src, tag, param, then, new, verdict, note, status, sids, affected, grade, stance, d15):
+    return [eid, DATE, claim, src, tag, param, then, new, verdict, V, note + "｜" + WO, status, sids, DASH, affected, grade, stance, d15]
+
+
+EVID = [
+    _ev(EID[0], "gpt-6.1-terra 啟用為第四層級：牌價 1.00／0.05／5.00 連結 Cap_In F6:F8 與 F 節第 59 列；2026 付費組合 Terra 0.15（取自 Sol），家族研發計入 Terra",
+        "OpenAI 官方定價頁與模型頁（SRC_PRC_066–068，E415）；設計文件第 2、3.5 節", "Interested-party／1 級（牌價）；組合 Assumed",
+        "Cap_In F6:F8、E59:G59、D31、F31、B4_TerraFam", "牌價藍字同值（v21.12）；組合 0.40／0.45／0.15／0", "牌價連結 SRC；組合 0.40／0.30／0.15／0.15；B4_TerraFam 1",
+        "採用（v22.0 B3；J6 (a)、J9 (a)）", "E415 的「是否入 Cap_In」由 v22.0 B3 回答：Terra 入模為第四層級（Andy「完整第四層級」）；能力指數仍空白（J7 (b)）", "已處理",
+        "SRC_PRC_066、SRC_PRC_067、SRC_PRC_068", "IF_MixPaid_Sol、IF_PxEffMix、IF_TokGWPaidMix、L1_M、L1_RevGW_PQ_VR200 等（見 v22.0 預期變動 CSV）", 1, "利害關係方（OpenAI 牌價）", "採用｜v22.0 新增列"),
+    _ev(EID[1], "GPT-6.1 Terra 第三方輸出速度：AA 77 tok/s（Max，2026-11-05）；OpenRouter OpenAI 供應商 P50 59 tok/s（2026-11-05）",
+        f"{AA_URL}；{OR_URL}（設計 T10）", "Verified-measured（第三方）", "Serving!F21（Terra SLO 67.4＝√(77×59)）", "67.4（v21.11 以數值寫入）", "77／59",
+        "登錄（不改值）", "AA 一週內 77–97 浮動，只作區間（59–90）；本版不把 F21 改為公式（待 Project 判斷）", "已處理", f"{SRC_SPD_AA}、{SRC_SPD_OR}", "—（值不變）", 1, "中立", "登錄｜v22.0 新增列"),
+    _ev(EID[2], "GPT-6.1 Terra 能力指數：AA v5.0.1＝51（同版本 Luna 28／Sol 55／Astra 57）；v4.3.2＝48（二手轉述）",
+        f"{AA_URL}；aiwiki 轉述（設計 T13、T14）", "Verified-measured（v5.0.1）／Analogy（v4.3.2 二手）", "Cap_In F 節第 59 列 I 欄（能力指數；空白）", "空白（v21.12）", "51（v5.0.1）／48（v4.3.2）",
+        "登錄、不連結（J7 (b)）", "v4.3.2 的 48 與 Sol 48 打平是版本混用；同版本 v5.0.1 下 Terra 51 < Sol 55。12-01 月度 1-C 以 v5.0 重基準時 14 列一次填入", "待判定（12-01 月度 1-C）",
+        f"{SRC_CAP_V5}、{SRC_CAP_V4}", "—（值不變；若改採 J7 (a)，IF_FrontRef_Sol 約減半）", 1, "中立", "登錄｜v22.0 新增列"),
+    _ev(EID[3], "待核：SRC_CAP_008（AA v4.3.2 GPT-6.1 Sol＝48）可能是 GPT-6 Sol 的分數——二手稱 v4.3.2 下 Terra 48「比 Sol 低 4 分」，暗示 GPT-6.1 Sol 為 52",
+        "aiwiki 轉述 AA 發布文（設計第 0 節第 5 點、3.6 節）", "Analogy（二手）", "Cap_In!I47（Sol 能力指數，SRC_CAP_008）", "48", "可能 52（未證實）",
+        "列入 12-01 月度 1-C", "Sol 前緣由能力門檻決定；若 SRC_CAP_008 改值，Sol 前緣可能改變。本版不改", "待判定（12-01 月度 1-C）", "SRC_CAP_008、" + SRC_CAP_V4,
+        "—（本版不改）", 3, "中立（經二手）", "待核｜v22.0 新增列"),
+    _ev(EID[4], "GPT-6.1 Terra 可用範圍：ChatGPT Work 與 Codex（Plus／Pro／Business／Enterprise／Edu），免費方案未見；API gpt-6.1-terra",
+        "aicybr、aiwiki、aiweekly 二手轉述官方說明（設計 T9）", "Interested-party（二手）", "Cap_In!F32（Terra 免費組合）", "0", "0（區間 0–0.05）", "採用（值不變）",
+        "免費組合 Terra 0；付費組合 Terra 0.15（J6 (a)）", "已處理", "—", "—（值不變）", 2, "利害關係方（OpenAI 方案說明）", "採用｜v22.0 新增列"),
+]
+
+
+def evidence_append(wb):
+    ws = wb["DB_Evidence"]
+    have = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
+    n = 0
+    for row in EVID:
+        if row[0] in have:
+            continue
+        r = max(rr for rr in range(5, ws.max_row + 1) if ws.cell(rr, 1).value not in (None, "")) + 1
+        for i, v in enumerate(row):
+            put(ws, f"{L(i + 1)}{r}", v, F_CALC, wrap=i in (2, 3, 4, 5, 6, 7, 8, 10, 14, 17))
+        n += 1
+    return n
+
+
+J_ROWS = [
+    ("J01", "J1 Terra 的層級索引與顯示順序", "(a) 附加為索引 4（計算順序 Luna、Sol、Astra、Terra）；閱讀版、網站、Interface R 節依價格 Luna < Terra < Sol < Astra；標籤「Terra（中低層）」"),
+    ("J02", "J2 輸入頁 Terra 欄位置", "(a) 緊接 Astra 的 F 欄，不移動任何既有藍字輸入格（v21.11／v21.12 已建）"),
+    ("J03", "J3 世代 × 層級頁欄位", "(a) 20 欄（C–V），索引 4×(世代−1)＋層級；preserve 欄位對照（v21.11 已建）"),
+    ("J04", "J4 Terra 架構代表", "(a) DeepSeek V4 家族內插（700B／30B，V4 注意力）；Analogy／Assumed 區間見 Arch F 欄"),
+    ("J05", "J5 2025 校準與 Terra", "(a) 2025 口徑不含 Terra（B4_MixPaid25／B4_MixFree25，Terra＝0）；2025 錨點逐值不變（v22.0 驗收 V4）"),
+    ("J06", "J6 2026 付費組合重分", "(a) Terra 0.15 全部取自 Sol：Luna 0.40／Sol 0.30／Astra 0.15／Terra 0.15，區間 Terra 0.05–0.30；免費組合 Terra 0（v22.0 寫入）"),
+    ("J07", "J7 Terra 是否進前緣候選、能力指數", "(b) 入表但能力指數空白，不參與其他層級前緣；Terra 自身前緣＝自身牌價；v5.0.1＝51 與 v4.3.2＝48 只登錄 SRC（SRC_CAP_022／023），SRC_CAP_008 待核列入 12-01 月度 1-C"),
+    ("J08", "J8 下游預設層級", "(a) 維持 Sol（IF_FullCostDefault_Sol、IF_GMDefault_* 用法不變）；OpenAI 模型的 top／mid／low 對應由該模型自己決定"),
+    ("J09", "J9 家族研發計畫", "(a) 2026 起家族含 Terra（B4_TerraFam＝1，v22.0 寫入）；2025 Alloc 家族三層"),
+    ("J10", "J10 Terra 商業壽命", "9 個月（4–18）"),
+    ("J11", "J11 SLO 速度取法", "(a) AA × OpenRouter 幾何平均 67.4，區間 59–90；四層同日重量列入下次月度，本版不改既有三層"),
+    ("J12", "J12 Terra 參考 ISL／OSL", "16,384／2,048，區間 8K–32K／1K–4K"),
+    ("J13", "J13 命名", "_Terra 後綴；標籤「Terra（中低層）」；不建 CAP_Px25_Terra*、L1_RLshare_Terra*、L1_PretrainFLOP_Terra*"),
+    ("J14", "J14 Interface 與 L1 的 Terra 列位置", "(a) 新增 Interface R 節與 L1 末端，既有列不位移；N 節 IF_TokGWPaidMix 就地改四項，IF_MixPaid_Terra／IF_MixFree_Terra 放 R 節"),
+    ("J15", "J15 過渡別名（Theory_Rev 第 90 列 IF_RevGW_*_Life）", "(a) 不併入，另開工作單；Terra 的 IF_RevGW_Terra_Life 為 IFW_RevGW_Terra_Life 的別名（Interface R 節，同一下一個主版處理）"),
+]
+
+
+def _decisions():
+    head = [DEC_ID, V, "v22.0 B3（啟用）：GPT-6.1 Terra 成為第四個現行層級（主版：契約新增 Terra 名稱）",
+            "依設計文件 " + DESIGN + "（第 6.1 節 B3 列；J1–J15 依建議）：tiers.NT_LIVE 3 → 4（Checks 能量閉合、不可達欄數、V23 納入 Terra，V23 對照值 32 → 42）；"
+            "先把 Interface N 節 IF_TokGWPaidMix 與 L1 第 127 列 L1_TokGW_PaidCap_VR200 改四項（IF_PxEffMix 讀 Cap_In 第 90 列，v21.12 已四項），再寫組合："
+            "Cap_In D31 Sol 0.45 → 0.30、F31 Terra 0 → 0.15（只在仍為舊值時才寫）；B4_TerraFam 0 → 1；Terra 牌價 Cap_In F6:F8、E59:G59 改連 SRC_PRC_066–068（Alt → Active）。"
+            "契約名稱：Interface R 節（IF_*_Terra 52、IFW_*_Terra_* 14，含 IF_MixPaid_Terra／IF_MixFree_Terra）與 L1 末端（L1_CostDec_Terra_VR200／_GB300、L1_RevGW_Terra_VR200，各含 _Lo／_Hi）；"
+            "RNG_ 端點重產；Terra 的 *_Prod 鏈以第二次 X1 鏡像補上（Theory_Rev F 節）。SRC_PERF_088／089、SRC_CAP_022／023 只登錄不連結；SRC_CAP_008 待核。"
+            "Train_In 層級代碼標籤加「4 Terra」（SNAP_MOVES）。Checks Z4。L1_M 因有效牌價下降而機械性上升（1.355 → 約 1.44），不是變現改善。依據：" + DEC_BY,
+            DATE, DEC_BY, "v22.0 已建",
+            "builder/tiers.py；Cap_In D31、F31、F6:F8、E59:G59、R 節；Interface N 節、R 節；L1 第 127 列與末端；SRC_Price 066–068；SRC_Perf 088／089；SRC_Cap 022／023；Checks Z4；*_Prod Theory_Rev F 節",
+            WO, "否"]
+    rows = [head]
+    for j, title, dec in J_ROWS:
+        rows.append([f"SL70-{j}", V, f"v22.0 Terra 設計判斷 {title}", f"照建議：{dec}", DATE,
+                     "Andy 2026-11-05：「完整第四層級」；設計文件第 4 節 J1–J15 依建議預設值執行（「照建議」）", "v22.0 已建",
+                     "見 SL70-01；設計文件第 4 節", WO, "否"])
+    return rows
+
+
+def clear_l1_ratio(wb):
+    """L1 column O (推算 ÷ 外部) of the Terra rows: no external value, cleared like the other external-less rows (no dead formula cells; v21.1 rule)."""
+    ws = wb["L1"]; n = 0
+    keys = {f"L1_{k[0]}" for k in l1_rows_new()}
+    for r in range(5, ws.max_row + 1):
+        if ws.cell(r, 1).value in keys and ws[f"O{r}"].value is not None:
+            ws[f"O{r}"].value = None; n += 1
+    return n
+
+
+def apply(wb, append_text):
+    log = {"z4": checks_z4(wb), "evidence": evidence_append(wb), "cap008": src_notes(wb, append_text), "l1_o_cleared": clear_l1_ratio(wb)}
+    ws = wb["Decisions"]
+    have = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
+    log["decisions"] = v1410.decisions_append(wb, [x for x in _decisions() if x[0] not in have])
+    return log
+
+
+# ================================================================== Load_Bearing!C3, README
+def load_bearing_date(wb):
+    ws = wb["Load_Bearing"]
+    assert str(ws["A3"].value).startswith("建置日"), ws["A3"].value
+    d = VERSION.split("_", 1)[0]
+    put(ws, "C3", f"{d[:4]}-{d[4:6]}-{d[6:]}", F_CALC)
+
+
+_prev = v21120.README_VERSION.split("_Tokenomics_", 1)[1]
+README_VERSION = (VERSION + "（主版，底版 v21.12：" + WO + "——v22.0：GPT-6.1 Terra 啟用為第四個現行層級（Andy 2026-11-05「完整第四層級」，J1–J15 照建議）："
+                  "2026 付費組合 Luna 0.40／Sol 0.30／Astra 0.15／Terra 0.15（原 Sol 0.45），家族研發計入 Terra；Terra 牌價連結 SRC_PRC_066–068；"
+                  "IF_TokGWPaidMix、L1_TokGW_PaidCap_VR200 改四項；新增 Interface R 節（Terra 契約名稱 IF_*_Terra、IFW_*_Terra_*、IF_MixPaid_Terra／IF_MixFree_Terra）與 L1 末端 Terra 列；"
+                  "三個 IF_MixPaid_Luna／Sol／Astra 不再合計 1；2025 錨點不變（J5）；L1_M 因有效牌價下降機械性上升，不是變現改善；Checks Z4；Decisions SL70-*。）以下為 " + _prev)
+README_TITLE = V + v21120.README_TITLE[len(v21120.V):]
+```
+
+## v22100.py
+
+```python
+# v22.1 (= 工作單 docs/workorders/20261203_v22.1_AA_v5換版與Gemini4四列.md; branch claude/v22-1-aa-v5-gemini4).
+# Module name v22100 (= v22.1.00): same five-digit rule as v22000／v21120.
+# Andy's instruction (2026-12-03 18:07): confirm whether Gemini's new models (Hydrogen, Neon, Carbon) are in Tokenomics; if not, build them in.
+# Standing decision (2026-11-16 20:18, handover 1.7): non-OpenAI models enter Cap_In F only as frontier candidates, no tier of their own.
+#
+# MINOR version (SRC Active values change): no contract name is added or removed; the Astra-tier frontier moves (work order section 3).
+#   A1  Cap_In F section: the capability index of the 14 existing rows switches to Artificial Analysis Intelligence Index v5.0.2 through new
+#       SRC_CAP_024–040 records (formula map: Cap_In I column); J column (index version) -> v5.0.2 (old-value guards); M column text; Kimi K3 stays blank.
+#       Superseded (old values kept in place): SRC_CAP_001／002／003／005／006／007／008／009／010／011 and SRC_CAP_022.
+#   A2  Cap_In F2 section (below the R section; nothing above moves): four Google candidates, prices SRC_PRC_078–092 (Argon promo prices Alt, not linked),
+#       names B4_Mkt2Model … B4_Mkt2China (1×4 columns).
+#   A3  Price_Frontier A2 block (below the last row; nothing moves): four rows with the A-section formulas; the B-section MIN／INDEX／MATCH／COUNTIF
+#       cover A and A2 (A first on ties, then the smaller row).
+#   A4  Records: DB_Evidence E566–E570 (+ E564 note), Decisions SL71-01, Gov_Map GM477／GM478 source follow-up and the F2 rows, README, Load_Bearing!C3.
+# Input values are Excel-owned: J column (index version) is written only while it still holds the old value; links come from the formula map.
+import re
+
+from openpyxl.utils import get_column_letter as L
+from openpyxl.workbook.defined_name import DefinedName
+
+from common import put, section, F_IN, F_CALC, F_NOTE, F_BOLD, F_LINK
+import tiers
+import v1410
+import v22000
+
+VERSION = "20261203_Tokenomics_v22.1"      # single source of the version string: README!B5 and README!A1 (finish.readme); Load_Bearing!C3
+DATE = "2026-12-03"
+DASH = "—"
+V = "v22.1"
+WO = "v22.1 工作單：docs/workorders/20261203_v22.1_AA_v5換版與Gemini4四列.md（chat 端派工）"
+DEC_ID = "SL71-01"
+DEC_BY = ("Andy 2026-12-03 18:07：「请帮我确认一下那个 Gemini 出的新模型，像是 Hydrogen、Neon 或者是 Carbon，是不是都已经有放到我们的 Tokenomics？"
+          "如果没有的话，请把它建置进去。」；Andy 2026-11-16 20:18 已定「非 OpenAI 模型只進 Cap_In F 前緣比較，不另建層級」（交接 1.7）")
+EID = ["E566", "E567", "E568", "E569", "E570"]
+EV_OLD = "E564"
+AA_BASE = "https://artificialanalysis.ai/models/"
+AA_READ = "（2026-12-03 讀取，WebFetch 摘頁，非逐字原文）"
+
+# ---------------------------------------------------------------- A1 data: AA Intelligence Index v5.0.2 (evidence file section 1; 2026-12-03)
+# (Cap_In column-A label, SRC_CAP id, index, setting, AA model-page slug, note appended to the SRC record)
+AA = [
+    ("GPT-6 Luna", "SRC_CAP_024", 28, "Max", "gpt-6-luna", "模型頁＋排行榜兩次讀數；舊值 37（v4.3.2，SRC_CAP_009）"),
+    ("GPT-6.1 Sol", "SRC_CAP_025", 55, "Max", "gpt-6-1-sol", "模型頁一次讀數；AA 頁標 deprecated（已由 GPT-6.2 Sol 57 取代，只登錄不採用）；舊值 48（v4.3.2，SRC_CAP_008；可能是 GPT-6 Sol 的分數，E564）"),
+    ("GPT-6 Astra", "SRC_CAP_026", 57, "Max", "gpt-6-astra", "模型頁一次讀數；AA 頁標 deprecated（已由 GPT-6.2 Astra 62 取代，只登錄不採用）；舊值 53（v4.3，SRC_CAP_001）"),
+    ("Claude Fable 5.1", "SRC_CAP_027", 50, "Xhigh（Max＝49）", "claude-fable-5-1", "模型頁一次讀數；取最高設定（J-C）；deprecated；舊值 53（v4.3，SRC_CAP_002）"),
+    ("Claude Opus 5", "SRC_CAP_028", 44, "Max", "claude-opus-5", "模型頁一次讀數；deprecated；舊值 51（v4.3，SRC_CAP_003）"),
+    ("Claude Opus 5.5", "SRC_CAP_029", 59, "Max", "claude-opus-5-5", "模型頁＋排行榜兩次讀數；舊值空白（v4.3 未取得）；AA 列價 4／20"),
+    ("DeepSeek V4.1-Flash", "SRC_CAP_030", 32, "Max（1017 版快照）", "deepseek-v4-1-flash",
+     "原版在 v5.0.2 無分數（N/A、deprecated）；32 是同產品線 1017 快照的分數（模型頁連結卡＋排行榜 V4.1 Flash 1017 Max），Cap_In A 欄模型名不改（判斷 J-B）；舊值 39（v4.3.2，SRC_CAP_010）"),
+    ("DeepSeek V4-Pro-0813", "SRC_CAP_031", 23, "Max", "deepseek-v4-pro", "模型頁＋排行榜兩次讀數；舊值 36（v4.3，SRC_CAP_007，Cap_In 為寫死值）"),
+    ("GLM-5.3", "SRC_CAP_032", 32, "Max", "glm-5-3", "模型頁＋排行榜兩次讀數；舊值 45（v4.3.2，SRC_CAP_011）"),
+    ("GLM-5.3-Flash", "SRC_CAP_033", 28, "Max", "glm-5-3-flash", "模型頁＋排行榜兩次讀數；舊值 42（v4.3，SRC_CAP_005）"),
+    ("Qwen3.8-Max", "SRC_CAP_034", 34, "Xhigh（預設）", "qwen3-8-max", "模型頁一次讀數；deprecated；舊值 40（v4.3，SRC_CAP_006，Cap_In 為寫死值）"),
+    ("MiniMax M3", "SRC_CAP_035", 19, "單一設定", "minimax-m3", "模型頁＋排行榜兩次讀數；舊值空白（v4.3 未取得）"),
+    ("GPT-6.1 Terra", "SRC_CAP_036", 51, "Max", "gpt-6-1-terra", "模型頁＋排行榜兩次讀數；J7 (b) 的空白理由（版本混用）已消失，v5.0.1 的 51（SRC_CAP_022）由本筆取代（判斷 J-A）"),
+]
+KIMI = ("Kimi K3", "v5.0.2 模型頁只有 Low＝17，Max 未列：不拿 Low 代替，能力指數維持空白、J 欄維持「待查」（v22.1）")
+# Cap_In F-section rows whose old SRC records become Superseded: old id -> (new id, old 使用位置 text)
+SUPERSEDED = {
+    "SRC_CAP_001": "SRC_CAP_026", "SRC_CAP_002": "SRC_CAP_027", "SRC_CAP_003": "SRC_CAP_028", "SRC_CAP_005": "SRC_CAP_033",
+    "SRC_CAP_006": "SRC_CAP_034", "SRC_CAP_007": "SRC_CAP_031", "SRC_CAP_008": "SRC_CAP_025", "SRC_CAP_009": "SRC_CAP_024",
+    "SRC_CAP_010": "SRC_CAP_030", "SRC_CAP_011": "SRC_CAP_032", "SRC_CAP_022": "SRC_CAP_036",
+}
+
+# ---------------------------------------------------------------- A2 data: Gemini 4 candidates (evidence file sections 1–2)
+# name, vendor row values, in／cache／out $/M, index (v5.0.2), setting, slug, price date, tag, grade, price source text, short basis for the cache price
+GEM = [
+    dict(name="Gemini 4 Argon", p=(4.00, 0.20, 20.00), idx=51, setting="High（Medium 48）", slug="gemini-4-argon", date="2026-12-01", tag="Verified", grade=1,
+         src=("Google 官方定價頁 https://aistudio.google.com/docs/pricing（2026-12-01 與 2026-12-03 兩次讀取）", "一手（WebFetch 讀取，非逐字原文）", "利害關係方",
+              "Google 牌價（牌價本身即事實，誤報誘因低）"),
+         m="官方定價頁（12-01、12-03 兩次讀）；至 11-30 為推廣價 2／0.10／10（Alt 登錄，不作 L 反方證據）；指數 v5.0.2 High 51（SRC_CAP_037）",
+         cache_note="官方頁列值", promo=(2.00, 0.10, 10.00)),
+    dict(name="Gemini 4 Carbon", p=(4.00, 0.20, 20.00), idx=60, setting="High（Medium 58、Low 54）", slug="gemini-4-carbon", date="2026-12-01", tag="Verified（待官方頁複核）", grade=2,
+         src=(AA_BASE + "gemini-4-carbon（AA 模型頁列價 4／20，快取折扣 95%）；oodaloop、aihypedia 等二手一致（2026-12-03 讀取）", "二手（AA 模型頁＋多源轉述）", "中立",
+              "第三方（AA 模型頁與二手）轉述 Google 牌價；官方頁 12-03 只讀到 Argon，待複核"),
+         m="AA 模型頁＋二手多源（官方定價頁 12-03 未列，待複核）；快取 0.20＝4.00×(1−95%) 推導；至 11-30 為推廣價 2／10；指數 v5.0.2 High 60（SRC_CAP_038）",
+         cache_note="推導：新鮮輸入 4.00 ×（1 − 95% 快取折扣）＝0.20（AA 模型頁只列折扣率）", promo=None),
+    dict(name="Gemini 4 Neon", p=(3.00, 0.15, 15.00), idx=62, setting="Xhigh（High 60、Medium 55、Low 44）", slug="gemini-4-neon", date="2026-11-18", tag="Verified（待官方頁複核）", grade=2,
+         src=(AA_BASE + "gemini-4-neon（AA 模型頁列價 3／15，快取折扣 95%）；marktechpost 2026-11-18、4geeks 等多個二手明列快取 0.15（2026-12-03 讀取）", "二手（AA 模型頁＋多源轉述）", "中立",
+              "第三方（AA 模型頁與二手）轉述 Google 牌價；官方頁 12-03 未讀到，待複核"),
+         m="AA 模型頁＋二手多源（0.15 明列；官方定價頁 12-03 未列，待複核）；指數 v5.0.2 Xhigh 62（SRC_CAP_039）",
+         cache_note="二手多源明列 0.15（與 3.00×(1−95%) 一致）", promo=None),
+    dict(name="Gemini 4 Hydrogen", p=(1.50, 0.075, 7.50), idx=54, setting="Xhigh（High 51、Medium 41、Low 27）", slug="gemini-4-hydrogen", date="2026-11-12", tag="Verified（待官方頁複核）", grade=2,
+         src=(AA_BASE + "gemini-4-hydrogen（AA 模型頁列價 1.50／7.50，快取折扣 95%）；oodaloop、aiagentskit 等二手一致（2026-12-03 讀取）", "二手（AA 模型頁＋多源轉述）", "中立",
+              "第三方（AA 模型頁與二手）轉述 Google 牌價；官方頁 12-03 未讀到，待複核"),
+         m="AA 模型頁＋二手多源（官方定價頁 12-03 未列，待複核）；快取 0.075＝1.50×(1−95%) 推導；指數 v5.0.2 Xhigh 54（SRC_CAP_040）",
+         cache_note="推導：新鮮輸入 1.50 ×（1 − 95% 快取折扣）＝0.075（AA 模型頁只列折扣率）", promo=None),
+]
+GEM_CAP_IDS = ["SRC_CAP_037", "SRC_CAP_038", "SRC_CAP_039", "SRC_CAP_040"]
+# SRC_PRC ids: models in order (in, cache, out) = 078–089; Argon promo (in, cache, out) = 090–092
+GEM_PRC_IDS = [[f"SRC_PRC_{78 + 3 * i + j:03d}" for j in range(3)] for i in range(4)]
+PROMO_IDS = ["SRC_PRC_090", "SRC_PRC_091", "SRC_PRC_092"]
+F2_ROW_VALUES = ("Google", "美國", "否")      # vendor, country, open weights (work order 2.2)
+
+
+# ================================================================== A2 Cap_In F2 section (builder-owned structure; inputs seeded from GEM)
+def cap_in_f2(wb):
+    ws = wb["Cap_In"]
+    r = max(c.row for row in ws.iter_rows() for c in row if c.value is not None) + 2
+    section(ws, r, "F2. 市場價格與能力候選表（續）：v22.1 新增候選（Gemini 4 Argon／Carbon／Neon／Hydrogen；與 F 節同欄位、同規則；具名範圍 B4_Mkt2*；"
+                   "能力指數＝Artificial Analysis Intelligence Index v5.0.2）", 14); r += 1
+    h = ["模型", "廠商", "國別", "開放權重", "新鮮輸入 $/M", "快取輸入 $/M", "輸出 $/M", "尖峰離峰（1＝有）",
+         "能力指數", "指數版本", "價格日期", "標記", "來源", "中國廠商（1＝是）"]
+    for i, t in enumerate(h):
+        put(ws, f"{L(i + 1)}{r}", t, F_BOLD, wrap=True)
+    r += 1
+    a = r
+    for g in GEM:
+        row = (g["name"], F2_ROW_VALUES[0], F2_ROW_VALUES[1], F2_ROW_VALUES[2], g["p"][0], g["p"][1], g["p"][2], 0, g["idx"], "v5.0.2", g["date"], g["tag"], g["m"])
+        for i, v in enumerate(row):
+            fmt = "#,##0.000" if i in (4, 5, 6) else ("0" if i in (7, 8) else None)
+            put(ws, f"{L(i + 1)}{r}", v, F_IN if i < 12 else F_NOTE, fmt=fmt, wrap=(i == 12))
+        put(ws, f"N{r}", f'=IF($C{r}="中國",1,0)', F_CALC, fmt="0")
+        r += 1
+    b = r - 1
+    assert a == F2_ROW0 and [ws.cell(rr, 1).value for rr in range(a, b + 1)] == [g["name"] for g in GEM], (a, F2_ROW0)
+    put(ws, f"A{r}", "註：本節與 F 節同表（F 節第 1–14 列為 OpenAI 層級模型與既有候選；本節四列為 v22.1 新增，只作前緣比較候選，不建層級，不改任何層級門檻）。"
+                    "價格與能力指數藍字格在建置後改為連結 SRC_PRC_078–089、SRC_CAP_037–040；Argon 推廣價（至 2026-11-30：2／0.10／10）為促銷，以標準價為基準（SRC_PRC_090–092，Alt，不連結，"
+                    "不作 L 反方證據）。Carbon／Neon／Hydrogen 的官方定價頁列尚未讀到（標記「待官方頁複核」）。每任務成本與每 token 前緣結論相反，見 DB_Evidence E568", F_NOTE)
+    for col, n in zip("ABCDEFGHI", ["B4_Mkt2Model", "B4_Mkt2Vendor", "B4_Mkt2Country", "B4_Mkt2Open", "B4_Mkt2In",
+                                    "B4_Mkt2Cache", "B4_Mkt2Out", "B4_Mkt2Peak", "B4_Mkt2Index"]):
+        wb.defined_names[n] = DefinedName(n, attr_text=f"Cap_In!${col}${a}:${col}${b}")
+    wb.defined_names["B4_Mkt2China"] = DefinedName("B4_Mkt2China", attr_text=f"Cap_In!$N${a}:$N${b}")
+    return {"title": a - 2, "a": a, "b": b, "note": r}
+
+
+# ================================================================== A3 Price_Frontier A2 block
+def price_frontier_a2(wb, P, F2):
+    import block4
+    ws = wb["Price_Frontier"]
+    NTA = tiers.NT
+    TC4 = tiers.TC
+    MIX, QUA, CHN = [L(8 + i) for i in range(NTA)], [L(8 + NTA + i) for i in range(NTA)], [L(8 + 2 * NTA + i) for i in range(NTA)]
+    a0, a1 = P["t0"], P["t1"]
+    pos = P["pos"]
+    last = max(c.row for row in ws.iter_rows() for c in row if c.value is not None)
+    r = last + 2
+    n = F2["b"] - F2["a"] + 1
+    section(ws, r, "A2. 候選模型（續）：v22.1 新增候選（Cap_In F2 節；欄位與公式同 A 節；B 節的最低值與對應模型同時涵蓋 A 與 A2）", 7 + 3 * NTA); r += 1
+    hdr = ["模型", "國別", "能力指數", "時段係數", "新鮮輸入", "快取輸入", "輸出"] + [f"混合 {k}" for k, _ in tiers.TIERS] + [f"合格 {k}" for k, _ in tiers.TIERS] + [f"中國合格 {k}" for k, _ in tiers.TIERS]
+    for i, t in enumerate(hdr):
+        put(ws, f"{L(i + 1)}{r}", t, F_BOLD, wrap=True)
+    ws.row_dimensions[r].height = 30; r += 1
+    b0 = r
+    for k in range(n):
+        j = F2["a"] + k
+        put(ws, f"A{r}", f"=Cap_In!A{j}", F_LINK); put(ws, f"B{r}", f"=Cap_In!C{j}", F_LINK)
+        put(ws, f"C{r}", f"=IF(ISNUMBER(Cap_In!I{j}),Cap_In!I{j},\"—\")", F_LINK, fmt="0")
+        put(ws, f"D{r}", f"=IF(Cap_In!H{j}=1,IF(B4_PeakMode=1,1,(B4_PeakHrs+(168-B4_PeakHrs)*B4_OffPeak)/168),1)", fmt="0.000")
+        put(ws, f"E{r}", f"=Cap_In!E{j}*D{r}", F_LINK, fmt="#,##0.000")
+        put(ws, f"F{r}", f"=IF(ISNUMBER(Cap_In!F{j}),Cap_In!F{j},Cap_In!E{j})*D{r}", F_LINK, fmt="#,##0.000")
+        put(ws, f"G{r}", f"=Cap_In!G{j}*D{r}", F_LINK, fmt="#,##0.000")
+        for t in range(NTA):
+            put(ws, f"{MIX[t]}{r}", f"=(INDEX(B4_ISL,1,{t + 1})*((1-B4_CacheHit)*E{r}+B4_CacheHit*F{r})+INDEX(B4_OSL,1,{t + 1})*G{r})"
+                                    f"/(INDEX(B4_ISL,1,{t + 1})+INDEX(B4_OSL,1,{t + 1}))", fmt="#,##0.000")
+            thr = f"INDEX($C${a0}:$C${a1},${TC4[t]}${pos})"      # the tier's threshold stays in the A section (OpenAI tier models are A rows 1, 2, 3, 14)
+            put(ws, f"{QUA[t]}{r}", f"=IF(AND(ISNUMBER(C{r}),ISNUMBER({thr})),IF(C{r}>={thr},{MIX[t]}{r},1E9),1E9)", fmt="#,##0.000")
+            put(ws, f"{CHN[t]}{r}", f"=IF(Cap_In!N{j}=1,{QUA[t]}{r},1E9)", fmt="#,##0.000")
+        r += 1
+    b1 = r - 1
+    put(ws, f"A{r}", "A2 節為續表：合格欄 1E9＝不合格（同 A 節）；B 節各列的最低值取 A、A2 兩節的最小值，並列時 A 節在前、同節取列號小者", F_NOTE)
+    # ---- section B: MIN／INDEX／MATCH／COUNTIF cover A and A2
+    cols = [L(c) for c in range(1, 8 + 3 * NTA)]
+    rowsB = [P[k] for k in ("fr", "frm", "frin", "frc", "frout", "cn", "cnm", "cnk")]
+    pat_idx = re.compile(r"INDEX\((\$([A-Z])\$%d:\$\2\$%d),MATCH\(([A-Z]+\d+),(\$([A-Z])\$%d:\$\5\$%d),0\)\)" % (a0, a1, a0, a1))
+    pat_rng = re.compile(r"\$([A-Z])\$%d:\$\1\$%d" % (a0, a1))
+    n_cells = 0
+    for rr in rowsB:
+        for t in range(NTA):
+            c = ws[f"{TC4[t]}{rr}"]
+            f = c.value
+            assert isinstance(f, str) and f.startswith("="), (c.coordinate, f)
+
+            def idx(m):
+                col1, val, col2 = m.group(2), m.group(3), m.group(5)
+                return (f"IFERROR(INDEX(${col1}${a0}:${col1}${a1},MATCH({val},${col2}${a0}:${col2}${a1},0)),"
+                        f"INDEX(${col1}${b0}:${col1}${b1},MATCH({val},${col2}${b0}:${col2}${b1},0)))")
+            g = pat_idx.sub(idx, f)
+            # MIN(range) -> MIN(range, A2 range); COUNTIF(range,"<1E9") -> COUNTIF(range,"<1E9")+COUNTIF(A2 range,"<1E9")
+            g = re.sub(r"MIN\((\$([A-Z])\$%d:\$\2\$%d)\)" % (a0, a1), lambda m: f"MIN({m.group(1)},${m.group(2)}${b0}:${m.group(2)}${b1})", g)
+            g = re.sub(r'COUNTIF\((\$([A-Z])\$%d:\$\2\$%d),"<1E9"\)' % (a0, a1), lambda m: f'COUNTIF({m.group(1)},"<1E9")+COUNTIF(${m.group(2)}${b0}:${m.group(2)}${b1},"<1E9")', g)
+            if g != f:
+                c.value = g; n_cells += 1
+    # sanity: every remaining A-range reference in these cells is an own-position INDEX (OpenAI tier model) or the A-side half of a pair
+    for rr in rowsB:
+        for t in range(NTA):
+            f = ws[f"{TC4[t]}{rr}"].value
+            for m in pat_rng.finditer(f):
+                col = m.group(1)
+                assert f"${col}${b0}:${col}${b1}" in f or f"INDEX(${col}${a0}:${col}${a1},{TC4[t]}{pos})" in f, (TC4[t], rr, f)
+    note = ws[f"A{a1 + 1}"]
+    if "A2 節為續表" not in str(note.value):
+        note.value = f"{note.value}；A2 節為續表（v22.1：Cap_In F2 節四列，位於本頁最後一列之下，B 節同時涵蓋）"
+    return {"a2_title": b0 - 2, "a2_first": b0, "a2_last": b1, "b_cells": n_cells}
+
+
+# ================================================================== formula map (gov._fm chain): Cap_In I column and F2 links
+# Cap_In F section rows follow builder/block4.PRICE_ROWS + the Terra row (row 46 = first candidate); F2 rows follow the R section (row 360 = first F2 row).
+F_LABELS = ["GPT-6 Luna", "GPT-6.1 Sol", "GPT-6 Astra", "Claude Fable 5.1", "Claude Opus 5", "Claude Opus 5.5", "DeepSeek V4.1-Flash", "DeepSeek V4-Pro-0813",
+            "GLM-5.3", "GLM-5.3-Flash", "Qwen3.8-Max", "Kimi K3", "MiniMax M3", "GPT-6.1 Terra"]
+F_ROW0 = 46
+F2_ROW0 = 360
+ROW_OF = {lab: F_ROW0 + i for i, lab in enumerate(F_LABELS)}
+ROW_OF.update({g["name"]: F2_ROW0 + i for i, g in enumerate(GEM)})
+# old links of the F-section index column (gov_seed2.FORMULA_MAP) that this version replaces
+OLD_I = {46: "=SRC_CAP_009", 47: "=SRC_CAP_008", 48: "=SRC_CAP_001", 49: "=SRC_CAP_002", 50: "=SRC_CAP_003", 52: "=SRC_CAP_010", 54: "=SRC_CAP_011", 55: "=SRC_CAP_005"}
+
+
+def _links():
+    out = {}
+    for lab, sid, *_ in AA:
+        out[f"Cap_In!I{ROW_OF[lab]}"] = f"={sid}"
+    for g, cap, prc in zip(GEM, GEM_CAP_IDS, GEM_PRC_IDS):
+        r = ROW_OF[g["name"]]
+        out[f"Cap_In!I{r}"] = f"={cap}"
+        for col, sid in zip("EFG", prc):
+            out[f"Cap_In!{col}{r}"] = f"={sid}"
+    return out
+
+
+def formula_map(fm):
+    fm = dict(fm)
+    for k, f in _links().items():
+        row = int(re.sub(r"\D", "", k.split("!")[1]))
+        old = OLD_I.get(row) if k.split("!")[1].startswith("I") and row < F2_ROW0 else None
+        assert fm.get(k) == old, (k, fm.get(k), old)
+    fm.update(_links())
+    return fm
+
+
+# ================================================================== Cap_In text / index-version inputs (guards; after restore, before gov_all)
+def _row(ws, lab):
+    r = ROW_OF[lab]
+    ok = {lab, "GPT-6 Sol"} if lab == "GPT-6.1 Sol" else {lab}      # v21.3 renames A47 (GPT-6 Sol -> GPT-6.1 Sol) during the build, after this call in some orders
+    assert ws.cell(r, 1).value in ok, (lab, r, ws.cell(r, 1).value)
+    return r
+
+
+def inputs_update(wb):
+    import v518
+    ws = wb["Cap_In"]
+    log = []
+    J_OLD = {"GPT-6 Luna": "v4.3.2", "GPT-6.1 Sol": "v4.3.2", "GPT-6 Astra": "v4.3", "Claude Fable 5.1": "v4.3", "Claude Opus 5": "v4.3",
+             "Claude Opus 5.5": "待查", "DeepSeek V4.1-Flash": "v4.3.2", "DeepSeek V4-Pro-0813": "v4.3", "GLM-5.3": "v4.3.2", "GLM-5.3-Flash": "v4.3",
+             "Qwen3.8-Max": "v4.3", "MiniMax M3": "待查", "GPT-6.1 Terra": "—（J7 (b)）"}
+    for lab, sid, idx, setting, slug, note in AA:
+        r = _row(ws, lab)
+        c = ws.cell(r, 10)
+        if c.value == J_OLD[lab]:
+            c.value = "v5.0.2"
+            log.append(f"v22.1 A1 Cap_In!J{r} [{lab}]: {J_OLD[lab]!r} -> 'v5.0.2'")
+        txt = (f" ｜v22.1：能力指數整表改 AA Intelligence Index v5.0.2（{setting}；{sid}；{AA_BASE}{slug}）；舊版 v4.3／v4.3.2 的值與 SRC 紀錄保留（Superseded）"
+               + ("；指數為 1017 快照（J-B）" if lab == "DeepSeek V4.1-Flash" else ""))
+        if v518._append_text(ws.cell(r, 13), txt):
+            log.append(f"v22.1 A1 note Cap_In!M{r}")
+    r = _row(ws, KIMI[0])
+    if v518._append_text(ws.cell(r, 13), f" ｜{KIMI[1]}"):
+        log.append(f"v22.1 A1 note Cap_In!M{r}")
+    # the F-section note row (the row after the last candidate row) and the F2 pointer
+    rn = _row(ws, "GPT-6.1 Terra") + 1
+    assert str(ws.cell(rn, 1).value).startswith("註：OpenAI 層級模型"), ws.cell(rn, 1).value
+    if v518._append_text(ws.cell(rn, 1), "；候選表續見本頁 F2 節（Gemini 4 四款，v22.1）；v22.1 起本表能力指數整表改 AA Intelligence Index v5.0.2（上文「v4.3／v4.3.2」為舊版說明，保留供追溯；"
+                                          "舊版與 v5.0.2 不可混比）"):
+        log.append(f"v22.1 A1 note Cap_In!A{rn}")
+    return log
+
+
+# ================================================================== SRC records (gov.src_append: only while the ID is absent)
+def _cap_url(slug):
+    return AA_BASE + slug + AA_READ
+
+
+def src_new_records(wb):
+    from v1720 import _rec
+    recs = []
+    for lab, sid, idx, setting, slug, note in AA:
+        rec = _rec(sid, "SRC_Cap", f"AA Intelligence Index v5.0.2：{lab}", idx, None, None, "指數", f"v5.0.2（{setting}）", lab, DATE, _cap_url(slug), 1, "中立",
+                   "Artificial Analysis：獨立評測", "一手（WebFetch 讀取，非逐字原文）", f"Cap_In!I{ROW_OF[lab]}｜直接", f"{V} A1：{note}｜{WO}")
+        rec.update(status="Active", s="U-V2210", ev=EID[0])
+        recs.append(rec)
+    for g, sid in zip(GEM, GEM_CAP_IDS):
+        rec = _rec(sid, "SRC_Cap", f"AA Intelligence Index v5.0.2：{g['name']}", g["idx"], None, None, "指數", f"v5.0.2（{g['setting'].split('（')[0]}）", g["name"], DATE,
+                   _cap_url(g["slug"]), 1, "中立", "Artificial Analysis：獨立評測", "一手（WebFetch 讀取，非逐字原文）", f"Cap_In!I{ROW_OF[g['name']]}｜直接",
+                   f"{V} A2：設定與其他設定的分數：{g['setting']}；只進前緣比較候選（Cap_In F2 節），不建層級｜{WO}")
+        rec.update(status="Active", s="U-V2210", ev=EID[1])
+        recs.append(rec)
+    for g, ids in zip(GEM, GEM_PRC_IDS):
+        for k, (lab, sid, v) in enumerate(zip(("新鮮輸入", "快取輸入", "輸出（含思考）"), ids, g["p"])):
+            note = f"{V} A2：{g['m']}"
+            if k == 1:
+                note += f"｜快取價口徑：{g['cache_note']}"
+            rec = _rec(sid, "SRC_Price", f"{g['name']} {lab}", v, None, None, "$/M", "標準價；Developer API paid tier", g["name"], g["date"], g["src"][0], g["grade"],
+                       g["src"][2], g["src"][3], g["src"][1], f"Cap_In!{'EFG'[k]}{ROW_OF[g['name']]}｜直接", note + f"｜{WO}")
+            rec.update(status="Active", s="U-V2210", ev=EID[1])
+            recs.append(rec)
+    argon = GEM[0]
+    for k, (lab, sid, v) in enumerate(zip(("新鮮輸入", "快取輸入", "輸出（含思考）"), PROMO_IDS, argon["promo"])):
+        rec = _rec(sid, "SRC_Price", f"{argon['name']} {lab}（推廣價，至 2026-11-30）", v, None, None, "$/M", "推廣價（促銷）；至 2026-11-30；Developer API paid tier", argon["name"],
+                   "2026-11-30", argon["src"][0], 1, "利害關係方", argon["src"][3], argon["src"][1], DASH + "（未連結模型格；促銷價）",
+                   f"{V} A2：2026-12-01 起回標準價 4.00／0.20／20.00（SRC_PRC_078–080）；依 11-16 決定以標準價為基準，推廣價到期屬促銷，不作 L 反方證據｜{WO}")
+        rec.update(status="Alt", s="U-V2210", ev=EID[1])
+        recs.append(rec)
+    return recs
+
+
+PRICE_IDS = [s for ids in GEM_PRC_IDS for s in ids] + PROMO_IDS
+
+
+# ================================================================== Gov_Map
+def _gm(cell, old_sid, new_sid, model, old_idx, new_idx, setting, slug, old_i, old_m, old_n, lo, hi, c_old):
+    new_lo, new_hi = new_idx - 3, new_idx + 3
+    return ("Cap_In", cell, {
+        "H": (old_sid, new_sid),
+        "I": (old_i, f"直接連結（v22.1 起；AA v5.0.2 模型頁 {slug} 的 {setting} {new_idx}）｜原：{old_i}；{old_sid}"),
+        "K": (lo, new_lo), "L": (hi, new_hi),
+        "M": (old_m, f"{new_lo}–{new_hi}（±3 點；v22.1 依舊規則以新值 {new_idx} 重設，待 Project 確認）｜原：{old_m}"),
+        "N": (old_n, f"v22.1：I 欄改為直接連結 AA v5.0.2（舊 v4.3 寫死值 {old_idx} 與 {old_sid} 保留為 Superseded）；區間 {lo}–{hi} 是舊 v4.3 口徑，新值 {new_idx} 落在其外"
+                     f"（Checks E10 ERROR），故依舊規則（±3 點）重設為 {new_lo}–{new_hi}｜原：{old_n}"),
+    })
+
+
+GOV_MAP_UPD = [
+    _gm("I53", "SRC_CAP_007", "SRC_CAP_031", "DeepSeek V4-Pro-0813", 36, 23, "Max", "deepseek-v4-pro",
+        "可比（AA v4.3 的「DeepSeek V4 Pro」；與 V4-Pro-0813 是否同版待查）", "33–39（±3 點）（Claude 提議，Andy 2026-10-03 確認）",
+        "值等於可比對象，但版本未確認，不直接連結（G0-2 選取）", 33, 39, None),
+    _gm("I56", "SRC_CAP_006", "SRC_CAP_034", "Qwen3.8-Max", 40, 34, "Xhigh", "qwen3-8-max",
+        "可比（AA v4.3 的「Qwen3.8 2.4T」；與 Qwen3.8-Max 是否同一模型待查）", "37–43（±3 點）（Claude 提議，Andy 2026-10-03 確認）",
+        "值等於可比對象，但模型未確認，不直接連結（G0-2 選取）", 37, 43, None),
+]
+
+
+def gov_map_rows(wb):
+    out = []
+    sc = "v22.1（Gemini 4 候選，Cap_In F2 節）"
+    ws = wb["Cap_In"]
+    a = [r for r in range(44, ws.max_row + 1) if ws.cell(r, 1).value == GEM[0]["name"]]
+    if not a:
+        return out
+    r0 = a[0]
+    r1 = r0 + len(GEM) - 1
+    out.append({'scope': sc, 'sheet': "Cap_In", 'cell': f"H{r0}:H{r1}", 'label': GEM[0]["name"], 'check': GEM[0]["name"], 'cls': "原始數據（切片二）", 'role': "群組",
+                'src': "SRC_PRC_078", 'rel': "屬性（是否有尖峰離峰價）", 'dec': "K12", 'lo': None, 'hi': None, 'rtext': "結構選擇（無數值區間）",
+                'reason': "牌價結構屬性：Gemini 4 四款無尖峰離峰價（0）；同 F 節 H 欄規則", 'retag': '', 'seg': '無'})
+    out.append({'scope': sc, 'sheet': "Cap_In", 'cell': f"N{r0}:N{r1}", 'label': GEM[0]["name"], 'check': GEM[0]["name"], 'cls': "Derived（公式）", 'role': "群組",
+                'src': DASH, 'rel': DASH, 'dec': "K13", 'lo': None, 'hi': None, 'rtext': "結構選擇（無數值區間）",
+                'reason': "中國廠商旗標＝C 欄國別是否為中國（同 F 節 N 欄；Google＝美國，旗標 0）", 'retag': '', 'seg': '無'})
+    return out
+
+
+# ================================================================== apply (end of build): SRC status, evidence, decisions, text
+SRC_V_NEW = "—（v22.1 起由 {new} 取代；原：{old}）"
+
+
+def src_supersede(wb, append_text):
+    n = 0
+    ws = wb["SRC_Cap"]
+    rows = {ws.cell(r, 1).value: r for r in range(5, ws.max_row + 1) if ws.cell(r, 1).value}
+    for old, new in SUPERSEDED.items():
+        r = rows[old]
+        cur = ws.cell(r, 15).value
+        if cur == "Superseded":
+            continue
+        assert cur in ("Active", "Alt"), (old, cur)
+        old_use = ws.cell(r, 22).value
+        ws.cell(r, 15).value = "Superseded"
+        ws.cell(r, 16).value = new
+        ws.cell(r, 22).value = SRC_V_NEW.format(new=new, old=old_use)
+        append_text(ws.cell(r, 23), f" ｜{V}：狀態 {cur} → Superseded，取代者 {new}（AA v5.0.2 整表換版；原值 {ws.cell(r, 3).value} 與版本「{ws.cell(r, 7).value}」保留在本列；{EID[0]}；{WO}）")
+        n += 1
+    return n
+
+
+def price_tier_cols(wb):
+    ws = wb["SRC_Price"]
+    n = 0
+    for r in range(5, ws.max_row + 1):
+        sid = ws.cell(r, 1).value
+        if sid in PRICE_IDS and ws[f"X{r}"].value is None:
+            put(ws, f"X{r}", "隨需牌價（token）", F_CALC)
+            put(ws, f"AB{r}", "token", F_CALC)
+            n += 1
+    return n
+
+
+def _ev(eid, claim, src, tag, param, then, new, verdict, note, status, sids, affected, grade, stance, d15):
+    return [eid, DATE, claim, src, tag, param, then, new, verdict, V, note + "｜" + WO, status, sids, DASH, affected, grade, stance, d15]
+
+
+EVID = [
+    _ev(EID[0], "Artificial Analysis Intelligence Index 整表換 v5.0.2：Cap_In F 節 14 列中 13 列取新值（Kimi K3 的 Max 未列，維持空白）；v5 與 v4.3 不是同一把尺，兩版不可混比",
+        "artificialanalysis.ai 各模型頁與排行榜（2026-12-03，WebFetch 摘頁；證據檔 docs/evidence/20261203_AA_v5.0.2_Gemini4/README.md 第 1 節）", "Verified-measured（第三方）；多數為兩次讀數",
+        "Cap_In I46:I59（能力指數）、J 欄（指數版本）",
+        "v4.3／v4.3.2 混用：Luna 37、Sol 48、Astra 53、Fable 5.1 53、Opus 5 51、Opus 5.5 空白、DS V4.1-Flash 39、DS V4-Pro 36（寫死）、GLM-5.3 45、GLM-5.3-Flash 42、Qwen3.8-Max 40（寫死）、Kimi K3 空白、MiniMax M3 空白、Terra 空白",
+        "v5.0.2：Luna 28、Sol 55、Astra 57、Fable 5.1 50（Xhigh；Max 49）、Opus 5 44、Opus 5.5 59、DS V4.1-Flash 32（1017 版快照）、DS V4-Pro 23、GLM-5.3 32、GLM-5.3-Flash 28、Qwen3.8-Max 34（Xhigh）、Kimi K3 空白（只有 Low 17）、MiniMax M3 19、Terra 51",
+        "採納（整表換版；J-A／J-B／J-C 為 chat 端預設，可撤回）",
+        "同一模型換版後下降 9–14 分（Luna 37→28、GLM-5.3 45→32、DS V4-Pro 36→23），GPT-6 Astra 反而 53→57：兩版不可混比，因此整表換版。Terra 的 v5.0.1＝51 已由 v5.0.2 的 51 取代，J7 (b) 的空白理由（版本混用）消失",
+        "已處理", "SRC_CAP_024–036（取代 SRC_CAP_001／002／003／005／006／007／008／009／010／011／022）",
+        "IF_FrontRef_Astra、IF_FrontModel_Astra、IF_RevGW*Front_Astra 等（見預期變動 CSV）", 1, "中立", "採納｜v22.1 新增列"),
+    _ev(EID[1], "Gemini 4 四款（Argon、Carbon、Neon、Hydrogen）牌價與 v5.0.2 指數，進 Cap_In F2 節與 Price_Frontier A2 節作前緣比較候選（Andy 2026-12-03 18:07）",
+        "Google 官方定價頁 aistudio.google.com/docs/pricing（Argon，12-01、12-03 兩次讀）；AA 模型頁與二手多源（Carbon、Neon、Hydrogen；官方頁 12-03 未列）", "Verified（Argon）／Verified 待官方頁複核（其餘三款）",
+        "Cap_In F2 節（第 360–363 列）、Price_Frontier A2 節", "未收錄", "Argon 4.00／0.20／20.00（指數 51）；Carbon 4.00／0.20／20.00（60）；Neon 3.00／0.15／15.00（62）；Hydrogen 1.50／0.075／7.50（54）",
+        "採納（只進前緣比較，不建層級）",
+        "Argon 至 11-30 為推廣價 2／0.10／10，12-01 起回標準價；推廣價另登三筆 Alt（SRC_PRC_090–092），以標準價為基準。Carbon 與 Hydrogen 的快取價由 95% 折扣推導。官方頁複核待辦：Carbon、Neon、Hydrogen",
+        "已處理（官方頁複核待辦）", "SRC_PRC_078–092、SRC_CAP_037–040", "IF_FrontRef_Astra、IF_FrontModel_Astra 及其下游（見預期變動 CSV）", 2, "中立（AA 與二手）／利害關係方（Argon 官方頁）", "採納｜v22.1 新增列"),
+    _ev(EID[2], "反方證據（必登）：Gemini 4 的每任務成本高於 OpenAI 同級——每 token 前緣與每任務成本結論相反",
+        "artificialanalysis.ai 模型頁與排行榜（2026-12-03；證據檔第 3 節）", "Verified-measured（第三方；GPT-6.2、Terra、Luna、Opus 5.5 為排行榜一次讀數）",
+        "Price_Frontier B 節前緣（每 token 混合牌價）對照 Harness 每成功任務成本（Block 5）", "—",
+        "AA 每任務成本：Neon Xhigh 6.44、Carbon High 7.76、Hydrogen Xhigh 3.16、Argon High 7.06；對照 GPT-6.2 Astra Max 4.00、GPT-6.2 Sol Max 1.01、Terra Max 0.96、Luna Max 0.15、Claude Opus 5.5 Max 10.04；"
+        "跑完指數的輸出 token：Neon Xhigh 283M、Carbon High 205M、Hydrogen Xhigh 304M、Argon High 113M",
+        "只並列（Block 5 對照）；每 token 前緣與每任務成本結論相反",
+        "TK 前緣是「同能力下每 token 牌價最低者」，不是每任務成本最低者。Neon 的每 token 混合牌價約為 GPT-6 Astra 的 0.29 倍，但 Neon 每任務成本 6.44 高於 GPT-6.2 Astra 的 4.00（Neon 用的輸出 token 多）。"
+        "判讀 Astra 層級前緣由 Fable 5.1 改為 Neon 時必須並列兩種比法；不進基準、不改 L、m",
+        "已處理", "SRC_CAP_037–040、SRC_PRC_078–089", "IF_FrontRef_Astra（判讀）", 2, "中立", "只並列｜v22.1 新增列"),
+    _ev(EID[3], "只登錄、不採用：GPT-6.2 Astra Max 62（牌價 8／0.40／40）、GPT-6.2 Sol Max 57（2／0.10／10）、Claude Fable 5.2 Max 65",
+        "artificialanalysis.ai 排行榜與 gpt-6-astra 頁（2026-12-03；證據檔第 1 節末段）", "Verified-measured（第三方）；排行榜一次讀數", "Cap_In F 節（未收錄）", "GPT-6.1 Sol 55／GPT-6 Astra 57（本表現用）",
+        "GPT-6.2 Astra 62、GPT-6.2 Sol 57、Fable 5.2 65", "只登錄不採用（待 Andy 判斷 J1／J2；本版 OpenAI 層級不動）",
+        "OpenAI 四層級的模型名稱、牌價、架構、組合（J1 Astra 改 GPT-6.2 價 8／40、J2 Sol 改名）皆未定；本版不收錄這三款，也不建 SRC 紀錄", "待 Andy 判斷（J1／J2）", DASH,
+        "—（值不變）", 2, "中立", "只登錄｜v22.1 新增列"),
+    _ev(EID[4], "臨界：Gemini 4 Hydrogen（Xhigh 54）對 Sol 門檻 55 只差 1 分",
+        "artificialanalysis.ai（證據檔第 1、2 節）；本表 Price_Frontier B 節", "Derived（由 SRC_CAP_025 與 SRC_CAP_040 比較）", "Price_Frontier D35 的 Sol 門檻（Cap_In I47）", "—",
+        "若 Hydrogen ≥ 55 或 Sol 門檻 ≤ 54，Sol 層級前緣會由 GPT-6.1 Sol（混合約 1.96）變為 Hydrogen（約 1.47）", "只並列（不改值）",
+        "Sol 前緣與 Hydrogen 的差距僅在 1 分；任何一方的 AA 版本更新或設定取法（J-C：取最高設定）都可能翻轉。列為判讀時的敏感點", "已處理", "SRC_CAP_025、SRC_CAP_040",
+        "IF_FrontRef_Sol、IF_FrontModel_Sol（臨界）", 2, "中立", "只並列｜v22.1 新增列"),
+]
+E564_NOTE = ("v22.1 結案：AA v5.0.2 下 GPT-6.1 Sol Max＝55 已由模型頁（gpt-6-1-sol）直接讀到（SRC_CAP_025），Cap_In!I47 改連結該筆；SRC_CAP_008（v4.3.2 的 48，可能是 GPT-6 Sol 分數）"
+             "改 Superseded 並保留原值。E564 待核事項結案")
+
+
+def evidence_append(wb):
+    ws = wb["DB_Evidence"]
+    have = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
+    n = 0
+    for row in EVID:
+        if row[0] in have:
+            continue
+        r = max(rr for rr in range(5, ws.max_row + 1) if ws.cell(rr, 1).value not in (None, "")) + 1
+        for i, v in enumerate(row):
+            put(ws, f"{L(i + 1)}{r}", v, F_CALC, wrap=i in (2, 3, 4, 5, 6, 7, 8, 10, 14, 17))
+        n += 1
+    # E564: note appended, status closed (the old status text stays in the note)
+    for r in range(5, ws.max_row + 1):
+        if ws.cell(r, 1).value == EV_OLD:
+            st = ws.cell(r, 12).value
+            if E564_NOTE not in str(ws.cell(r, 11).value):
+                ws.cell(r, 11).value = f"{ws.cell(r, 11).value}｜{E564_NOTE}（原狀態：{st}）"
+                ws.cell(r, 12).value = "已處理"
+                n += 1
+    return n
+
+
+def _decisions():
+    return [[DEC_ID, V, "v22.1：AA Intelligence Index 整表換 v5.0.2；Gemini 4 四款（Argon、Carbon、Neon、Hydrogen）進 Cap_In F2 與 Price_Frontier A2 作前緣比較候選（次版）",
+             "依據：" + DEC_BY + "。(1) Cap_In F 節 14 列的能力指數整表換 AA v5.0.2（新 SRC_CAP_024–036，J 欄「指數版本」v5.0.2；v4.3／v4.3.2 的 SRC 紀錄保留為 Superseded、原值不刪），"
+             "理由：v5 與 v4.3 不是同一把尺（同一模型下降 9–14 分，Astra 反而上升），不可混比，必須整表換版。(2) 新增 Cap_In F2 節四列（Gemini 4 Argon 4.00／0.20／20.00 指數 51、Carbon 4.00／0.20／20.00 指數 60、"
+             "Neon 3.00／0.15／15.00 指數 62、Hydrogen 1.50／0.075／7.50 指數 54；SRC_PRC_078–089、SRC_CAP_037–040；Argon 推廣價 SRC_PRC_090–092 Alt 不連結）與 Price_Frontier A2 節；"
+             "Price_Frontier B 節的最低值、對應模型、中國廠商計數同時涵蓋 A 與 A2；名稱 B4_Mkt2*。不建 Google 層級。"
+             "(3) chat 端預設、可撤回的判斷：J-A Terra 填 51（J7 (b) 空白理由已消失）；J-B DeepSeek V4.1-Flash 用 1017 版 32（原版在 v5 無分數，A 欄模型名不改）；"
+             "J-C 多設定時取模型頁列出的最高設定（Fable 5.1 取 Xhigh 50、Qwen3.8-Max 取 Xhigh 34）；J-D 官方頁未列的三款（Carbon、Neon、Hydrogen）先用 AA 模型頁加二手多源、標「待官方頁複核」。"
+             "(4) 不動：OpenAI 四層級的模型名稱、牌價、架構、組合（J1 Astra 改 GPT-6.2 價 8／40、J2 Sol 改名皆未定）；m、L、持有成本；Gemini 3.8 Flash 漲價分類。"
+             "(5) 結果：Astra 層級前緣由 Claude Fable 5.1 變為 Gemini 4 Neon（Fable 5.1 的 v5.0.2 指數降為 50，低於 Astra 門檻 57）；每任務成本與每 token 前緣結論相反（DB_Evidence E568）。",
+             DATE, DEC_BY, "v22.1 已建",
+             "Cap_In I46:J59、F2 節（第 358–364 列）；Price_Frontier A2 節與 B 節第 25–29、31、32、34 列；SRC_Cap 024–040、SRC_Price 078–092；DB_Evidence E566–E570、E564；Gov_Map GM477／GM478；README；Load_Bearing!C3",
+             WO, "否"]]
+
+
+def apply(wb, append_text):
+    log = {"superseded": src_supersede(wb, append_text), "tier_cols": price_tier_cols(wb), "evidence": evidence_append(wb)}
+    ws = wb["Decisions"]
+    have = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
+    log["decisions"] = v1410.decisions_append(wb, [x for x in _decisions() if x[0] not in have])
+    return log
+
+
+# ================================================================== Load_Bearing!C3, README
+def load_bearing_date(wb):
+    ws = wb["Load_Bearing"]
+    assert str(ws["A3"].value).startswith("建置日"), ws["A3"].value
+    d = VERSION.split("_", 1)[0]
+    put(ws, "C3", f"{d[:4]}-{d[4:6]}-{d[6:]}", F_CALC)
+
+
+_prev = v22000.README_VERSION.split("_Tokenomics_", 1)[1]
+README_VERSION = (VERSION + "（次版，底版 v22.0：" + WO + "——v22.1：Cap_In F 節 14 列的能力指數整表換 Artificial Analysis Intelligence Index v5.0.2（SRC_CAP_024–036；v4.3／v4.3.2 紀錄 Superseded 並保留原值；"
+                  "Kimi K3 的 Max 未列，維持空白）；新增 Cap_In F2 節 Gemini 4 Argon／Carbon／Neon／Hydrogen 四列前緣比較候選（SRC_PRC_078–092、SRC_CAP_037–040；具名範圍 B4_Mkt2*）與 Price_Frontier A2 節，"
+                  "B 節前緣同時涵蓋 A、A2；Astra 層級前緣由 Claude Fable 5.1 變為 Gemini 4 Neon；OpenAI 四層級的名稱、牌價、組合、m、L、持有成本不變；非 OpenAI 模型只進前緣比較、不建層級；"
+                  "DB_Evidence E566–E570；Decisions SL71-01。）以下為 " + _prev)
+README_TITLE = V + v22000.README_TITLE[len(v22000.V):]
+```
+
 ## gov_decisions.py
 
 ```python
@@ -37847,6 +39307,7 @@ from openpyxl.workbook.defined_name import DefinedName
 from common import put, F_IN, F_CALC, F_LINK, F_BOLD, F_TITLE, F_NOTE, FILL_SEC, FILL_KEY, WRAP, L, title, section
 from tiers import gt_col, TIERS_ROWS      # v22.0: TIERS_ROWS (Terra L1 rows are appended at the end of L1, J14)
 import v22000
+import v22100
 import v21110
 from gov_seed import SRC_RECORDS, PERF_ATTR, EVID_MIG, EVID_UPD, FORMULA_MAP, GOV_MAP
 from gov_decisions import DECISIONS
@@ -37902,7 +39363,7 @@ import v522                       # v5.22: X7 (L, m side-by-side outputs: Gov_Ma
 ALL_RECORDS = SRC_RECORDS + SRC_RECORDS2 + SRC_RECORDS3
 ALL_PERF_ATTR = {**PERF_ATTR, **PERF_ATTR2}
 ALL_FORMULA_MAP = {**FORMULA_MAP, **FORMULA_MAP2}
-def _fm(): return v2180.formula_map(v2130.formula_map(v1910.formula_map(v1020.formula_map(v531.formula_map(v518.formula_map(ALL_FORMULA_MAP))))))     # v21.8 W1: Cap_In F58 -> SRC_PRC_051 (v2180.formula_map); v21.3 W2: Cap_In D7／F47 -> SRC_PRC_049 (v2130.formula_map); v5.18: steps (C44, C69, G2, G4, E3, RU) add or drop links; v5.31 X16／X18: Spec_Rack E12 dropped, E13 -> SRC_HW_010, Inputs E36 -> SRC_DC_015
+def _fm(): return v22100.formula_map(v2180.formula_map(v2130.formula_map(v1910.formula_map(v1020.formula_map(v531.formula_map(v518.formula_map(ALL_FORMULA_MAP)))))))     # v21.8 W1: Cap_In F58 -> SRC_PRC_051 (v2180.formula_map); v21.3 W2: Cap_In D7／F47 -> SRC_PRC_049 (v2130.formula_map); v5.18: steps (C44, C69, G2, G4, E3, RU) add or drop links; v5.31 X16／X18: Spec_Rack E12 dropped, E13 -> SRC_HW_010, Inputs E36 -> SRC_DC_015
 
 SRC_SHEETS = ["SRC_HW", "SRC_DC", "SRC_Model", "SRC_Perf", "SRC_Price", "SRC_Cap", "SRC_Harness", "SRC_Demand"]   # v5.13: +4
 SRC_LAST = 400                      # record rows 5..SRC_LAST (formula ranges)
@@ -37962,7 +39423,7 @@ def src_append(wb):
     """v5.13: records of SRC_RECORDS2 whose sheet already exists (S30 → SRC_Perf) are appended after its last record, only when
     the ID is absent anywhere on that sheet (Excel-owned afterwards; an ID Andy deleted or renamed is not re-added if its row moved)."""
     added = []
-    for rec in SRC_RECORDS2 + SRC_RECORDS3 + v518.src_new_records() + v521.src_new_records() + v525.src_new_records() + v527.src_new_records() + v529.src_new_records() + v531.src_new_records() + v532.src_new_records() + v533.src_new_records() + v534.src_new_records() + v535.src_new_records() + v536.src_new_records() + v1000.src_new_records() + v1020.src_new_records() + v1100.src_new_records() + v1310.src_new_records() + v1500.src_new_records() + v1720.src_new_records(wb) + v1910.src_new_records(wb) + v2000.src_new_records(wb) + v2110.src_new_records(wb) + v2130.src_new_records(wb) + v2180.src_new_records(wb) + v22000.src_new_records(wb):      # v22.0: SRC_PERF_088／089, SRC_CAP_022／023 (Alt); v17.2: W1 second sources (Alt); v21.8: v2180 records
+    for rec in SRC_RECORDS2 + SRC_RECORDS3 + v518.src_new_records() + v521.src_new_records() + v525.src_new_records() + v527.src_new_records() + v529.src_new_records() + v531.src_new_records() + v532.src_new_records() + v533.src_new_records() + v534.src_new_records() + v535.src_new_records() + v536.src_new_records() + v1000.src_new_records() + v1020.src_new_records() + v1100.src_new_records() + v1310.src_new_records() + v1500.src_new_records() + v1720.src_new_records(wb) + v1910.src_new_records(wb) + v2000.src_new_records(wb) + v2110.src_new_records(wb) + v2130.src_new_records(wb) + v2180.src_new_records(wb) + v22000.src_new_records(wb) + v22100.src_new_records(wb):      # v22.0: SRC_PERF_088／089, SRC_CAP_022／023 (Alt); v17.2: W1 second sources (Alt); v21.8: v2180 records
         ws = wb[rec["sheet"]]
         ids = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
         if rec["id"] in ids: continue
@@ -38220,7 +39681,7 @@ def gm_append_c(wb, ws):
     nxt = max(int(x[2:]) for x in ids) + 1 if ids else 1
     r = max([rr for rr in range(5, ws.max_row + 1) if ws[f"C{rr}"].value] or [4]) + 1
     added = 0
-    for g in GOV_MAP_V513C + GOV_MAP_V515 + v519.GOV_MAP_V519 + v522.GOV_MAP_V522 + v523.GOV_MAP_V523 + v529.gov_map_rows(wb) + v531.gov_map_rows(wb) + v532.gov_map_rows(wb) + v533.gov_map_rows(wb) + v534.gov_map_rows(wb) + v535.gov_map_rows(wb) + v536.gov_map_rows(wb) + v601.gov_map_rows(wb) + v602.gov_map_rows(wb) + v700.gov_map_rows(wb) + v800.gov_map_rows(wb) + v1030.gov_map_rows(wb) + v1100.gov_map_rows(wb) + v1200.gov_map_rows(wb) + v1600.gov_map_rows(wb) + v2000.gov_map_rows(wb) + v2110.gov_map_rows(wb) + v22000.gov_map_rows(wb):
+    for g in GOV_MAP_V513C + GOV_MAP_V515 + v519.GOV_MAP_V519 + v522.GOV_MAP_V522 + v523.GOV_MAP_V523 + v529.gov_map_rows(wb) + v531.gov_map_rows(wb) + v532.gov_map_rows(wb) + v533.gov_map_rows(wb) + v534.gov_map_rows(wb) + v535.gov_map_rows(wb) + v536.gov_map_rows(wb) + v601.gov_map_rows(wb) + v602.gov_map_rows(wb) + v700.gov_map_rows(wb) + v800.gov_map_rows(wb) + v1030.gov_map_rows(wb) + v1100.gov_map_rows(wb) + v1200.gov_map_rows(wb) + v1600.gov_map_rows(wb) + v2000.gov_map_rows(wb) + v2110.gov_map_rows(wb) + v22000.gov_map_rows(wb) + v22100.gov_map_rows(wb):
         if (g["sheet"], g["cell"]) in have: continue
         first = g["cell"].split(":")[0]
         row = int(re.sub(r"[A-Z]+", "", first))
@@ -38240,7 +39701,7 @@ def gm_update(ws):
     v5.12 value, so the update applies once and never overwrites a later Excel edit."""
     loc = {(ws[f"C{r}"].value, ws[f"D{r}"].value): r for r in range(5, ws.max_row + 1) if ws[f"C{r}"].value}
     n = 0
-    for sh, cell, fields in GOV_MAP_UPD + GOV_MAP_UPD_E + v2130.GOV_MAP_UPD:      # v21.5 W3: v2130.GOV_MAP_UPD (GM088 H／I／N) applied (held back in v21.4; Project decision 2026-10-25: accept IDX_SrcID sentinel change, docs/workorders/20261025_v21.5_預期變動.csv); old-value guards keep it idempotent
+    for sh, cell, fields in GOV_MAP_UPD + GOV_MAP_UPD_E + v2130.GOV_MAP_UPD + v22100.GOV_MAP_UPD:      # v21.5 W3: v2130.GOV_MAP_UPD (GM088 H／I／N) applied (held back in v21.4; Project decision 2026-10-25: accept IDX_SrcID sentinel change, docs/workorders/20261025_v21.5_預期變動.csv); old-value guards keep it idempotent
         r = loc.get((sh, cell))
         if r is None: continue
         for col, (old, new) in fields.items():
@@ -38784,7 +40245,11 @@ V2000_P = v2000.cap_in_p(wb, V1700_O)      # v20.0 W1／W2／W4: Cap_In P sectio
 V2110_Q = v2110.cap_in_q(wb, V2000_P)      # v21.1 W3: Cap_In Q section (free-share time path, rows 344-348; below P, nothing above moves)
 import v21120
 V21120_R = v21120.cap_in_r(wb, V2110_Q)      # v21.12 (B2) S2: Cap_In R section (2025 tier mix B4_MixPaid25／B4_MixFree25, B4_TerraFam, CAP_TokGWPaidMix25; below Q, nothing above moves)
+import v22100
+V22100_F2 = v22100.cap_in_f2(wb)      # v22.1 A2: Cap_In F2 section (Gemini 4 candidates; below the R section, nothing above moves; names B4_Mkt2*)
 P4 = price_frontier(wb, K4, TR)
+V22100_A2 = v22100.price_frontier_a2(wb, P4, V22100_F2)      # v22.1 A3: Price_Frontier A2 block below the last row; B section covers A and A2 (nothing moves)
+print("v22100 F2:", V22100_F2, "| Price_Frontier A2:", V22100_A2)
 C4 = capability(wb, K4, P4, TRN, TI)
 S4 = cache_store(wb)
 F4 = fleet(wb, K4)
@@ -38864,6 +40329,7 @@ V518_LOG += v2190.inputs_update(wb)       # v21.9 W1: NonNV B6:D6 0.6/0.8/1.1 ->
 import v21100
 import v22000
 V518_LOG += v22000.inputs_update(wb)       # v22.0 B3 T3: Cap_In D31 0.45 -> 0.30, F31 0 -> 0.15, B4_TerraFam 0 -> 1, Terra prices -> SRC_PRC_066–068 (old-value guards; before gov_all)
+V518_LOG += v22100.inputs_update(wb)       # v22.1 A1: Cap_In J (index version) -> v5.0.2 (old-value guards), M／note texts (links come from gov formula map; before gov_all)
 V518_LOG += v21100.inputs_update(wb)       # v21.10 W1: NonNV B6:D6 0.25/0.35/0.40 -> 0.35/0.66/0.84, B7:D7 0.06/0.14/0.25 -> 0.14/0.28/0.50 (FP8-aligned baseline; old-value guards; after v2190, before gov_all)
 evidence_sheet(wb)
 print("evidence rows added:", evidence_b4(wb), evidence_b5(wb))
@@ -38965,7 +40431,7 @@ DEPS = Deps(wb); GMC = gov_map_cells(wb)                 # built after every for
 IFC = v529.interface_contract(wb, DEPS, GMC, v530.should_cap)      # v5.30 X15 (c): "上限" flag extended to IFW_ revenue rows and IFW_TokGW_*_100
 LB = v529.load_bearing(wb, DEPS, GMC)
 import v21110
-v22000.load_bearing_date(wb)       # v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
+v22100.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
 CK_K = v530.checks_k(wb, IFC, IFJ, LB)    # v5.29 Checks K with the v5.30 K2／K3 wording
 CK_M = v532.checks_m(wb)                  # v5.32 B3 (J4 (a)): Checks M1, WARN (after K; counted in GOV_Warnings)
 CK_M23 = v533.checks_m23(wb)              # v5.33 B4: Checks M2／M3, WARN (after M1; counted in GOV_Warnings)
@@ -39090,6 +40556,8 @@ V21120["marks"] = v21120.purpose_marks(wb, {"cache": S4["terra_rows"], "fleet": 
 print("v21120 v21.12:", V21120)
 V22000 = v22000.apply(wb, v518._append_text)       # v22.0: Checks Z4, DB_Evidence E561–E565, SRC_CAP_008 note, Decisions SL70-*
 print("v22000 v22.0:", V22000)
+V22100 = v22100.apply(wb, v518._append_text)       # v22.1: SRC Superseded, SRC_Price tier columns, DB_Evidence E566–E570／E564, Gov_Map GM477／GM478 notes, Decisions SL71-01
+print("v22100 v22.1:", V22100)
 order = [n for n in ["README","Inputs","Spec_Rack","Arch","Serving","Workload","Calib","Tech_Registry","Perf","Sens_Perf","Unit_Cost","DC_Cost",
          "Train_In","Perf_Batch","Training","Sens_Train",
          "Cap_In","Price_Frontier","Cache_Store","Fleet_1GW","Amortize","Theory_Rev","Sens_Rev",

@@ -363,6 +363,12 @@ def market_table(eng: Engine) -> pd.DataFrame:
     df = _named_table(eng, "B4_Mkt", list(B4_MKT_NAMES))
     df = df.map(lambda v: "（空白）" if v == "" else fmt(v))   # 全部轉字串（欄內數值與「（空白）」並存）
     df.insert(0, "標記", ["中國廠商" if f == 1 else "" for f in eng.get_name("B4_MktChina")])   # 旗標讀 B4_MktChina（1＝中國廠商）
+    if "B4_Mkt2Model" in eng.names:      # v22.1：F2 節（Gemini 4 四款，續表）接在 F 節各列之後；欄位與標記規則同 F 節
+        d2 = _named_table(eng, "B4_Mkt2", [n.replace("B4_Mkt", "B4_Mkt2", 1) for n in B4_MKT_NAMES])
+        d2 = d2.map(lambda v: "（空白）" if v == "" else fmt(v))
+        d2.insert(0, "標記", ["中國廠商" if f == 1 else "" for f in eng.get_name("B4_Mkt2China")])
+        d2.columns = df.columns
+        df = pd.concat([df, d2], ignore_index=True)
     return df
 
 

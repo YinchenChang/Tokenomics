@@ -149,7 +149,7 @@ def test_v2180_w1_inputs_and_text(wbf, wbv, pf):
     assert h23 == v2190.H23_NEW and h23.endswith("｜原：" + pf["Inputs"]["H23"].value)      # v21.9 W3 第 3 點改寫 v21.8 句（test_v2190 看守）
     ci = wbf["Cap_In"]
     assert ci["F58"].value == "=SRC_PRC_051" and wbv["Cap_In"]["F58"].value == 0.06 and pf["Cap_In"]["F58"].value is None
-    assert ci["M58"].value == "S54（≤512K 輸入；快取 0.06（E428））；指數未取得"
+    assert ci["M58"].value.startswith("S54（≤512K 輸入；快取 0.06（E428））；指數未取得")      # v22.1：M58 句尾追加 AA v5.0.2 換版說明（test_v22100 看守）
     assert wbv["Price_Frontier"]["F18"].value == 0.06 and abs(wbv["Price_Frontier"]["H18"].value - 0.282666666666667) < 1e-12
     se = wbf["Sensitivity"]
     assert (se["N4"].value, se["O4"].value, se["A72"].value) == ("IT 折舊年限（7 年對 5 年）－低", "IT 折舊年限（7 年對 5 年）－高", "IT 折舊年限（7 年對 5 年）")
@@ -229,15 +229,15 @@ def test_v2180_evidence_decisions_readme(wbf):
     rm = wbf["README"]
     b5 = str(rm["B5"].value)
     assert "以下為 v21.8（次版，底版 v21.7：" in b5 and "以下為 v21.7（次版，底版 v21.6：" in b5      # v21.9：B5 開頭為 v21.9 段（test_v2190 看守）
-    assert "基準與低成本欄不變" in b5 and str(rm["A1"].value).startswith("Tokenomics v22.0")
+    assert "基準與低成本欄不變" in b5 and str(rm["A1"].value).startswith("Tokenomics v22.1")
 
 
 # ---------------------------------------------------------------- 5. GOV
 def test_v2180_gov_counts(lo):
     v = getattr(lo, "base", lo).view({})
-    assert (v.get_name("GOV_Errors"), v.get_name("GOV_Warnings"), v.get_name("GOV_Info")) == (0, 133, 183)      # v22.0（R10）：W1 +3（SRC_PRC_066–068 Active 缺第二來源）；v22.0 原值另 P1 +1（Cap_In K 節 2026 欄單價基準）
+    assert (v.get_name("GOV_Errors"), v.get_name("GOV_Warnings"), v.get_name("GOV_Info")) == (0, 136, 183)      # v22.0（R10）：W1 +3（SRC_PRC_066–068 Active 缺第二來源）；v22.0 原值另 P1 +1（Cap_In K 節 2026 欄單價基準）
     assert v.get_name("RNG_StaleFlag") == "一致" and v.get_name("RNG_OutCount") == 0
-    assert str(v.get_name("RNG_Version")).endswith("v22.0") and str(v.get_name("RNG_Current")).endswith("v22.0")      # v21.9：版本字串（test_v2190 看守）
+    assert str(v.get_name("RNG_Version")).endswith("v22.1") and str(v.get_name("RNG_Current")).endswith("v22.1")      # v21.9：版本字串（test_v2190 看守）
     errs = [(s, c) for (s, c), x in v.evaluate_all().items() if isinstance(x, str) and x.startswith("#")]
     assert errs == []
 

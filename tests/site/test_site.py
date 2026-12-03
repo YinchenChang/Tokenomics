@@ -385,3 +385,41 @@ def test_percent_values_equal_excel_once(site, xl):
     lab, unit = xl["label"]("DRV_PreShare")
     row = next(r for t in b2.tables if t["dims"] == {"tier": "0", "case": "1"} for r in t["rows"] if r[0].startswith(lab))
     assert row[1] == fmt_unit(xl["get"]("DRV_PreShare")[0], unit) and row[1].endswith("%") and float(row[1][:-1]) < 100
+
+
+# ── 6. 首頁趨勢帶（trend/CURRENT 的趨勢活頁簿；規格：company-models docs/plan/nomics趨勢圖規格.md） ─────────
+
+def _trend_charts():
+    """獨立讀取：openpyxl 直接開 trend/CURRENT 的趨勢活頁簿（不經 site/trend_svg.py）。"""
+    name = (ROOT / "trend" / "CURRENT").read_text(encoding="utf-8").strip()
+    wb = openpyxl.load_workbook(ROOT / "trend" / name, data_only=True)
+    rows = list(wb["Trend_Charts"].iter_rows(values_only=True))
+    head = list(rows[0])
+    charts = [dict(zip(head, r)) for r in rows[1:] if r[0]]
+    kind = [c.value for c in wb["Trend"][1]].index("性質")
+    npts = sum(1 for r in wb["Trend"].iter_rows(min_row=2, values_only=True) if r[0] and r[kind] not in ("區間低", "區間高"))
+    return name, charts, npts
+
+
+def test_index_has_trend_band_and_other_pages_do_not(site):
+    out, meta = site
+    name, charts, npts = _trend_charts()
+    assert 3 <= len(charts) <= 5 and meta["trend"] == name
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert html.count("id='trend-band'") == 1 and name in html
+    assert len(re.findall(r"<article class='tb-card'", html)) == len(charts)          # 圖數＝趨勢活頁簿
+    assert [m for m in re.findall(r"<article class='tb-card' id='tb-(\w+)'", html)] == [c["圖號"] for c in charts]
+    for c in charts:                                                                  # 標題與讀數逐字取自趨勢活頁簿
+        assert f"<p class='tb-read'>{c['讀數']}<small>" in html, c["圖號"]
+        assert c["標題"] in html, c["圖號"]
+    assert len(re.findall(r"<title>", html)) - 1 == npts                              # 區間以外的每一點一個提示（頁面本身另有一個 <title>）；區間點畫成色帶或誤差線
+    # 位置：頁面標題之後、既有第一節（事實來源說明與四張卡）之前
+    assert html.index('<h2 class="pt">') < html.index("id='trend-band'") < html.index('<p class="note">事實來源') < html.index('<div class="kpis">')
+    for k, _, _ in PAGES[1:]:                                                         # 其他十頁沒有趨勢帶
+        other = (out / _file(k)).read_text(encoding="utf-8")
+        assert "trend-band" not in other and "tb-card" not in other and "trendwrap" not in other, k
+
+
+def test_no_trend_band_without_current(tmp_path):
+    """trend/CURRENT 不存在時不插入（首頁照常建置）。"""
+    assert _load_builder().trend_band(tmp_path / "CURRENT") == ""

@@ -8,6 +8,8 @@
   表格 → 靜態表；圖 → inline SVG；選擇器（層級、成本情境、世代、任務、工作表）→ 預先產生每個組合，以小段 inline JS 切換。
 - 不做任何計算（含比值）；Excel 沒有的數字，網站不顯示。頁名取自 app/nav.py（與 Streamlit 共用）。
 - 每頁一個自含的 HTML 檔（CSS、JS 皆 inline，不載入任何外部資源），寫入 site/dist/。
+- 首頁（回本判讀）標題下方另有一條「趨勢帶」：只讀 trend/CURRENT 指向的趨勢活頁簿（Trend_Charts、Trend 兩張表），
+  由 site/trend_svg.py 畫成 inline SVG；圖上每一點與圖卡文字都在趨勢活頁簿，本程式同樣不做計算。trend/CURRENT 不存在時不插入。
 """
 from __future__ import annotations
 
@@ -39,7 +41,12 @@ from app.views import payback as v_payback  # noqa: E402
 from app.views import qa as v_qa  # noqa: E402
 from app.workbook import Workbook  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import check_trend  # noqa: E402  # site/check_trend.py、site/trend_svg.py：company-models tools/trend_charts/ 的副本（不得在此修改）
+import trend_svg  # noqa: E402
+
 DEFAULT_OUT = ROOT / "site" / "dist"
+TREND_CURRENT = ROOT / "trend" / "CURRENT"
 TZ_TPE = dt.timezone(dt.timedelta(hours=8))
 
 
@@ -638,6 +645,34 @@ def page_governance(cx: Ctx):
     return "治理 — Source（第 0 層）、L1（第 1 層）、Checks G 節", "".join(parts), None
 
 
+# 趨勢帶放進本站版面的調整（只寫進首頁，其他頁的 HTML 不變）：圖卡樣式在 site/trend_svg.py（共用，不改）；
+# 這裡只讓桌機五張排成一列（左側導覽占掉 250 px，圖卡較窄），並把座標軸文字放大到讀得到。
+TREND_CSS = """
+.trendwrap .tb{margin:14px 0 20px;padding:0;max-width:none}
+.trendwrap .tb-grid-w{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.trendwrap .tb-ax{font-size:11.5px}
+.trendwrap .tb-card svg{overflow:visible}
+@media (max-width:900px){
+  .trendwrap .tb-grid-w{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .trendwrap .tb-ax{font-size:9.5px}
+}
+"""
+
+
+def trend_band(current: Path = TREND_CURRENT) -> str:
+    """首頁開頭的趨勢帶（規格：company-models docs/plan/nomics趨勢圖規格.md）。trend/CURRENT 不存在時回傳空字串。
+
+    趨勢活頁簿先過 check_trend（有 ERROR 即停，不建頁）；「已 N 個月未更新」的文字也由 check_trend 給。
+    """
+    if not current.exists():
+        return ""
+    path = current.parent / current.read_text(encoding="utf-8").strip()
+    res = check_trend.check(str(path), dt.datetime.now(TZ_TPE).date())
+    if res["errors"]:
+        raise RuntimeError(f"趨勢活頁簿 {path.name} 未通過 check_trend：{res['errors'][:5]}")
+    return f'<style>{TREND_CSS}</style><div class="trendwrap">' + trend_svg.render_band(trend_svg.load_trend(str(path)), stale_note=res["stale"]) + "</div>"
+
+
 BUILDERS = {"payback": page_payback, "lookup": page_lookup, "overview": page_overview, "block2": page_block2, "block3": page_block3,
             "block4": page_block4, "block5": page_block5, "alloc": page_alloc, "qa": page_qa, "evidence": page_evidence,
             "governance": page_governance}
@@ -914,10 +949,14 @@ def build(out: Path = DEFAULT_OUT, model: Path | None = None) -> dict:
     files = {}
     for key, title, path in PAGES:
         body_title, body, spec = BUILDERS[key](cx)
+        if key == PAGES[0][0]:                              # 只有首頁（回本判讀）：頁面標題之後、第一節之前
+            body = trend_band() + body
         fn = page_file(path)
         (out / fn).write_text(render_page(key, title, path, body_title, body, spec, meta), encoding="utf-8")
         files[key] = fn
     meta["pages"] = [{"key": k, "title": t, "file": files[k]} for k, t, _ in PAGES]
+    if TREND_CURRENT.exists():
+        meta["trend"] = TREND_CURRENT.read_text(encoding="utf-8").strip()
     (out / "build.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return meta
 

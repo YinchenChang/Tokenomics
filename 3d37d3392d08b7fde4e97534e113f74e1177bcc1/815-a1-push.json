@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "3d37d3392d08b7fde4e97534e113f74e1177bcc1",
+ "github_sha": "3d37d3392d08b7fde4e97534e113f74e1177bcc1",
+ "ref": "refs/heads/trend-band",
+ "event": "push",
+ "run_id": 47086706136,
+ "run_number": 815,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 144184616862,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-03T10:32:13Z",
+   "completed_at": "2026-12-03T11:44:41Z",
+   "seconds": 4348,
+   "python": "3.11.18"
+  },
+  {
+   "id": 144184617428,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-03T10:32:53Z",
+   "completed_at": "2026-12-03T10:34:39Z",
+   "seconds": 106,
+   "python": "3.11.18"
+  },
+  {
+   "id": 144226994080,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-03T11:44:44Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-03T11:44:55Z",
+ "errors": []
+}

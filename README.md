@@ -12,6 +12,7 @@ AI 推論的物理推導模型：**Excel 活頁簿是唯一事實來源**（`mod
 | `app/` | Streamlit 網站（唯讀；修訂十一） |
 | `tests/app/` | 網站檢查 |
 | `site/` | 靜態唯讀網站（GitHub Pages：company-models `tokenomics/`）的建置、瀏覽器檢查與發布程式 |
+| `trend/` | 首頁趨勢帶的資料：趨勢活頁簿（不是基準）、種子檔與產生／核對程式（見「趨勢帶」一節） |
 | `tests/site/` | 靜態網站檢查 |
 | `legacy/` | 暫停的公式引擎（`legacy/engine/`，修訂八）及其工具、早先停用的 v4 手抄公式；不執行 |
 | `tests/legacy/` | 暫停的引擎測試（`test_functions.py`）及舊 v4 測試，不列入 CI |
@@ -98,6 +99,37 @@ bash site/publish_to_company_models_pages.sh --push          # 發布（需 Andy
 發布程式在最新 `origin/gh-pages` 上追加一個 commit，只新增或取代 `tokenomics/`（有其他目錄變動即停止），一般 push、不 force；
 company-models 的位置預設為同層的 `../company-models`（或環境變數 `COMPANY_MODELS`、選項 `--company-models`）。
 **注意**：company-models 的 `markets/invest_map/publish_pages.sh` 會以全新歷史 force 覆寫整個 gh-pages，執行後 `tokenomics/` 會消失，須再跑一次本發布程式。
+
+### 趨勢帶（首頁開頭的 5 張趨勢圖）
+
+規格在 company-models `docs/plan/nomics趨勢圖規格.md`（v1.0，2026-12-03），同時適用同 repo `docs/plan/高不確定性預估工作原則.md`：
+實績與本庫基準分開畫，證據到哪，線畫到哪。首頁（回本判讀）標題下方、既有內容之前有一條趨勢帶；其他十頁沒有。
+
+| 檔 | 用途 |
+|---|---|
+| `trend/build_trend.py` | 讀 `model/CURRENT` 的基準活頁簿與 `trend/seed_actuals.csv` → 寫趨勢活頁簿與 `trend/CURRENT`；`--verify` 逐點對回 |
+| `trend/seed_actuals.csv` | 不在基準活頁簿裡的點（目前只有 T1 的 2026 回本比值），每列寫明檔名與儲存格 |
+| `trend/<日期>_Tokenomics_Trend_v<基準版號>-t<序號>.xlsx` | 趨勢活頁簿：`Trend_Charts`（每張圖一列）與 `Trend`（圖上每一點一列，含性質、標記、來源）。不含公式，**不是基準** |
+| `site/trend_svg.py`、`site/trend_xlsx.py`、`site/check_trend.py` | company-models `tools/trend_charts/` 的副本，**權威版在那裡，不得在本 repo 修改**（`tests/site/test_trend.py` 比對 sha256） |
+
+現行五張圖：T1 回本比值（A）｜T2 中階 token 牌價（I）｜T3 GPU 隨需租價（I）｜T4 各世代每百萬 token 算力成本（P）｜T5 公開揭露的 API token 用量（P）。
+
+- 每一點只來自三處，來源欄逐點寫明：基準活頁簿的具名範圍或儲存格；同一活頁簿 SRC_* 已登錄、帶日期的證據列；T1 的 2026 比值取自 company-models OpenAI 個股模型 PxQ 頁。不估計、不內插、不回填歷史價格；點少就照實畫成點。
+- **T1 的例外**：2026 回本比值是公司層級的數字，依分層不放在 Tokenomics 基準，所以從 `company-models openai/dist/` 現行的「OpenAI收支模型」xlsx 抄進種子檔，屬展示層並列，不寫進基準活頁簿。OpenAI 個股模型換版時更新種子檔的檔名與值，並用 `--openai-xlsx` 對回原檔。
+- 唯一的計算是 T2 的「基準 g 延伸」（最新中階單價 ×（1＋g）^年數，g 取 Cap_In），點標 Derived、來源欄寫算式。
+- 網站規則不變：網站不做任何計算，趨勢帶的每個數字（含圖卡的讀數與圖說）都在趨勢活頁簿。趨勢圖不改基準活頁簿，也不升基準版號。
+
+更新流程（每月證據更新後，以及每次基準升版的同一輪）：
+
+```bash
+python3 trend/build_trend.py --openai-xlsx ../company-models/openai/dist/<現行 OpenAI收支模型>.xlsx   # 重產（同一基準版號下加 --serial N）
+python3 site/check_trend.py trend/$(cat trend/CURRENT) --json /tmp/trend_check.json                   # 必須 0 ERROR
+python3 trend/build_trend.py --verify --openai-xlsx ../company-models/openai/dist/<同上>.xlsx          # 逐點對回，結束碼 0
+python3 site/build_site.py && python -m pytest tests/site                                              # 重建網站並檢查
+```
+
+新增月度證據的點：T3、T5 在 `trend/build_trend.py` 的 `T3_ROWS`、`T5_ROWS` 加 SRC 編號（值、日期、標記都由活頁簿讀出）；舊的趨勢活頁簿移走，`trend/` 只留現行一份。
+`資料至`超過 4 個月的圖卡會自動顯示「已 N 個月未更新」。發布前由未參與製作的代理逐點核對圖上數字與來源。
 
 匯出 SRC_／Interface CSV 並檢查 GOV_Errors（以 LibreOffice 重算 `model/CURRENT`）：`python3 tools/export_csv.py --out data/export`。
 

@@ -79,8 +79,8 @@ scenarios:
     description: 能力單價彈性 0.5 且能力倍數 7（B4_Eps、B4_CompMult）；能力單價倍數 ≠ 1
     inputs: {"B4_Eps": 0.5, "B4_CompMult": 7}
   - id: b4_i_front_model_opus
-    description: Claude Opus 5.5（B4_MktIndex 第 6 列）能力指數＝53；Astra 前緣模型由「Claude Fable 5.1」改為「Claude Opus 5.5」，測試 MATCH 與文字輸出路徑
-    inputs: {"B4_MktIndex[6]": 53}
+    description: Gemini 4 Neon 能力指數＝50（SRC_CAP_039；v22.1 起 Cap_In 能力指數是 SRC 連結格，改 SRC 名稱）；Astra 前緣模型由「Gemini 4 Neon」改為「Claude Opus 5.5」（與 Gemini 4 Carbon 混合單價並列 3.92，A 節在前），測試跨 A／A2 兩節的 MATCH、並列取法與文字輸出路徑
+    inputs: {"SRC_CAP_039": 50}
   # ── v5.9：Block 5 情境 ──
   - id: harness_w1
     description: T12（Harness）全採用（Tech_Registry!O16＝1、N16＝1）；Workload、Harness、Theory_Rev C、Interface E 改變，Interface A–D 不變

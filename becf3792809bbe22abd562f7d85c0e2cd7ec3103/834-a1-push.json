@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "becf3792809bbe22abd562f7d85c0e2cd7ec3103",
+ "github_sha": "becf3792809bbe22abd562f7d85c0e2cd7ec3103",
+ "ref": "refs/heads/claude/v22-2-gpt62-tiers",
+ "event": "push",
+ "run_id": 47304009738,
+ "run_number": 834,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 144942315156,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-04T09:10:17Z",
+   "completed_at": "2026-12-04T09:57:48Z",
+   "seconds": 2851,
+   "python": "3.11.18"
+  },
+  {
+   "id": 144942315758,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-04T09:10:17Z",
+   "completed_at": "2026-12-04T09:11:23Z",
+   "seconds": 66,
+   "python": "3.11.18"
+  },
+  {
+   "id": 144967415981,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-04T09:57:50Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-04T09:58:03Z",
+ "errors": []
+}

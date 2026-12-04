@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import html as _html
 import re
 import sys
 from html.parser import HTMLParser
@@ -412,7 +413,13 @@ def test_index_has_trend_band_and_other_pages_do_not(site):
     for c in charts:                                                                  # 標題與讀數逐字取自趨勢活頁簿
         assert f"<p class='tb-read'>{c['讀數']}<small>" in html, c["圖號"]
         assert c["標題"] in html, c["圖號"]
-    assert len(re.findall(r"<title>", html)) - 1 == npts                              # 區間以外的每一點一個提示（頁面本身另有一個 <title>）；區間點畫成色帶或誤差線
+    # 區間以外的每一點一個提示；v1.1 每張圖有寬、窄兩版 SVG，所以是兩倍（頁面本身另有一個 <title>）；區間點畫成色帶或誤差線
+    assert len(re.findall(r"<title>", html)) - 1 == 2 * npts
+    assert html.count("<div class='tb-wide'>") == html.count("<div class='tb-narrow'>") == len(charts)
+    assert html.count("<details class='tb-more'><summary>詳細說明與限制</summary>") == len(charts)      # 詳細說明預設折疊
+    assert "<details class='tb-more' open" not in html and "grid-template-columns:repeat(auto-fit" not in html.split("id='trend-band'")[0][-400:]
+    for c in charts:                                                                  # 摘要逐字取自趨勢活頁簿，且不超過 120 字
+        assert 0 < len(c["摘要"]) <= 120 and f"<p class='tb-sum'>{_html.escape(c['摘要'], quote=True)}</p>" in html, c["圖號"]
     # 位置：頁面標題之後、既有第一節（事實來源說明與四張卡）之前
     assert html.index('<h2 class="pt">') < html.index("id='trend-band'") < html.index('<p class="note">事實來源') < html.index('<div class="kpis">')
     for k, _, _ in PAGES[1:]:                                                         # 其他十頁沒有趨勢帶

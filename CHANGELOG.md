@@ -2,6 +2,18 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-04 首頁趨勢帶 v1.1（**基準活頁簿未變**：仍為 20261203_Tokenomics_v22.1.xlsx，不升版；工程類，網站展示）
+
+- 分支 `trend-v11`。依 company-models `docs/plan/nomics趨勢圖規格.md` v1.1（Andy 2026-12-04：易讀第一、重點是趨勢、一張圖一列、摘要三行＋詳細說明折疊、缺資料自行搜尋；「T3:做一年的圖，以月為頻率，3M moving average」「沒有做m沒關係」）。
+- `site/trend_svg.py`、`site/trend_xlsx.py`、`site/check_trend.py`：換成 company-models `tools/trend_charts/` v1.1 的原樣副本（分支 trend-v11，commit dc5a997）；`tests/site/test_trend.py` 的 sha256 同步更新。
+- 趨勢活頁簿 `trend/20261204_Tokenomics_Trend_v22.1-t2.xlsx`（157 點）；`git rm` 舊的 `…v22.0-t1.xlsx`、`…v22.1-t1.xlsx`。五張圖都加「摘要」（≤120 字），原圖說改為網頁上折疊的詳細說明。
+- T3 改為一年月頻的 GPU 隨需租價趨勢：`trend/data/getdeploying_gpu_weekly_ondemand.csv`（GetDeploying, GPU rental price history, https://getdeploying.com/gpus, CC BY 4.0）→ H100／H200／B200／B300 月平均與三個月移動平均（2026-02～2026-11 各 10 點；性質參照、標記 Derived）；v1.0 的 Verda 官方牌價四點留作同色實心點，GB200／GB300 等其他官方掛牌值移到詳細說明。
+- T2 改為有時間軸的月頻線：新增 `trend/data/token_list_prices.csv`（OpenAI 官方模型頁、定價頁、changelog，2026-12-04 讀取，15 列），每月取月底有效牌價、以基準活頁簿的參考請求權重合成單價，主力與最高階兩條線；基準 g 延伸由兩年改為一年。標題改為「OpenAI 的 token 牌價往哪個方向走？」。
+- T5 補資料：新增 `trend/data/token_volume_disclosures.csv`（Alphabet 各季法說與 I/O 講稿、Microsoft 法說、TechCrunch，15 列）；三條線統一換成兆 token／月、對數軸；Microsoft 只有客戶數、沒有總量，不入圖。
+- T1、T4 加摘要與圖上數字標籤。外部資料只進 `trend/data/` 與趨勢活頁簿，**未寫進基準活頁簿**。
+- `trend/build_trend.py`：新增 `trend/data/` 三個檔的讀取與計算；`--verify` 多一段獨立重算（外部資料檔 85 點）。`site/build_site.py`：移除 v1.0「五張排一列」的樣式，趨勢帶寬度同首頁內容欄；其他十頁不變。
+- 測試：`tests/site` 32 項（新增摘要、T3 由週資料重算、外部資料列有來源、只留現行一份趨勢活頁簿；首頁測試改為寬窄兩版 SVG 與折疊的詳細說明）。parity 全套未跑（未動 `model/`、`builder/`、`app/`）。未發布。
+
 ## 20261203_Tokenomics_v22.1.xlsx（取代 v22.0；**次版：Cap_In F 節能力指數換 AA v5.0.2；新增 F2 節 Gemini 4 四款候選與 Price_Frontier A2 續表**）
 
 - 分支 `claude/v22-1-aa-v5-gemini4`；PR 與 SHA 見報告 `docs/reports/20261203_v22.1_AA_v5換版與Gemini4.md`；進度檔 `docs/reports/20261203_v22.1_進度.md`。工作單 `docs/workorders/20261203_v22.1_AA_v5換版與Gemini4四列.md`。

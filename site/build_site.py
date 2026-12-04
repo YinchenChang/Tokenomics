@@ -645,17 +645,10 @@ def page_governance(cx: Ctx):
     return "治理 — Source（第 0 層）、L1（第 1 層）、Checks G 節", "".join(parts), None
 
 
-# 趨勢帶放進本站版面的調整（只寫進首頁，其他頁的 HTML 不變）：圖卡樣式在 site/trend_svg.py（共用，不改）；
-# 這裡只讓桌機五張排成一列（左側導覽占掉 250 px，圖卡較窄），並把座標軸文字放大到讀得到。
+# 趨勢帶放進本站版面的調整（只寫進首頁，其他頁的 HTML 不變）：圖卡樣式在 site/trend_svg.py（共用，不改）。
+# v1.1（Andy 2026-12-04）：一張圖一列，寬度與首頁內容欄一致——這裡只拿掉共用樣式自帶的置中、左右留白與寬度上限。
 TREND_CSS = """
 .trendwrap .tb{margin:14px 0 20px;padding:0;max-width:none}
-.trendwrap .tb-grid-w{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.trendwrap .tb-ax{font-size:11.5px}
-.trendwrap .tb-card svg{overflow:visible}
-@media (max-width:900px){
-  .trendwrap .tb-grid-w{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-  .trendwrap .tb-ax{font-size:9.5px}
-}
 """
 
 

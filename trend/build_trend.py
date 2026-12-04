@@ -389,14 +389,10 @@ def chart_t3(b: Base):
                           f"有掛牌的供應商 {min(ms[k]['lo'] for k in win)}–{max(ms[k]['hi'] for k in win)} 家。隨需掛牌價的各家中位數，不是成交價；"
                           f"{T3_SINGLE_SCRAPE_BEFORE} 以前每週只有週一一次擷取。出處：{GPU_ATTRIBUTION}",
                           label="是" if i == len(keys) - 1 or (i == 2 and name in (T3_MODELS[0][1], T3_MODELS[-1][1])) else ""))
-        r = b.src(src_id)                                   # 同機型的官方掛牌價（單一供應商），畫成實心點作對照
+        r = b.src(src_id)                                   # 同機型的官方掛牌價（單一供應商）：不入圖（v1.1：線是多家中位數，單家牌價混在同一序列會誤讀），只在圖說列值
         y, m, d = parse_date(r["日期"], src_id)
         vendor = re.match(r"(.+?)（(.+?)）", str(r["適用對象"])).group(2)
         verda.append((name, vendor, num(r["數值"], src_id), ym(y, m)))
-        pts.append(pt(cid, name, ym(y, m), date_x(y, m), num(r["數值"], src_id), unit, "實績" if r["來源等級"] == 1 else "自揭",
-                      STANCE_TAG[str(r["立場"])], f"{src_id}（數值）",
-                      f"{vendor} 官方隨需掛牌價（單一供應商，{r['日期']} 讀取），不是這條線的一部分：線是多家供應商的中位數。"
-                      f"{r['指標']}；口徑：{r['口徑']}；來源等級 {r['來源等級']}、立場 {r['立場']}；Evidence {r['Evidence ID']}"))
     first, last = ma["H100"][0], ma["H100"][-1]
     up = all(v[-1][1] > v[0][1] for v in ma.values())
     others = []
@@ -414,7 +410,7 @@ def chart_t3(b: Base):
         "讀數": f"{fmt(last[1])} $/GPU-hr",
         "讀數說明": f"H100 隨需掛牌價（多家中位數）{last[0]} 的三個月移動平均；{first[0]} 為 {fmt(first[1])}；第三方資料",
         "摘要": summary(f"四種 GPU 的隨需租價（多家掛牌價中位數，三個月移動平均），{first[0]} 到 {last[0]} {'都往上' if up else '走勢不一'}："
-                        f"{span}。限制：掛牌價不是成交價；實心點是 {verda[0][1]} 單家官方牌價。", cid),
+                        f"{span}。限制：掛牌價不是成交價，也不是本庫基準。", cid),
         "資料至": last[0],
         "圖說": (f"資料來源：{GPU_ATTRIBUTION}（第三方資料集，匯總多家供應商的公開掛牌價；本圖作參照，不是本庫基準）。"
                  f"畫法：週資料 {allm[0]}～{allm[-1]}（各機型 {sum(len(v['weeks']) for v in raw.values())} 週）先算月平均（該月各週 provider_median_price 的平均，"
@@ -422,7 +418,7 @@ def chart_t3(b: Base):
                  f"{first[0]} 開始。各月月平均與涵蓋週數、供應商家數寫在每一點的備註。"
                  f"限制：(1) 是隨需掛牌價，不是成交價，不含承諾用量與長約折扣；(2) {T3_SINGLE_SCRAPE_BEFORE} 以前每週只有週一一次擷取；"
                  "(3) 供應商家數逐月增加（B300 早期只有 2–5 家），中位數的變動有一部分來自樣本組成改變；(4) GB200、GB300 供應商太少，未收。"
-                 f"實心點是基準活頁簿已登錄的 {verda[0][1]} 官方隨需牌價（{verda[0][3]}；{'、'.join(f'{n} {fmt(v)}' for n, _, v, _ in verda)}），"
+                 f"單家對照（未畫）：基準活頁簿已登錄的 {verda[0][1]} 官方隨需牌價（{verda[0][3]}；{'、'.join(f'{n} {fmt(v)}' for n, _, v, _ in verda)}），"
                  f"單一供應商，高於中位數。同活頁簿其他官方掛牌值（未畫）：{'、'.join(others)}。"
                  f"對照：模型的每 GPU 小時持有成本為 Hopper {fmt(hop)}、GB300 {fmt(gb3)}；計價倍數基準 {fmt(sb)}（{fmt(sblo)}–{fmt(sbhi)}）。"),
         "內頁錨點": "governance.html",
@@ -433,8 +429,7 @@ def chart_t3(b: Base):
              "性質標參照（第三方）；值是本程式算的，標記 Derived。標記不用 Interested-party：資料集提供者不是出租方，"
              "但底層是各供應商自己的掛牌價，所以備註逐點寫明「掛牌價，非成交價」。",
              f"T3 各機型月平均（$/GPU-hr；未畫，供核對）：{table}。",
-             "T3 的實心點取自 SRC_Price 的 Verda 官方隨需牌價（SRC_PRC_058–061），與同機型的線同色、放在同一序列："
-             "共用繪圖程式把整個序列都是參照的線一律畫成灰色，四條灰線無法分辨，序列內有一個實績點才會上色。"
+             "T3 圖說列的 Verda 官方隨需牌價取自 SRC_Price（SRC_PRC_058–061），單一供應商，不入圖（共用繪圖程式 v1.1 已能讓多條參照線各自上色，不再需要把單家牌價點混進同機型序列）。"
              "圖說的持有成本取自 L1_GPUhr_Hopper、L1_GPUhr_GB300，計價倍數取自 AL_SpendBasis／_Lo／_Hi（倍數，單位不同，不入圖）。"]
     return chart, pts, notes
 

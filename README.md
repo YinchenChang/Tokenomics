@@ -121,7 +121,7 @@ company-models 的位置預設為同層的 `../company-models`（或環境變數
 |---|---|---|
 | T1 回本比值（A） | 線＋區間；四個基準點標數字；不畫 m | 基準活頁簿 `L1_PayRatio25`；OpenAI 個股模型 PxQ 頁（種子檔） |
 | T2 OpenAI token 牌價（I） | 月頻線圖：每月取月底有效的官方牌價，以參考請求權重（`B4_ISL`、`B4_OSL` 的 Sol 欄與 `B4_CacheHit`）合成單價；主力、最高階兩條線；來源等級 1＝實心、等級 2＝空心；基準 g 只延伸一年（虛線＋區間） | `trend/data/token_list_prices.csv`；Cap_In 第 226、261 列 |
-| T3 GPU 隨需租價（I） | 一年、月頻：H100／H200／B200／B300 各一條三個月移動平均線（月平均寫在各點備註與活頁簿 README 頁）；性質「參照」、標記 Derived；同機型的 Verda 官方牌價畫成實心點 | `trend/data/getdeploying_gpu_weekly_ondemand.csv`（GetDeploying, GPU rental price history, https://getdeploying.com/gpus, CC BY 4.0）；SRC_PRC_058–061 |
+| T3 GPU 隨需租價（I） | 一年、月頻：H100／H200／B200／B300 各一條三個月移動平均線（月平均寫在各點備註與活頁簿 README 頁）；性質「參照」、標記 Derived；同機型的 Verda 官方牌價（單一供應商）不入圖，只在圖說列值 | `trend/data/getdeploying_gpu_weekly_ondemand.csv`（GetDeploying, GPU rental price history, https://getdeploying.com/gpus, CC BY 4.0）；SRC_PRC_058–061 |
 | T4 各世代每百萬 token 算力成本（P） | 對數線圖＋低／高成本色帶；首尾世代標數字 | `IF_CostDec_<層級>`、Cap_In 第 300 列 |
 | T5 公開揭露的 token 用量（P） | 對數線圖，三條線都換成「兆 token／月」（每分鐘處理量 × 43,830 分鐘 ÷ 1,000）；全部空心點（公司自揭）；不同口徑不連線 | `trend/data/token_volume_disclosures.csv`；SRC_DEM_010、011 |
 

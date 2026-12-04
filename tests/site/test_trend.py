@@ -23,9 +23,9 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "site"))
 
-# 權威版：repo YinchenChang/company-models tools/trend_charts/（v1.1，2026-12-04，分支 trend-v11，commit dc5a997）
+# 權威版：repo YinchenChang/company-models tools/trend_charts/（v1.1，2026-12-04，分支 trend-v11，commit 870718d）
 SHARED_SHA256 = {
-    "trend_svg.py": "cd012adedfb2f26a1c52f02eca7d047d3a3a6ef8837db5191ac9efc7af789406",
+    "trend_svg.py": "fe5ba86e3cd1cbce1a01a76aa65cc581d97f511177ea4761d8d8978c0bb1157f",
     "trend_xlsx.py": "103dd97c22a0ec62fea6570aaaab2d6a1f3212e73a4540f44e0bf76acec37c2e",
     "check_trend.py": "f24177afa8ea8731b324b2fb5f4e55d5417e15213efff875caf8fd5c17d72310",
 }

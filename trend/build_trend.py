@@ -306,19 +306,25 @@ def chart_t2(b: Base):
     main, main_ev = ends["主力"]
     top, top_ev = ends["最高階"]
     low = min(main, key=lambda p: p["值"])
+    peak = max(top, key=lambda p: p["值"])
+    if not (top[0]["x"] < peak["x"] < top[-1]["x"]):
+        raise ValueError("T2 最高階線的最高點已不在中間，請更新摘要")
     chart = {
         "圖號": cid, "標題": "OpenAI 的 token 牌價往哪個方向走？", "原理類別": "I", "屬性": "最需追蹤", "圖型": "line", "單位": unit, "右軸單位": None,
         "讀數": f"{fmt(main[-1]['值'])} $/M",
         "讀數說明": f"{main[-1]['期間']} 主力模型（{main_ev[-1]['模型']}）；最高階 {fmt(top[-1]['值'])}（{top_ev[-1]['模型']}）；參考請求、表列未折扣",
-        "摘要": summary(f"同一個參考請求的 OpenAI 表列單價（月底有效牌價）。主力模型 {main[0]['期間']} {fmt(main[0]['值'])}，"
-                        f"最低 {fmt(low['值'])}（{low['期間']}），{main[-1]['期間']} {fmt(main[-1]['值'])}；最高階 {top[0]['期間']} {fmt(top[0]['值'])} → "
-                        f"{fmt(top[-1]['值'])}。限制：請求形狀是假設的固定權重。", cid),
+        "摘要": summary(f"OpenAI 表列單價（同一參考請求）。主力 {main[0]['期間'][2:]} {fmt(main[0]['值'])}、最低 {fmt(low['值'])}（{low['期間'][2:]}）、"
+                        f"{main[-1]['期間'][2:]} {fmt(main[-1]['值'])}；最高階 {top[0]['期間'][2:]} {fmt(top[0]['值'])} → {fmt(peak['值'])}（{peak['期間'][2:]}）→ "
+                        f"{fmt(top[-1]['值'])}。限制：權重固定，模型歸類是本圖整理。", cid),
         "資料至": end,
         "圖說": (f"畫法：每個月取月底仍有效的官方牌價（輸入、快取輸入、輸出三項），用基準活頁簿的參考請求權重（輸入 {fmt(isl)}、輸出 {fmt(osl)} token，"
-                 f"快取命中率 {fmt(chi)}；B4_ISL、B4_OSL、B4_CacheHit）合成一個單價；{'、'.join(T2_CROSS)} 四個值與 Cap_In 第 258–261 列既有值相同。"
-                 "牌價取自 OpenAI 開發者文件的模型頁與定價頁，上市與調價日期取自官方 changelog（網址逐列在 trend/data/token_list_prices.csv，"
+                 f"快取命中率 {fmt(chi)}；B4_ISL、B4_OSL、B4_CacheHit）合成一個單價；{'、'.join(T2_CROSS)} 四個值與 Cap_In 第 258–261 列既有值相同（四位有效數字）。"
+                 "牌價取自 OpenAI 開發者文件的模型頁與定價頁（部分取自 changelog 條目），上市與調價日期取自官方 changelog（網址逐列在 trend/data/token_list_prices.csv，"
                  f"{rows[0]['讀取日']} 讀取）。兩條線怎麼分是本圖的整理，不是 OpenAI 的分類：主力線＝各時期的一般用途主模型，GPT-5.6 為 Terra、GPT-6 起為 Sol；"
                  f"最高階線自 {top[0]['期間']} 的 {top_ev[0]['模型']} 起，GPT-5.6 為 Sol、GPT-6 起為 Astra。"
+                 "這個歸類會改變 2026-04 到 2026-08 的方向（獨立核對 2026-12-04）：OpenAI 模型頁自述 Terra 約相當於前代的 mini 層級、GPT-5.6 Sol 相當於無後綴層級，"
+                 "gpt-5.5 也被稱為旗艦；主力線 2026-07、2026-08 的下降因此含層級切換（由無後綴的 gpt-5.4 換到 Terra），不是同層級降價。"
+                 "若改把 gpt-5.5、gpt-5.6-sol 接在主力線，這幾個月主力單價會是上升。歸類待 Andy 決定，未定前照現狀畫。"
                  f"限制：(1) 權重是假設且固定，實際請求形狀會變；(2) 空心點（{'、'.join(weak)}）的價格與日期對應未在官方頁讀到，待一手確認；"
                  f"(3) 未畫：{'；'.join(skipped)}；gpt-6-sol 上市一週即被 gpt-6.1-sol 接替，沒有落在月底；(4) 表列價不含 Batch、企業議價等折扣；"
                  f"(5) {main_ev[-1]['模型']}、{top_ev[-1]['模型']} 尚未登錄基準活頁簿。"
@@ -409,7 +415,7 @@ def chart_t3(b: Base):
         "圖號": cid, "標題": "租一顆 GPU 一小時的掛牌價，這一年往哪個方向走？", "原理類別": "I", "屬性": "最需追蹤", "圖型": "line", "單位": unit, "右軸單位": None,
         "讀數": f"{fmt(last[1])} $/GPU-hr",
         "讀數說明": f"H100 隨需掛牌價（多家中位數）{last[0]} 的三個月移動平均；{first[0]} 為 {fmt(first[1])}；第三方資料",
-        "摘要": summary(f"四種 GPU 的隨需租價（多家掛牌價中位數，三個月移動平均），{first[0]} 到 {last[0]} {'都往上' if up else '走勢不一'}："
+        "摘要": summary(f"四種 GPU 的隨需租價（多家掛牌價中位數，三個月移動平均），{first[0]} 到 {last[0]} {'期末都高於期初' if up else '走勢不一'}："
                         f"{span}。限制：掛牌價不是成交價，也不是本庫基準。", cid),
         "資料至": last[0],
         "圖說": (f"資料來源：{GPU_ATTRIBUTION}（第三方資料集，匯總多家供應商的公開掛牌價；本圖作參照，不是本庫基準）。"
@@ -417,7 +423,9 @@ def chart_t3(b: Base):
                  "週以週一日期歸月），再取當月與前兩個月的平均；前兩個月不足三個月，所以線從 "
                  f"{first[0]} 開始。各月月平均與涵蓋週數、供應商家數寫在每一點的備註。"
                  f"限制：(1) 是隨需掛牌價，不是成交價，不含承諾用量與長約折扣；(2) {T3_SINGLE_SCRAPE_BEFORE} 以前每週只有週一一次擷取；"
-                 "(3) 供應商家數逐月增加（B300 早期只有 2–5 家），中位數的變動有一部分來自樣本組成改變；(4) GB200、GB300 供應商太少，未收。"
+                 f"(3) 最後一週（{raw[allm[-1]]['weeks'][-1]} 起）讀取時尚未結束，且以週一歸月算進 {allm[-1]}，資料集日後會更新該週的值；"
+                 "H100、H200 在前幾個月持平或微降，年中起才上升；"
+                 "(4) 供應商家數逐月增加（B300 早期只有 2–5 家），中位數的變動有一部分來自樣本組成改變；(5) GB200、GB300 供應商太少，未收。"
                  f"單家對照（未畫）：基準活頁簿已登錄的 {verda[0][1]} 官方隨需牌價（{verda[0][3]}；{'、'.join(f'{n} {fmt(v)}' for n, _, v, _ in verda)}），"
                  f"單一供應商，高於中位數。同活頁簿其他官方掛牌值（未畫）：{'、'.join(others)}。"
                  f"對照：模型的每 GPU 小時持有成本為 Hopper {fmt(hop)}、GB300 {fmt(gb3)}；計價倍數基準 {fmt(sb)}（{fmt(sblo)}–{fmt(sbhi)}）。"),
@@ -509,8 +517,10 @@ def per_month(v: float, unit: str) -> float:
 def chart_t5(b: Base):
     cid = "T5"
     conv = f"× {fmt(MIN_PER_MONTH)} 分鐘（365.25 日 × 1,440 ÷ 12）÷ 1,000"
-    pts, by, skipped = [], {}, []
+    pts, by, skipped, oai_q = [], {}, [], {}
     for r in read_data(VOLUME_CSV):
+        if r["公司"] == "OpenAI" and r["單位"] == "B tok/min":      # 對照列：原話的限定詞（基準活頁簿的口徑欄未必帶到）
+            oai_q[(r["期間"], float(r["數值"]))] = (T5_QUAL[r["限定詞"]], r["_row"])
         if r["入圖"] != "是":
             if r["公司"] == "Google" and r["單位"] == "T tok/月":
                 skipped.append(f"{r['期間']} {T5_QUAL[r['限定詞']]}{fmt(float(r['數值']))}")
@@ -534,10 +544,14 @@ def chart_t5(b: Base):
         scope = str(r["口徑"])
         q = "超過 " if "「超過」" in scope else "近 " if "近（nearly）" in scope else ""      # 來源的限定詞（口徑欄原文）
         v = num(r["數值"], src_id)
+        qnote = ""
+        if not q and (ym(y, m), v) in oai_q and oai_q[(ym(y, m), v)][0]:
+            q, qrow = oai_q[(ym(y, m), v)]
+            qnote = f"限定詞「{q.strip()}」取自 trend/data/{VOLUME_CSV.name} 第 {qrow} 列的原話（{src_id} 的口徑欄沒有帶到限定詞）。"
         p = pt(cid, series, ym(y, m), date_x(y, m), per_month(v, r["單位"]), T5_UNIT, "自揭", STANCE_TAG[str(r["立場"])],
                f"算式（build_trend）：{src_id}（數值）{conv}",
                f"原始揭露：{q}{fmt(v)} {r['單位']}（{r['日期']}；口徑：{r['口徑']}）；＝{fmt(v)} {conv}。{r['指標']}；"
-               f"出處：{str(r['出處']).split('http')[0].strip('；｜ ')}；來源等級 {r['來源等級']}；Evidence {r['Evidence ID']}。公司自己公布、沒有第二來源")
+               f"出處：{str(r['出處']).split('http')[0].strip('；｜ ')}；來源等級 {r['來源等級']}；Evidence {r['Evidence ID']}。{qnote}公司自己公布、沒有第二來源")
         p["_q"] = q
         by.setdefault(series, []).append(p)
     for ps in by.values():
@@ -553,7 +567,7 @@ def chart_t5(b: Base):
     chart = {
         "圖號": cid, "標題": "大家實際用掉多少 token？", "原理類別": "P", "屬性": "最需追蹤", "圖型": "line-log", "單位": T5_UNIT, "右軸單位": None,
         "讀數": f"{ga[3]} 兆／月", "讀數說明": f"Google 第一方模型 API，{ga[2]}（由每分鐘處理量換算）；{ga[0]} 為 {ga[1]}；公司自揭",
-        "摘要": summary(f"公司自揭的每月 token 量（兆，對數軸）：Google API {ga[1]}→{ga[3]}、Google 全產品{gs[1]}→{gs[3]}、"
+        "摘要": summary(f"公司自揭的每月 token 量（兆）：Google API {ga[1]}→{ga[3]}、Google 全產品{gs[1]}→{gs[3]}、"
                         f"OpenAI API {oa[1]}→{oa[3]}{'，都在增加' if rising else ''}。限制：口徑不同，不能相加或比大小。", cid),
         "資料至": max(p["期間"] for p in pts),
         "圖說": (f"三條線口徑不同，不連線、不相加：Google 全產品介面（搜尋、Gemini App 等所有產品，公司原本就以每月公布；{gs[4]} 個時點）、"

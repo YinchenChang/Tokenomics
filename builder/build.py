@@ -68,6 +68,9 @@ for _old, _new in v1530.SNAP_MOVES:      # v15.3 r1: Cap_In A226/A228 marks rela
 import v2130
 for _old, _new in v2130.SNAP_MOVES:      # v21.3 W2: Cap_In A47 relabelled (GPT-6 Sol -> GPT-6.1 Sol); the Excel values follow the label back to the builder's key
     if _old in SNAP and _new not in SNAP: SNAP[_new] = SNAP.pop(_old)
+import v22200
+for _old, _new in v22200.SNAP_MOVES:      # v22.2: Cap_In A47／A48 relabelled (GPT-6.2 Sol／GPT-6.2 Astra); the Excel values follow the label back to the builder's key
+    if _old in SNAP and _new not in SNAP: SNAP[_new] = SNAP.pop(_old)
 RETIRED = {k: SNAP.pop(k) for k in SNAP_RETIRED if k in SNAP}
 # ---- strip Block 2/3 content to recover the Block 1 base, then rebuild deterministically ----
 for n in ["Arch","Serving","Workload","Calib","Perf","Sens_Perf","Unit_Cost","Energy","NonNV",
@@ -249,6 +252,7 @@ import v21100
 import v22000
 V518_LOG += v22000.inputs_update(wb)       # v22.0 B3 T3: Cap_In D31 0.45 -> 0.30, F31 0 -> 0.15, B4_TerraFam 0 -> 1, Terra prices -> SRC_PRC_066–068 (old-value guards; before gov_all)
 V518_LOG += v22100.inputs_update(wb)       # v22.1 A1: Cap_In J (index version) -> v5.0.2 (old-value guards), M／note texts (links come from gov formula map; before gov_all)
+V518_LOG += v22200.inputs_update(wb)       # v22.2: Cap_In K47／K48 -> 2026-11-17 (old-value guards), M／A4／H6／G282 and D-2 text (links come from gov formula map; before gov_all)
 V518_LOG += v21100.inputs_update(wb)       # v21.10 W1: NonNV B6:D6 0.25/0.35/0.40 -> 0.35/0.66/0.84, B7:D7 0.06/0.14/0.25 -> 0.14/0.28/0.50 (FP8-aligned baseline; old-value guards; after v2190, before gov_all)
 evidence_sheet(wb)
 print("evidence rows added:", evidence_b4(wb), evidence_b5(wb))
@@ -350,7 +354,7 @@ DEPS = Deps(wb); GMC = gov_map_cells(wb)                 # built after every for
 IFC = v529.interface_contract(wb, DEPS, GMC, v530.should_cap)      # v5.30 X15 (c): "上限" flag extended to IFW_ revenue rows and IFW_TokGW_*_100
 LB = v529.load_bearing(wb, DEPS, GMC)
 import v21110
-v22100.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
+v22200.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
 CK_K = v530.checks_k(wb, IFC, IFJ, LB)    # v5.29 Checks K with the v5.30 K2／K3 wording
 CK_M = v532.checks_m(wb)                  # v5.32 B3 (J4 (a)): Checks M1, WARN (after K; counted in GOV_Warnings)
 CK_M23 = v533.checks_m23(wb)              # v5.33 B4: Checks M2／M3, WARN (after M1; counted in GOV_Warnings)
@@ -477,6 +481,8 @@ V22000 = v22000.apply(wb, v518._append_text)       # v22.0: Checks Z4, DB_Eviden
 print("v22000 v22.0:", V22000)
 V22100 = v22100.apply(wb, v518._append_text)       # v22.1: SRC Superseded, SRC_Price tier columns, DB_Evidence E566–E570／E564, Gov_Map GM477／GM478 notes, Decisions SL71-01
 print("v22100 v22.1:", V22100)
+V22200 = v22200.apply(wb, v518._append_text)       # v22.2: SRC Superseded／grades, labels A47／A48, notes, DB_Evidence E571–E574／E568／E569, Decisions SL72-01／SL71-01
+print("v22200 v22.2:", V22200)
 order = [n for n in ["README","Inputs","Spec_Rack","Arch","Serving","Workload","Calib","Tech_Registry","Perf","Sens_Perf","Unit_Cost","DC_Cost",
          "Train_In","Perf_Batch","Training","Sens_Train",
          "Cap_In","Price_Frontier","Cache_Store","Fleet_1GW","Amortize","Theory_Rev","Sens_Rev",

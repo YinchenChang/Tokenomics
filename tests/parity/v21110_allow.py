@@ -59,3 +59,12 @@ B31_NEW = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v221
 B31_CHANGED = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v22100_changed_names.json").read_text(encoding="utf-8"))["names"])
 B2_NEW = B2_NEW | B31_NEW
 B3_CHANGED = B3_CHANGED | B31_CHANGED
+
+# v22.2：新增的 8 個名稱（SRC_PRC_093–098、SRC_CAP_041／042；fixtures/v22200_new_names.json，值由 test_v22200 看守）與
+# v22.1 → v22.2 值改變的既有名稱（fixtures/v22200_changed_names.json：Astra 牌價與 m 的連帶、區間端點、版本字串等；80 個契約名稱另由 test_v22200 對預檢逐一看守）。
+B32_NEW = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v22200_new_names.json").read_text(encoding="utf-8"))["names"])
+B32_CHANGED = set(_json.loads((_Path(__file__).resolve().parent / "fixtures" / "v22200_changed_names.json").read_text(encoding="utf-8"))["names"])
+B2_NEW = B2_NEW | B32_NEW
+B3_CHANGED = B3_CHANGED | B32_CHANGED
+B31_NEW = B31_NEW | B32_NEW            # 舊測試以 B31_* 取「v22.1 起新增／改變」的名稱：v22.2 一併納入
+B31_CHANGED = B31_CHANGED | B32_CHANGED

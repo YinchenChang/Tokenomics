@@ -146,7 +146,10 @@ class LO:
 # v22.0 以前各版的專屬測試釘的是「組合 0.40／0.45／0.15／0、B4_TerraFam＝0」下的值；這些模組的 lo 以下列三格改回 v21.12 輸入後重算
 # （v22.0 的結構不變；值的新舊對照由 test_v22000、契約快照與預期變動 CSV 看守）。宣告 USES_V22_INPUTS = True 的模組（test_parity、test_snapshot、
 # test_slim、test_v22000 等）讀 v22.0 原值。
-V22_REVERT = {"Cap_In!D31": 0.45, "Cap_In!F31": 0, "B4_TerraFam": 0}
+# v22.2：再加 Astra 牌價 10／1／50 與能力指數 Sol 55／Astra 57（v22.1 值；v22.2 起為 8／0.40／40 與 57／62，由 test_v22200 與契約快照看守）。
+V22_REVERT = {"Cap_In!D31": 0.45, "Cap_In!F31": 0, "B4_TerraFam": 0,
+              "Cap_In!E6": 10, "Cap_In!E7": 1, "Cap_In!E8": 50, "Cap_In!E48": 10, "Cap_In!F48": 1, "Cap_In!G48": 50,
+              "Cap_In!I47": 55, "Cap_In!I48": 57}
 
 
 class Reverted:

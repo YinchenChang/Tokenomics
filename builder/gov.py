@@ -16,6 +16,7 @@ from common import put, F_IN, F_CALC, F_LINK, F_BOLD, F_TITLE, F_NOTE, FILL_SEC,
 from tiers import gt_col, TIERS_ROWS      # v22.0: TIERS_ROWS (Terra L1 rows are appended at the end of L1, J14)
 import v22000
 import v22100
+import v22200
 import v21110
 from gov_seed import SRC_RECORDS, PERF_ATTR, EVID_MIG, EVID_UPD, FORMULA_MAP, GOV_MAP
 from gov_decisions import DECISIONS
@@ -71,7 +72,7 @@ import v522                       # v5.22: X7 (L, m side-by-side outputs: Gov_Ma
 ALL_RECORDS = SRC_RECORDS + SRC_RECORDS2 + SRC_RECORDS3
 ALL_PERF_ATTR = {**PERF_ATTR, **PERF_ATTR2}
 ALL_FORMULA_MAP = {**FORMULA_MAP, **FORMULA_MAP2}
-def _fm(): return v22100.formula_map(v2180.formula_map(v2130.formula_map(v1910.formula_map(v1020.formula_map(v531.formula_map(v518.formula_map(ALL_FORMULA_MAP)))))))     # v21.8 W1: Cap_In F58 -> SRC_PRC_051 (v2180.formula_map); v21.3 W2: Cap_In D7／F47 -> SRC_PRC_049 (v2130.formula_map); v5.18: steps (C44, C69, G2, G4, E3, RU) add or drop links; v5.31 X16／X18: Spec_Rack E12 dropped, E13 -> SRC_HW_010, Inputs E36 -> SRC_DC_015
+def _fm(): return v22200.formula_map(v22100.formula_map(v2180.formula_map(v2130.formula_map(v1910.formula_map(v1020.formula_map(v531.formula_map(v518.formula_map(ALL_FORMULA_MAP))))))))   # v21.8 W1: Cap_In F58 -> SRC_PRC_051 (v2180.formula_map); v21.3 W2: Cap_In D7／F47 -> SRC_PRC_049 (v2130.formula_map); v5.18: steps (C44, C69, G2, G4, E3, RU) add or drop links; v5.31 X16／X18: Spec_Rack E12 dropped, E13 -> SRC_HW_010, Inputs E36 -> SRC_DC_015
 
 SRC_SHEETS = ["SRC_HW", "SRC_DC", "SRC_Model", "SRC_Perf", "SRC_Price", "SRC_Cap", "SRC_Harness", "SRC_Demand"]   # v5.13: +4
 SRC_LAST = 400                      # record rows 5..SRC_LAST (formula ranges)
@@ -131,7 +132,7 @@ def src_append(wb):
     """v5.13: records of SRC_RECORDS2 whose sheet already exists (S30 → SRC_Perf) are appended after its last record, only when
     the ID is absent anywhere on that sheet (Excel-owned afterwards; an ID Andy deleted or renamed is not re-added if its row moved)."""
     added = []
-    for rec in SRC_RECORDS2 + SRC_RECORDS3 + v518.src_new_records() + v521.src_new_records() + v525.src_new_records() + v527.src_new_records() + v529.src_new_records() + v531.src_new_records() + v532.src_new_records() + v533.src_new_records() + v534.src_new_records() + v535.src_new_records() + v536.src_new_records() + v1000.src_new_records() + v1020.src_new_records() + v1100.src_new_records() + v1310.src_new_records() + v1500.src_new_records() + v1720.src_new_records(wb) + v1910.src_new_records(wb) + v2000.src_new_records(wb) + v2110.src_new_records(wb) + v2130.src_new_records(wb) + v2180.src_new_records(wb) + v22000.src_new_records(wb) + v22100.src_new_records(wb):      # v22.0: SRC_PERF_088／089, SRC_CAP_022／023 (Alt); v17.2: W1 second sources (Alt); v21.8: v2180 records
+    for rec in SRC_RECORDS2 + SRC_RECORDS3 + v518.src_new_records() + v521.src_new_records() + v525.src_new_records() + v527.src_new_records() + v529.src_new_records() + v531.src_new_records() + v532.src_new_records() + v533.src_new_records() + v534.src_new_records() + v535.src_new_records() + v536.src_new_records() + v1000.src_new_records() + v1020.src_new_records() + v1100.src_new_records() + v1310.src_new_records() + v1500.src_new_records() + v1720.src_new_records(wb) + v1910.src_new_records(wb) + v2000.src_new_records(wb) + v2110.src_new_records(wb) + v2130.src_new_records(wb) + v2180.src_new_records(wb) + v22000.src_new_records(wb) + v22100.src_new_records(wb) + v22200.src_new_records(wb):      # v22.0: SRC_PERF_088／089, SRC_CAP_022／023 (Alt); v17.2: W1 second sources (Alt); v21.8: v2180 records
         ws = wb[rec["sheet"]]
         ids = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
         if rec["id"] in ids: continue
@@ -409,7 +410,7 @@ def gm_update(ws):
     v5.12 value, so the update applies once and never overwrites a later Excel edit."""
     loc = {(ws[f"C{r}"].value, ws[f"D{r}"].value): r for r in range(5, ws.max_row + 1) if ws[f"C{r}"].value}
     n = 0
-    for sh, cell, fields in GOV_MAP_UPD + GOV_MAP_UPD_E + v2130.GOV_MAP_UPD + v22100.GOV_MAP_UPD:      # v21.5 W3: v2130.GOV_MAP_UPD (GM088 H／I／N) applied (held back in v21.4; Project decision 2026-10-25: accept IDX_SrcID sentinel change, docs/workorders/20261025_v21.5_預期變動.csv); old-value guards keep it idempotent
+    for sh, cell, fields in GOV_MAP_UPD + GOV_MAP_UPD_E + v2130.GOV_MAP_UPD + v22100.GOV_MAP_UPD + v22200.GOV_MAP_UPD:      # v21.5 W3: v2130.GOV_MAP_UPD (GM088 H／I／N) applied (held back in v21.4; Project decision 2026-10-25: accept IDX_SrcID sentinel change, docs/workorders/20261025_v21.5_預期變動.csv); old-value guards keep it idempotent
         r = loc.get((sh, cell))
         if r is None: continue
         for col, (old, new) in fields.items():

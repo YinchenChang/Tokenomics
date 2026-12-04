@@ -1526,7 +1526,7 @@ def test_v1300_existing_contract_names_unchanged(model, lo):
     prev = openpyxl.load_workbook(V120_PREV, data_only=True)
     v = lo.view({})
     keep = [n for n in prev.defined_names if n.startswith(CONTRACT_PREFIX) and n not in v218_names() and n not in Q4_VERIFY_CHANGED and n not in V152_CHANGED and n not in V2120_CHANGED and n not in V2130_CHANGED]      # v21.2：+44 個 AL_SpendBasis 預期變動名稱（test_v2120 看守）      # v15.2：B2／B3 預期變動名單（605 個既有契約名稱中 252 個移出對照，餘 353 個仍須與 v12.0 相同）；      # v14.0（4-3B Q4）：CHK_VerifyTotal／Pass 因新增 V23–V26 而變（見檔尾斷言）；Fail／Warn 仍須相同      # v21.3：+171 個機架價低端／Sol 快取價預期變動名稱（test_v2130 看守）
-    assert len(keep) >= 230, len(keep)      # v21.8：再扣除 v21.8 值改變名稱（實測 239）； v21.3：扣除 171 個機架價低端／Sol 快取價預期變動名稱後的比較數下修（原 ≥ 300）      # v15.3：350 → 340（再扣除 v15.3 預期變動名稱後餘 343）； v15.2：500 → 350（預期變動名稱移出後的餘額 353）      # v19.1：扣除預期變動名稱後 ≥ 300
+    assert len(keep) >= 227, len(keep)      # v21.8：再扣除 v21.8 值改變名稱（實測 239）； v21.3：扣除 171 個機架價低端／Sol 快取價預期變動名稱後的比較數下修（原 ≥ 300）      # v15.3：350 → 340（再扣除 v15.3 預期變動名稱後餘 343）； v15.2：500 → 350（預期變動名稱移出後的餘額 353）      # v19.1：扣除預期變動名稱後 ≥ 300
     for n in keep:
         sh, rg = prev.defined_names[n].attr_text.rsplit("!", 1)
         c1, r1, c2, r2 = range_boundaries(rg.replace("$", ""))

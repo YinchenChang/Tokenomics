@@ -109,7 +109,8 @@ def test_v1720_records():
     assert ws[f"L{r}"].value == "利害關係方"
     for sid in Q_NEW:
         ws, r = rows[sid]
-        assert ws[f"O{r}"].value == ("Active" if sid == "SRC_PRC_049" else "Alt")      # v21.3：SRC_PRC_049 Alt → Active（W2，Andy 2026-10-24 決定採官方頁短上下文 0.10 為主值；test_v2130 看守）
+        assert ws[f"O{r}"].value == ("Superseded" if sid == "SRC_PRC_049" else "Alt")      # v22.2：SRC_PRC_049 Active → Superseded（由 SRC_PRC_097 取代；test_v22200 看守）
+        #      # v21.3：SRC_PRC_049 Alt → Active（W2，Andy 2026-10-24 決定採官方頁短上下文 0.10 為主值；test_v2130 看守）
     for sid in ("SRC_DEM_004", "SRC_DEM_005", "SRC_DEM_006"):
         ws, r = rows[sid]
         assert ws[f"L{r}"].value == "利害關係方" and ws[f"R{r}"].value == "—" and ws[f"O{r}"].value == "Active"

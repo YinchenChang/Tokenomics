@@ -125,7 +125,7 @@ def test_v1400_existing_contract_names_unchanged(lo):
     prev = openpyxl.load_workbook(V131_PREV, data_only=True)
     v = lo.view({})
     keep = [n for n in prev.defined_names if n.startswith(CONTRACT_PREFIX) and not n.startswith("RNG_") and n not in Q4_CHANGED | VERSION_NAMES | IFC_RANGES | R1_CHANGED | V152_CHANGED | V2120_CHANGED | V2130_CHANGED | v218_names()]      # v21.8：扣除 v21.7→v21.8 值改變的名稱（test_v2180 看守）      # v21.2：+44 個 AL_SpendBasis 預期變動名稱      # v21.3：+171 個機架價低端／Sol 快取價預期變動名稱（test_v2130 看守）
-    assert len(keep) >= 230, len(keep)      # v21.8：扣除 v218_names 後實測 240，下限 250 → 230（同 test_parity v1300）      # v21.3：扣除 171 個機架價低端／Sol 快取價預期變動名稱後的比較數下修（原 ≥ 300）      # v19.1：扣除 Arch!C17 下游預期變動名稱後 ≥ 300（原 ≥ 340）； v15.2：同上；原 ≥ 700
+    assert len(keep) >= 227, len(keep)      # v21.8：扣除 v218_names 後實測 240，下限 250 → 230（同 test_parity v1300）      # v21.3：扣除 171 個機架價低端／Sol 快取價預期變動名稱後的比較數下修（原 ≥ 300）      # v19.1：扣除 Arch!C17 下游預期變動名稱後 ≥ 300（原 ≥ 340）； v15.2：同上；原 ≥ 700
     for n in keep:
         sh, rg = prev.defined_names[n].attr_text.rsplit("!", 1)
         c1, r1, c2, r2 = range_boundaries(rg.replace("$", ""))

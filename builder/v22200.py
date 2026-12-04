@@ -212,12 +212,17 @@ def inputs_update(wb):
         log.append("v22.2 note Cap_In!H6")
     # D-2 (stale text): current wording first, the old sentence moved to the end of the same cell as 「｜原（v22.1 前）：…」
     MARK = "｜原（v22.1 前）："
+    groups = {}
     for ref, old, new in D2_TEXT:
+        groups.setdefault(ref, []).append((old, new))
+    for ref, reps in groups.items():
         sh, cell = ref.split("!")
         c = wb[sh][cell]
         s = str(c.value)
-        if old in s and MARK not in s:
-            c.value = s.replace(old, new, 1) + f"{MARK}{old}"
+        if MARK not in s and all(old in s for old, _ in reps):
+            for old, new in reps:
+                s = s.replace(old, new, 1)
+            c.value = s + MARK + " … ".join(old for old, _ in reps)
             log.append(f"v22.2 D-2 text {ref}")
     # G282: the 2025-basis comparison text names the current Astra list price (10／50 -> 8／40); old sentence kept at the end
     c = ws["G282"]

@@ -78,7 +78,9 @@ def read_defined_names_xml(path: Path) -> dict[str, str]:
 
 # v15.3 C2：Calib D156（CAL_BatchEtaD GB200）由常數改為公式 =SQRT(C254*D201)（兩個批次口徑反推點的幾何平均）。
 # 區間端點情境（batch_gb200_lo／hi、batch_range_lo 等）要把它整格改成指定倍數，所以只此一格允許以值覆寫公式；其他公式格仍一律拒絕。
-OVERRIDABLE_FORMULA = {("Calib", "D156")}
+# v22.2：Cap_In 的 Astra 牌價（E6／E7／E8／E48／F48／G48）與 Sol／Astra 能力指數（I47／I48）由 SRC 連結公式改值；
+# v22.1 以前各版的專屬測試要以 v22.1 的值重算，所以這 8 格也允許以值覆寫（見 conftest.V22_REVERT）。
+OVERRIDABLE_FORMULA = {("Calib", "D156")} | {("Cap_In", c) for c in ("E6", "E7", "E8", "E48", "F48", "G48", "I47", "I48")}
 
 
 def set_inputs(src: Path, dst: Path, inputs: dict[str, object]) -> None:

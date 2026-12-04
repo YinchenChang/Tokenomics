@@ -1,4 +1,4 @@
-# Tokenomics 下游資料契約 v0.28（2026-11-05；對應 Tokenomics v22.1，契約版號未升：v22.1 無名稱增刪）
+# Tokenomics 下游資料契約 v0.28（2026-12-04；對應 Tokenomics v22.2，契約版號未升：v22.1、v22.2 無名稱增刪）
 
 適用對象：OpenAI、CoreWeave、Nebius、Oracle、Anthropic、MiniMax 等公司模型，以及任何用到 AI 算力數據的產業或個股研究。依據：Decisions G8（邊界）、X13（規模分工）、X14（輸出契約，v5.29 工作單）；整合版評估報告 `docs/reports/20261008_eval_integrated.md`。
 
@@ -189,6 +189,29 @@
 | `RNG_Version`／`RNG_Current` | 20261105_Tokenomics_v22.0 → 20261203_Tokenomics_v22.1 |
 
   Luna、Sol、Terra 的前緣模型與有效單價不變（Luna GPT-6 Luna 0.0804、Sol GPT-6.1 Sol 1.568、Terra GPT-6.1 Terra 0.784）。**下游注意**：Astra 前緣單價下降使以 `IF_FrontRef_Astra`、`IF_RevGWFront_Astra*`、`IF_RevGWFleetFront*` 計算的前緣口徑營收大幅下降（該口徑是「以最低價合格者重新定價的理論營收」，不是預測）；其他契約名稱逐值不變（契約快照 `contract_snapshot_v22.1.json`）。每任務成本口徑下的結論與每 token 前緣相反，見 DB_Evidence E568。
+
+- v22.2（次版；Astra 層級牌價與能力指數改取 GPT-6.2、Sol 層級改名 GPT-6.2 Sol；分支 `claude/v22-2-gpt62-tiers`，Decisions SL72-01，工作單 `docs/workorders/20261204_v22.2_GPT-6.2層級牌價與v22.1收尾.md`，證據 `docs/evidence/20261204_GPT-6.2_Astra_Sol/`）：**契約名稱無新增、無刪除**（活頁簿內另增 SRC_PRC_093–098、SRC_CAP_041／042 紀錄名稱，不屬契約）。**Astra 層級牌價 10／1／50 → 8／0.40／40（OpenAI 官方公告 2026-11-17）**、Sol 層級牌價不變（2／0.10／10，只換模型名與出處）；能力指數 Astra 57 → 62、Sol 55 → 57（AA v5.0.2 Max）。**架構與成本側參數、付費／免費組合、折扣、2025 口徑不變**（無 6.2 證據，沿用 GPT-6 Astra／GPT-6.1 Sol 的估計）。Astra 前緣仍為 Gemini 4 Neon（門檻 62，Neon 62 剛好合格），前緣單價 2.352 不變。**數值改變的契約名稱**共 80 個（完整清單與首末格新舊值見證據檔 `prerun_contract_diff.json`，建置版逐一相符，相對容差 1e-6）：
+
+| 名稱（首格；末格見證據檔） | v22.1 → v22.2 | 讀法 |
+|---|---|---|
+| `IF_PriceFresh_Astra`／`IF_PriceThink_Astra`／`IF_PriceOut_Astra`／`IF_PriceCached_Astra` | 8／40／40／0.8 → 6.4／32／32／0.32（含折扣） | Astra 牌價降 20%（快取 60%） |
+| `IF_PriceRef_Astra` | 8.0356 → 6.272 | Astra 有效混合價 |
+| `IF_PxEffMix`、`L1_PxEff_2026` | 1.8255 → 1.5609（−14.5%） | 付費組合有效牌價 |
+| `L1_M`（及 `_2026Q1`、`_2026Q2`、`_FY2026`、`_API`、`_Sub`、`_Seat`、`_Lo`／`_Hi`、`L1_M*_Ser` 的 2026 各欄） | 1.4427 → 1.6872（+16.9%） | **機械性**：m＝實收單價 ÷ 有效牌價，分母變小；`L1_M × IF_PxEffMix` 不變（2.6337 → 2.6335）；2025 欄（`L1_M_2025`、`L1_M*_Ser` 第一欄）不變 |
+| `IF_RevGW_Astra`、`L1_RevGW_Astra_VR200`、`IFW_RevGW_Astra_*` | −21.9% | 以牌價計的 Astra 每 GW 營收 |
+| `IF_RevGWFleet`、`L1_RevGW_Fleet_VR200`、`L1_RevGWFleet_OAI2025`、`IFW_RevGWFleet_*` | −14.5% | 以牌價計的機隊每 GW 營收 |
+| `IF_GMDefault_Astra` | 0.0704 → **−0.1909**（首格） | **牌價換新、架構與成本側沿用舊的機械結果，不是對 OpenAI Astra 毛利的判斷**（DB_Evidence E573；Decisions SL72-01；Interface 該列說明欄）；`RNG_IF_GMDefault_Astra_Lo`／`_Hi` 端點隨之重產 |
+| `L1_FleetBreakeven` | 0.1123 → 0.1314（+16.9%） | 隨 m |
+| `L1_FleetMargin`、`L1_PxList_2026`（2.2818 → 1.9512）、`L1_PriceRealDemand`（含 `_Lo`／`_Hi`）、`L1_RevGW_Fleet_VR200`（含 `_Lo`／`_Hi`） | −14.5% | 隨機隊有效牌價 |
+| `IF_RevSucc_Astra`、`L1_TokLedger_2026Q2` | −21.0%（首格）、+1.0% | |
+| `L1_LReqFleet_VR200` | 0.3322 → 0.3356（+1.0%） | |
+| `IFW_RevGWFront_Luna／Sol／Terra_LifeSelf`、`IF_AmortRev_Luna／Sol／Terra`、`IFW_RevGWFront_Astra_LifeSelf` | +16.9%（隨 m） | |
+| `IF_AmortRev_Astra`、`IFW_RevGW_Astra_LifeSelf`、`IFW_RevGW_Astra_Life`／`_Prod`／`_Util`／`_100` | −8.7%（LifeSelf、AmortRev）；Life／Prod −21.9% | Astra 牌價降、m 升的合成 |
+| `IF_AmortRevShare` | 0.6086 → 0.7118 | |
+| `IF_FrontModel_Sol`（文字） | GPT-6.1 Sol → GPT-6.2 Sol | 模型名；前緣單價不變 |
+| `GOV_Warnings` | 136 → 136（W1 持平：新六筆牌價與 SRC_PRC_009–011 同為官方牌價，第二來源欄＝免） | `RNG_Version`／`RNG_Current` → 20261204_Tokenomics_v22.2 |
+
+  **必須不變且實測不變**：全部 `L1_RevGW_PQ_*`、`L1_LReqFleet_Full`、`L1_LTotalFleetVDisc`、`L1_M_2025`、`IF_HoldEcon*`、`IF_TokGW_*`、`IF_FullCost*`、NonNV 名稱、`IF_FrontModel_Luna／Astra／Terra` 與全部 `IF_FrontRef_*`、Luna／Terra 的價格名稱、`GOV_Errors`＝0。**下游注意**：Astra 的牌價口徑營收下降與 m 上升互相抵銷（`L1_M × IF_PxEffMix` 不變）；`IF_GMDefault_Astra` 轉負請勿讀成 OpenAI 毛利判斷。契約快照 `contract_snapshot_v22.2.json`。
 
 ## 6. 權威歸屬（v0.24 新增；依《情境卡產生規則》R1.6.1 第 13 條）
 

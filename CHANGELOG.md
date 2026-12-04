@@ -2,6 +2,14 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 20261204_Tokenomics_v22.2.xlsx（取代 v22.1；**次版：Astra 層級牌價與能力指數改取 GPT-6.2、Sol 層級改名 GPT-6.2 Sol；v22.1 收尾**）
+
+- 分支 `claude/v22-2-gpt62-tiers`；PR 與 SHA 見報告 `docs/reports/20261204_v22.2_GPT-6.2層級牌價.md`；進度檔 `docs/reports/20261204_v22.2_進度.md`。工作單 `docs/workorders/20261204_v22.2_GPT-6.2層級牌價與v22.1收尾.md`，證據 `docs/evidence/20261204_GPT-6.2_Astra_Sol/`。**不合併**。
+- builder：新模組 `builder/v22200.py`（Cap_In 第 47、48 列改名與日期、層級牌價輸入 D6:E8 與 F 節連結改連 SRC_PRC_093–098、指數改連 SRC_CAP_041／042；舊紀錄 Superseded；來源等級依 G0-7；過時說明；Gov_Map GM477／GM478；DB_Evidence E571–E574／E568／E569；Decisions SL72-01／SL71-01）；`v2130.py` 兩處守衛（SRC_PRC_049 已 Superseded 時略過 v21.3 的舊編輯）。
+- Excel（自 v22.1 產生，LibreOffice 重算存檔；冪等 0 差異）：契約名稱無增刪；數值改變的契約名稱＝預檢的 80 個（首末格逐一相符）＋標籤 `IF_FrontModel_Sol`；`IF_PriceRef_Astra` 8.0356 → 6.272、`L1_M` 1.4427 → 1.6872（機械性）、`IF_GMDefault_Astra` 0.0704 → −0.1909（牌價換新、架構沿用舊）；Astra 前緣仍為 Gemini 4 Neon。
+- 驗收：錯誤格 0；restore unmatched 0（kept 77＝75＋K47／K48）；GOV 0／136／183（持平）；`RNG_StaleFlag` 一致（區間端點與指紋重產）。
+- 文件：契約快照 `contract_snapshot_v22.2.json`；下游契約 v0.28 加 v22.2 條目；README 補句；builder md 重產；`tools/v22200_prerun.py`、`tools/cmp_v22200.py`、預期變動 CSV；`test_v22200.py`；`test_v22100.py` 改看守封存的 v22.1；趨勢活頁簿以 v22.2 重建。
+
 ## 2026-12-04 首頁趨勢帶 v1.1（**基準活頁簿未變**：仍為 20261203_Tokenomics_v22.1.xlsx，不升版；工程類，網站展示）
 
 - 分支 `trend-v11`。依 company-models `docs/plan/nomics趨勢圖規格.md` v1.1（Andy 2026-12-04：易讀第一、重點是趨勢、一張圖一列、摘要三行＋詳細說明折疊、缺資料自行搜尋；「T3:做一年的圖，以月為頻率，3M moving average」「沒有做m沒關係」）。

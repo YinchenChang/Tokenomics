@@ -25,7 +25,7 @@ from v2110_allow import v218_cells      # v21.8
 REPO = Path(__file__).resolve().parents[2]
 V212 = REPO / "model" / "archive" / "20261023_Tokenomics_v21.2.xlsx"
 CSV = REPO / "docs" / "workorders" / "20261024_v21.3_預期變動.csv"
-REVERT = {"Spec_Rack!F11": 7.8, "SRC_Price!C53": 0.2}
+REVERT = {"Spec_Rack!F11": 7.8, "SRC_Price!C101": 0.2}      # v22.2：Sol 快取價改由 SRC_PRC_097（C101）驅動（SRC_PRC_049 已 Superseded）
 PREWARM = {"test_v2130_only_two_inputs_drive": [REVERT]}
 
 
@@ -97,11 +97,11 @@ def test_v2130_inputs_links_status(lo, wbf):
     assert sp["A11"].value == "機架價格 低（$M）"
     assert sp["F11"].value == 7.5 and sp["F13"].value == 9.1 and sp["F12"].value == 8.4
     ci = wbf["Cap_In"]
-    assert ci["D7"].value == "=SRC_PRC_049" and ci["F47"].value == "=SRC_PRC_049"
-    assert ci["C7"].value == "=SRC_PRC_004" and ci["E7"].value == "=SRC_PRC_010"      # Luna／Astra 快取價不變
+    assert ci["D7"].value == "=SRC_PRC_097" and ci["F47"].value == "=SRC_PRC_097"      # v22.2：原 =SRC_PRC_049
+    assert ci["C7"].value == "=SRC_PRC_004" and ci["E7"].value == "=SRC_PRC_094"      # Luna／Astra 快取價不變
     price = wbf["SRC_Price"]
     r49, r07, r50 = _row(price, "SRC_PRC_049"), _row(price, "SRC_PRC_007"), _row(price, "SRC_PRC_050")
-    assert price[f"O{r49}"].value == "Active" and price[f"O{r07}"].value == "Superseded" and price[f"O{r50}"].value == "Alt"
+    assert price[f"O{r49}"].value == "Superseded" and price[f"O{r07}"].value == "Superseded" and price[f"O{r50}"].value == "Alt"
     assert price[f"P{r07}"].value == "SRC_PRC_049" and price[f"C{r49}"].value == 0.1 and price[f"C{r07}"].value == 0.2 and price[f"C{r50}"].value == 0.2
     assert price[f"Q{r49}"].value == "E405"
     v = lo.view({})
@@ -201,8 +201,8 @@ def test_v2130_changed_set_is_exactly_expected(lo, pw, wbf):
     V214 -= v218_names()      # v21.8
     assert other == (CHANGED | LABEL_NAMES | INDEX_NAMES | V214) - v218_names(), (sorted(other - CHANGED - LABEL_NAMES - INDEX_NAMES - V214), sorted((CHANGED | LABEL_NAMES | INDEX_NAMES | V214) - other))
     assert VERSION_NAMES <= rng
-    assert str(v.get_name("RNG_Version")).endswith("v22.1") and str(v.get_name("RNG_Current")).endswith("v22.1")      # v21.9：版本字串      # v21.4：版本字串（原 v21.3）
-    assert v.get_name("IF_FrontModel_Sol") == "GPT-6.1 Sol"
+    assert str(v.get_name("RNG_Version")).endswith("v22.2") and str(v.get_name("RNG_Current")).endswith("v22.2")      # v21.9：版本字串      # v21.4：版本字串（原 v21.3）
+    assert v.get_name("IF_FrontModel_Sol") == "GPT-6.2 Sol"      # v22.2：改名
     # 名稱沒有增減（SRC_ID 名稱除外：SRC_HW_098／099 與 099 的 _Lo／_Hi）
     new_names = set(wbf.defined_names) - set(pw.defined_names)
     assert new_names - v218_added() == {"SRC_HW_098", "SRC_HW_099", "SRC_HW_099_Lo", "SRC_HW_099_Hi"}, sorted(new_names)
@@ -234,7 +234,7 @@ def test_v2130_text_w1_to_w5(wbf):
     assert hw[f"V{r15}"].value == "Spec_Rack!F12｜直接" and hw[f"O{r16}"].value == "Alt"
     price = wbf["SRC_Price"]
     r49, r07 = _row(price, "SRC_PRC_049"), _row(price, "SRC_PRC_007")
-    assert price[f"V{r49}"].value == "Cap_In!D7｜直接；Cap_In!F47｜直接"
+    assert price[f"V{r49}"].value == "—（v22.2 起由 SRC_PRC_097 取代；原：Cap_In!D7｜直接；Cap_In!F47｜直接）"
     assert price[f"W{r49}"].value.startswith("v21.3：Andy 2026-10-24 決定採官方頁短上下文 0.10 為主值（C&W 證據送件 #6；官方頁 2026-10-24 再讀仍為 0.10）｜v17.2 W1 B1 Q3：")
     assert price[f"V{r07}"].value == "—（v21.3 起由 SRC_PRC_049 取代；原：Cap_In!D7｜直接；Cap_In!F47｜直接）"
     assert price[f"B{r07}"].value == "GPT-6 Sol 快取輸入" and price[f"H{r07}"].value == "GPT-6 Sol"      # 已 Superseded，不改名
@@ -243,7 +243,7 @@ def test_v2130_text_w1_to_w5(wbf):
         assert price[f"B{r}"].value == lab and price[f"H{r}"].value == "GPT-6.1 Sol"
         assert price[f"W{r}"].value.startswith("v21.3 改名（原：GPT-6 Sol；值不變）｜—｜v17.2 Q3：")
     ci = wbf["Cap_In"]
-    assert ci["A47"].value == "GPT-6.1 Sol"
+    assert ci["A47"].value == "GPT-6.2 Sol"      # v22.2：改名（原 GPT-6.1 Sol）
     assert ci["H7"].value == "v21.3：Sol 快取＝0.10（官方頁短上下文，輸入價 5%；SRC_PRC_049）｜原：＝輸入價 10%（S50）"      # v21.12：說明 G → H（J2 (a)）
     # W3：G23 前綴、原文逐字在後；C23:E23／F23 不改
     ai = wbf["Alloc_In"]
@@ -285,7 +285,7 @@ def test_v2130_records(wbf):
         assert key in t5, key
     rm = wbf["README"]
     assert "以下為 v21.5（次版，底版 v21.4：" in str(rm["B5"].value) and "v21.4（次版，底版 v21.3：" in str(rm["B5"].value) and "v21.3（次版，底版 v21.2：" in str(rm["B5"].value) and "v21.2（次版，底版 v21.1：" in str(rm["B5"].value)      # v21.4：版本字串（原 v21.3）
-    assert str(rm["A1"].value).startswith("Tokenomics v22.1")      # v21.9
+    assert str(rm["A1"].value).startswith("Tokenomics v22.2")      # v21.9
     rr = [x for x in range(4, rm.max_row + 1) if rm.cell(x, 1).value == "v21.3 機架價低端 7.5 與 Sol 快取價 0.10"]
     assert len(rr) == 1 and "7.5" in rm.cell(rr[0], 2).value
 
@@ -300,7 +300,7 @@ def test_v2130_fingerprint_ranges_and_gov(lo, wbf):
     # 指紋記錄值（Alloc P 節：A＝頁、B＝格、D＝記錄值）：F11 與 SRC_PRC_049 為葉格；SRC_PRC_007（C11）不再是葉格
     al = wbf["Alloc"]
     rec = {(al.cell(r, 1).value, al.cell(r, 2).value): al.cell(r, 4).value for r in range(400, al.max_row + 1) if al.cell(r, 1).value}      # v21.12：P 節多 30 葉格，不再以 1300 為上限
-    assert rec[("Spec_Rack", "F11")] == 7.5 and rec[("SRC_Price", "C53")] == 0.1 and ("SRC_Price", "C11") not in rec
+    assert rec[("Spec_Rack", "F11")] == 7.5 and rec[("SRC_Price", "C101")] == 0.1 and ("SRC_Price", "C53") not in rec and ("SRC_Price", "C11") not in rec
     assert (rec[("Alloc_In", "C23")], rec[("Alloc_In", "D23")], rec[("Alloc_In", "E23")]) == (1.8, 0.85, 2.3)
     # 檔案層級的指紋與端點檔對現行活頁簿一致由 tools/gen_fingerprint.py --check、tools/gen_ranges.py --check 驗證（見報告）
 

@@ -327,7 +327,7 @@ def chart_t2(b: Base):
                  "若改把 gpt-5.5、gpt-5.6-sol 接在主力線，這幾個月主力單價會是上升。歸類待 Andy 決定，未定前照現狀畫。"
                  f"限制：(1) 權重是假設且固定，實際請求形狀會變；(2) 空心點（{'、'.join(weak)}）的價格與日期對應未在官方頁讀到，待一手確認；"
                  f"(3) 未畫：{'；'.join(skipped)}；gpt-6-sol 上市一週即被 gpt-6.1-sol 接替，沒有落在月底；(4) 表列價不含 Batch、企業議價等折扣；"
-                 f"(5) {main_ev[-1]['模型']}、{top_ev[-1]['模型']} 尚未登錄基準活頁簿。"
+                 f"(5) {main_ev[-1]['模型']}、{top_ev[-1]['模型']} {'已於 v22.2 起登錄基準活頁簿（Cap_In 第 47、48 列；牌價取自 OpenAI 官方公告 2026-11-17）' if sol.lower().replace(' ', '-') == main_ev[-1]['模型'] and str(ws.cell(48, 1).value).lower().replace(' ', '-') == top_ev[-1]['模型'] else '尚未登錄基準活頁簿'}。"
                  f"虛線是基準 g 的一年延伸，不是實績；g 是活頁簿的三家合併回歸 {reg.group(1)}（OpenAI 單獨 {reg.group(2)}；Cap_In!G226）。"
                  f"活頁簿的旗艦層口徑：2025 年度 {fmt(a25)}（{fmt(a25lo)}–{fmt(a25hi)}）→ {ym(y0, m0)} 快照 {fmt(a26)}。"),
         "內頁錨點": "block4.html",

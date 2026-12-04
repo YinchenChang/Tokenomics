@@ -102,33 +102,45 @@ company-models 的位置預設為同層的 `../company-models`（或環境變數
 
 ### 趨勢帶（首頁開頭的 5 張趨勢圖）
 
-規格在 company-models `docs/plan/nomics趨勢圖規格.md`（v1.0，2026-12-03），同時適用同 repo `docs/plan/高不確定性預估工作原則.md`：
+規格在 company-models `docs/plan/nomics趨勢圖規格.md`（v1.1，2026-12-04），同時適用同 repo `docs/plan/高不確定性預估工作原則.md`：
 實績與本庫基準分開畫，證據到哪，線畫到哪。首頁（回本判讀）標題下方、既有內容之前有一條趨勢帶；其他十頁沒有。
+
+固定規格（Andy 2026-12-04）：圖是給人看的，易讀第一，重點是趨勢；**一張圖一列**、寬度同首頁內容欄，不並列；每張圖的文字是「摘要」（≤120 字，白話：看什麼、走勢如何、最重要的一個限制，不放儲存格位址），口徑、來源與限制放「圖說」，網頁上折疊在「詳細說明與限制」；缺資料自行搜尋補齊，放 `trend/data/`。
 
 | 檔 | 用途 |
 |---|---|
-| `trend/build_trend.py` | 讀 `model/CURRENT` 的基準活頁簿與 `trend/seed_actuals.csv` → 寫趨勢活頁簿與 `trend/CURRENT`；`--verify` 逐點對回 |
+| `trend/build_trend.py` | 讀 `model/CURRENT` 的基準活頁簿、`trend/seed_actuals.csv` 與 `trend/data/` → 寫趨勢活頁簿與 `trend/CURRENT`；`--verify` 逐點對回 |
 | `trend/seed_actuals.csv` | 不在基準活頁簿裡的點（目前只有 T1 的 2026 回本比值），每列寫明檔名與儲存格 |
-| `trend/<日期>_Tokenomics_Trend_v<基準版號>-t<序號>.xlsx` | 趨勢活頁簿：`Trend_Charts`（每張圖一列）與 `Trend`（圖上每一點一列，含性質、標記、來源）。不含公式，**不是基準** |
+| `trend/data/` | 外部原始資料（GetDeploying GPU 租價週資料、OpenAI 官方牌價、公司揭露的 token 量）；來源、授權、讀取日見該資料夾 README。**不寫進基準活頁簿** |
+| `trend/<日期>_Tokenomics_Trend_v<基準版號>-t<序號>.xlsx` | 趨勢活頁簿：`Trend_Charts`（每張圖一列，含摘要與圖說）與 `Trend`（圖上每一點一列，含性質、標記、軸、畫法、標籤、來源）。不含公式，**不是基準**；`trend/` 只留現行一份 |
 | `site/trend_svg.py`、`site/trend_xlsx.py`、`site/check_trend.py` | company-models `tools/trend_charts/` 的副本，**權威版在那裡，不得在本 repo 修改**（`tests/site/test_trend.py` 比對 sha256） |
 
-現行五張圖：T1 回本比值（A）｜T2 中階 token 牌價（I）｜T3 GPU 隨需租價（I）｜T4 各世代每百萬 token 算力成本（P）｜T5 公開揭露的 API token 用量（P）。
+現行五張圖：
 
-- 每一點只來自三處，來源欄逐點寫明：基準活頁簿的具名範圍或儲存格；同一活頁簿 SRC_* 已登錄、帶日期的證據列；T1 的 2026 比值取自 company-models OpenAI 個股模型 PxQ 頁。不估計、不內插、不回填歷史價格；點少就照實畫成點。
+| 圖 | 畫法 | 資料 |
+|---|---|---|
+| T1 回本比值（A） | 線＋區間；四個基準點標數字；不畫 m | 基準活頁簿 `L1_PayRatio25`；OpenAI 個股模型 PxQ 頁（種子檔） |
+| T2 OpenAI token 牌價（I） | 月頻線圖：每月取月底有效的官方牌價，以參考請求權重（`B4_ISL`、`B4_OSL` 的 Sol 欄與 `B4_CacheHit`）合成單價；主力、最高階兩條線；來源等級 1＝實心、等級 2＝空心；基準 g 只延伸一年（虛線＋區間） | `trend/data/token_list_prices.csv`；Cap_In 第 226、261 列 |
+| T3 GPU 隨需租價（I） | 一年、月頻：H100／H200／B200／B300 各一條三個月移動平均線（月平均寫在各點備註與活頁簿 README 頁）；性質「參照」、標記 Derived；同機型的 Verda 官方牌價畫成實心點 | `trend/data/getdeploying_gpu_weekly_ondemand.csv`（GetDeploying, GPU rental price history, https://getdeploying.com/gpus, CC BY 4.0）；SRC_PRC_058–061 |
+| T4 各世代每百萬 token 算力成本（P） | 對數線圖＋低／高成本色帶；首尾世代標數字 | `IF_CostDec_<層級>`、Cap_In 第 300 列 |
+| T5 公開揭露的 token 用量（P） | 對數線圖，三條線都換成「兆 token／月」（每分鐘處理量 × 43,830 分鐘 ÷ 1,000）；全部空心點（公司自揭）；不同口徑不連線 | `trend/data/token_volume_disclosures.csv`；SRC_DEM_010、011 |
+
+- 每一點的來源欄逐點寫明：基準活頁簿的具名範圍或儲存格；SRC_* 證據列；T1 的 OpenAI 個股模型儲存格；或 `trend/data/` 的檔名、列號與網址。不估計、不內插。
 - **T1 的例外**：2026 回本比值是公司層級的數字，依分層不放在 Tokenomics 基準，所以從 `company-models openai/dist/` 現行的「OpenAI收支模型」xlsx 抄進種子檔，屬展示層並列，不寫進基準活頁簿。OpenAI 個股模型換版時更新種子檔的檔名與值，並用 `--openai-xlsx` 對回原檔。
-- 唯一的計算是 T2 的「基準 g 延伸」（最新中階單價 ×（1＋g）^年數，g 取 Cap_In），點標 Derived、來源欄寫算式。
-- 網站規則不變：網站不做任何計算，趨勢帶的每個數字（含圖卡的讀數與圖說）都在趨勢活頁簿。趨勢圖不改基準活頁簿，也不升基準版號。
+- 程式裡的計算只有四種，點都在備註寫算式，`--verify` 以另一段程式由原始檔重算：T2 參考請求單價與「基準 g 延伸」、T3 月平均與三個月移動平均、T5 單位換算。T3 的算法：月平均＝該月各週 `provider_median_price` 的平均（週以週一日期歸月）；三個月移動平均＝當月與前兩個月月平均的平均，前兩個月不出點。
+- 摘要、讀數、圖說裡的數字都由 `build_trend.py` 從 Trend 表的點或基準活頁簿的格格式化寫入（`trend_svg.fmt`）；摘要超過 120 字時產生程式直接停。
+- 網站規則不變：網站不做任何計算，趨勢帶的每個數字都在趨勢活頁簿。趨勢圖不改基準活頁簿，也不升基準版號；`trend/data/` 的外部資料要不要登錄為 SRC，由每月證據更新決定。
 
 更新流程（每月證據更新後，以及每次基準升版的同一輪）：
 
 ```bash
-python3 trend/build_trend.py --openai-xlsx ../company-models/openai/dist/<現行 OpenAI收支模型>.xlsx   # 重產（同一基準版號下加 --serial N）
+python3 trend/build_trend.py --serial N --openai-xlsx ../company-models/openai/dist/<現行 OpenAI收支模型>.xlsx   # 重產（N＝同一基準版號下的序號）
 python3 site/check_trend.py trend/$(cat trend/CURRENT) --json /tmp/trend_check.json                   # 必須 0 ERROR
 python3 trend/build_trend.py --verify --openai-xlsx ../company-models/openai/dist/<同上>.xlsx          # 逐點對回，結束碼 0
 python3 site/build_site.py && python -m pytest tests/site                                              # 重建網站並檢查
 ```
 
-新增月度證據的點：T3、T5 在 `trend/build_trend.py` 的 `T3_ROWS`、`T5_ROWS` 加 SRC 編號（值、日期、標記都由活頁簿讀出）；舊的趨勢活頁簿移走，`trend/` 只留現行一份。
+每月要補的資料：T3 把 GetDeploying 新的週資料接在 csv 後面（整月到齊才會多一個月）；T2 有新模型或調價時在 `token_list_prices.csv` 加一列；T5 每季法說後在 `token_volume_disclosures.csv` 加一列。每筆都要實際打開來源讀到。舊的趨勢活頁簿以 `git rm` 移除，`trend/` 只留現行一份。
 `資料至`超過 4 個月的圖卡會自動顯示「已 N 個月未更新」。發布前由未參與製作的代理逐點核對圖上數字與來源。
 
 匯出 SRC_／Interface CSV 並檢查 GOV_Errors（以 LibreOffice 重算 `model/CURRENT`）：`python3 tools/export_csv.py --out data/export`。

@@ -5,12 +5,15 @@
 2. 現行趨勢活頁簿通過 check_trend（0 ERROR）。
 3. 現行趨勢活頁簿逐點對回現行基準活頁簿（trend/build_trend.py --verify，結束碼 0）；基準升版而沒重產時本測試失敗。
 4. 種子檔每一列都有來源；趨勢活頁簿不含公式。
+5. v1.1：每張圖有摘要（≤120 字、不含儲存格位址）；T3 的每一點可由 trend/data/ 的週資料重算（本檔另寫一次算法），
+   圖說含授權要求的出處文字；trend/data/ 的每一列都有來源網址、讀取日與來源等級；trend/ 只留現行一份趨勢活頁簿。
 """
 from __future__ import annotations
 
 import csv
 import datetime as dt
 import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -20,11 +23,11 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "site"))
 
-# 權威版：repo YinchenChang/company-models tools/trend_charts/（2026-12-03，分支 trend-charts-core，commit 62b10f6）
+# 權威版：repo YinchenChang/company-models tools/trend_charts/（v1.1，2026-12-04，分支 trend-v11，commit dc5a997）
 SHARED_SHA256 = {
-    "trend_svg.py": "869a7ff8f468bc50d04e2db0732773f98e9fb9be53283676e9e99200f07df989",
-    "trend_xlsx.py": "24605f085b95e030eba9de3ce2ab48d566579761b605844a6eacc3aa2b429a3b",
-    "check_trend.py": "445b6c1d9db79e2396347fda0bf1c0f78c145fb0ca4b5b3084a2d5718ddb465d",
+    "trend_svg.py": "cd012adedfb2f26a1c52f02eca7d047d3a3a6ef8837db5191ac9efc7af789406",
+    "trend_xlsx.py": "103dd97c22a0ec62fea6570aaaab2d6a1f3212e73a4540f44e0bf76acec37c2e",
+    "check_trend.py": "f24177afa8ea8731b324b2fb5f4e55d5417e15213efff875caf8fd5c17d72310",
 }
 
 
@@ -63,3 +66,65 @@ def test_seed_rows_have_sources_and_workbook_has_no_formulas():
     for ws in wb.worksheets:
         for row in ws.iter_rows(values_only=True):
             assert not any(isinstance(v, str) and v.startswith("=") for v in row), ws.title
+
+
+def _load():
+    wb = openpyxl.load_workbook(_current(), data_only=True)
+    def rows(name):
+        it = wb[name].iter_rows(values_only=True)
+        head = list(next(it))
+        return [dict(zip(head, r)) for r in it if r[0]]
+    return rows("Trend_Charts"), rows("Trend")
+
+
+def test_every_chart_has_a_short_plain_summary():
+    charts, _ = _load()
+    for c in charts:
+        text = str(c["摘要"] or "")
+        assert 0 < len(text) <= 120, (c["圖號"], len(text))
+        assert not re.search(r"[A-Za-z_]+![A-Z]+\d+|第 \d+ 列|SRC_|L1_|IF_|B4_|Cap_In|PxQ", text), (c["圖號"], text)     # 摘要不放儲存格位址與名稱
+        assert str(c["圖說"] or "").strip()
+
+
+def test_t3_points_recompute_from_weekly_csv():
+    """T3：月平均＝該月各週（週一日期歸月）provider_median_price 的平均；3MA＝當月與前兩個月月平均的平均。"""
+    weekly = {}
+    with open(ROOT / "trend" / "data" / "getdeploying_gpu_weekly_ondemand.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            assert dt.date.fromisoformat(r["date"]).weekday() == 0 and r["billing_type"] == "ON_DEMAND"
+            weekly.setdefault(r["gpu_slug"], {}).setdefault(r["date"][:7], []).append(float(r["provider_median_price"]))
+    charts, pts = _load()
+    t3 = next(c for c in charts if c["圖號"] == "T3")
+    assert "GetDeploying, GPU rental price history, https://getdeploying.com/gpus, CC BY 4.0" in t3["圖說"]
+    assert "2026-07-30 以前每週只有週一一次擷取" in t3["圖說"] and "不是成交價" in t3["圖說"]
+    ref = [p for p in pts if p["圖號"] == "T3" and p["性質"] == "參照"]
+    assert len(ref) == 4 * 10 and {p["序列"] for p in ref} == {"H100", "H200", "B200", "B300"}
+    for p in ref:
+        ms = weekly["nvidia-" + p["序列"].lower()]
+        keys = sorted(ms)
+        i = keys.index(p["期間"])
+        assert i >= 2                                                         # 前兩個月不出 3MA 點
+        want = sum(sum(ms[k]) / len(ms[k]) for k in keys[i - 2:i + 1]) / 3
+        assert abs(want - p["值"]) < 1e-9, (p["序列"], p["期間"])
+        assert p["標記"] == "Derived" and "CC BY 4.0" in p["來源"] and "不是成交價" in p["備註"]
+    assert t3["資料至"] == max(p["期間"] for p in ref) and len({p["期間"] for p in ref}) == 10
+
+
+def test_external_data_rows_are_sourced():
+    for name, url_cols in (("token_list_prices.csv", ["價格來源網址", "日期來源網址"]), ("token_volume_disclosures.csv", ["來源網址"])):
+        with open(ROOT / "trend" / "data" / name, encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        assert rows, name
+        for r in rows:
+            assert all(r[c].startswith("https://") for c in url_cols), (name, r)
+            assert dt.date.fromisoformat(r["讀取日"]) <= dt.date.today() and r["來源等級"] in ("1", "2", "3"), (name, r)
+    _, pts = _load()
+    for p in pts:                                                             # 等級 2–3 的牌價不得標成實績
+        if p["圖號"] == "T2" and "來源等級 2" in str(p["備註"]):
+            assert p["性質"] == "自揭" and "待一手確認" in p["備註"]
+    assert {p["性質"] for p in pts if p["圖號"] == "T5"} == {"自揭"}             # T5 全部是公司自揭
+    assert len({p["單位"] for p in pts if p["圖號"] == "T5"}) == 1                # 同軸必須同單位
+
+
+def test_only_current_trend_workbook_is_kept():
+    assert [p.name for p in (ROOT / "trend").glob("*_Trend_*.xlsx")] == [_current().name]

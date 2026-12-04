@@ -197,7 +197,7 @@
 | `IF_PriceFresh_Astra`／`IF_PriceThink_Astra`／`IF_PriceOut_Astra`／`IF_PriceCached_Astra` | 8／40／40／0.8 → 6.4／32／32／0.32（含折扣） | Astra 牌價降 20%（快取 60%） |
 | `IF_PriceRef_Astra` | 8.0356 → 6.272 | Astra 有效混合價 |
 | `IF_PxEffMix`、`L1_PxEff_2026` | 1.8255 → 1.5609（−14.5%） | 付費組合有效牌價 |
-| `L1_M`（及 `_2026Q1`、`_2026Q2`、`_FY2026`、`_API`、`_Sub`、`_Seat`、`_Lo`／`_Hi`、`L1_M*_Ser` 的 2026 各欄） | 1.4427 → 1.6872（+16.9%） | **機械性**：m＝實收單價 ÷ 有效牌價，分母變小；`L1_M × IF_PxEffMix` 不變（2.6337 → 2.6335）；2025 欄（`L1_M_2025`、`L1_M*_Ser` 第一欄）不變 |
+| `L1_M`（及 `_2026Q1`、`_2026Q2`、`_FY2026`、`_API`、`_Sub`、`_Seat`、`_Lo`／`_Hi`、`L1_M*_Ser` 的 2026 各欄） | 1.4427 → 1.6872（+16.9%） | **機械性**：m＝實收單價 ÷ 有效牌價，分母變小；`L1_M × IF_PxEffMix` 不變（兩版同為 2.63358）；2025 欄（`L1_M_2025`、`L1_M*_Ser` 第一欄）不變 |
 | `IF_RevGW_Astra`、`L1_RevGW_Astra_VR200`、`IFW_RevGW_Astra_*` | −21.9% | 以牌價計的 Astra 每 GW 營收 |
 | `IF_RevGWFleet`、`L1_RevGW_Fleet_VR200`、`L1_RevGWFleet_OAI2025`、`IFW_RevGWFleet_*` | −14.5% | 以牌價計的機隊每 GW 營收 |
 | `IF_GMDefault_Astra` | 0.0704 → **−0.1909**（首格） | **牌價換新、架構與成本側沿用舊的機械結果，不是對 OpenAI Astra 毛利的判斷**（DB_Evidence E573；Decisions SL72-01；Interface 該列說明欄）；`RNG_IF_GMDefault_Astra_Lo`／`_Hi` 端點隨之重產 |
@@ -205,7 +205,7 @@
 | `L1_FleetMargin`、`L1_PxList_2026`（2.2818 → 1.9512）、`L1_PriceRealDemand`（含 `_Lo`／`_Hi`）、`L1_RevGW_Fleet_VR200`（含 `_Lo`／`_Hi`） | −14.5% | 隨機隊有效牌價 |
 | `IF_RevSucc_Astra`、`L1_TokLedger_2026Q2` | −21.0%（首格）、+1.0% | |
 | `L1_LReqFleet_VR200` | 0.3322 → 0.3356（+1.0%） | |
-| `IFW_RevGWFront_Luna／Sol／Terra_LifeSelf`、`IF_AmortRev_Luna／Sol／Terra`、`IFW_RevGWFront_Astra_LifeSelf` | +16.9%（隨 m） | |
+| `IFW_RevGWFront_Luna／Sol／Terra_LifeSelf`、`IF_AmortRev_Luna／Sol／Terra`、`IFW_RevGWFront_Astra_LifeSelf` | +16.9%（隨 m） | **不代表這些層級或前緣的實收變高**：m 是單一值，同時乘在所有層級上；Astra 牌價下降使 m 機械性上升，機隊合計守恆（`L1_M × IF_PxEffMix` 兩版同為 2.63358），只是層級之間的分配被搬動（Astra 的 `_LifeSelf` −8.7%，其他層級 +16.9%）。下游不得把這 +16.9% 讀成變現改善 |
 | `IF_AmortRev_Astra`、`IFW_RevGW_Astra_LifeSelf`、`IFW_RevGW_Astra_Life`／`_Prod`／`_Util`／`_100` | −8.7%（LifeSelf、AmortRev）；Life／Prod −21.9% | Astra 牌價降、m 升的合成 |
 | `IF_AmortRevShare` | 0.6086 → 0.7118 | |
 | `IF_FrontModel_Sol`（文字） | GPT-6.1 Sol → GPT-6.2 Sol | 模型名；前緣單價不變 |

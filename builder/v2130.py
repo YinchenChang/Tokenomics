@@ -147,11 +147,12 @@ def text_fixes(wb):
 
     sp = wb["SRC_Price"]
     r49, r50, r07 = _find(sp, "A", "SRC_PRC_049"), _find(sp, "A", "SRC_PRC_050"), _find(sp, "A", "SRC_PRC_007")
-    assert sp[f"V{r49}"].value in (PRC049_V_OLD, PRC049_V_NEW), sp[f"V{r49}"].value
-    n += _set(sp, f"O{r49}", "Alt", "Active")
-    n += _set(sp, f"V{r49}", PRC049_V_OLD, PRC049_V_NEW)
-    n += _set(sp, f"Q{r49}", DASH, EID5)                  # Active needs an Evidence ID (Checks E8 ERROR otherwise): the record that registers the adoption is E405
-    n += _prefix(sp, f"W{r49}", PRC049_HEAD, "v17.2 W1 B1 Q3：官方頁 2026-10-20 已改列 gpt-6.1-sol")
+    if sp[f"O{r49}"].value != "Superseded":      # v22.2: on a v22.2-or-later base SRC_PRC_049 is Superseded (by SRC_PRC_097): its v21.3 edits are already in place
+        assert sp[f"V{r49}"].value in (PRC049_V_OLD, PRC049_V_NEW) or str(sp[f"V{r49}"].value).startswith("—（v22.2 起由 SRC_PRC_097 取代"), sp[f"V{r49}"].value      # v22.2: SRC_PRC_049 is Superseded (V text replaced by v22200)
+        n += _set(sp, f"O{r49}", "Alt", "Active") if sp[f"O{r49}"].value != "Superseded" else 0      # v22.2: SRC_PRC_049 is Superseded (by SRC_PRC_097) on a v22.2-or-later base
+        n += _set(sp, f"V{r49}", PRC049_V_OLD, PRC049_V_NEW)
+        n += _set(sp, f"Q{r49}", DASH, EID5)                  # Active needs an Evidence ID (Checks E8 ERROR otherwise): the record that registers the adoption is E405
+        n += _prefix(sp, f"W{r49}", PRC049_HEAD, "v17.2 W1 B1 Q3：官方頁 2026-10-20 已改列 gpt-6.1-sol")
     n += _set(sp, f"O{r07}", "Active", "Superseded")
     n += _set(sp, f"P{r07}", DASH, "SRC_PRC_049")
     n += _set(sp, f"V{r07}", PRC007_V_OLD, PRC007_V_NEW)

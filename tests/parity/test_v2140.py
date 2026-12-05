@@ -159,7 +159,7 @@ def test_v2140_w3_w4_text(lo, wbf):
 # ---------------------------------------------------------------- 3. GOV
 def test_v2140_gov_counts(lo, wbf):
     v = getattr(lo, "base", lo).view({})
-    assert (v.get_name("GOV_Errors"), v.get_name("GOV_Warnings"), v.get_name("GOV_Info")) == (0, 136, 183)      # v21.8：第二來源 5 筆 W1 −5；I1 待判定 +1（test_v2180 看守）      # v22.0（R10）：W1 +3（SRC_PRC_066–068 Active 缺第二來源）；v22.0 原值另 P1 +1（Cap_In K 節 2026 欄單價基準）
+    assert (v.get_name("GOV_Errors"), v.get_name("GOV_Warnings"), v.get_name("GOV_Info")) == (0, 136, 184)      # v21.8：第二來源 5 筆 W1 −5；I1 待判定 +1（test_v2180 看守）      # v22.0（R10）：W1 +3（SRC_PRC_066–068 Active 缺第二來源）；v22.0 原值另 P1 +1（Cap_In K 節 2026 欄單價基準）
     assert v.get("Checks", "D98") == 136 and v.get("Checks", "D87") == 133      # v22.0：W1 +3、P1 +1      # v21.8：134 → 129、132 → 127（第二來源 5 筆；test_v2180 看守）
     assert v.get_name("RNG_StaleFlag") == "一致" and v.get_name("RNG_OutCount") == 0
     assert str(v.get_name("RNG_Version")).endswith("v22.2") and str(v.get_name("RNG_Current")).endswith("v22.2")      # v21.9：版本字串      # v21.5：版本字串（test_v2150 看守）

@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "7ad8547a0d3c71249883b6b6d490f229629c88c9",
+ "github_sha": "7ad8547a0d3c71249883b6b6d490f229629c88c9",
+ "ref": "refs/heads/claude/v22-2-patch-grades",
+ "event": "push",
+ "run_id": 47511797818,
+ "run_number": 842,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 145648535307,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-05T10:55:15Z",
+   "completed_at": "2026-12-05T10:56:26Z",
+   "seconds": 71,
+   "python": "3.11.18"
+  },
+  {
+   "id": 145648535507,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-05T10:55:16Z",
+   "completed_at": "2026-12-05T11:45:08Z",
+   "seconds": 2992,
+   "python": "3.11.18"
+  },
+  {
+   "id": 145661740611,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-05T11:45:11Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-05T11:45:23Z",
+ "errors": []
+}

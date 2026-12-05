@@ -17,8 +17,6 @@ import openpyxl
 import pytest
 from openpyxl.utils import range_boundaries
 
-from conftest import model_path
-
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "builder"))
 sys.path.insert(0, str(REPO / "tools"))
@@ -26,6 +24,13 @@ import cmp_v22200  # noqa: E402
 import v22200  # noqa: E402
 
 V2210 = REPO / "model" / "archive" / "20261203_Tokenomics_v22.1.xlsx"
+# v22.3：v22.2 已移到 archive；本檔改為看守封存的 v22.2 檔本身（v22.1 → v22.2 的改變）。現行 v22.3 對 v22.2 的比較由 test_v22300 看守。
+V2220 = REPO / "model" / "archive" / "20261204_Tokenomics_v22.2.xlsx"
+
+
+def model_path() -> Path:
+    return V2220
+
 CSV = REPO / "docs" / "workorders" / "20261204_v22.2_預期變動.csv"
 PRERUN = json.loads((REPO / "docs" / "evidence" / "20261204_GPT-6.2_Astra_Sol" / "prerun_contract_diff.json").read_text(encoding="utf-8"))
 PREFIX = ("IF_", "IFW_", "IFC_", "L1_", "CHK_", "CAP_")

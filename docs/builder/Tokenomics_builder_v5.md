@@ -46,6 +46,7 @@
 - v5.33（2026-10-13）：新增 v533.py（判斷類，工作單 docs/workorders/20261012_v5.33.md r1：Alloc_In C9／C11／C12／E15 藍字（J8 世代組合 Hopper 60／GB200 40、J9 每則 token 高端 11,000；只在仍為舊值時才寫）；Cap_In H7「機隊口徑」〔第 108–130 列，接在 H6 之後，讀法列改寫移到第 130 列，不新增具名範圍〕；L1_MFleet／L1_TokCeiling〔L1 第 78–79 列〕與判讀欄；Checks M2／M3（WARN）；SRC_Demand SRC_DEM_049–068 與 SRC_DEM_007／009／045 備註；Gov_Map GM590／GM586／GM587／GM594 理由欄與新登錄 2 列（GM612／GM613）；DB_Evidence E302–E324 與 E301 判定；Decisions X27–X34 與 X22／X26 備註；README）。公式 46,471 格、零錯誤；具名範圍 1,140 個；restore matched 983、unmatched 0、Excel kept over code 9（冪等重建 986／0／12，多出的 3 格＝C9、C11、C12）；冪等重建不符 0。
 - v5.34（2026-10-14）：新增 v534.py（Cap_In H8 m 分拆、H9 token 帳三路線、H10 m 季度序列；L1 六列；Checks M4；SRC_DEM_069–071、DB_Evidence E325–E337、Decisions X35–X41；Cap_In E12 0.3 → 0.4）；gov.py、build.py、finish.py 接上。
 - v5.x（v21.1）：新增 v2110.py（NonNV 昇騰／Maia、免費占比時間路徑、Interface IF_NonNV_*）；補入 v2100.py
+v22.3 修補版：新增 v22300.py（來源等級 G0-7a、文字更正、E575–E577、SL73-01）
 - v22.1：Cap_In F 節能力指數改 AA v5.0.2、新增 F2 節 Gemini 4 四款候選與 Price_Frontier A2 續表（builder/v22100.py）；本檔同時補入 v21120.py、v22000.py。
 - v21.11（結構版，v22.0 B1「結構一」）：新增 tiers.py（層級清單單一來源：TIERS＝Luna、Sol、Astra、Terra，NT＝4；NT_LIVE＝3）與 v21110.py；Arch／Serving／Train_In／Har_In 加 Terra 欄 F；Perf、Perf_Batch、Training 與 _Prod 鏡像改 20 欄（索引 4×(g−1)＋t）；讀取端改新索引；preserve 欄位對照（build.py）；Unit_Cost Terra 區；既有值逐值不變。
 v21.3：builder/v2130.py（VR200 機架價低端 7.5、GPT-6.1 Sol 快取價 0.10、Azure 加註、L1 說明修補）
@@ -1720,6 +1721,7 @@ import v21120
 import v22000
 import v22100
 import v22200
+import v22300
 
 def interface(wb, PR, U):
     ws = wb["Interface"]
@@ -1826,7 +1828,7 @@ def readme(wb):
     ws = wb["README"]
     rows = [
       ("用途", "回答：每 1 GW IT 電力，各世代可容納多少機架、資本支出與持有成本（Block 1）；各層級 SLO 下的產出與依『世代 × 層級 × token 類型』的每 M token 成本（Block 2）；各層級代表模型的訓練與研發計畫需要多少 GPU 小時、成本與 1 GW 年，其中後訓練占多少（Block 3）；每 GW 的理論營收（理想上限）、含中國廠商的單價前緣、訓練攤提、快取儲存與 1 GW 參考機隊（Block 4）；harness 對每個成功任務的 token、成本與成功率的影響（Block 5）。實際營收（需求、市占、訂閱方案）在下游。"),
-      ("版本", v22200.README_VERSION + "X1：Interface G 節新增七列生產折減並列輸出 IF_FullCost_Luna／Sol／Astra_Prod、IF_RevGW_Luna／Sol／Astra_Prod、IF_RevGWFleet_Prod，由新輸入格 CTL_ProdDerate（Serving!C28，預設 0.85）驅動，推導鏈以 8 個 *_Prod 鏡像頁重算，Checks X1 自我檢查；Serving!C18 維持 1.0（G0-11）；X2：Gov_Map P 欄升段 11 格；Decisions 新增 X1、X2；既有模型頁、Interface 既有列、L1 數值逐格不變；工作單 docs/workorders/20261006_v5.19.md）。以下為 v5.18（Stage 2 第一批寫入，工作單 docs/workorders/20261005_v5.18.md r2：SRC 等級依 S1 (a)、G15、H1 規則升級並登錄 DB_Evidence；Train_In C44、Calib C69 改公式；SRC_PERF_009／010 改為內插值；Arch KV 區間、Hopper 占機隊 0.57、Train_In C21 Hopper 倍數 1.0、SRC_MOD_015 拆為 Flash／Pro 兩筆；VR200 機架功率與價格、GB200／GB300 機架功率更新；Rubin Ultra 欄改為單架 72 封裝並新增 SRC_HW_061–064、SRC_MOD_054；Workload／Serving 區間依 Copilot 追蹤擴大；Gov_Map P 欄改 B 法「O＋L1」分段；Checks 第 21 列改述為 InferenceX 內部常數）。以下為 v5.17（收尾小項：L1!I43 讀法文字改為「依定義 ≥ 1」；數值與公式不變）。以下為 v5.16（L1 Answers 修正：第 5 題新增理論毛利率兩列（L1_Ans5_GM 毛利口徑、L1_Ans5_FullMargin 全成本口徑；毛利口徑附 2025 推論毛利隱含值對照）；第 6 題拆為 FLOPs 口徑（L1_Ans6）與 GPU 小時口徑（L1_Ans6_GPUh）；第 7 題改為 OpenAI 單價 ÷ 前緣單價；第 8 題改連 IF_HarR_Sol（選定 ÷ 標準）；L1 欄位約定：D＝基準、E＝低、F＝高，無區間時 E＝F＝D；Checks 新增 H3（L1 的 E ≤ D ≤ F 檢查，WARN）。模型頁、Interface、SRC、Gov_Map 不動）。以下為 v5.15（Block 6 Alloc：研發與服務的算力配置。新增 Alloc_In（輸入：N_major、N_refresh、k、服務世代組合、g、API 全年平均比例、每則提示 token 數、免費占比；全部 Assumed 或 Decision，附區間，登錄 Gov_Map）與 Alloc（需求 D → 服務 GW → 研發 GW → Q1、Q2 → 校準反推 → 外部對照 → 敏感度表）；Interface F 節新增 IF_AllocQ1、IF_AllocQ1_R2、IF_AllocQ2、IF_AllocServeGW、IF_AllocRDGW、IF_AllocDemand、IF_AllocImpliedNk；L1 新增 Answers 9 題（L1_Ans1–9）與外部對照 3 列；SRC_Demand 新增 SRC_DEM_010–013，DB_Evidence 新增 E166–E169，Decisions 新增 A9、A10 並將 A1–A8 狀態改為「v5.15 已建」；Checks 新增 H 節（H1 世代組合合計、H2 敏感度自我檢查），計入 GOV_Errors；既有模型頁、Interface 既有列、既有 L1 列的數值逐格不變）。以下為 v5.14（L1 第 O、P 欄加檢查 D 欄是否為數字：v5.13 在 SLO 不可達情境（生產折減 0.7、Tech_Registry T07–T09 開啟）下 L1!O35、P35 出現錯誤值，CC 第 13 輪發現；SRC 各頁 X 欄的比對範圍改為與 SRC_Index 相同（最後一筆紀錄＋50 列），全簿重算約減三成；基準數值不變；Block 6 改為 v5.15）。以下為 v5.13（切片二 B–E 包：Source 遷入、Gov_Map 擴及切片二頁、模型邏輯、寫回 Andy 審閱；v5.13 E：v5.11、C 包、D 包審閱檔 Andy 2026-10-03 全部依建議，寫入 Gov_Map 與 Decisions（原話 83 項確認、CV1 維持 4×HGX、G0-9 文字修正、輪數下限與快取命中區間修正）；Block 6 於 v5.14。v5.13 D：Arch 第 21–23 列 KV bytes 改公式（新增「KV 推導輸入」5 列），Arch C9、C10 連結 V4-Flash 官方 config（SRC_MOD_052、053），Cap_In 中國廠商旗標改公式，Checks 的外部比對移入 L1（新增 7 列）、樣本外實測值連結 SRC_Perf；數值不變。v5.13 C：切片二頁 515 個數值藍字格登錄 Gov_Map 129 列（分類、可比 SRC、區間、理由；Andy 2026-10-03 審閱「all ok」），Checks E12 擴及全部範圍。v5.13 B：新增 SRC_Price 44、SRC_Cap 21、SRC_Harness 15、SRC_Demand 9 筆（Stage 0 審閱的等級與立場），S30 一手原文補登 SRC_Perf 11 筆；Cap_In、Har_In、Workload 第 40 列 75 格改連結 SRC（值相等者），Checks C9:C10、最終訓練占研發區間、OpenAI 2025 對帳常數改連結 SRC_Price／SRC_Demand；數值逐格不變。以下為 v5.12（工程基礎）：新增 SRC_Index（各 SRC 頁 ID 依序堆疊），Gov_Map 的 SRC 狀態與等級改為每列 1 次 MATCH；SRC 各頁 X 欄改以 AH 同指標鍵比對；Checks 加 E13；Sources 更名 Sources_Legacy；公式內常數移到具名輸入格（CST_CtxKV、CST_STMult、CST_Eps、CST_MainMin），Sens_Train 情境倍數統一放在第 8 列；數值逐格不變。以下為 v5.11：Block 1＋2＋3＋4＋5＋治理 Stage 1 切片一；v5.11 建第 0 層 Source：SRC_HW、SRC_DC、SRC_Model、SRC_Perf（164 筆），模型頁原始數據改以公式連結 SRC_ID（數值逐格不變），DB_Evidence 加狀態與 SRC_ID 欄並登錄遷移紀錄，新增 Decisions、Gov_Map、L1 與 Checks G 節治理檢查；F14：Interface 與模型頁的每 GW 值除以 Inputs!E5，DC_Cost 改標為設施合計；v5.10 加成功任務成本前緣的可靠度下限 p_min（M1 (b)），Interface E 節增列每次嘗試成本、有效時間範圍與前緣；v5.9 加 Block 5：Har_In、Harness、Sens_Har，Workload 改為 harness 參數組，Block 4 補 SLO 不可達保護、K6 預設 (c)、機隊層級貢獻列、中國廠商旗標；v5.8 加 Block 4：Cap_In、Capability、Price_Frontier、Cache_Store、Fleet_1GW、Amortize、Theory_Rev、Sens_Rev；v5.2 加第二來源驗證與生產折減；v5.3、v5.4 依 CC 回饋補具名範圍與驗證表；v5.5 加 Block 3：Tech_Registry、Train_In、Perf_Batch、Training、Sens_Train，並更正 Hopper FP8 峰值；v5.6 非同步 RL 併入基準、補 TR_ 與訓練世代具名範圍；v5.7 改為 Excel 優先：輸入值由 Excel 擁有，新增 DB_Evidence 證據登錄表）。v4 的 Config／TL_Param／WP_Param／Revenue_Model 由 Arch、Serving、Workload、Calib、Perf、Unit_Cost 取代。"),
+      ("版本", v22300.README_VERSION + "X1：Interface G 節新增七列生產折減並列輸出 IF_FullCost_Luna／Sol／Astra_Prod、IF_RevGW_Luna／Sol／Astra_Prod、IF_RevGWFleet_Prod，由新輸入格 CTL_ProdDerate（Serving!C28，預設 0.85）驅動，推導鏈以 8 個 *_Prod 鏡像頁重算，Checks X1 自我檢查；Serving!C18 維持 1.0（G0-11）；X2：Gov_Map P 欄升段 11 格；Decisions 新增 X1、X2；既有模型頁、Interface 既有列、L1 數值逐格不變；工作單 docs/workorders/20261006_v5.19.md）。以下為 v5.18（Stage 2 第一批寫入，工作單 docs/workorders/20261005_v5.18.md r2：SRC 等級依 S1 (a)、G15、H1 規則升級並登錄 DB_Evidence；Train_In C44、Calib C69 改公式；SRC_PERF_009／010 改為內插值；Arch KV 區間、Hopper 占機隊 0.57、Train_In C21 Hopper 倍數 1.0、SRC_MOD_015 拆為 Flash／Pro 兩筆；VR200 機架功率與價格、GB200／GB300 機架功率更新；Rubin Ultra 欄改為單架 72 封裝並新增 SRC_HW_061–064、SRC_MOD_054；Workload／Serving 區間依 Copilot 追蹤擴大；Gov_Map P 欄改 B 法「O＋L1」分段；Checks 第 21 列改述為 InferenceX 內部常數）。以下為 v5.17（收尾小項：L1!I43 讀法文字改為「依定義 ≥ 1」；數值與公式不變）。以下為 v5.16（L1 Answers 修正：第 5 題新增理論毛利率兩列（L1_Ans5_GM 毛利口徑、L1_Ans5_FullMargin 全成本口徑；毛利口徑附 2025 推論毛利隱含值對照）；第 6 題拆為 FLOPs 口徑（L1_Ans6）與 GPU 小時口徑（L1_Ans6_GPUh）；第 7 題改為 OpenAI 單價 ÷ 前緣單價；第 8 題改連 IF_HarR_Sol（選定 ÷ 標準）；L1 欄位約定：D＝基準、E＝低、F＝高，無區間時 E＝F＝D；Checks 新增 H3（L1 的 E ≤ D ≤ F 檢查，WARN）。模型頁、Interface、SRC、Gov_Map 不動）。以下為 v5.15（Block 6 Alloc：研發與服務的算力配置。新增 Alloc_In（輸入：N_major、N_refresh、k、服務世代組合、g、API 全年平均比例、每則提示 token 數、免費占比；全部 Assumed 或 Decision，附區間，登錄 Gov_Map）與 Alloc（需求 D → 服務 GW → 研發 GW → Q1、Q2 → 校準反推 → 外部對照 → 敏感度表）；Interface F 節新增 IF_AllocQ1、IF_AllocQ1_R2、IF_AllocQ2、IF_AllocServeGW、IF_AllocRDGW、IF_AllocDemand、IF_AllocImpliedNk；L1 新增 Answers 9 題（L1_Ans1–9）與外部對照 3 列；SRC_Demand 新增 SRC_DEM_010–013，DB_Evidence 新增 E166–E169，Decisions 新增 A9、A10 並將 A1–A8 狀態改為「v5.15 已建」；Checks 新增 H 節（H1 世代組合合計、H2 敏感度自我檢查），計入 GOV_Errors；既有模型頁、Interface 既有列、既有 L1 列的數值逐格不變）。以下為 v5.14（L1 第 O、P 欄加檢查 D 欄是否為數字：v5.13 在 SLO 不可達情境（生產折減 0.7、Tech_Registry T07–T09 開啟）下 L1!O35、P35 出現錯誤值，CC 第 13 輪發現；SRC 各頁 X 欄的比對範圍改為與 SRC_Index 相同（最後一筆紀錄＋50 列），全簿重算約減三成；基準數值不變；Block 6 改為 v5.15）。以下為 v5.13（切片二 B–E 包：Source 遷入、Gov_Map 擴及切片二頁、模型邏輯、寫回 Andy 審閱；v5.13 E：v5.11、C 包、D 包審閱檔 Andy 2026-10-03 全部依建議，寫入 Gov_Map 與 Decisions（原話 83 項確認、CV1 維持 4×HGX、G0-9 文字修正、輪數下限與快取命中區間修正）；Block 6 於 v5.14。v5.13 D：Arch 第 21–23 列 KV bytes 改公式（新增「KV 推導輸入」5 列），Arch C9、C10 連結 V4-Flash 官方 config（SRC_MOD_052、053），Cap_In 中國廠商旗標改公式，Checks 的外部比對移入 L1（新增 7 列）、樣本外實測值連結 SRC_Perf；數值不變。v5.13 C：切片二頁 515 個數值藍字格登錄 Gov_Map 129 列（分類、可比 SRC、區間、理由；Andy 2026-10-03 審閱「all ok」），Checks E12 擴及全部範圍。v5.13 B：新增 SRC_Price 44、SRC_Cap 21、SRC_Harness 15、SRC_Demand 9 筆（Stage 0 審閱的等級與立場），S30 一手原文補登 SRC_Perf 11 筆；Cap_In、Har_In、Workload 第 40 列 75 格改連結 SRC（值相等者），Checks C9:C10、最終訓練占研發區間、OpenAI 2025 對帳常數改連結 SRC_Price／SRC_Demand；數值逐格不變。以下為 v5.12（工程基礎）：新增 SRC_Index（各 SRC 頁 ID 依序堆疊），Gov_Map 的 SRC 狀態與等級改為每列 1 次 MATCH；SRC 各頁 X 欄改以 AH 同指標鍵比對；Checks 加 E13；Sources 更名 Sources_Legacy；公式內常數移到具名輸入格（CST_CtxKV、CST_STMult、CST_Eps、CST_MainMin），Sens_Train 情境倍數統一放在第 8 列；數值逐格不變。以下為 v5.11：Block 1＋2＋3＋4＋5＋治理 Stage 1 切片一；v5.11 建第 0 層 Source：SRC_HW、SRC_DC、SRC_Model、SRC_Perf（164 筆），模型頁原始數據改以公式連結 SRC_ID（數值逐格不變），DB_Evidence 加狀態與 SRC_ID 欄並登錄遷移紀錄，新增 Decisions、Gov_Map、L1 與 Checks G 節治理檢查；F14：Interface 與模型頁的每 GW 值除以 Inputs!E5，DC_Cost 改標為設施合計；v5.10 加成功任務成本前緣的可靠度下限 p_min（M1 (b)），Interface E 節增列每次嘗試成本、有效時間範圍與前緣；v5.9 加 Block 5：Har_In、Harness、Sens_Har，Workload 改為 harness 參數組，Block 4 補 SLO 不可達保護、K6 預設 (c)、機隊層級貢獻列、中國廠商旗標；v5.8 加 Block 4：Cap_In、Capability、Price_Frontier、Cache_Store、Fleet_1GW、Amortize、Theory_Rev、Sens_Rev；v5.2 加第二來源驗證與生產折減；v5.3、v5.4 依 CC 回饋補具名範圍與驗證表；v5.5 加 Block 3：Tech_Registry、Train_In、Perf_Batch、Training、Sens_Train，並更正 Hopper FP8 峰值；v5.6 非同步 RL 併入基準、補 TR_ 與訓練世代具名範圍；v5.7 改為 Excel 優先：輸入值由 Excel 擁有，新增 DB_Evidence 證據登錄表）。v4 的 Config／TL_Param／WP_Param／Revenue_Model 由 Arch、Serving、Workload、Calib、Perf、Unit_Cost 取代。"),
       ("電力口徑", "GW＝IT 關鍵電力（Andy 2026-09-30 確認）。設施電力＝IT × PUE，於 DC_Cost 與 Interface 並列。v5.11 起 DC_Cost 為設施合計（Inputs!E5 GW）；Interface、L1 與模型頁的每 GW 值一律除以 E5（F14）。"),
       ("資料架構（v5.11）", "DB_Evidence（所有新訊息入口）→ 擇優 → SRC_*（第 0 層：只存原始訊息；SRC_ID 具名範圍）→ 模型頁（原始數據以公式連結 SRC；Analogy、Assumed、Decision 留在模型頁並登錄於 Gov_Map）→ Checks G 節（治理檢查，ERROR 必須為 0）→ L1（常用推算值，即時公式，附外部對照）／Interface（推算構件）→ 下游。規劃書：repo docs/plan/Tokenomics_governance_plan.md。"),
       ("Excel 擁有的治理頁（v5.11）", "SRC_HW、SRC_DC、SRC_Model、SRC_Perf、SRC_Price、SRC_Cap、SRC_Harness、SRC_Demand（v5.13）、Decisions、DB_Evidence，以及 Gov_Map 的 A–P 欄：builder 只在不存在時建立，之後不覆寫（v5.13 起既有 SRC 頁的新紀錄只在 ID 不存在時附加；Gov_Map 判斷欄的更新只在該格仍為舊值時寫入）。builder 每次重建：模型頁的 SRC 連結（gov_seed.FORMULA_MAP、gov_seed2.FORMULA_MAP2）、SRC 的 X–Z 與 AH 檢查欄、Gov_Map 的 Q–AF 欄、SRC_Index（v5.12）、L1、Checks G 節，以及 SRC_／L1_／GOV_／IDX_ 具名範圍；v5.12 起新輸入格的 Gov_Map 列只在未登錄時附加。"),
@@ -1901,7 +1903,7 @@ def readme(wb):
     for i, (a, b) in enumerate(rows):
         r = 4 + i
         put(ws, f"A{r}", a, F_BOLD); put(ws, f"B{r}", b, wrap=True)
-    put(ws, "A1", "Tokenomics " + v22200.README_TITLE, F_TITLE)     # v5.35; v5.34; v5.33; v5.32; v5.31; v5.30; v5.29: version from v527.VERSION (same source as B5); Block 6, L1, Interface added
+    put(ws, "A1", "Tokenomics " + v22300.README_TITLE, F_TITLE)     # v5.35; v5.34; v5.33; v5.32; v5.31; v5.30; v5.29: version from v527.VERSION (same source as B5); Block 6, L1, Interface added
     put(ws, "A2", "第 0 層規格來源。理論營收為理想上限；實際營收在下游模型。", F_NOTE)
 
 # ---------------------------------------------------------------- Block 3 additions (v5.5)
@@ -39198,12 +39200,17 @@ def inputs_update(wb):
         log.append("v22.2 note Cap_In!H6")
     # D-2 (stale text): current wording first, the old sentence moved to the end of the same cell as 「｜原（v22.1 前）：…」
     MARK = "｜原（v22.1 前）："
+    groups = {}
     for ref, old, new in D2_TEXT:
+        groups.setdefault(ref, []).append((old, new))
+    for ref, reps in groups.items():
         sh, cell = ref.split("!")
         c = wb[sh][cell]
         s = str(c.value)
-        if old in s and MARK not in s:
-            c.value = s.replace(old, new, 1) + f"{MARK}{old}"
+        if MARK not in s and all(old in s for old, _ in reps):
+            for old, new in reps:
+                s = s.replace(old, new, 1)
+            c.value = s + MARK + " … ".join(old for old, _ in reps)
             log.append(f"v22.2 D-2 text {ref}")
     # G282: the 2025-basis comparison text names the current Astra list price (10／50 -> 8／40); old sentence kept at the end
     c = ws["G282"]
@@ -39395,6 +39402,208 @@ README_VERSION = (VERSION + "（次版，底版 v22.1：" + WO + "——v22.2：
                   "v22.1 收尾：SRC_CAP_024–042 來源等級依 G0-7 改 2、過時說明改現況、Gov_Map GM477／GM478 類別更正、Decisions SL71-01 補範圍、DB_Evidence E568 標題；"
                   "DB_Evidence E571–E574；Decisions SL72-01。）以下為 " + _prev)
 README_TITLE = V + v22100.README_TITLE[len(v22100.V):]
+```
+
+## v22300.py
+
+```python
+# v22.3 (= 工作單 docs/workorders/20261205_v22.2修補版_來源等級規則與文字更正.md; branch claude/v22-2-patch-grades).
+# Module name v22300 (= v22.3.00): same five-digit rule as v22200／v22100.
+# Version precedent: the repo's patch versions take the next minor number (v17.1 text-only patch, v17.2 SRC-only patch; CHANGELOG), so this patch is v22.3, not v22.2.1.
+# Andy's instruction (2026-12-05 16:33「照预设继续做」): the source-grade rule G0-7a (docs/stage2_source_check_rules.md) applied to the SRC records, four text corrections,
+# and the 12-05 monthly evidence (DB_Evidence E575–E577, Decisions SL73-01).
+#
+# GOVERNANCE / TEXT ONLY: no model value, formula, defined name or blue input changes. Only SRC grade cells (column K), notes, DB_Evidence, Decisions, version strings.
+#   A   SRC grade (column K): SRC_PRC_078–080 and 093–098 1 -> 2; SRC_CAP_025／026 2 -> 3 (old-value guards; the old grade stays verbatim in the same row's column W with the correction noted).
+#       SRC_CAP_027／028／034 stay 2 (note: 12-05 second reading agrees).
+#   B   Text: DB_Evidence E573 K (retracted inference), Cap_In M51／M58 (stray ；), Cap_In G282 (old sentence restored verbatim from v22.1).
+#   C   DB_Evidence E575–E577 and Decisions SL73-01.
+from common import put, F_CALC
+
+import v22200
+
+VERSION = "20261205_Tokenomics_v22.3"      # single source of the version string: README!B5 and README!A1 (finish.readme); Load_Bearing!C3
+DATE = "2026-12-05"
+DASH = "—"
+V = "v22.3"
+WO = "v22.3 工作單：docs/workorders/20261205_v22.2修補版_來源等級規則與文字更正.md（chat 端派工；分支 claude/v22-2-patch-grades）"
+EVD = "docs/evidence/20261205_來源等級與月度補登/README.md"
+DEC_ID = "SL73-01"
+DEC_BY = ("Andy 2026-12-05 16:33「照预设继续做」（對 12-04 回覆的兩題：下游快照「各模型下次改版時換」＝本單不動 company-models；"
+          "來源等級規則「官方頁的搜尋摘錄與網頁摘要工具的讀數都給 2；只有一次讀數的給 3」）")
+EID = ["E575", "E576", "E577"]
+RULE = ("G0-7a：以工具讀頁時的等級——(i) 官方或一手頁面的句子，經搜尋結果的逐字摘錄讀到：2；(ii) 以網頁摘要工具（WebFetch 等，回傳的是摘要、非逐字原文）讀到，"
+        "且有兩次獨立讀數相符（不同頁面或不同日期）：2；(iii) 摘要工具只有一次讀數：3；(iv) 1 只給直接讀到原文全文者（下載的原檔、逐字頁面文字）")
+
+# (sheet, SRC_ID, old grade, new grade, reason)
+R_I = "G0-7a (i)：官方公告的搜尋結果逐字摘錄"
+R_II = "G0-7a (ii)：官方定價頁，WebFetch 摘頁，12-01、12-03 兩次讀數相符"
+R_III = "G0-7a (iii)：WebFetch 摘頁只有 12-03 一次讀數（12-05 未再讀；已 Superseded）"
+GRADES = ([("SRC_Price", f"SRC_PRC_{i:03d}", 1, 2, R_II) for i in (78, 79, 80)]
+          + [("SRC_Price", f"SRC_PRC_{i:03d}", 1, 2, R_I) for i in range(93, 99)]
+          + [("SRC_Cap", "SRC_CAP_025", 2, 3, R_III), ("SRC_Cap", "SRC_CAP_026", 2, 3, R_III)])
+# stays 2; note only
+SECOND_READ = [("SRC_Cap", "SRC_CAP_027"), ("SRC_Cap", "SRC_CAP_028"), ("SRC_Cap", "SRC_CAP_034")]
+SECOND_TXT = {"SRC_CAP_027": "Xhigh 50、Max 49，其餘 High 47、Medium 43、Low 39（頁面快照 12-04 18:32 UTC）", "SRC_CAP_028": "Max 44，其餘設定無分數",
+              "SRC_CAP_034": "34（預設 xhigh，唯一設定；頁面快照 12-04 22:42 UTC）"}
+
+
+def _find(ws, sid):
+    for r in range(5, ws.max_row + 1):
+        if ws.cell(r, 1).value == sid:
+            return r
+    raise KeyError(sid)
+
+
+def grades(wb, append_text):
+    """A: grade corrections (old-value guard on K; original stays in W with the correction)."""
+    n = 0
+    for sh, sid, old, new, why in GRADES:
+        ws = wb[sh]
+        r = _find(ws, sid)
+        if ws.cell(r, 11).value == old:
+            ws.cell(r, 11).value = new
+            append_text(ws.cell(r, 23), f" ｜{V} G0-7a：來源等級 {old} → {new}（{why}；原等級 {old} 保留於此；Decisions {DEC_ID}；{EVD}；{WO}）")
+            n += 1
+        else:
+            assert ws.cell(r, 11).value == new, (sid, ws.cell(r, 11).value)      # already corrected (rebuild from v22.3)
+    for sh, sid in SECOND_READ:
+        ws = wb[sh]
+        r = _find(ws, sid)
+        assert ws.cell(r, 11).value == 2, (sid, ws.cell(r, 11).value)
+        n += int(append_text(ws.cell(r, 23), f" ｜{V} G0-7a：來源等級維持 2——12-05 第二次讀數相符（WebFetch 摘頁；{SECOND_TXT[sid]}），符合 (ii)；Decisions {DEC_ID}；{EVD} 第 1 節"))
+    # DB_Evidence P (grade) of the v22.2 rows that carry the changed price grade: append, never overwrite
+    return n
+
+
+def evidence_grade_note(wb, append_text):
+    ws = wb["DB_Evidence"]
+    n = 0
+    for r in range(5, ws.max_row + 1):
+        if ws.cell(r, 1).value == "E571" and ws.cell(r, 16).value is not None:
+            n += int(append_text(ws.cell(r, 16), f"｜{V} G0-7a：牌價等級 1 → 2（(i) 搜尋結果逐字摘錄；SRC_PRC_093–098；Decisions {DEC_ID}）；指數等級 2 不變"))
+    return n
+
+
+# ================================================================== B: text corrections (all guarded by the old text)
+E573_OLD = "官方稱 6.2 token 效率較高（E572，未量化），若屬實則成本側應下降、毛利不會轉負那麼多。"
+E573_NEW = "官方稱 6.2 token 效率較高（E572，未量化）；token 效率是每任務 token 數，與每百萬 token 的毛利不同口徑，不能據此推論成本側。"
+E573_MARK = "｜原（v22.2，已撤回）："
+STRAY = "｜原（v22.1 前）：；"
+G282_V221 = "主要差距來自 Astra：GPT-6 Astra（10／50）比 2025 下半年的頂層（GPT-5，1.25／10）貴得多；Luna、Sol 兩層差不到 10%"
+G282_FIX_BAD_TAIL = "｜原（v22.1 前）：GPT-6 Astra（10／50）比 2025 下半年的頂層（v22.2 起現行 Astra 牌價為 GPT-6.2 的 8／40；本句其餘論斷不變）"
+G282_NOTE = f"｜{V} 註：v22.2 起現行 Astra 牌價為 GPT-6.2 的 8／40，故上句改寫為「GPT-6.2 Astra（8／40）」；本句其餘論斷不變；原句逐字取自 v22.1 檔（model/archive/20261203_Tokenomics_v22.1.xlsx）"
+
+
+def text_fixes(wb):
+    log = []
+    ws = wb["DB_Evidence"]
+    for r in range(5, ws.max_row + 1):
+        if ws.cell(r, 1).value == "E573":
+            s = str(ws.cell(r, 11).value)
+            if E573_MARK not in s:
+                assert E573_OLD in s, s
+                ws.cell(r, 11).value = s.replace(E573_OLD, E573_NEW, 1) + E573_MARK + E573_OLD
+                log.append(f"{V} text DB_Evidence!K{r} (E573)")
+    ci = wb["Cap_In"]
+    for ref in ("M51", "M58"):
+        s = str(ci[ref].value)
+        if STRAY in s:
+            ci[ref].value = s.replace(STRAY, "｜原（v22.1 前）：", 1)
+            log.append(f"{V} text Cap_In!{ref}")
+    s = str(ci["G282"].value)
+    if G282_FIX_BAD_TAIL in s:
+        head = s.split("｜原（v22.1 前）：", 1)[0]
+        assert head == "主要差距來自 Astra：GPT-6.2 Astra（8／40）比 2025 下半年的頂層（GPT-5，1.25／10）貴得多；Luna、Sol 兩層差不到 10%", head
+        ci["G282"].value = head + "｜原（v22.1 前）：" + G282_V221 + G282_NOTE
+        log.append(f"{V} text Cap_In!G282")
+    return log
+
+
+# ================================================================== C: DB_Evidence E575–E577, Decisions SL73-01
+def _ev(eid, claim, src, tag, param, then, new, verdict, note, status, sids, affected, grade, stance, d15):
+    return [eid, DATE, claim, src, tag, param, then, new, verdict, V, note + "｜" + WO, status, sids, DASH, affected, grade, stance, d15]
+
+
+EVID = [
+    _ev(EID[0], "Gemini 3.8 Flash 的 2027-01-01 牌價（輸入 0.75 → 1.50、輸出 3.75 → 7.50，共兩個價）是推廣價（introductory price）到期，不是調價",
+        "Google 官方部落格 blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/（搜尋結果逐字摘錄原句；2026-12-05 chat 端讀取）；"
+        f"二手一致：lindy.ai、eesel.ai、codersera、digitalapplied、layer3labs、techjacksolutions、hejlsvigconsulting、felloai；證據檔 {EVD} 第 2 節",
+        "Interested-party（Google 官方牌價與腳註）", "不進模型（Gemini 3.8 Flash 不在 Cap_In 候選列；Block 5 對照與 L 反方證據的分類）",
+        "—", "3.8 Flash 以與 3.7 Flash 相同的 introductory price 0.75／3.75 上市；腳註：introductory price 於 2026-12-31 到期，2027-01-01 起 1.50／7.50",
+        "促銷到期（類 d），不作 L 反方證據",
+        "12-01 月度 A 段第 3 節第 2 點的待查事項結案。官方腳註明寫 introductory price 到期，與 12-01 月度所列 Argon 推廣價到期（SRC_PRC_090–092，Alt）同類。"
+        "hejlsvigconsulting 另稱 3.6 Flash 於 7-21 以 1.50／7.50 上市、8 月隨 3.7 Flash 減半並稱 introductory price（只此一源，未核，不採）。不改任何值",
+        "已處理", DASH, DASH, 2, "利害關係方", "只並列（不改值）｜v22.3 新增列"),
+    _ev(EID[1], "Gemini 4 Argon 每任務輸出 token 約 62K（AA 2026-09-30 文章；當時為指數 v4.x 口徑）；同文 GPT-6 Astra max 27K",
+        f"Artificial Analysis 文章 artificialanalysis.ai/articles/gemini-4-argon-google-top-three-labs（2026-09-30；12-01 月度 A 段已讀；證據檔 {EVD} 第 3 節）",
+        "Verified-measured（第三方；指數 v4.x 口徑）", "Block 5 每任務成本（對照）；不進模型", "—",
+        "Argon 約 62K 輸出 token／任務（v4.x 口徑）；v5.0.2 口徑只有「跑完指數 113M」", "只並列（Block 5 對照）",
+        "不可與 v5.0.2 的 113M 直接相比：v4.x 的 62K 是每任務、v5.0.2 的 113M 是跑完整個指數，且指數版本不同、任務集不同。與 E574 並列即可，不推論成本，不進基準、不改 L、m",
+        "已處理", "SRC_CAP_037", DASH, 2, "中立", "只並列｜v22.3 新增列"),
+    _ev(EID[2], "Gemini 4 Hydrogen 輸出牌價 7.50 與 9.00 衝突：AA 模型頁（12-03、12-05 兩次讀數）與 layer3labs、felloai 為 1.50／7.50；justinmckelvey.com（約 11 月中）寫輸出 9.00",
+        f"Artificial Analysis 模型頁（WebFetch 摘頁，12-03、12-05）；justinmckelvey.com Gemini API Pricing 文（「3.8 Flash is still cheaper on output ($7.50 against $9.00)」）；官方定價頁本次仍未讀到 Hydrogen 列；證據檔 {EVD} 第 4 節",
+        "Analogy（二手；官方定價頁未列）", "Cap_In F2 節 Gemini 4 Hydrogen 列、SRC_PRC_087–089", "輸出 7.50（SRC_PRC_089）", "另有一記載輸出 9.00（justinmckelvey.com；單一二手）",
+        "未解；維持 7.50；兩值皆不改變任何前緣",
+        "Hydrogen 不是任何層級的前緣（指數 54 低於 Sol 門檻 57；在 Luna、Terra 層級比該層自身貴），輸出價取 7.50 或 9.00 都不改變任何前緣與契約數值，故不改值、不新增 Alt 紀錄。"
+        "待官方定價頁讀到 Hydrogen 列，或有第二個獨立來源再判斷",
+        "待判定", "SRC_PRC_087–089", DASH, 2, "中立", "未解｜v22.3 新增列"),
+]
+
+
+def evidence_append(wb):
+    ws = wb["DB_Evidence"]
+    have = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
+    n = 0
+    for row in EVID:
+        if row[0] in have:
+            continue
+        r = max(rr for rr in range(5, ws.max_row + 1) if ws.cell(rr, 1).value not in (None, "")) + 1
+        for i, v in enumerate(row):
+            put(ws, f"{chr(65 + i)}{r}", v, F_CALC, wrap=i in (2, 3, 4, 5, 6, 7, 8, 10, 14, 17))
+        n += 1
+    return n
+
+
+def _decisions():
+    return [[DEC_ID, V, "v22.3：來源等級規則 G0-7a 明文化並套用到 SRC 紀錄；文字更正（E573、Cap_In M51／M58／G282）；12-05 月度補登（修補版，不動任何模型數值）",
+             "依據：" + DEC_BY + "。(1) 規則：" + RULE + "；等級之外，官方牌價頁免第二來源的規定（W1）不變。文件：docs/stage2_source_check_rules.md。"
+             "(2) 套用（只改 SRC 的來源等級欄 K，數值欄不動；原等級逐字保留在同列備註欄 W）：SRC_PRC_078–080（Gemini 4 Argon 牌價）1 → 2；SRC_PRC_093–098（GPT-6.2 Astra／Sol 牌價）1 → 2；"
+             "SRC_CAP_025／026（GPT-6.1 Sol 55、GPT-6 Astra 57；Superseded）2 → 3；SRC_CAP_027／028／034 維持 2（備註補 12-05 第二次讀數相符）；其餘 SRC_CAP_024–042、SRC_PRC_081–092 不變（已符合 (ii)）。"
+             "(3) 文字更正：DB_Evidence E573 K 刪去「若屬實則成本側應下降、毛利不會轉負那麼多」這個推論，改為「token 效率是每任務 token 數，與每百萬 token 的毛利不同口徑，不能據此推論成本側」，原句移到格末；"
+             "Cap_In M51、M58「原（v22.1 前）：」後多出的分號刪除；Cap_In G282 舊句恢復為 v22.1 檔逐字原文，新註另起。"
+             "(4) 月度補登：DB_Evidence E575（Gemini 3.8 Flash 2027-01-01 牌價＝推廣價到期，類 d，不作 L 反方證據）、E576（Argon 每任務 62K 輸出 token，v4.x 口徑，只並列）、E577（Hydrogen 輸出牌價 7.50 對 9.00，未解，維持 7.50）。"
+             "(5) 不動：所有 IF_／IFW_／L1_ 名稱的值、全部 SRC 值欄、Cap_In 與 Price_Frontier 的數值格、company-models 下游快照（各模型下次改版時換）。",
+             DATE, DEC_BY, "v22.3 已建",
+             "SRC_Price K（078–080、093–098）／W；SRC_Cap K（025／026）／W（025／026／027／028／034）；DB_Evidence E571 P、E573 K、E575–E577；Cap_In M51／M58／G282；Decisions SL73-01；README；Load_Bearing!C3；docs/stage2_source_check_rules.md",
+             WO, "否"]]
+
+
+def decisions_append(wb):
+    import v1410
+    ws = wb["Decisions"]
+    have = {ws.cell(r, 1).value for r in range(5, ws.max_row + 1)}
+    return v1410.decisions_append(wb, [x for x in _decisions() if x[0] not in have])
+
+
+def apply(wb, append_text):
+    log = {"grades": grades(wb, append_text), "evidence_p": evidence_grade_note(wb, append_text), "text": text_fixes(wb),
+           "evidence": evidence_append(wb), "decisions": decisions_append(wb)}
+    return log
+
+
+# ================================================================== Load_Bearing!C3, README
+def load_bearing_date(wb):
+    ws = wb["Load_Bearing"]
+    assert str(ws["A3"].value).startswith("建置日"), ws["A3"].value
+    d = VERSION.split("_", 1)[0]
+    put(ws, "C3", f"{d[:4]}-{d[4:6]}-{d[6:]}", F_CALC)
+
+
+_prev = v22200.README_VERSION.split("_Tokenomics_", 1)[1]
+README_VERSION = (VERSION + "（修補版，底版 v22.2：" + WO + "——v22.3：只動治理欄、說明文字與 DB_Evidence，不動任何模型數值：來源等級規則 G0-7a 明文化並套用（SRC_PRC_078–080、093–098 1 → 2；SRC_CAP_025／026 2 → 3；"
+                  "原等級保留於同列備註欄）；DB_Evidence E573 K 撤回一個推論（原句移到格末）、Cap_In M51／M58 分號與 G282 舊句逐字還原；DB_Evidence E575–E577（12-05 月度補登）；Decisions SL73-01。）以下為 " + _prev)
+README_TITLE = V + v22200.README_TITLE[len(v22200.V):]
 ```
 
 ## gov_decisions.py
@@ -40585,6 +40794,7 @@ import v2130
 for _old, _new in v2130.SNAP_MOVES:      # v21.3 W2: Cap_In A47 relabelled (GPT-6 Sol -> GPT-6.1 Sol); the Excel values follow the label back to the builder's key
     if _old in SNAP and _new not in SNAP: SNAP[_new] = SNAP.pop(_old)
 import v22200
+import v22300
 for _old, _new in v22200.SNAP_MOVES:      # v22.2: Cap_In A47／A48 relabelled (GPT-6.2 Sol／GPT-6.2 Astra); the Excel values follow the label back to the builder's key
     if _old in SNAP and _new not in SNAP: SNAP[_new] = SNAP.pop(_old)
 RETIRED = {k: SNAP.pop(k) for k in SNAP_RETIRED if k in SNAP}
@@ -40870,7 +41080,7 @@ DEPS = Deps(wb); GMC = gov_map_cells(wb)                 # built after every for
 IFC = v529.interface_contract(wb, DEPS, GMC, v530.should_cap)      # v5.30 X15 (c): "上限" flag extended to IFW_ revenue rows and IFW_TokGW_*_100
 LB = v529.load_bearing(wb, DEPS, GMC)
 import v21110
-v22200.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
+v22300.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
 CK_K = v530.checks_k(wb, IFC, IFJ, LB)    # v5.29 Checks K with the v5.30 K2／K3 wording
 CK_M = v532.checks_m(wb)                  # v5.32 B3 (J4 (a)): Checks M1, WARN (after K; counted in GOV_Warnings)
 CK_M23 = v533.checks_m23(wb)              # v5.33 B4: Checks M2／M3, WARN (after M1; counted in GOV_Warnings)
@@ -40999,6 +41209,8 @@ V22100 = v22100.apply(wb, v518._append_text)       # v22.1: SRC Superseded, SRC_
 print("v22100 v22.1:", V22100)
 V22200 = v22200.apply(wb, v518._append_text)       # v22.2: SRC Superseded／grades, labels A47／A48, notes, DB_Evidence E571–E574／E568／E569, Decisions SL72-01／SL71-01
 print("v22200 v22.2:", V22200)
+V22300 = v22300.apply(wb, v518._append_text)       # v22.3: SRC grades (G0-7a), E573／M51／M58／G282 text, DB_Evidence E575–E577, Decisions SL73-01
+print("v22300 v22.3:", V22300)
 order = [n for n in ["README","Inputs","Spec_Rack","Arch","Serving","Workload","Calib","Tech_Registry","Perf","Sens_Perf","Unit_Cost","DC_Cost",
          "Train_In","Perf_Batch","Training","Sens_Train",
          "Cap_In","Price_Frontier","Cache_Store","Fleet_1GW","Amortize","Theory_Rev","Sens_Rev",

@@ -1,4 +1,4 @@
-# Tokenomics 下游資料契約 v0.28（2026-12-04；對應 Tokenomics v22.2，契約版號未升：v22.1、v22.2 無名稱增刪）
+# Tokenomics 下游資料契約 v0.28（2026-12-04；對應 Tokenomics v22.3，契約版號未升：v22.1、v22.2、v22.3 無名稱增刪）
 
 適用對象：OpenAI、CoreWeave、Nebius、Oracle、Anthropic、MiniMax 等公司模型，以及任何用到 AI 算力數據的產業或個股研究。依據：Decisions G8（邊界）、X13（規模分工）、X14（輸出契約，v5.29 工作單）；整合版評估報告 `docs/reports/20261008_eval_integrated.md`。
 
@@ -212,6 +212,8 @@
 | `GOV_Warnings` | 136 → 136（W1 持平：新六筆牌價與 SRC_PRC_009–011 同為官方牌價，第二來源欄＝免） | `RNG_Version`／`RNG_Current` → 20261204_Tokenomics_v22.2 |
 
   **必須不變且實測不變**：全部 `L1_RevGW_PQ_*`、`L1_LReqFleet_Full`、`L1_LTotalFleetVDisc`、`L1_M_2025`、`IF_HoldEcon*`、`IF_TokGW_*`、`IF_FullCost*`、NonNV 名稱、`IF_FrontModel_Luna／Astra／Terra` 與全部 `IF_FrontRef_*`、Luna／Terra 的價格名稱、`GOV_Errors`＝0。**下游注意**：Astra 的牌價口徑營收下降與 m 上升互相抵銷（`L1_M × IF_PxEffMix` 不變）；`IF_GMDefault_Astra` 轉負請勿讀成 OpenAI 毛利判斷。契約快照 `contract_snapshot_v22.2.json`。
+
+- v22.3（修補版；只動治理欄與說明文字，**全部 `IF_`／`IFW_`／`L1_` 名稱數值 0 變動**，契約名稱無增刪；分支 `claude/v22-2-patch-grades`，Decisions SL73-01，工作單 `docs/workorders/20261205_v22.2修補版_來源等級規則與文字更正.md`）：來源等級規則 G0-7a 明文化並套用（SRC_PRC_078–080、093–098 等級 1 → 2；SRC_CAP_025／026 等級 2 → 3）；DB_Evidence E573 撤回一個推論、E575–E577 月度補登。`GOV_Info` 183 → 184（E577 待判定），`GOV_Errors`／`GOV_Warnings` 0／136 不變。下游快照各模型下次改版時換。
 
 ## 6. 權威歸屬（v0.24 新增；依《情境卡產生規則》R1.6.1 第 13 條）
 

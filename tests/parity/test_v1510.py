@@ -73,7 +73,7 @@ def test_v1510_every_name_value_equals_v150(lo):
     #      # v19.1：133 → 132（SRC_MOD_018 填 C1 免除標記，Z22 缺第二來源 1 → 0）； v17.2：W1 278 → 131（W1 第二來源 B1：A 86、C1 53、Q11 8 離開；預期變動）
     v = getattr(lo, "base", lo).view({})      # v22.0：時效看守讀 v22.0 原值
     assert v.get_name("RNG_StaleFlag") == "一致" and v.get_name("RNG_OutCount") == 0
-    assert str(v.get_name("RNG_Version")).endswith("v22.2") and str(v.get_name("RNG_Current")).endswith("v22.2")      # v21.9：版本字串      # v21.3：版本字串（原 v21.2）； v21.2：版本字串；v19.0：版本字串隨版本；v18.0：      # v17.1：版本字串隨版本（v17.0 同）      # v17.2：版本字串隨版本
+    assert str(v.get_name("RNG_Version")).endswith("v22.3") and str(v.get_name("RNG_Current")).endswith("v22.3")      # v21.9：版本字串      # v21.3：版本字串（原 v21.2）； v21.2：版本字串；v19.0：版本字串隨版本；v18.0：      # v17.1：版本字串隨版本（v17.0 同）      # v17.2：版本字串隨版本
 
 
 def test_v1510_decisions_recorded(wbf):

@@ -114,11 +114,15 @@ def test_v22300_second_reading_notes(new):
 
 
 def test_v22300_all_prc_and_cap_grades_in_range(new):
-    for sh, pre in (("SRC_Price", "SRC_PRC_"), ("SRC_Cap", "SRC_CAP_")):
+    """SRC_CAP_024–042、SRC_PRC_078–098 沒有 1 級——除 SRC_PRC_090–092（Argon 推廣價，Alt；工作單未列入，等級維持 1，列入報告「待 Project 判斷」）。"""
+    left_as_is = {"SRC_PRC_090", "SRC_PRC_091", "SRC_PRC_092"}
+    for sh, pre, lo, hi in (("SRC_Price", "SRC_PRC_", 78, 98), ("SRC_Cap", "SRC_CAP_", 24, 42)):
         ws = new[0][sh]
         for sid, r in _rows(ws).items():
-            if str(sid).startswith(pre) and 24 <= int(str(sid)[-3:]) <= 98 and (sh == "SRC_Price" and int(str(sid)[-3:]) >= 78 or sh == "SRC_Cap"):
-                assert ws.cell(r, 11).value in (2, 3), (sid, ws.cell(r, 11).value)      # 本批官方頁與 AA 摘頁讀數：沒有 1 級
+            if str(sid).startswith(pre) and lo <= int(str(sid)[-3:]) <= hi and sid not in left_as_is:
+                assert ws.cell(r, 11).value in (2, 3), (sid, ws.cell(r, 11).value)
+    ws = new[0]["SRC_Price"]
+    assert all(ws.cell(_rows(ws)[i], 11).value == 1 for i in left_as_is)
 
 
 # ---------------------------------------------------------------- 3. 文字更正

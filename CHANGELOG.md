@@ -7,9 +7,9 @@
 - 分支 `claude/v22-4-grade-backfill`；PR 與 SHA 見報告 `docs/reports/20261206_v22.4修補版_等級回溯與官方頁複核.md`；進度檔 `docs/reports/20261206_v22.4修補版_進度.md`。工作單 `docs/workorders/20261206_v22.4修補版_等級回溯與官方頁複核.md`，證據 `docs/evidence/20261206_Google官方定價頁與等級回溯/`。**不合併**。
 - builder：新模組 `builder/v22400.py`（舊值守衛；原等級與原出處逐字留在同列 W 欄）；`build.py`、`finish.py` 接線；`v1300_ranges.json`、`v1310_fingerprint.json` 只換版本字串。
 - Google 官方定價頁 2026-12-06 逐字讀取：SRC_PRC_078–089（Gemini 4 四款共 12 筆）等級 → 1、出處改官方頁；SRC_PRC_090–092（Argon 推廣價）1 → 2；Cap_In F2 Carbon／Neon／Hydrogen 標記「Verified（待官方頁複核）」→「Verified」；E577 結案（Hydrogen 輸出 7.50）；E578（Argon deprecated，2026-12-15 起轉 Carbon）；E579（摘要工具漏讀的方法教訓）。
-- G0-7a 回溯（備註寫明讀取方式的舊紀錄）：SRC_HW_067–070、SRC_MOD_055、057–062 → 2；SRC_DC_018、SRC_PERF_074、081 → 3；SRC_PRC_049 維持 1。
+- G0-7a 回溯（備註寫明讀取方式的舊紀錄）：SRC_HW_067–070、SRC_MOD_055、057–062 → 2；SRC_PRC_049 維持 1；SRC_DC_018、SRC_PERF_074、081 依規則先降 3，同日 chat 端內建瀏覽器逐字讀取相符（證據檔第 4 節），r1 改回維持 1（出處與一手／二手欄改寫為逐字讀取）。一致性欄位：SRC_PRC_078–089 的一手／二手與審查日、E567 狀態與標記、E577 來源等級欄。
 - 文字：Decisions SL73-01 更正（原句保留）、E576 措辭；Decisions SL74-01。
-- 驗收：錯誤格 0；全部 821 個 `IF_`／`IFW_`／`L1_` 名稱逐格與 v22.3 相同（0 個變動）；冪等 0 差異；restore unmatched 0（kept 80＝v22.3 的 77 ＋ Cap_In L361–363 三個工作單列明的標記格）；GOV 0／137／183（W2 +1＝SRC_PERF_074 降 3 級；I1 −1＝E577 結案）；`IFC_Conf`／`IFC_Use` 在 Interface 66 列由 B／「情境、相對比較、反轉門檻」變 C／「探索」（同一原因，見報告）。
+- 驗收：錯誤格 0；全部 821 個 `IF_`／`IFW_`／`L1_` 名稱逐格與 v22.3 相同（0 個變動）；冪等 0 差異；restore unmatched 0（kept 80＝v22.3 的 77 ＋ Cap_In L361–363 三個工作單列明的標記格）；GOV 0／136／183（I1 −1＝E577 結案；W2 維持 0）；`IFC_*` 4 個名稱與 v22.3 相同（r1）。
 - 文件／其他：契約快照 `contract_snapshot_v22.4.json`；下游契約 v0.28 加 v22.4 條目；規則文件 G0-7a 補句；builder md 重產；`test_v22400.py`；`test_v22300.py` 改看守封存的 v22.3；趨勢活頁簿 `trend/20261206_Tokenomics_Trend_v22.4-t1.xlsx`（153 點，資料點 0 變動），舊檔以 `git rm` 移除。company-models 下游快照不動。
 
 ## 20261205_Tokenomics_v22.3.xlsx（取代 v22.2；**修補版：只動治理欄、說明文字與 DB_Evidence；所有模型數值、公式、具名範圍、藍字輸入不變**）

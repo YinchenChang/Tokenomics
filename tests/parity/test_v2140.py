@@ -80,7 +80,7 @@ def test_v2140_all_names_unchanged(lo, pw, wbf):
             bad.append(name)
             if name == "GOV_Table":
                 pairs = {(a, b) for a, b in zip(want, got) if not _eq(a, b)}
-                assert pairs == {(0, 1), (7, 8)}, pairs      # v22.4：D88（W2）0 → 1（SRC_PERF_074 降 3 級）、D89（I1 待判定）7 → 8（與封存版比：v21.3 為 7，v21.3 之後新增的待判定紀錄比當時多一筆；v22.3 為 9，E577 結案後回到 8）；v22.3：D89（I1 待判定）8 → 9（E577；與封存版比）；v22.1：D87 130 → 133＝v21.3 的 133，與封存版相同（W1 +3 又回到 133）；v22.0：D87 127 → 130（W1 +3）      # v21.8：D87 132 → 127（第二來源 5 筆）、D89 7 → 8（test_v2180 看守）      # GOV_Table 範圍 Checks A74:D96 內只有 D87（W1 的 WARN 計數）；D98 是 GOV_Warnings 本身
+                assert pairs == {(7, 8)}, pairs      # v22.4：D89（I1 待判定）7 → 8（與封存版比：v21.3 為 7，v21.3 之後新增的待判定紀錄比當時多一筆；v22.3 為 9，E577 結案後回到 8）；v22.3：D89（I1 待判定）8 → 9（E577；與封存版比）；v22.1：D87 130 → 133＝v21.3 的 133，與封存版相同（W1 +3 又回到 133）；v22.0：D87 127 → 130（W1 +3）      # v21.8：D87 132 → 127（第二來源 5 筆）、D89 7 → 8（test_v2180 看守）      # GOV_Table 範圍 Checks A74:D96 內只有 D87（W1 的 WARN 計數）；D98 是 GOV_Warnings 本身
     assert n > 1500, n
     bad = [b for b in bad if b not in v21110_allow.B3_CHANGED and not b.startswith("RNG_")]      # v22.0：v22.0 值改變者由 test_v22000 看守
     bad = [b for b in bad if b not in v218_names() or b == "GOV_Table"]      # v21.8
@@ -159,8 +159,8 @@ def test_v2140_w3_w4_text(lo, wbf):
 # ---------------------------------------------------------------- 3. GOV
 def test_v2140_gov_counts(lo, wbf):
     v = getattr(lo, "base", lo).view({})
-    assert (v.get_name("GOV_Errors"), v.get_name("GOV_Warnings"), v.get_name("GOV_Info")) == (0, 137, 183)      # v21.8：第二來源 5 筆 W1 −5；I1 待判定 +1（test_v2180 看守）      # v22.0（R10）：W1 +3（SRC_PRC_066–068 Active 缺第二來源）；v22.0 原值另 P1 +1（Cap_In K 節 2026 欄單價基準）
-    assert v.get("Checks", "D98") == 137 and v.get("Checks", "D87") == 133      # v22.0：W1 +3、P1 +1      # v21.8：134 → 129、132 → 127（第二來源 5 筆；test_v2180 看守）
+    assert (v.get_name("GOV_Errors"), v.get_name("GOV_Warnings"), v.get_name("GOV_Info")) == (0, 136, 183)      # v21.8：第二來源 5 筆 W1 −5；I1 待判定 +1（test_v2180 看守）      # v22.0（R10）：W1 +3（SRC_PRC_066–068 Active 缺第二來源）；v22.0 原值另 P1 +1（Cap_In K 節 2026 欄單價基準）
+    assert v.get("Checks", "D98") == 136 and v.get("Checks", "D87") == 133      # v22.0：W1 +3、P1 +1      # v21.8：134 → 129、132 → 127（第二來源 5 筆；test_v2180 看守）
     assert v.get_name("RNG_StaleFlag") == "一致" and v.get_name("RNG_OutCount") == 0
     assert str(v.get_name("RNG_Version")).endswith("v22.4") and str(v.get_name("RNG_Current")).endswith("v22.4")      # v21.9：版本字串      # v21.5：版本字串（test_v2150 看守）
     errs = [(s, c) for (s, c), x in v.evaluate_all().items() if isinstance(x, str) and x.startswith("#")]

@@ -39657,7 +39657,6 @@ BACKFILL = [
     ("SRC_HW", "SRC_HW_068", 2, R_II, "出處「WebFetch 2026-10-16 已讀」；第二來源 SRC_HW_070（Lenovo Press LP1944，2026-10-17）讀到同值 4.8"),
     ("SRC_HW", "SRC_HW_069", 2, R_II, "出處「WebFetch 摘要 2026-10-17 已讀」；第二來源 SRC_HW_067（NVIDIA 官方頁，2026-10-16）讀到同值 141"),
     ("SRC_HW", "SRC_HW_070", 2, R_II, "出處「WebFetch 摘要 2026-10-17 已讀」；第二來源 SRC_HW_068（NVIDIA 官方頁，2026-10-16）讀到同值 4.8"),
-    ("SRC_DC", "SRC_DC_018", 3, R_III, "出處「WebFetch 摘要 2026-10-17 已讀」只有一次讀數；第二來源欄 SRC_DC_019 是 Uptime 全球平均 PUE 1.54（不同指標、不同值），不算同值讀數"),
     ("SRC_Model", "SRC_MOD_055", 2, R_II, "備註「2026-10-07 CC 讀取核對」與「2026-10-08 CC 以 WebFetch 讀 … 逐字核對」兩個日期讀同一 CSV 列，值相符"),
     ("SRC_Model", "SRC_MOD_057", 2, R_II, "出處「2026-10-08 CC 以 WebFetch 讀取，關鍵行讀兩次逐字核對」（config.json 與模型卡兩個頁面）；第二來源 SRC_MOD_100（Featherless／ApX，2.8T）同值"),
     ("SRC_Model", "SRC_MOD_058", 2, R_II, "同上；第二來源 SRC_MOD_101（Featherless，roughly 104 billion）同值"),
@@ -39665,8 +39664,6 @@ BACKFILL = [
     ("SRC_Model", "SRC_MOD_060", 2, R_II, "同上；第二來源 SRC_MOD_103（ApX，Hidden size 7,168）同值"),
     ("SRC_Model", "SRC_MOD_061", 2, R_II, "同上；第二來源 SRC_MOD_104（Featherless，16 of 896 experts）同值"),
     ("SRC_Model", "SRC_MOD_062", 2, R_II, "同上；第二來源 SRC_MOD_105（Featherless／ApX，16 of 896）同值"),
-    ("SRC_Perf", "SRC_PERF_074", 3, R_III, "一手／二手欄「一手（WebFetch 摘要）」只有 2026-11-01 一次讀數；第二來源 SRC_PERF_087（SGLang）13,386 與本列 10,100 不同值（備註「高於 vLLM 約 33%」），不算同值讀數"),
-    ("SRC_Perf", "SRC_PERF_081", 3, R_III, "一手／二手欄「一手（WebFetch 讀全文）」只有一次摘要工具讀數；第二來源欄「—」，備註「無第二來源（W1 +1）」"),
     ("SRC_Price", "SRC_PRC_090", 2, R_II, "Argon 推廣價；出處「2026-12-01 與 2026-12-03 兩次讀取」（WebFetch）；現行官方頁已不顯示推廣價，無法再讀原文，不能升 1"),
     ("SRC_Price", "SRC_PRC_091", 2, R_II, "同上"),
     ("SRC_Price", "SRC_PRC_092", 2, R_II, "同上"),
@@ -39785,6 +39782,71 @@ def backfill(wb, append_text, hold=None):
     return {"done": done, "held": held}
 
 
+
+# ================================================================== B2 (r1): three current records re-read verbatim on 2026-12-06 -> stay 1 (evidence README §4)
+REREAD = [
+    ("SRC_Perf", "SRC_PERF_074", "https://vllm.ai/blog/2026-02-03-dsr1-gb200-part1",
+     "「vLLM achieves 26.2K prefill TPGS and 10.1K decode TPGS for DeepSeek-style MoE models」；前文寫明 GB200、2K input／2K output"),
+    ("SRC_Perf", "SRC_PERF_081", "https://nvidia.github.io/TensorRT-LLM/0.21.0rc1/blogs/Best_perf_practice_on_DeepSeek-R1_in_TensorRT-LLM.html",
+     "「Per GPU Output Throughput (tokens/sec/gpu): 1436.1584」；同表 Total Output Throughput 11489.2671、Per User 11.3476；「Batch = 1024, ISL = 1K, OSL = 2K」（H200 max-throughput 節）"),
+    ("SRC_DC", "SRC_DC_018", "https://datacenters.google/efficiency/",
+     "「In 2025, the average annual power usage effectiveness for our global fleet of data centers was 1.09.」；2026 Q2 表 Fleet 季 1.08、TTM 1.09"),
+]
+RE_MARK = "逐字讀取 2026-12-06"
+
+
+def reread(wb, append_text):
+    done = []
+    for sh, sid, url, quote in REREAD:
+        ws = wb[sh]
+        r = _find(ws, sid)
+        assert ws.cell(r, 11).value == 1, (sid, ws.cell(r, 11).value)                  # stays 1: never lowered
+        if RE_MARK in str(ws.cell(r, 10).value):
+            continue
+        old_j, old_n = ws.cell(r, 10).value, ws.cell(r, 14).value
+        ws.cell(r, 10).value = f"{url}（{RE_MARK}，Claude 桌面版內建瀏覽器頁內文字；值相符）｜原出處：{old_j}"
+        ws.cell(r, 14).value = f"一手（{RE_MARK}）｜原：{old_n}"
+        append_text(ws.cell(r, 23), f" ｜{V} G0-7a 回溯：原讀取為摘要工具一次讀數；2026-12-06 內建瀏覽器逐字讀取相符，維持 1。逐字：{quote}。"
+                                    f"原出處『{old_j}』與原一手／二手『{old_n}』保留於此；Decisions {DEC_ID}；{EVD} 第 4 節；{WO}")
+        done.append(sid)
+    return done
+
+
+# ================================================================== B3 (r1): consistency fields of SRC_PRC_078–089 and DB_Evidence E567／E577
+N_NEW = "一手（官方定價頁逐字讀取 2026-12-06）"
+
+
+def consistency(wb, append_text):
+    ws = wb["SRC_Price"]
+    n = 0
+    for model, prices, ids in G4.values():
+        for i in ids:
+            r = _find(ws, f"SRC_PRC_{i:03d}")
+            assert ws.cell(r, 11).value == 1
+            if ws.cell(r, 14).value == N_NEW:
+                continue
+            old_n, old_s = ws.cell(r, 14).value, ws.cell(r, 19).value
+            ws.cell(r, 14).value = N_NEW
+            ws.cell(r, 19).value = "2026-12-06"
+            append_text(ws.cell(r, 23), f" ｜{V} 一致性更正：一手／二手欄（N）『{old_n}』→『{N_NEW}』；審查日（S）『{old_s}』→『2026-12-06』（價格日期 I 欄不動；原值保留於此；Decisions {DEC_ID}）")
+            n += 1
+    db = wb["DB_Evidence"]
+    log = []
+    for r in range(5, db.max_row + 1):
+        eid = db.cell(r, 1).value
+        if eid == "E567" and "｜原：已處理（官方頁複核待辦）" not in str(db.cell(r, 12).value):
+            o12, o5 = db.cell(r, 12).value, db.cell(r, 5).value
+            db.cell(r, 12).value = f"已處理（官方頁複核已於 2026-12-06 完成）｜原：{o12}"
+            db.cell(r, 5).value = f"Verified（Interested-party 一手；官方定價頁 2026-12-06 逐字讀取，四款皆相符）｜原：{o5}"
+            db.cell(r, 11).value = str(db.cell(r, 11).value) + f"｜{V} 結案：官方定價頁 2026-12-06 逐字讀取，Carbon／Neon／Hydrogen 三列均在且與本列相符（E577、E579）；狀態與標記原文保留於 L、E 欄「｜原：」之後；Decisions {DEC_ID}"
+            log.append("E567")
+        if eid == "E577" and db.cell(r, 16).value == 2:
+            db.cell(r, 16).value = 1
+            db.cell(r, 11).value = str(db.cell(r, 11).value) + f"｜{V} 來源等級欄（P）2 → 1（官方定價頁逐字讀取，G0-7a (iv)；原值 2 保留於此）"
+            log.append("E577 P")
+    return n, log
+
+
 # ================================================================== C: DB_Evidence, Decisions
 E576_OLD = "同文 GPT-6 Astra max 27K"
 E576_NEW = "同文 Astra max 27K（證據原文未寫版次）"
@@ -39875,8 +39937,8 @@ def _decisions(res):
              "依據：" + DEC_BY + "。(1) 官方頁（" + PAGE + "）於 2026-12-06 以內建瀏覽器逐字讀取：Argon 4.00／0.20／20.00（已標 deprecated，2026-12-15 起請求轉 Carbon）、Carbon 4.00／0.20／20.00、"
              "Neon 3.00／0.15／15.00、Hydrogen 1.50／0.075／7.50；與 v22.1 所用四款牌價全部相符，Hydrogen 輸出 7.50（9.00 不採用，E577 結案）。SRC_PRC_078–089 等級 → 1（G0-7a (iv)）；"
              "SRC_PRC_090–092（Argon 推廣價，Alt，現行官方頁已不顯示）1 → 2；Cap_In F2 Carbon／Neon／Hydrogen 標記「Verified（待官方頁複核）」→「Verified」；E578（Argon deprecated）、E579（摘要工具漏讀的方法教訓）。"
-             "(2) G0-7a 回溯（只動等級欄 K 與備註 W；原等級逐字保留在 W）：" + grade_txt + held_txt + "；SRC_PRC_049 維持 1（備註寫明直接讀取）。"
-             "限制：只能找到「備註寫明讀取方式」的紀錄；其餘等級 1 而未寫讀取方式的紀錄（約 255 筆）無法由文字判定，不動，「找到 18 筆」不等於「只有 18 筆」。"
+             "(2) G0-7a 回溯（只動等級欄 K 與備註 W；原等級逐字保留在 W）：" + grade_txt + held_txt + "；SRC_PRC_049 維持 1（備註寫明直接讀取）；SRC_MOD_055 給 2。SRC_DC_018、SRC_PERF_074、SRC_PERF_081 三筆：建置第一輪依規則先降為 3，同日 chat 端以內建瀏覽器逐字讀到原文且值相符（證據檔第 4 節），依 (iv) 改回 1（出處與一手／二手欄改寫為逐字讀取，原文留在 W 欄）。"
+             "限制：只能找到「備註寫明讀取方式」的紀錄；其餘等級 1 而未寫讀取方式的紀錄（約 255 筆）無法由文字判定，不動，「找到 18 筆」不等於「只有 18 筆」。更寬字樣掃描另命中 6 筆（SRC_HW_014、SRC_DC_003、SRC_DC_004、SRC_PERF_088、SRC_PRC_001、SRC_DEM_011：二手轉述而給 1 級）與約 255 筆未寫讀取方式的等級 1 紀錄，本版都不改。"
              "(3) 文字更正：SL73-01 的「SRC_PRC_081–092 不變（已符合 (ii)）」更正為實情（原句保留）；E576「同文 GPT-6 Astra max 27K」→「同文 Astra max 27K（證據原文未寫版次）」（原句保留）。"
              "(4) 不動：所有 IF_／IFW_／L1_ 名稱的值、全部 SRC 值欄、Cap_In 與 Price_Frontier 的數值格；Astra／Sol 成本側維持現值（等證據）。",
              DATE, DEC_BY, "v22.4 已建",
@@ -39895,6 +39957,8 @@ def apply(wb, append_text):
     log = {"official_page": official_page(wb, append_text), "cap_in": cap_in(wb)}
     bf = backfill(wb, append_text)
     log["backfill"] = bf
+    log["reread"] = reread(wb, append_text)
+    log["consistency"] = consistency(wb, append_text)
     log["evidence_fix"] = evidence_fix(wb)
     log["evidence"] = evidence_append(wb)
     log["decisions_fix"] = decisions_fix(wb)

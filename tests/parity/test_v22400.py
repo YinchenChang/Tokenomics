@@ -2,7 +2,7 @@
 讀 LibreOffice 重算後存檔的現行版（model/CURRENT）與封存的 v22.3。工作單 docs/workorders/20261206_v22.4修補版_等級回溯與官方頁複核.md。
 
   1. 全部 IF_／IFW_／L1_ 名稱逐格與 v22.3 相同（0 個變動）；全部 SRC 值欄、Cap_In 與 Price_Frontier 數值格不變；名稱無增刪。
-  2. 來源等級：SRC_PRC_078–089 為 1、090–092 為 2；回溯 14 筆（HW、DC、MOD、PERF）；SRC_PRC_049 維持 1；其餘全部 SRC 紀錄等級不變；原等級逐字保留在同列 W 欄。
+  2. 來源等級（r1：SRC_DC_018、SRC_PERF_074、SRC_PERF_081 逐字讀取後維持 1）：SRC_PRC_078–089 為 1、090–092 為 2；回溯 14 筆（HW、DC、MOD、PERF）；SRC_PRC_049 維持 1；其餘全部 SRC 紀錄等級不變；原等級逐字保留在同列 W 欄。
   3. Cap_In F2 標記、E576／E577／E578／E579、Decisions SL73-01 更正與 SL74-01、版本字串、GOV 計數。"""
 from pathlib import Path
 
@@ -82,9 +82,8 @@ def test_v22400_src_value_columns_and_model_numbers_unchanged(new, old):
 
 # ---------------------------------------------------------------- 2. 來源等級
 G4 = {f"SRC_PRC_{i:03d}": 1 for i in range(78, 90)}
-BACKFILL = {"SRC_HW_067": 2, "SRC_HW_068": 2, "SRC_HW_069": 2, "SRC_HW_070": 2, "SRC_DC_018": 3,
-            "SRC_MOD_055": 2, **{f"SRC_MOD_{i:03d}": 2 for i in range(57, 63)}, "SRC_PERF_074": 3, "SRC_PERF_081": 3,
-            "SRC_PRC_090": 2, "SRC_PRC_091": 2, "SRC_PRC_092": 2}
+BACKFILL = {"SRC_HW_067": 2, "SRC_HW_068": 2, "SRC_HW_069": 2, "SRC_HW_070": 2,
+            "SRC_MOD_055": 2, **{f"SRC_MOD_{i:03d}": 2 for i in range(57, 63)}, "SRC_PRC_090": 2, "SRC_PRC_091": 2, "SRC_PRC_092": 2}
 
 
 def test_v22400_grades(new, old):
@@ -179,10 +178,51 @@ def test_v22400_decisions(new):
 
 def test_v22400_gov_version_records(new):
     nf, nv = new
-    assert (vals(new, "GOV_Errors")[0], vals(new, "GOV_Warnings")[0], vals(new, "GOV_Info")[0]) == (0, 137, 183)      # v22.3 為 0／136／184：W2 +1（SRC_PERF_074 降 3 級且為 CC 高段校準目標）、I1 −1（E577 結案）
+    assert (vals(new, "GOV_Errors")[0], vals(new, "GOV_Warnings")[0], vals(new, "GOV_Info")[0]) == (0, 136, 183)      # v22.3 為 0／136／184：I1 −1（E577 結案）；W2 維持 0（r1：SRC_PERF_074 等 3 筆逐字讀取後維持 1 級）
+    assert vals(new, "GOV_Warnings")[0] == 136 and new[1]["Checks"]["D88"].value == 0      # W2 = 0
     assert vals(new, "RNG_StaleFlag")[0] == "一致" and vals(new, "RNG_OutCount")[0] == 0
     assert str(vals(new, "RNG_Version")[0]).endswith("v22.4") and str(vals(new, "RNG_Current")[0]).endswith("v22.4")
     assert model_path().name == "20261206_Tokenomics_v22.4.xlsx" and nf["Load_Bearing"]["C3"].value == "2026-12-06"
     rm = nf["README"]
     assert str(rm["A1"].value).startswith("Tokenomics v22.4") and str(rm["B5"].value).startswith("20261206_Tokenomics_v22.4")
     assert "官方定價頁" in str(rm["B5"].value) and "底版 v22.3" in str(rm["B5"].value)
+
+
+# ---------------------------------------------------------------- r1：三筆逐字讀取維持 1、一致性欄位、IFC_* 不變
+def test_v22400_r1_three_records_stay_grade_1(new, old):
+    for sh, sid, url, quote in (("SRC_Perf", "SRC_PERF_074", "https://vllm.ai/blog/2026-02-03-dsr1-gb200-part1", "vLLM achieves 26.2K prefill TPGS and 10.1K decode TPGS"),
+                                ("SRC_Perf", "SRC_PERF_081", "https://nvidia.github.io/TensorRT-LLM/0.21.0rc1/blogs/Best_perf_practice_on_DeepSeek-R1_in_TensorRT-LLM.html", "Per GPU Output Throughput (tokens/sec/gpu): 1436.1584"),
+                                ("SRC_DC", "SRC_DC_018", "https://datacenters.google/efficiency/", "the average annual power usage effectiveness for our global fleet of data centers was 1.09.")):
+        ws, wo = new[0][sh], old[0][sh]
+        r, ro = _rows(ws)[sid], _rows(wo)[sid]
+        assert ws.cell(r, 11).value == 1 == wo.cell(ro, 11).value
+        j, n, w = str(ws.cell(r, 10).value), str(ws.cell(r, 14).value), str(ws.cell(r, 23).value)
+        assert j.startswith(url) and "逐字讀取 2026-12-06" in j and n.startswith("一手（逐字讀取 2026-12-06）")
+        assert str(wo.cell(ro, 10).value) in w and str(wo.cell(ro, 14).value) in w and quote in w      # 原出處、原一手／二手欄、逐字引文都在 W 欄
+        assert "原讀取為摘要工具一次讀數；2026-12-06 內建瀏覽器逐字讀取相符，維持 1" in w
+
+
+def test_v22400_r1_ifc_names_identical_to_v223(new, old):
+    for n in [n for n in old[0].defined_names if n.startswith("IFC_")]:
+        a, b = vals(old, n), vals(new, n)
+        assert len(a) == len(b) and all(same(x, y) for x, y in zip(a, b)), n
+
+
+def test_v22400_r1_consistency_fields(new, old):
+    ws, wo = new[0]["SRC_Price"], old[0]["SRC_Price"]
+    rn, ro = _rows(ws), _rows(wo)
+    for i in range(78, 90):
+        sid = f"SRC_PRC_{i:03d}"
+        r = rn[sid]
+        assert ws.cell(r, 14).value == "一手（官方定價頁逐字讀取 2026-12-06）" and ws.cell(r, 19).value == "2026-12-06", sid
+        assert same(ws.cell(r, 9).value, wo.cell(ro[sid], 9).value), sid      # 價格日期不動
+        w = str(ws.cell(r, 23).value)
+        assert str(wo.cell(ro[sid], 14).value) in w and "→『2026-12-06』" in w, sid
+    db = new[0]["DB_Evidence"]
+    ev = _rows(db)
+    assert db.cell(ev["E577"], 16).value == 1
+    assert db.cell(ev["E567"], 12).value.startswith("已處理（官方頁複核已於 2026-12-06 完成）｜原：已處理（官方頁複核待辦）")
+    assert "｜原：Verified（Argon）／Verified 待官方頁複核（其餘三款）" in db.cell(ev["E567"], 5).value
+    d = new[0]["Decisions"]
+    t = d.cell(_rows(d)["SL74-01"], 4).value
+    assert "先降為 3" in t and "改回 1" in t and "SRC_HW_014" in t and "約 255 筆" in t

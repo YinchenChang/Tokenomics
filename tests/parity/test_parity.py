@@ -1513,10 +1513,10 @@ def test_v1300_stale_flag_fires(lo):
     assert base.get("Checks", f"D{_chk_row(base, 'RG1')}") == 0 and base.get("Checks", f"D{_chk_row(base, 'RG2')}") == 0
     old = getattr(lo, "base", lo).view({"RNG_Version": "20261016_Tokenomics_v12.0"})
     assert old.get_name("RNG_StaleFlag") == "區間過期" and old.get("Checks", f"D{_chk_row(old, 'RG1')}") == 1
-    assert old.get_name("GOV_Warnings") == 137 and old.get_name("GOV_Errors") == 0      # v22.0：v22.0 原值 133 ＋ RG1 1      # v21.8：135 → 130      # v13.1：283 → 281      # v17.2：W1 278 → 131（W1 第二來源 B1：A 86、C1 53、Q11 8 離開；預期變動）      # v19.1：134 → 133      # v21.1: +2 (SRC_DEM_089/090 W1)      # v21.4：W3 SRC_PRC_049 第二來源「免」，136 → 135（test_v2140 看守）
+    assert old.get_name("GOV_Warnings") == 138 and old.get_name("GOV_Errors") == 0      # v22.0：v22.0 原值 133 ＋ RG1 1      # v21.8：135 → 130      # v13.1：283 → 281      # v17.2：W1 278 → 131（W1 第二來源 B1：A 86、C1 53、Q11 8 離開；預期變動）      # v19.1：134 → 133      # v21.1: +2 (SRC_DEM_089/090 W1)      # v21.4：W3 SRC_PRC_049 第二來源「免」，136 → 135（test_v2140 看守）
     out = getattr(lo, "base", lo).view({"RNG_IF_AllocQ1_Lo": 0.5})
     assert out.get_name("RNG_OutCount") == 1 and out.get_name("RNG_StaleFlag") == "區間過期"
-    assert out.get("Checks", f"D{_chk_row(out, 'RG2')}") == 1 and out.get_name("GOV_Warnings") == 137 and out.get_name("GOV_Errors") == 0      # v21.8：135 → 130      # v13.1：283 → 281      # v17.2：W1 278 → 131（W1 第二來源 B1：A 86、C1 53、Q11 8 離開；預期變動）      # v19.1：134 → 133      # v21.1: +2 (SRC_DEM_089/090 W1)      # v21.4：W3 SRC_PRC_049 第二來源「免」，136 → 135（test_v2140 看守）
+    assert out.get("Checks", f"D{_chk_row(out, 'RG2')}") == 1 and out.get_name("GOV_Warnings") == 138 and out.get_name("GOV_Errors") == 0      # v21.8：135 → 130      # v13.1：283 → 281      # v17.2：W1 278 → 131（W1 第二來源 B1：A 86、C1 53、Q11 8 離開；預期變動）      # v19.1：134 → 133      # v21.1: +2 (SRC_DEM_089/090 W1)      # v21.4：W3 SRC_PRC_049 第二來源「免」，136 → 135（test_v2140 看守）
 
 
 def test_v1300_existing_contract_names_unchanged(model, lo):

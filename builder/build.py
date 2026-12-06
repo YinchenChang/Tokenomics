@@ -71,6 +71,7 @@ for _old, _new in v2130.SNAP_MOVES:      # v21.3 W2: Cap_In A47 relabelled (GPT-
 import v22200
 import v22300
 import v22400
+import v22500
 for _old, _new in v22200.SNAP_MOVES:      # v22.2: Cap_In A47／A48 relabelled (GPT-6.2 Sol／GPT-6.2 Astra); the Excel values follow the label back to the builder's key
     if _old in SNAP and _new not in SNAP: SNAP[_new] = SNAP.pop(_old)
 RETIRED = {k: SNAP.pop(k) for k in SNAP_RETIRED if k in SNAP}
@@ -356,7 +357,7 @@ DEPS = Deps(wb); GMC = gov_map_cells(wb)                 # built after every for
 IFC = v529.interface_contract(wb, DEPS, GMC, v530.should_cap)      # v5.30 X15 (c): "上限" flag extended to IFW_ revenue rows and IFW_TokGW_*_100
 LB = v529.load_bearing(wb, DEPS, GMC)
 import v21110
-v22400.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
+v22500.load_bearing_date(wb)       # v22.1 (was v22000.load_bearing_date); v22.0 (was v21120.load_bearing_date); v21.12 (was v21110.load_bearing_date); v21.11: C3 = date of the v21.11 version file name; was v21.10 follow-up 14 (engineering): Load_Bearing!C3 = date in the version file name (v21100.VERSION); v21.9 wrote its own constant (v2190.load_bearing_date)
 CK_K = v530.checks_k(wb, IFC, IFJ, LB)    # v5.29 Checks K with the v5.30 K2／K3 wording
 CK_M = v532.checks_m(wb)                  # v5.32 B3 (J4 (a)): Checks M1, WARN (after K; counted in GOV_Warnings)
 CK_M23 = v533.checks_m23(wb)              # v5.33 B4: Checks M2／M3, WARN (after M1; counted in GOV_Warnings)
@@ -489,6 +490,8 @@ V22300 = v22300.apply(wb, v518._append_text)       # v22.3: SRC grades (G0-7a), 
 print("v22300 v22.3:", V22300)
 V22400 = v22400.apply(wb, v518._append_text)       # v22.4: official Google page (SRC_PRC_078–089 -> 1), G0-7a back-fill, E576／E577 fix, E578／E579, SL73-01 fix, SL74-01
 print("v22400 v22.4:", V22400)
+V22500 = v22500.apply(wb, v518._append_text)       # v22.5: Epoch SRC_MOD_055 9.4e26, Load_Bearing sources re-read, E580–E582, SL75-01, v22.4 text to-dos
+print("v22500 v22.5:", V22500)
 order = [n for n in ["README","Inputs","Spec_Rack","Arch","Serving","Workload","Calib","Tech_Registry","Perf","Sens_Perf","Unit_Cost","DC_Cost",
          "Train_In","Perf_Batch","Training","Sens_Train",
          "Cap_In","Price_Frontier","Cache_Store","Fleet_1GW","Amortize","Theory_Rev","Sens_Rev",

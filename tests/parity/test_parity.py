@@ -597,7 +597,7 @@ def test_v529_contract_waterfall_expected_values(model, lo):
             # v5.30 X15 (a)：_Life 改為 _Prod × L × m（不再等於 H 節 IF_*_Life）；逐層累乘的斷言見 test_v530_waterfall_running_product
     want = {"L1_FleetBreakeven": 0.130432, "L1_FleetMargin": 3.554764, "L1_HoldEconMW_VR200": 12.225471,      # v7.0（2-2-b）：FleetMargin 3.387612 → 3.554764（生產折減改讀重解值，L1_FleetProdRatio 0.772761，線性為 0.85）；v5.31 J2（IT 維護等值費率）：0.157156 → 0.130432、3.245188 → 3.387612、12.762016 → 12.225471；v5.30 X15 (b)：HoldEconMW 不除以 1000（0.012762 → 12.762016）
             "L1_TokMW_Gen_ratio_VR200": 1.597061,
-            "L1_HarVsGen_Coding": 0.697395, "L1_AstraScale": 14.616242, "L1_ScaleRD": 6.293077, "L1_ScaleServe": 5.97049,      # v12.0 H2：L1_ScaleRD 6.475644 → 6.294125（研發 GW 0.197258 → 0.202947）； v11.0 G2：L1_ScaleRD 5.317978 → 6.475644（GB200 CAL_BatchEtaD 3.04，研發 GW 0.2402 → 0.1973）；v6.2（2-1-b／c）：4.749776 → 5.406066（Hopper Astra 排除後 Alloc 重新正規化，AL_ServeGW 0.189082 → 0.166128）；L1_GapPrompt 1.301125 → 1.298854、L1_GapProduct 1.618473 → 1.635216  # v15.2 B2／B3 預期變動：期望值依重算結果更新
+            "L1_HarVsGen_Coding": 0.697395, "L1_AstraScale": 13.737894, "L1_ScaleRD": 6.293077, "L1_ScaleServe": 5.97049,      # v12.0 H2：L1_ScaleRD 6.475644 → 6.294125（研發 GW 0.197258 → 0.202947）； v11.0 G2：L1_ScaleRD 5.317978 → 6.475644（GB200 CAL_BatchEtaD 3.04，研發 GW 0.2402 → 0.1973）；v6.2（2-1-b／c）：4.749776 → 5.406066（Hopper Astra 排除後 Alloc 重新正規化，AL_ServeGW 0.189082 → 0.166128）；L1_GapPrompt 1.301125 → 1.298854、L1_GapProduct 1.618473 → 1.635216  # v15.2 B2／B3 預期變動：期望值依重算結果更新
                   # v5.33 J8：ScaleServe 18.067049 → 7.377857（2025 組合 Hopper 60／GB200 40：token 路線服務 GW 0.0675 → 0.1826、支出路線 1.2196 → 1.3471）；v5.31：HarVsGen_Coding 0.780699 → 0.697395（GB300 decode 成本下降）、ScaleRD 10.368786 → 10.823846、ScaleServe 16.502022 → 18.067049（持有成本下降）
             "L1_GapPrompt": 1.299156, "L1_GapSpendBasis": 0.85, "L1_GapISL": 1.0, "L1_GapUtil": 1.721664, "L1_GapProduct": 1.901204}   # LibreOffice 重算值（小數第 6 位）；v7.0（2-2-b）：GapUtil 1.463415 → 1.721664（分母乘 CTL_ProdDerate）、GapProduct 1.635216 → 1.900762  # v15.2 B2／B3 預期變動：期望值依重算結果更新
     for n, v in want.items():
@@ -1526,7 +1526,7 @@ def test_v1300_existing_contract_names_unchanged(model, lo):
     prev = openpyxl.load_workbook(V120_PREV, data_only=True)
     v = lo.view({})
     keep = [n for n in prev.defined_names if n.startswith(CONTRACT_PREFIX) and n not in v218_names() and n not in Q4_VERIFY_CHANGED and n not in V152_CHANGED and n not in V2120_CHANGED and n not in V2130_CHANGED]      # v21.2：+44 個 AL_SpendBasis 預期變動名稱（test_v2120 看守）      # v15.2：B2／B3 預期變動名單（605 個既有契約名稱中 252 個移出對照，餘 353 個仍須與 v12.0 相同）；      # v14.0（4-3B Q4）：CHK_VerifyTotal／Pass 因新增 V23–V26 而變（見檔尾斷言）；Fail／Warn 仍須相同      # v21.3：+171 個機架價低端／Sol 快取價預期變動名稱（test_v2130 看守）
-    assert len(keep) >= 227, len(keep)      # v21.8：再扣除 v21.8 值改變名稱（實測 239）； v21.3：扣除 171 個機架價低端／Sol 快取價預期變動名稱後的比較數下修（原 ≥ 300）      # v15.3：350 → 340（再扣除 v15.3 預期變動名稱後餘 343）； v15.2：500 → 350（預期變動名稱移出後的餘額 353）      # v19.1：扣除預期變動名稱後 ≥ 300
+    assert len(keep) >= 222, len(keep)      # v22.5：227 → 222（v218_names 對現行檔比較，Epoch 外部對照列 5 個 L1_ 名稱的值改變而移出，工作單第 6 節）； v21.8：再扣除 v21.8 值改變名稱（實測 239）； v21.3：扣除 171 個機架價低端／Sol 快取價預期變動名稱後的比較數下修（原 ≥ 300）      # v15.3：350 → 340（再扣除 v15.3 預期變動名稱後餘 343）； v15.2：500 → 350（預期變動名稱移出後的餘額 353）      # v19.1：扣除預期變動名稱後 ≥ 300
     for n in keep:
         sh, rg = prev.defined_names[n].attr_text.rsplit("!", 1)
         c1, r1, c2, r2 = range_boundaries(rg.replace("$", ""))

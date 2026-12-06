@@ -31,3 +31,13 @@
 - SRC_PRC_090、091、092（Alt；Argon 推廣價，12-01、12-03 兩次摘要工具讀數）
 各頁等級＝1 的筆數（供對照）：SRC_HW 35、SRC_DC 11、SRC_Model 57、SRC_Perf 66、SRC_Price 68、SRC_Cap 3、SRC_Demand 33、SRC_Harness 0。
 **限制：** 這只找得到「備註有寫明讀取方式」的紀錄。其餘等級 1 而未寫讀取方式的紀錄（約 255 筆）無法由文字判定當時怎麼讀的，本次不動；「找到 18 筆」不等於「只有 18 筆」。
+
+## 4. 補讀（12-06 15:10–15:20；同樣以內建瀏覽器直接開頁、取頁內逐字文字）
+建置第一輪依規則把三筆「只有一次摘要工具讀數」的現行紀錄降為 3 級，其中 SRC_PERF_074 是 Calib 批次效率的校準目標，降級會連帶把 Interface 66 列的信心標籤由 B 改 C。與其讓標籤因「讀法不夠好」而變動，不如把原文讀到。三筆都逐字讀到、值相符：
+| 紀錄 | 模型內的值 | 頁面逐字 | 網址 |
+|---|---|---|---|
+| SRC_PERF_074 | 10,100 tok/s/GPU（decode） | 「vLLM achieves 26.2K prefill TPGS and 10.1K decode TPGS for DeepSeek-style MoE models」；前文寫明 GB200、2K input／2K output | https://vllm.ai/blog/2026-02-03-dsr1-gb200-part1 |
+| SRC_PERF_081 | 1,436.2 tok/s/GPU | 「Per GPU Output Throughput (tokens/sec/gpu): 1436.1584」；同表 Total Output Throughput 11489.2671、Per User 11.3476；「Batch = 1024, ISL = 1K, OSL = 2K」（H200 max-throughput 節） | https://nvidia.github.io/TensorRT-LLM/0.21.0rc1/blogs/Best_perf_practice_on_DeepSeek-R1_in_TensorRT-LLM.html |
+| SRC_DC_018 | 1.09 | 「In 2025, the average annual power usage effectiveness for our global fleet of data centers was 1.09.」；2026 Q2 表 Fleet 季 1.08、TTM 1.09 | https://datacenters.google/efficiency/ |
+→ 三筆依 G0-7a (iv) 給 **1**（不是 3）。
+另見（未處理，只留線索）：vLLM 部落格首頁列有 2026-11-12 一文，稱 Vera Rubin NVL72 上 DeepSeek-V4.1-Flash 每 GPU 1.7M tokens/s、為 GB300 NVL72 同互動性下的 58 倍——可能是 VR200 吞吐的新證據，待月度查證。

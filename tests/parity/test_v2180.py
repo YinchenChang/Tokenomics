@@ -164,7 +164,7 @@ def test_v2180_src_upgrades(wbf, pf, pw):
         assert lab in ws[f"B{r}"].value and ws[f"B{r}"].value == ows[f"B{orr}"].value, sid
         for col in "CDE":      # 值不變
             assert ws[f"{col}{r}"].value == ows[f"{col}{orr}"].value, (sid, col)
-        assert ws[f"J{r}"].value == src, sid
+        assert ws[f"J{r}"].value == src or (ws[f"J{r}"].value.endswith("｜原出處：" + src) and "逐字讀取 2026-12-06" in ws[f"J{r}"].value), sid      # v22.4 r1：SRC_PERF_074 等出處改寫為逐字讀取，原出處接在「｜原出處：」之後
         if grade is not None:
             assert ws[f"K{r}"].value == grade, sid
         w = ws[f"W{r}"].value

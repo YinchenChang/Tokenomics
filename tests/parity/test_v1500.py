@@ -277,7 +277,7 @@ def test_v1500_other_contract_names_unchanged_from_v142(lo):
     prev = REPO / "model" / "archive" / "20261017_Tokenomics_v14.2.xlsx"
     pw = openpyxl.load_workbook(prev, data_only=True)
     v = lo.view(C17_OLD)
-    skip = {"CHK_VerifyTotal", "CHK_VerifyPass", "RNG_Version", "RNG_Current", "RNG_OutCount", "RNG_StaleFlag", "GOV_Info", "GOV_Table"} | V152_CHANGED | _V2130_LABEL | V22100_CHANGED      # v15.2：B2／B3 預期變動名單      # v21.3：略過 IF_FrontModel_Sol／B4_MktModel（Cap_In A47 改名 GPT-6.1 Sol 的文字值；數值部分已由 R213_OLD 設回舊值，test_v2130 看守）
+    skip = {"CHK_VerifyTotal", "CHK_VerifyPass", "RNG_Version", "RNG_Current", "RNG_OutCount", "RNG_StaleFlag", "GOV_Info", "GOV_Table"} | V152_CHANGED | _V2130_LABEL | V22100_CHANGED | {"L1_PretrainFLOP_Astra_Ext", "L1_AstraExtTok_180B", "L1_AstraExtTok_400B", "L1_AstraExtTok_800B", "L1_AstraScale"}      # v22.5：Epoch GPT-6 Astra 改值 9.4e26 的外部對照列（test_v22500 看守）      # v15.2：B2／B3 預期變動名單      # v21.3：略過 IF_FrontModel_Sol／B4_MktModel（Cap_In A47 改名 GPT-6.1 Sol 的文字值；數值部分已由 R213_OLD 設回舊值，test_v2130 看守）
     n_ok = 0
     from openpyxl.utils import range_boundaries
     for n, d in pw.defined_names.items():

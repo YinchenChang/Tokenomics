@@ -2,6 +2,14 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 20261206_Tokenomics_v22.5.xlsx（取代 v22.4；**次版：SRC_MOD_055 Active 值改變；`IF_`／`IFW_` 0 變動，`L1_` 只有 Epoch 外部對照列變動**）
+
+- 分支 `claude/v22-5-loadbearing-reread`；PR 與 SHA 見報告 `docs/reports/20261206_v22.5_承重來源補讀與Epoch改值.md`；進度檔 `docs/reports/20261206_v22.5_進度.md`。工作單 `docs/workorders/20261206_v22.5_承重來源補讀與Epoch改值.md`，證據 `docs/evidence/20261206_承重來源逐字補讀與Epoch改值/`。**不合併**（待未參與代理查核與 CI）。
+- builder：新模組 `builder/v22500.py`（舊值守衛，冪等）；`build.py`、`finish.py` 接線；`v1300_ranges.json`、`v1310_fingerprint.json` 只換版本字串。
+- Epoch：SRC_MOD_055 1.0001e27 → 9.4e26（等級 2 → 1；原值、原出處、原等級、原備註句留在 W 欄格末）；`L1_PretrainFLOP_Astra_Ext`、`L1_AstraExtTok_180B／400B／800B`（926.0／416.7／208.4 → 870.4／391.7／195.8 T）與連帶 `L1_AstraScale`（14.62 → 13.74）；J8 缺口約 0.068 → 0.073。
+- 承重來源補讀：SRC_HW_067–070 2 → 1；SRC_DEM_001／014、SRC_PERF_036／037／041 維持 1 並補逐字複核句；SRC_DEM_012、SRC_PERF_009 不動。E580–E582、SL75-01；v22.4 文字待辦（SRC_Price W82–W93、SL73-01、E567 P 欄、SL74-01 影響位置）。
+- 驗收：錯誤格 0；`IF_`／`IFW_`／`IFC_` 0 變動；GOV 0／136／183（與 v22.4 相同）；冪等 0 差異；restore unmatched 0、kept 80；契約快照 `contract_snapshot_v22.5.json`；`test_v22500.py`；`test_v22400.py` 改看守封存的 v22.4；趨勢活頁簿 `trend/20261206_Tokenomics_Trend_v22.5-t1.xlsx`（153 點，`--verify` ERROR 0）。company-models 下游快照不動。
+
 ## 20261206_Tokenomics_v22.4.xlsx（取代 v22.3；**修補版：只動治理欄、說明文字與 DB_Evidence；所有模型數值、公式、具名範圍、藍字輸入不變**）
 
 - 分支 `claude/v22-4-grade-backfill`；PR 與 SHA 見報告 `docs/reports/20261206_v22.4修補版_等級回溯與官方頁複核.md`；進度檔 `docs/reports/20261206_v22.4修補版_進度.md`。工作單 `docs/workorders/20261206_v22.4修補版_等級回溯與官方頁複核.md`，證據 `docs/evidence/20261206_Google官方定價頁與等級回溯/`。**不合併**。

@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "da51e977c5edbd82912a8d5ab08504f76982e99f",
+ "github_sha": "da51e977c5edbd82912a8d5ab08504f76982e99f",
+ "ref": "refs/heads/claude/v22-5-loadbearing-reread",
+ "event": "push",
+ "run_id": 47649422072,
+ "run_number": 858,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 146081820968,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-06T12:28:15Z",
+   "completed_at": "2026-12-06T12:29:26Z",
+   "seconds": 71,
+   "python": "3.11.18"
+  },
+  {
+   "id": 146081821148,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-06T12:28:15Z",
+   "completed_at": "2026-12-06T13:14:27Z",
+   "seconds": 2772,
+   "python": "3.11.18"
+  },
+  {
+   "id": 146095557776,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-06T13:14:29Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-06T13:14:41Z",
+ "errors": []
+}

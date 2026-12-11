@@ -6,6 +6,7 @@ on:
     branches: [claude/evidence-audit]
     paths: ["tools/evidence_audit/requests/*.json", "tools/evidence_audit/audit.py", ".github/workflows/evidence-audit.yml"]
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
 concurrency:
   group: evidence-audit
@@ -20,8 +21,6 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install openpyxl && (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) >/dev/null
       - name: Audit
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 tools/evidence_audit/audit.py
       - name: Commit outputs
         run: |

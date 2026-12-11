@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "c5bb305522a57f0ef3cbe3908db60ac5d3bd5154",
+ "github_sha": "c5bb305522a57f0ef3cbe3908db60ac5d3bd5154",
+ "ref": "refs/heads/claude/wif-migrate",
+ "event": "push",
+ "run_id": 48725312298,
+ "run_number": 861,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 149781276195,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-11T06:03:32Z",
+   "completed_at": "2026-12-11T07:17:41Z",
+   "seconds": 4449,
+   "python": "3.11.18"
+  },
+  {
+   "id": 149781276597,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-11T06:03:32Z",
+   "completed_at": "2026-12-11T06:04:41Z",
+   "seconds": 69,
+   "python": "3.11.18"
+  },
+  {
+   "id": 149813599595,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-11T07:17:43Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-11T07:18:02Z",
+ "errors": []
+}

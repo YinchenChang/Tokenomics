@@ -16,11 +16,14 @@ import datetime as dt
 import glob
 import json
 import os
+import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import anthropic_auth  # noqa: E402  驗證：GitHub Actions 用 Workload Identity Federation，見 tools/anthropic_auth.py
+API_KEY = "(federation)" if anthropic_auth.mode() == "federation" else os.environ.get("ANTHROPIC_API_KEY", "")   # 只作「有無驗證」判斷，標頭一律取 anthropic_auth.headers()
 UA = "Tokenomics price tracking (github.com/YinchenChang/Tokenomics)"
 # 觀察清單：主要原廠前綴（OpenRouter id 的前段）。依前綴篩選，含各廠舊型號；排除 :free 免費變體。快照保留全部模型。
 # 摘要費用單價：Sonnet 5.5 一般 API 每百萬 token 輸入 US$2／輸出 US$10（[Verified] platform.claude.com 價目頁，2026-10-27 查）。
@@ -70,7 +73,7 @@ def summarize(text):
                       "只根據表中數字，不推測原因，不下投資判斷；註明資料來自 OpenRouter 牌價、可能不同於原廠直連價。",
             "messages": [{"role": "user", "content": text[:150000]}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
-                                 headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+                                 headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         res = json.load(r)
     u = res.get("usage", {})

@@ -28,7 +28,9 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import anthropic_auth  # noqa: E402  驗證：GitHub Actions 用 Workload Identity Federation，見 tools/anthropic_auth.py
+API_KEY = "(federation)" if anthropic_auth.mode() == "federation" else os.environ.get("ANTHROPIC_API_KEY", "")   # 只作「有無驗證」判斷，標頭一律取 anthropic_auth.headers()
 MODEL = os.environ.get("AUDIT_MODEL", "claude-sonnet-5-5")
 UA = "Tokenomics evidence audit (github.com/YinchenChang/Tokenomics)"
 MAX_SRC_CHARS = 250_000
@@ -40,7 +42,7 @@ PRICE = {"opus": (2, 10), "sonnet": (1, 5), "haiku": (0.05, 0.25)}   # Batch 價
 def api(path, body=None, method="GET"):
     req = urllib.request.Request(f"https://api.anthropic.com/v1/{path}",
                                  data=json.dumps(body).encode() if body is not None else None, method=method,
-                                 headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01",
+                                 headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01",
                                           "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return r.read().decode()
@@ -271,7 +273,7 @@ def write_outputs(name, claims, texts, cost, req):
 
 def main():
     if not API_KEY:
-        print("未設定 ANTHROPIC_API_KEY，結束。")
+        print("沒有可用的 Claude API 驗證（需 id-token: write 或 ANTHROPIC_API_KEY），結束。")
         return
     for path in sorted(glob.glob(f"{HERE}/requests/*.json")):
         name = os.path.splitext(os.path.basename(path))[0]

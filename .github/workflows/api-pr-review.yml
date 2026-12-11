@@ -1,7 +1,7 @@
 # PR 自動獨立核對（API 版，2026-10-27 起）：
 # - 觸發：PR 開啟、重開、草稿轉正；或 repo 擁有者在 PR 留言「/api-review」重跑
 #   （留言觸發用預設分支上的本檔，須本檔已合併）。
-# - 不執行：草稿 PR、fork 來源的 PR（讀不到 secret）、分支 claude/api-smoke-test。
+# - 不執行：草稿 PR、fork 來源的 PR（GitHub 不發身分憑證）、分支 claude/api-smoke-test。
 # - 驗證：Workload Identity Federation（2026-12-11 起，不存金鑰；tools/anthropic_auth.py），用 Max 方案每月 API credit，結果留言在 PR。
 # - 參考用，不阻擋合併（與 CLAUDE.md「CI 不阻擋」一致）；錯誤只留言，工作流程不失敗。
 # - 費用控制：送文字 diff，xlsx 改送逐格差異（.github/scripts/xlsx_pr_diff.py，2026-10-28 起；其他二進位略過），總量上限 REVIEW_MAX_CHARS

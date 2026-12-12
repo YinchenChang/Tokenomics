@@ -1,0 +1,6 @@
+name,tier,value,unit
+sv_accept_per_step,,2.5329999999999995,tok
+sv_slo_tps,Luna,84.30005931196015,tok/s
+sv_slo_tps,Sol,43.311661247289976,tok/s
+sv_slo_tps,Terra,67.4,tok/s
+sv_slo_tps,Astra,40.831360496559505,tok/s

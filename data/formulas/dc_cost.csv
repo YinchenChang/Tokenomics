@@ -1,0 +1,43 @@
+name,dims,expr,unit,note_zh
+dcc_it_mw,,dcc_ctl_gw * 1000,MW,IT 電力（設施合計＝IT 電力規模 GW × 1000）。v22.6 DC_Cost 第 8 列
+dcc_rack_avail_mw,,dcc_it_mw * (1 - dcc_offrack_frac),MW,機架可用 IT 電力。v22.6 DC_Cost 第 10 列
+dcc_rack_design_kw,gen,"where(dcc_power_case == 1, spec_rack.sr_rack_kw_lo, where(dcc_power_case == 2, spec_rack.sr_rack_kw_base, spec_rack.sr_rack_kw_hi))",kW,每架配電設計功率（依 Inputs 功率情境 1 低／2 基準／3 高 取 Spec_Rack 第 8–10 列）。v22.6 DC_Cost 第 11 列（活頁簿 CHOOSE；索引只會是 1–3）
+dcc_racks,gen,floor(dcc_rack_avail_mw * 1000 / dcc_rack_design_kw),架,機架數（設施；無條件捨去）。v22.6 DC_Cost 第 12 列
+dcc_gpus_per_rack,gen,spec_rack.sr_gpus_per_rack,顆,GPU 封裝／架（讀 Spec_Rack 第 6 列）。v22.6 DC_Cost 第 13 列
+dcc_gpus,gen,dcc_racks * dcc_gpus_per_rack,顆,GPU 數（設施）。v22.6 DC_Cost 第 14 列
+dcc_facility_mw,cost,dcc_it_mw * dcc_pue,MW,設施電力（IT × PUE）。v22.6 DC_Cost 第 16 列
+dcc_rack_price,"gen,cost","where(cost == ""Low"", spec_rack.sr_rack_price_lo, where(cost == ""Base"", spec_rack.sr_rack_price_base, spec_rack.sr_rack_price_hi))",$M,機架單價（低成本／基準／高成本 分別讀 Spec_Rack 第 11／12／13 列）。v22.6 DC_Cost 第 18 列
+dcc_rack_capex_b,"gen,cost",dcc_racks * dcc_rack_price / 1000,$B,機架資本支出。v22.6 DC_Cost 第 19 列
+dcc_net_capex_b,"gen,cost",dcc_rack_capex_b * dcc_net_frac,$B,Scale-out 網路。v22.6 DC_Cost 第 21 列
+dcc_storage_capex_b,"gen,cost",dcc_gpus * dcc_storage_per_gpu / 1000000000,$B,儲存與管理。v22.6 DC_Cost 第 23 列
+dcc_it_capex_b,"gen,cost",dcc_rack_capex_b + dcc_net_capex_b + dcc_storage_capex_b,$B,IT 設備小計。v22.6 DC_Cost 第 24 列
+dcc_land_b,cost,dcc_it_mw * dcc_land_per_mw / 1000,$B,土地。v22.6 DC_Cost 第 25 列
+dcc_building_b,cost,dcc_it_mw * dcc_building_per_mw / 1000,$B,建物與基地。v22.6 DC_Cost 第 26 列
+dcc_power_fac_b,cost,dcc_it_mw * dcc_power_fac_per_mw / 1000,$B,電力設施。v22.6 DC_Cost 第 27 列
+dcc_mech_b,cost,dcc_it_mw * dcc_mech_per_mw / 1000,$B,機械與散熱。v22.6 DC_Cost 第 28 列
+dcc_fiber_b,cost,dcc_it_mw * dcc_fiber_per_mw / 1000,$B,光纖與保全。v22.6 DC_Cost 第 29 列
+dcc_soft_b,cost,(dcc_building_b + dcc_power_fac_b + dcc_mech_b + dcc_fiber_b) * dcc_soft_rate,$B,設計、管理與預備費。v22.6 DC_Cost 第 31 列
+dcc_facility_capex_b,cost,dcc_land_b + dcc_building_b + dcc_power_fac_b + dcc_mech_b + dcc_fiber_b + dcc_soft_b,$B,廠房小計。v22.6 DC_Cost 第 32 列
+dcc_capex_b,"gen,cost",dcc_it_capex_b + dcc_facility_capex_b,$B,總資本支出（設施）。v22.6 DC_Cost 第 33 列
+dcc_capex_per_gpu_k,"gen,cost",dcc_capex_b * 1000000 / dcc_gpus,$K,每 GPU 資本支出（含廠房）。v22.6 DC_Cost 第 34 列
+dcc_capex_per_mw,"gen,cost",dcc_capex_b * 1000 / dcc_it_mw,$M,每 MW IT 資本支出。v22.6 DC_Cost 第 35 列
+dcc_facility_capex_per_mw,cost,dcc_facility_capex_b * 1000 / dcc_it_mw,$M,每 MW IT 廠房資本支出。v22.6 DC_Cost 第 36 列
+dcc_it_depr_b,"gen,cost",dcc_it_capex_b / dcc_it_life_yr,$B,IT 折舊。v22.6 DC_Cost 第 39 列
+dcc_facility_depr_b,cost,(dcc_building_b / dcc_building_life_yr + dcc_power_fac_b / dcc_power_fac_life_yr + dcc_mech_b / dcc_mech_life_yr + dcc_fiber_b / dcc_fiber_life_yr) * (1 + dcc_soft_rate),$B,廠房折舊（土地不折舊）。v22.6 DC_Cost 第 40 列
+dcc_power_cost_b,cost,dcc_it_mw * 1000 * dcc_avg_draw_frac * dcc_pue * 8760 * dcc_elec_price / 1000000000,$B,電費。v22.6 DC_Cost 第 43 列
+dcc_it_maint_b,"gen,cost",dcc_it_capex_b * dcc_it_maint_rate,$B,IT 維護。v22.6 DC_Cost 第 44 列
+dcc_facility_maint_b,cost,dcc_facility_capex_b * dcc_facility_maint_rate,$B,廠房維護。v22.6 DC_Cost 第 45 列
+dcc_site_opex_b,cost,(dcc_staff_per_gw * dcc_it_mw / 1000 + dcc_software_per_gw * dcc_it_mw / 1000 + dcc_water_per_mw * dcc_it_mw) / 1000,$B,人員、軟體、水與耗材（站點營運）。v22.6 DC_Cost 第 46 列
+dcc_tax_ins_b,"gen,cost",dcc_capex_b * dcc_tax_ins_rate,$B,財產稅與保險。v22.6 DC_Cost 第 47 列
+dcc_opex_b,"gen,cost",dcc_power_cost_b + dcc_it_maint_b + dcc_facility_maint_b + dcc_site_opex_b + dcc_tax_ins_b,$B,營運費用小計（不含折舊）。v22.6 DC_Cost 第 48 列
+dcc_hold_acct_b,"gen,cost",dcc_it_depr_b + dcc_facility_depr_b + dcc_opex_b,$B,年持有成本 — 會計口徑。v22.6 DC_Cost 第 49 列
+dcc_it_crf,cost,dcc_wacc / (1 - (1 + dcc_wacc) ^ (-dcc_it_life_yr)),x,IT 資本回收係數。v22.6 DC_Cost 第 52 列
+dcc_it_capital_b,"gen,cost",dcc_it_capex_b * dcc_it_crf,$B,IT 資本回收。v22.6 DC_Cost 第 53 列
+dcc_facility_capital_b,cost,(dcc_building_b * dcc_wacc / (1 - (1 + dcc_wacc) ^ (-dcc_building_life_yr)) + dcc_power_fac_b * dcc_wacc / (1 - (1 + dcc_wacc) ^ (-dcc_power_fac_life_yr)) + dcc_mech_b * dcc_wacc / (1 - (1 + dcc_wacc) ^ (-dcc_mech_life_yr)) + dcc_fiber_b * dcc_wacc / (1 - (1 + dcc_wacc) ^ (-dcc_fiber_life_yr))) * (1 + dcc_soft_rate) + dcc_land_b * dcc_wacc,$B,廠房資本回收（土地按 WACC 計機會成本）。v22.6 DC_Cost 第 54 列
+dcc_hold_econ_b,"gen,cost",dcc_it_capital_b + dcc_facility_capital_b + dcc_opex_b,$B,年持有成本 — 經濟口徑。v22.6 DC_Cost 第 55 列
+dcc_gpu_hr_acct,"gen,cost",dcc_hold_acct_b * 1000000000 / (dcc_gpus * 8760),$/GPU-hr,每 GPU 小時持有成本 — 會計。v22.6 DC_Cost 第 57 列
+dcc_gpu_hr_econ,"gen,cost",dcc_hold_econ_b * 1000000000 / (dcc_gpus * 8760),$/GPU-hr,每 GPU 小時持有成本 — 經濟。v22.6 DC_Cost 第 58 列
+dcc_rack_hr_econ,"gen,cost",dcc_hold_econ_b * 1000000000 / (dcc_racks * 8760),$/rack-hr,每架小時持有成本 — 經濟。v22.6 DC_Cost 第 59 列
+dcc_energy_twh,cost,dcc_it_mw * dcc_avg_draw_frac * dcc_pue * 8760 / 1000000,TWh,年用電（設施端）。v22.6 DC_Cost 第 60 列
+dcc_capital_share,"gen,cost",(dcc_it_capital_b + dcc_facility_capital_b) / dcc_hold_econ_b,%,資本回收占經濟口徑。v22.6 DC_Cost 第 61 列
+dcc_power_share,"gen,cost",dcc_power_cost_b / dcc_hold_econ_b,%,電費占經濟口徑。v22.6 DC_Cost 第 62 列

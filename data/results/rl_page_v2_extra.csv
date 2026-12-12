@@ -1,0 +1,161 @@
+case,gen,tier,name,value
+effstep_isl_min,H100,Luna,ratio_occ,0.10981574622784397
+effstep_isl_min,GB200,Luna,ratio_occ,0.03980712529346028
+effstep_isl_min,GB300,Luna,ratio_occ,0.05661514958455269
+effstep_isl_min,VR200,Luna,ratio_occ,0.08072929386418301
+effstep_isl_min,RubinUltra,Luna,ratio_occ,0.11603876611134042
+effstep_isl_min,H100,Sol,ratio_occ,0.11004849252630668
+effstep_isl_min,GB200,Sol,ratio_occ,0.039418702676671025
+effstep_isl_min,GB300,Sol,ratio_occ,0.056192607069704296
+effstep_isl_min,VR200,Sol,ratio_occ,0.07907964425919711
+effstep_isl_min,RubinUltra,Sol,ratio_occ,0.11454053686501695
+effstep_isl_min,H100,Terra,ratio_occ,0.10916820576045987
+effstep_isl_min,GB200,Terra,ratio_occ,0.03937785100420951
+effstep_isl_min,GB300,Terra,ratio_occ,0.05625473489073547
+effstep_isl_min,VR200,Terra,ratio_occ,0.07944285890974287
+effstep_isl_min,RubinUltra,Terra,ratio_occ,0.11483945936131632
+effstep_isl_min,H100,Astra,ratio_occ,0.15233438007590894
+effstep_isl_min,GB200,Astra,ratio_occ,0.05477239387900194
+effstep_isl_min,GB300,Astra,ratio_occ,0.06762350987968804
+effstep_isl_min,VR200,Astra,ratio_occ,0.10141491669838508
+effstep_isl_min,RubinUltra,Astra,ratio_occ,0.1236671157232383
+effstep_isl_min,H100,Luna,ratio_eff,0.13328513846197948
+effstep_isl_min,GB200,Luna,ratio_eff,0.04831454858490003
+effstep_isl_min,GB300,Luna,ratio_eff,0.06871471815860132
+effstep_isl_min,VR200,Luna,ratio_eff,0.09798244313980942
+effstep_isl_min,RubinUltra,Luna,ratio_eff,0.1408381178416631
+effstep_isl_min,H100,Sol,ratio_eff,0.13356762639001077
+effstep_isl_min,GB200,Sol,ratio_eff,0.047843113804016166
+effstep_isl_min,GB300,Sol,ratio_eff,0.06820187150835144
+effstep_isl_min,VR200,Sol,ratio_eff,0.09598023686642032
+effstep_isl_min,RubinUltra,Sol,ratio_eff,0.13901969289439103
+effstep_isl_min,H100,Terra,ratio_eff,0.13249920817584404
+effstep_isl_min,GB200,Terra,ratio_eff,0.0477935314717235
+effstep_isl_min,GB300,Terra,ratio_eff,0.06827727704456024
+effstep_isl_min,VR200,Terra,ratio_eff,0.09642107633300252
+effstep_isl_min,RubinUltra,Terra,ratio_eff,0.13938249993871052
+effstep_isl_min,H100,Astra,ratio_eff,0.18489068861592128
+effstep_isl_min,GB200,Astra,ratio_eff,0.06647813590329942
+effstep_isl_min,GB300,Astra,ratio_eff,0.08207574220639355
+effstep_isl_min,VR200,Astra,ratio_eff,0.12308891646749184
+effstep_isl_min,RubinUltra,Astra,ratio_eff,0.1500967685286845
+effstep_isl_min,H100,Luna,batch,502.09955188367775
+effstep_isl_min,GB200,Luna,batch,1267.3771034839015
+effstep_isl_min,GB300,Luna,batch,2008.0004275614117
+effstep_isl_min,VR200,Luna,batch,2008.0004275614117
+effstep_isl_min,RubinUltra,Luna,batch,7371.860191497858
+effstep_isl_min,H100,Sol,batch,211.4359247511219
+effstep_isl_min,GB200,Sol,batch,678.7800867151586
+effstep_isl_min,GB300,Sol,batch,1200.8588233599612
+effstep_isl_min,VR200,Sol,batch,1200.8588233599612
+effstep_isl_min,RubinUltra,Sol,batch,4399.528787969947
+effstep_isl_min,H100,Terra,batch,351.9291203061252
+effstep_isl_min,GB200,Terra,batch,918.3195859149307
+effstep_isl_min,GB300,Terra,batch,1519.202660166496
+effstep_isl_min,VR200,Terra,batch,1519.202660166496
+effstep_isl_min,RubinUltra,Terra,batch,5894.390386147674
+effstep_isl_min,H100,Astra,batch,19.261360519850346
+effstep_isl_min,GB200,Astra,batch,30.33965938495625
+effstep_isl_min,GB300,Astra,batch,50.97615484173979
+effstep_isl_min,VR200,Astra,batch,55.0730014962264
+effstep_isl_min,RubinUltra,Astra,batch,327.98627436103294
+effstep_isl_min,H100,Luna,binding,HBM 容量
+effstep_isl_min,GB200,Luna,binding,HBM 容量
+effstep_isl_min,GB300,Luna,binding,HBM 容量
+effstep_isl_min,VR200,Luna,binding,HBM 容量
+effstep_isl_min,RubinUltra,Luna,binding,HBM 容量
+effstep_isl_min,H100,Sol,binding,HBM 容量
+effstep_isl_min,GB200,Sol,binding,HBM 容量
+effstep_isl_min,GB300,Sol,binding,HBM 容量
+effstep_isl_min,VR200,Sol,binding,HBM 容量
+effstep_isl_min,RubinUltra,Sol,binding,SLO（算力）
+effstep_isl_min,H100,Terra,binding,HBM 容量
+effstep_isl_min,GB200,Terra,binding,HBM 容量
+effstep_isl_min,GB300,Terra,binding,HBM 容量
+effstep_isl_min,VR200,Terra,binding,HBM 容量
+effstep_isl_min,RubinUltra,Terra,binding,HBM 容量
+effstep_isl_min,H100,Astra,binding,SLO（算力）
+effstep_isl_min,GB200,Astra,binding,HBM 容量
+effstep_isl_min,GB300,Astra,binding,SLO（算力）
+effstep_isl_min,VR200,Astra,binding,HBM 容量
+effstep_isl_min,RubinUltra,Astra,binding,HBM 容量
+effstep_isl_max,H100,Luna,ratio_occ,44.85691399278215
+effstep_isl_max,GB200,Luna,ratio_occ,1.1018344927236956
+effstep_isl_max,GB300,Luna,ratio_occ,1.7129597817079347
+effstep_isl_max,VR200,Luna,ratio_occ,5.5676160031849555
+effstep_isl_max,RubinUltra,Luna,ratio_occ,2.208056102041824
+effstep_isl_max,H100,Sol,ratio_occ,198.47981464580872
+effstep_isl_max,GB200,Sol,ratio_occ,1.7345460333283955
+effstep_isl_max,GB300,Sol,ratio_occ,2.707769952236274
+effstep_isl_max,VR200,Sol,ratio_occ,7.087197363404067
+effstep_isl_max,RubinUltra,Sol,ratio_occ,2.6560836747528422
+effstep_isl_max,H100,Terra,ratio_occ,66.28340463452219
+effstep_isl_max,GB200,Terra,ratio_occ,1.338493284341193
+effstep_isl_max,GB300,Terra,ratio_occ,2.0852182621945587
+effstep_isl_max,VR200,Terra,ratio_occ,6.256695279716729
+effstep_isl_max,RubinUltra,Terra,ratio_occ,2.4294394715357286
+effstep_isl_max,H100,Astra,ratio_occ,23.584900139480233
+effstep_isl_max,GB200,Astra,ratio_occ,15.158535537086774
+effstep_isl_max,GB300,Astra,ratio_occ,1.489362592352479
+effstep_isl_max,VR200,Astra,ratio_occ,16.30491996270151
+effstep_isl_max,RubinUltra,Astra,ratio_occ,4.727699701726122
+effstep_isl_max,H100,Luna,ratio_eff,54.443558395536805
+effstep_isl_max,GB200,Luna,ratio_eff,1.3373142556456674
+effstep_isl_max,GB300,Luna,ratio_eff,2.0790468537275695
+effstep_isl_max,VR200,Luna,ratio_eff,6.75750514273229
+effstep_isl_max,RubinUltra,Luna,ratio_eff,2.6799532253038834
+effstep_isl_max,H100,Sol,ratio_eff,240.8981451720726
+effstep_isl_max,GB200,Sol,ratio_eff,2.105246434706957
+effstep_isl_max,GB300,Sol,ratio_eff,3.286463967181887
+effstep_isl_max,VR200,Sol,ratio_eff,8.601845494259159
+effstep_isl_max,RubinUltra,Sol,ratio_eff,3.223731500412774
+effstep_isl_max,H100,Terra,ratio_eff,80.44923490401666
+effstep_isl_max,GB200,Terra,ratio_eff,1.6245508395827084
+effstep_isl_max,GB300,Terra,ratio_eff,2.530862962251407
+effstep_isl_max,VR200,Terra,ratio_eff,7.593851750014467
+effstep_isl_max,RubinUltra,Terra,ratio_eff,2.94864978358209
+effstep_isl_max,H100,Astra,ratio_eff,28.625372851179858
+effstep_isl_max,GB200,Astra,ratio_eff,18.398158527735518
+effstep_isl_max,GB300,Astra,ratio_eff,1.807663346656386
+effstep_isl_max,VR200,Astra,ratio_eff,19.789543753873296
+effstep_isl_max,RubinUltra,Astra,ratio_eff,5.7380852108752896
+effstep_isl_max,H100,Luna,batch,1.256231965616639
+effstep_isl_max,GB200,Luna,batch,131.49968411885305
+effstep_isl_max,GB300,Luna,batch,83.67258376234511
+effstep_isl_max,VR200,Luna,batch,80.72079152052967
+effstep_isl_max,RubinUltra,Luna,batch,410.22882659294186
+effstep_isl_max,H100,Sol,batch,0.07017054480725371
+effstep_isl_max,GB200,Sol,batch,20.518744796657632
+effstep_isl_max,GB300,Sol,batch,13.055973512033503
+effstep_isl_max,VR200,Sol,batch,15.676073924501186
+effstep_isl_max,RubinUltra,Sol,batch,84.08083965242078
+effstep_isl_max,H100,Terra,batch,0.3593490757374079
+effstep_isl_max,GB200,Terra,batch,45.60519292271359
+effstep_isl_max,GB300,Terra,batch,29.01835354505294
+effstep_isl_max,VR200,Terra,batch,30.35778833306158
+effstep_isl_max,RubinUltra,Terra,batch,157.28385192477654
+effstep_isl_max,H100,Astra,batch,0.736605921857977
+effstep_isl_max,GB200,Astra,batch,0.6890061975650739
+effstep_isl_max,GB300,Astra,batch,40.49968019037179
+effstep_isl_max,VR200,Astra,batch,2.017820580502689
+effstep_isl_max,RubinUltra,Astra,batch,13.984113964322283
+effstep_isl_max,H100,Luna,binding,SLO（算力）
+effstep_isl_max,GB200,Luna,binding,SLO（算力）
+effstep_isl_max,GB300,Luna,binding,SLO（算力）
+effstep_isl_max,VR200,Luna,binding,SLO（算力）
+effstep_isl_max,RubinUltra,Luna,binding,SLO（算力）
+effstep_isl_max,H100,Sol,binding,SLO（算力）
+effstep_isl_max,GB200,Sol,binding,SLO（算力）
+effstep_isl_max,GB300,Sol,binding,SLO（算力）
+effstep_isl_max,VR200,Sol,binding,SLO（算力）
+effstep_isl_max,RubinUltra,Sol,binding,SLO（算力）
+effstep_isl_max,H100,Terra,binding,SLO（算力）
+effstep_isl_max,GB200,Terra,binding,SLO（算力）
+effstep_isl_max,GB300,Terra,binding,SLO（算力）
+effstep_isl_max,VR200,Terra,binding,SLO（算力）
+effstep_isl_max,RubinUltra,Terra,binding,SLO（算力）
+effstep_isl_max,H100,Astra,binding,SLO（算力）
+effstep_isl_max,GB200,Astra,binding,SLO（算力）
+effstep_isl_max,GB300,Astra,binding,SLO（算力）
+effstep_isl_max,VR200,Astra,binding,SLO（算力）
+effstep_isl_max,RubinUltra,Astra,binding,SLO（算力）

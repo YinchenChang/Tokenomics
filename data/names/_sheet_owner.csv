@@ -18,7 +18,7 @@ Alloc_In,alloc_in,段 2C（κ 推導表讀 Sens_Perf、Alloc 的格為凍結值�
 Cap_In,cap_in,段 2C（常數格與 A 段公式；B 段與其他讀未搬頁的公式格為凍結值，在 cap_in_bridge）
 Price_Frontier,price_frontier,段 2C
 Unit_Cost,unit_cost,段 2D-1（整頁；沒有凍結格）
-Fleet_1GW,fleet_1gw,段 2D-2（第 43 列排除層級文字未搬；Perf 的 Rubin Ultra 產出為凍結值，在 fleet_1gw_bridge）
-Cache_Store,cache_store,段 2D-2（Unit_Cost 第 8 列為凍結值，在 cache_store_bridge）
-Amortize,amortize,段 2E（Unit_Cost 第 8 列與各層級「經濟、100%」成本列為凍結值，在 amortize_bridge）
-Harness,harness,段 2E（Unit_Cost 各層級「經濟、基準利用率」成本列的 VR200、GB300 基準欄為凍結值，在 harness_bridge）
+Fleet_1GW,fleet_1gw,段 2D-2（第 43 列排除層級文字未搬）；段 2F：Perf 的 Rubin Ultra 產出改讀 perf 的 _ru 名稱，橋接檔移除
+Cache_Store,cache_store,段 2D-2；段 2F：Unit_Cost 第 8 列改讀 unit_cost，橋接檔移除
+Amortize,amortize,段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除
+Harness,harness,段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除

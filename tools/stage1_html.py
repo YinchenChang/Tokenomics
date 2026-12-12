@@ -192,7 +192,8 @@ def build():
              f"Trainium3 與「Trainium2 借 GB300」借用的 GB300 解碼效率，原本是「占 GB300 4 位元峰值的比例」{ed_old * 100:.2f}%，"
              f"改成「占 8 位元峰值的比例」{ed_new * 100:.2f}%（乘 {fac8:.3f} 倍，Derived）。"
              f"二級每 GW 每年：Trainium3 {s3[0]} → <b>{s3[1]}</b> 萬兆 token（{s3[2]}）；Trainium2（兩值合併）{s2[0]} → <b>{s2[1]}</b>（{s2[2]}）。"
-             "各等級的改前改後見「改值前後對照」表。NVIDIA 四顆、Rubin Ultra、TPU v7 沒有動。理由：與 NVIDIA 晶片「效率要寫明以哪個精度的峰值為基準」同一原則（Trainium3 的 4 位元峰值與 8 位元相同、Trainium2 只有 8 位元）。</li>")
+             "各等級的改前改後見「改值前後對照」表。NVIDIA 四顆、Rubin Ultra、TPU v7 沒有動。理由：與 NVIDIA 晶片「效率要寫明以哪個精度的峰值為基準」同一原則（Trainium3 的 4 位元峰值與 8 位元相同、Trainium2 只有 8 位元）。"
+             "這是依原則改基準，不是新證據：倍數只有一條證據路徑（InferenceX，同一發布者），兩個吞吐值都是由實測點內插，而且把記憶體與軟體因素也算進效率差，所以只是量級。</li>")
     h.append("<li><b>NVIDIA 四顆的中心值都維持 v22.6，只有區間變了。</b>"
              "二級（Sol 參考規格）每 GW 每年："
              + "、".join(f"{LABEL[c]} {jing(g[c][0])} 萬兆 token" + ("（萬兆＝10 的 16 次方）" if c == NV[0] else "") + f"（{rng(g[c][1], g[c][2], jing)}）" for c in NV)
@@ -207,8 +208,8 @@ def build():
     h.append(f"<li><b>H100 中心值不動，區間變寬</b>：{rng(g['H100'][1], g['H100'][2], jing)} 萬兆 token（二級）。"
              "InferenceX 的四點說 H100 比舊值弱很多，活頁簿三個獨立 Hopper 點卻說舊模型已經偏低；兩組證據方向相反，分不出來。"
              "上緣來自 V22：那是 H200（記憶體頻寬比 H100 大）、批次口徑（不限每用戶速度）的點，所以只是寬鬆的上限。</li>")
-    h.append("<li><b>8 位元校準不能直接套到 4 位元</b>（上一版草稿曾把 8 位元的校準直接套到 4 位元，已撤回）：同晶片同模型，GB200 的 4 位元對 8 位元峰值比 2、實測吞吐比 2.31；"
-             "GB300 峰值比 3、實測吞吐比只有 2.19（上一輪獨立核對 P1-V 的計算，互動度 93 tok/s/user 的內插點）。所以 8 位元擬合的效率比例拿到 4 位元會高估 GB300。</li>")
+    h.append("<li><b>8 位元校準不能直接套到 4 位元</b>（上一版草稿曾把 8 位元的校準直接套到 4 位元，已撤回）：同晶片同模型，GB200 的 4 位元對 8 位元峰值比 2、吞吐比 2.31；"
+             "GB300 峰值比 3、吞吐比只有 2.19（都是由實測點內插的同互動度值；上一輪獨立核對 P1-V 的計算，互動度 93 tok/s/user）。所以 8 位元擬合的效率比例拿到 4 位元會高估 GB300。</li>")
     t = nxcell("tok_gw_year", "TPUv7", "Sol")
     t3 = nxcell("tok_gw_year", "Trn3", "Sol")
     t2 = nxcell("tok_gw_year", "Trn2", "Sol")
@@ -225,11 +226,12 @@ def build():
              "區間不含 Qwen3.5 架構（Assumed）的不確定。</li>")
     h.append(f"<li><b>Trainium3（沒有同口徑實測）：</b>二級每 GW 每年中心值 {jing(t3[0])} 萬兆 token（Analogy，只是讓下游能算），區間 {rng(t3[1], t3[2], jing)}。"
              f"中心值＝甲法（借 GB300 校準後的效率、按 8 位元等價基準換算後由下而上算）。"
-             + (f"下緣 {jing(t3[1])}＝乙法在悲觀情境（GB300 悲觀參數、每顆功率 {pw['Trn3']['hi']:g} kW）的值，甲法在同一情境是 {jing(a3[1])}；" if lo_by_b
+             + (f"下緣 {jing(t3[1])}＝乙法在悲觀情境（GB300 悲觀組＝v22.6 中心值、每顆功率 {pw['Trn3']['hi']:g} kW）的值，甲法在同一情境是 {jing(a3[1])}；" if lo_by_b
                 else f"下緣 {jing(t3[1])}＝甲法配每顆功率 {pw['Trn3']['hi']:g} kW；") +
              f"上緣 {jing(t3[2])}＝乙法在樂觀情境（GB300 樂觀參數、每顆功率 {pw['Trn3']['lo']:g} kW）的值，甲法在同一情境是 {jing(a3[2])}。"
              f"乙法（AgentX 同表每顆 {B0['trn3_rel_lo'][()]:.2f}–{B0['trn3_rel_hi'][()]:.2f} 倍 × GB300 模型值）只是量級參考（base 情境 {rng(B0['trn3_b_tok_gw_year_lo'][('Sol',)], B0['trn3_b_tok_gw_year_hi'][('Sol',)], jing)}），"
-             f"所以上緣比甲法高出的部分只有量級意義。只用甲法時二級區間是 {rng(a3[1], a3[2], jing)}；上緣要不要由乙法決定是待判斷事項，現行區間暫不動（2026-12-12 決定維持兩法包絡）。"
+             f"所以區間兩端超出甲法的部分（下緣 {jing(t3[1])} 對甲法 {jing(a3[1])}、上緣 {jing(t3[2])} 對甲法 {jing(a3[2])}）都只有量級意義。"
+             f"只用甲法時二級區間是 {rng(a3[1], a3[2], jing)}；區間兩端要不要由乙法決定是待判斷事項（改值後下緣也改由乙法決定），現行區間暫不動（2026-12-12 決定維持兩法包絡）。"
              "乙法的口徑：GLM-5.3 FP4、AgentX（代理式長對話）、含快取命中的輸入、P90 互動度，Trainium3 在 144–188 tok/s/user 對 GB300 在 168。"
              f"改值前（借用效率仍按 4 位元峰值比例）二級是 {s3[0]}。"
              "缺：Trainium3 在 8K/1K 口徑的實測點、每顆功耗（每顆功率是 Analogy，見總表下）。</li>")
@@ -237,8 +239,10 @@ def build():
              f"借 GB300 那一值已按 8 位元等價基準換算；借 H100 那一值本來就是 8 位元基準。改值前二級是 {s2[0]}。中心值是兩值的幾何平均，只有一值變，所以中心值只動約一半。"
              "缺：Trainium2 的推論實測點；精度只有 FP8，沒有 4 位元。</li>")
     ru = rucell("tok_gw_year", "Sol")
+    rum = load("calib_v22", REPO).inputs["ce_eta_d_mult"]["cells"][("RubinUltra",)]
     h.append(f"<li><b>Rubin Ultra（v2 新增；沒有任何實測）：</b>二級每 GW 每年 {jing(ru[0])} 萬兆 token（Analogy）。"
-             f"效率與每層延遲＝v22.6 舊校準值（{S['calib_eta_d_ru'][()] * 100:.2f}%、{S['calib_layer_lat_us_ru'][()]:.0f} µs），數值與 VR200 的中心值相同；"
+             f"效率與每層延遲沿用 GB300 的 v22.6 校準值乘 {rum['_value']:g}（{S['calib_eta_d_ru'][()] * 100:.2f}%，占 4 位元峰值 {S['peak_pf_ru'][()]:g} PF 的比例；{S['calib_layer_lat_us_ru'][()]:.0f} µs；與 VR200 中心值相同），不是 Rubin Ultra 自己的校準；"
+             f"v22.6 的效率倍數原有區間 {float(rum['low']):g}–{float(rum['high']):g}，但沒有接進情境，"
              "perf 沒有替它設區間（low、high 情境都等於中心值），所以本頁<b>沒有獨立區間</b>。"
              f"它不確定的程度至少與 VR200 相同（VR200 二級 {rng(g['VR200'][1], g['VR200'][2], jing)}），請以此為參考，不要把單一數字當準。缺：Rubin Ultra 的任何推論實測點。</li>")
     h.append("</ol>")
@@ -299,8 +303,8 @@ def build():
           "H100": "中心值＝v22.6：GB300 的效率 × 1.2、每層延遲 × 1.5（v22.6 的假設倍數，不是 H100 自己的校準）；標記 Derived／Assumed：這兩個倍數是 Assumed，區間兩端是 Derived；下緣＝8 位元擬合（4 點、同一發布者，形狀不規則）；上緣＝讓 H200 批次口徑點（V22）對上實測所需的效率",
           "VR200": "Analogy：沿用 GB300 校準值；缺 VR200 的 8K/1K 實測點",
           "TPUv7": f"粗校準（2 點恰好解；Qwen3.5 架構 Assumed）；效率以 FP8 峰值 {nx.values['peak_pf'][('TPUv7',)]:g} PF 計",
-          "Trn3": f"沒有同口徑資料：甲、乙兩法包絡（上緣乙法）；效率借自 GB300，2026-12-12 起按 8 位元等價基準換算（GB300 4 位元峰值比例 × {fac8:.3f}），套在 Trainium3 的 MXFP4 峰值 {nx.values['peak_pf'][('Trn3',)]:g} PF（與 MXFP8 相同）上；缺 8K/1K 實測點、每顆功耗",
-          "RU": f"Analogy：效率與延遲＝v22.6 舊校準值（數值同 VR200 中心值），沒有區間；峰值 {S['peak_pf_ru'][()]:g} PF（4 位元）；缺任何實測點",
+          "Trn3": f"沒有同口徑資料：甲、乙兩法包絡（上下緣都是乙法；改值前下緣是甲法）；效率借自 GB300，2026-12-12 起按 8 位元等價基準換算（GB300 4 位元峰值比例 × {fac8:.3f}），套在 Trainium3 的 MXFP4 峰值 {nx.values['peak_pf'][('Trn3',)]:g} PF（與 MXFP8 相同）上；缺 8K/1K 實測點、每顆功耗",
+          "RU": f"Analogy：效率與延遲沿用 GB300 的 v22.6 校準值（占 4 位元峰值的比例；數值同 VR200 中心值），不是自己的校準；沒有區間；峰值 {S['peak_pf_ru'][()]:g} PF（4 位元）；缺任何實測點",
           "Trn2": f"沒有任何推論實測：借 GB300、借 H100 兩值包絡；只有 FP8（峰值 {nx.values['peak_pf'][('Trn2g',)]:g} PF）；借 GB300 的效率 2026-12-12 起按 8 位元等價基準換算（× {fac8:.3f}），借 H100 的本來就是 8 位元基準"}
     for c in NV:
         row(LABEL[c], lambda t_, c=c: tuple(nvcell(mm, c, t_) for mm in ("tok_gw_year", "tok_per_chip_s", "tok_per_mw_s", "tok_per_kwh")),
@@ -322,7 +326,7 @@ def build():
              "每度電＝1 kWh 的 IT 電力額度（與每 GW 同口徑），不是實際平均用電。"
              "「達不到首 token 時間」＝首 token 時間超過該等級上限（Trainium2 借 H100 時連 prefill 效率一起借，代表「軟體成熟度與 H100 同級」，一級做不到）。</p>")
     h.append("<p class=note><span style='background:#e8eefc'>　淡藍底　</span>＝Analogy：這顆晶片沒有自己的同口徑實測，效率沿用別顆晶片；"
-             "中心值只是讓下游模型能算的數，請以區間為主。VR200 的中心值＝沿用 GB300 校準值算出；Rubin Ultra＝v22.6 舊校準值，沒有區間（「無獨立區間」不代表確定，見結論）；Trainium3＝甲法（乙法不進中心值，但區間上緣是乙法在樂觀情境的值）；"
+             "中心值只是讓下游模型能算的數，請以區間為主。VR200 的中心值＝沿用 GB300 校準值算出；Rubin Ultra＝沿用 GB300 的 v22.6 校準值，沒有區間（「無獨立區間」不代表確定，見結論）；Trainium3＝甲法（乙法不進中心值，但區間下緣、上緣分別是乙法在悲觀、樂觀情境的值）；"
              "Trainium2＝借 GB300、借 H100 兩值的幾何平均（一級借 H100 做不到，所以中心值也寫做不到）。"
              "Trainium2 借 GB300 那一值的下緣等於中心值（跟著 GB300），不涵蓋「跨晶片借用」本身的不確定，這部分靠與借 H100 那一值並列取包絡來補。TPU v7 的中心值＝粗校準值。</p>")
 
@@ -346,7 +350,7 @@ def build():
     # ---------------------------------------------------------------- 改值前後對照
     h.append("<h3>改值前後對照：借用效率的基準（2026-12-12 改值）</h3>")
     h.append(f"<p class=note><b>倍數怎麼來</b>：{fac8:.3f}＝峰值比 ÷ 吞吐比，兩邊都是 GB300。"
-             f"峰值比＝{link(VX, 'eta8_peak_ratio', 'GB300 4 位元峰值 ÷ 8 位元峰值')}＝{perf.values['peak_pf'][('GB300',)]:g} ÷ {cv['b_peak_fp8_pf'][('GB300',)] if 'b_peak_fp8_pf' in cv else cb.inputs['b_peak_fp8_pf']['cells'][('GB300',)]['_value']:g} PF＝{pr8:g}（NVIDIA 公布規格，Interested-party）。"
+             f"峰值比＝{link(VX, 'eta8_peak_ratio', 'GB300 4 位元峰值 ÷ 8 位元峰值')}＝{perf.values['peak_pf'][('GB300',)]:g} ÷ {cv['b_peak_fp8_pf'][('GB300',)] if 'b_peak_fp8_pf' in cv else cb.inputs['b_peak_fp8_pf']['cells'][('GB300',)]['_value']:g} PF＝{pr8:g}（兩者都是 NVIDIA 公布的規格；4 位元峰值在 perf 輸入標 {esc(tag_of(perf, 'peak_pf', 'GB300'))}（活頁簿依精度選取的算式），8 位元峰值標 {esc(cb.inputs['b_peak_fp8_pf']['cells'][('GB300',)]['tag'])}）。"
              f"吞吐比＝{link(VX, 'eta8_meas_ratio', '同互動度 ' + format(xu, 'g') + ' tok/s/user 的每顆吞吐，4 位元 ÷ 8 位元')}＝{y4:,.0f} ÷ {y8:,.0f}＝{mr8:.3f}；"
              f"兩者都是由實測點內插（InferenceX，Interested-party（SemiAnalysis））：4 位元的 {y4:,.0f} 是 InferenceX 的 FP4 內插點，"
              f"8 位元的 {y8:,.0f} 由 {cv['slo_tps'][(p71,)]:g} tok/s/user（{cv['meas_tps'][(p71,)]:,.0f}）與 {cv['slo_tps'][(p94,)]:g} tok/s/user（{cv['meas_tps'][(p94,)]:,.0f}）兩點內插（吞吐取對數、互動度取線性）。"
@@ -369,11 +373,13 @@ def build():
                 rows8.append(f"{LABEL[k_]} {lab}下緣 {jing(l_[0])} → {jing(l_[1])}")
     h.append("<p class=note>讀法：Trainium3 的區間上緣不變（由乙法決定，乙法不用借來的效率）；下緣變成由乙法決定（甲法的悲觀值升到乙法之上）。"
              "Trainium2 的中心值是借 GB300 與借 H100 兩值的幾何平均，只有借 GB300 那一值變，所以中心值變動約為一半；二到四級的區間兩端都來自借 H100 那一值，所以不變；一級借 H100 做不到首 token 時間，上緣來自借 GB300 那一值，所以會動。"
-             "區間有移動的格：" + "、".join(rows8) + "。</p>")
+             "區間有移動的格：" + "、".join(rows8) + "。"
+             f"<b>下緣變窄沒有新證據</b>：例如 Trainium3 二級下緣 {jing(e8('low', 'nx_tok_gw_year_lo', 'Trn3', 'Sol')[0])} → {jing(e8('low', 'nx_tok_gw_year_lo', 'Trn3', 'Sol')[1])}，只來自基準的原則決定；"
+             f"若基準選錯，悲觀值會回到改值前的 {jing(e8('low', 'nx_tok_gw_year_lo', 'Trn3', 'Sol')[0])}，而它已不在現行區間內。要不要把「4 位元基準」保留為悲觀端，屬待判斷；這次不改區間。</p>")
 
     # ---------------------------------------------------------------- 改前對改後
     h.append("<h2>改前對改後（NVIDIA 四顆與 Rubin Ultra）</h2>")
-    h.append("<p class=note>改前＝v22.6 活頁簿（凍結在 tests/calc/baseline_v22_6/）。中心值全部沒變，只有區間（low–high）變了。</p>")
+    h.append("<p class=note>改前＝v22.6 活頁簿（凍結在 tests/calc/baseline_v22_6/）。中心值全部沒變；NVIDIA 四顆只有區間（low–high）變了，Rubin Ultra 沒有區間。</p>")
     h.append("<table><tr><th class=l>晶片</th><th class=l>等級</th><th>v22.6（萬兆 token）</th><th>改後中心值</th><th>改後 low–high</th></tr>")
     for c in NV:
         for i, (t_, lab) in enumerate(TIERS):
@@ -518,9 +524,9 @@ def build():
                   ("GB200", "同 GB300：4 位元校準（3 點）未通過寫回停損，中心值維持 v22.6。"),
                   ("H100", "中心值維持 v22.6；InferenceX 8 位元四點與活頁簿三個獨立 Hopper 點方向相反，分不出來，所以只放寬區間（下緣 InferenceX、上緣獨立點）。"),
                   ("VR200", "沒有資料：沿用 GB300（Analogy；中心值只供下游計算），區間再放寬 GB300 與 GB200 兩顆 4 位元擬合值的差距；缺 VR200 的 8K/1K 實測點。"),
-                  ("RU", "沒有資料：效率與延遲＝v22.6 舊校準值（數值同 VR200 中心值，Analogy），perf 沒有替它設區間，所以本頁沒有獨立區間；不確定程度至少與 VR200 相同。"),
+                  ("RU", "沒有資料：效率與延遲沿用 GB300 的 v22.6 校準值（數值同 VR200 中心值，Analogy；不是自己的校準），perf 沒有替它設區間，所以本頁沒有獨立區間；不確定程度至少與 VR200 相同。"),
                   ("TPUv7", "粗校準：兩個發布點恰好解出兩個參數，下緣用 SemiAnalysis 程式庫裡的測試資料（不是正式發布值）那一組；Qwen3.5 架構是 Assumed 未核，區間不含它的不確定；效率上緣沒有資料。"),
-                  ("Trn3", "沒有同口徑資料：中心值＝甲法（借 GB300 效率、按 8 位元等價基準換算，由下而上算）；乙法（AgentX 比值）只是量級參考，不進中心值，但區間上緣是乙法在樂觀情境的值（只用甲法時上緣低得多，見結論）；2026-12-12 改值後二級約高 30%；缺 8K/1K 實測點、每顆功耗。"),
+                  ("Trn3", f"沒有同口徑資料：中心值＝甲法（借 GB300 效率、按 8 位元等價基準換算，由下而上算）；乙法（AgentX 比值）只是量級參考，不進中心值，但區間兩端都是乙法的值（下緣悲觀情境、上緣樂觀情境；只用甲法時二級區間 {rng(a3[1], a3[2], jing)}，見結論）；2026-12-12 改值後二級約高 30%；缺 8K/1K 實測點、每顆功耗。"),
                   ("Trn2", "沒有任何推論實測：借 GB300 與借 H100（連 prefill 一起借＝軟體成熟度與 H100 同級）兩個值並列取包絡；借 GB300 那一值按 8 位元等價基準換算（改值後二級合併約高 14%）；只有 FP8、沒有 4 位元；每 GW 顆數由每櫃 24–27 kW 推。")):
         h.append(f"<li><b>{LABEL[k]}</b>：{s_}</li>")
     h.append("</ul>")
@@ -536,9 +542,9 @@ def build():
                          f"<td>{fmt(float(row_['high'])) if row_['high'] else '（無）'}</td><td class=l>{esc(row_['tag'])}</td>"
                          f"<td class=l>{esc(row_['source'])}</td></tr>")
     h.append("</table>")
-    h.append(f"<p class=note>perf_nonnv 的 Trn3、Trn2g 兩列解碼效率是借來的原值（占 GB300 4 位元峰值的比例）；計算時再乘 {link(VX, 'eta_basis_x', '8 位元等價倍數')} {fac8:.3f}（由開關 <a href='{VX}#i-eta8_apply'>eta8_apply</a>＝1 決定，Decision：Andy 2026-12-12），即 {ed_new * 100:.2f}%。其他列不乘。</p>")
+    h.append(f"<p class=note>perf_nonnv 的 Trn3、Trn2g 兩列解碼效率是借來的原值（占 GB300 4 位元峰值的比例）；計算時再乘 {link(VX, 'eta_basis_x', '8 位元等價倍數')} {fac8:.3f}（由開關 <a href='{VX}#i-eta8_apply'>eta8_apply</a>＝1 決定；程式內的開關名稱，1＝這一列按 8 位元等價基準換算；Decision：Andy 2026-12-12），即 {ed_new * 100:.2f}%。其他列不乘。</p>")
     h.append("<p class=note>附表的晶片名：Trn3＝Trainium3、Trn2g＝Trainium2 借 GB300、Trn2h＝Trainium2 借 H100、GB300ref＝在 perf_nonnv 裡重算的 GB300（供 Trainium3 乙法乘比值）、TPUv7＝TPU v7。</p>")
-    h.append(f"<p class=note>Rubin Ultra 的校準值不在上表（它不是輸入，而是讀 v22.6 舊校準的算式）：解碼效率 {link(VP, 'calib_eta_d_ru', format(S['calib_eta_d_ru'][()] * 100, '.4f') + '%')}、"
+    h.append(f"<p class=note>Rubin Ultra 的校準值不在上表（它不是輸入，而是讀 v22.6 舊校準的算式；沿用 GB300 的 v22.6 校準值乘 {rum['_value']:g} 倍，不是自己的校準）：解碼效率 {link(VP, 'calib_eta_d_ru', format(S['calib_eta_d_ru'][()] * 100, '.4f') + '%')}、"
              f"每層延遲 {link(VP, 'calib_layer_lat_us_ru', format(S['calib_layer_lat_us_ru'][()], '.1f') + ' µs')}；沒有 low、high。</p></body></html>")
     with open(OUT, "w", encoding="utf-8") as f:
         f.write("\n".join(h))

@@ -157,7 +157,7 @@ def test_checks_rules_cellwise(wv, gov):
     bad = [(c["cell"], c["value"], ws[c["cell"].split("!")[1]].value, c["error"]) for c in res
            if c["error"] or not _same(c["value"], ws[c["cell"].split("!")[1]].value)]
     assert not bad, bad[:5]
-    assert len(res) == len(_rows("data/gov/checks_rules.csv")) >= 146
+    assert len(res) == len(_rows("data/gov/checks_rules.csv")) >= 148
 
 
 def test_verify_items_and_counts(wv, gov):
@@ -192,7 +192,7 @@ def test_checks_map_covers_every_check(wv, wf):
         assert r["status"] in ("rule", "program", "covered") and r["program"] or r["why"], r
         sh_cell = r["wb_cell"].split("!")[1]
         assert X.txt(ws[sh_cell].value) == r["wb_result_v22_6"], r["check_id"]
-    assert sum(1 for r in cmap if r["status"] in ("pending", "partial")) <= 10
+    assert sorted(r["check_id"] for r in cmap if r["status"] in ("pending", "partial")) == ["B65", "B68", "H3", "I1", "I2", "K6"]
 
 
 # ---------------------------------------------------------------- C. Gov_Map、SRC_Index、依賴清單
@@ -209,6 +209,25 @@ def test_govmap_table_verbatim(wv):
     extra = [(x, c) for x in range(5, ws.max_row + 1) for c in range(1, ws.max_column + 1)
              if c not in used and ws.cell(x, c).value is not None]
     assert not extra, extra[:5]
+
+
+def test_govmap_low_high_rules(wv, wf, gov):
+    """(甲) Gov_Map 的低、高在活頁簿是公式的 266 格：264 格寫成規則，以基線重算與 v22.6 逐格相同（其餘 2 格用表裡的原值）。"""
+    ws = wv["Gov_Map"]
+    n = left = 0
+    for r in _rows("data/gov/gov_map.csv"):
+        for fld, col in (("low", 11), ("high", 12)):
+            raw = wf["Gov_Map"].cell(int(r["xlsx_row"]), col).value
+            if isinstance(raw, str) and raw.startswith("="):
+                if r[f"{fld}_rule"]:
+                    v, err = gov.try_eval(r[f"{fld}_rule"])
+                    assert err is None and _same(v, ws.cell(int(r["xlsx_row"]), col).value), (r["gm_id"], fld, v, err)
+                    n += 1
+                else:
+                    left += 1
+            else:
+                assert not r[f"{fld}_rule"]
+    assert (n, left) == (264, 2)
 
 
 def test_decisions_verbatim(wv):
@@ -316,10 +335,10 @@ def test_rerun_extraction_is_stable():
 def test_gov_totals_same_conclusion(wv, gov):
     """(乙) GOV_Errors／GOV_Warnings／GOV_Info：已有程式檢查的項目合計，加上還沒有程式檢查的項目在 v22.6 的值，等於活頁簿合計。"""
     ws = wv["Checks"]
-    row = {"H3": 106, "I1": 89, "I2": 90, "I3": 91, "K6": 123}
+    row = {"I1": 89, "I2": 90, "K6": 123}
     tot = GM.gov_totals(gov, max_row=700)
     want = {"GOV_Errors": ws["D97"].value, "GOV_Warnings": ws["D98"].value, "GOV_Info": ws["D99"].value}
     assert want == {"GOV_Errors": 0, "GOV_Warnings": 136, "GOV_Info": 183}
     for name, (got, missing) in tot.items():
         assert got + sum(ws[f"D{row[m]}"].value for m in missing) == want[name], (name, got, missing)
-    assert tot["GOV_Errors"] == (0, []) and tot["GOV_Warnings"][1] == ["H3"] and tot["GOV_Info"][1] == ["I1", "I2", "I3", "K6"]
+    assert tot["GOV_Errors"] == (0, []) and tot["GOV_Warnings"] == (136, []) and tot["GOV_Info"][1] == ["I1", "I2", "K6"]

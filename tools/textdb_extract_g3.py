@@ -393,6 +393,34 @@ def manual_verify(wb, tr, vid):
     return None, None
 
 
+def manual_l1(wb, tr, cid):
+    """H3、I3：活頁簿對 L1 第 5–200 列整欄做計數；這裡逐列寫成規則算式。回傳 (算式, 翻不了的列)。"""
+    ws = wb.wf["L1"]
+    terms, fails = [], []
+    tol = tr.formula("L1", "=L1_JudgeTol") if cid == "I3" else None
+    for r in range(5, 201):
+        if ws.cell(r, 4).value is None:
+            continue
+        try:
+            d = tr.cell("L1", 4, r)
+            if cid == "H3":
+                lo, hi = tr.cell("L1", 5, r), tr.cell("L1", 6, r)
+                terms.append(f"where(and(isnum({d}), isnum({lo}), isnum({hi})), where(or({lo} > {d}, {d} > {hi}), 1, 0), 0)")
+            else:
+                pf = ws.cell(r, 16).value
+                if not (isinstance(pf, str) and re.match(r"=IF\(ISNUMBER\(D\d+\),IF\(AND\(ISNUMBER\(M\d+\),ISNUMBER\(N\d+\)\),IF\(M\d+=N\d+,", pf)):
+                    continue    # 判讀欄不是「與外部區間比較」的標準寫法（另 11 列用別的判讀文字，不會產生被計數的三種結果）
+                mv, nv = ws.cell(r, 13).value, ws.cell(r, 14).value
+                if mv is None or nv is None or any(isinstance(x, str) and not x.startswith("=") for x in (mv, nv)):
+                    continue    # 沒有外部對照（空白或文字常數「—」）：判讀必為「無外部對照」，不計
+                m, n = tr.cell("L1", 13, r), tr.cell("L1", 14, r)
+                terms.append(f"where(and(isnum({d}), isnum({m}), isnum({n})), where({m} == {n}, "
+                             f"where(abs({d} / {m} - 1) <= {tol}, 0, 1), where(or({d} < {m}, {d} > {n}), 1, 0)), 0)")
+        except Untranslatable as e:
+            fails.append(f"L1 第 {r} 列：{e}")
+    return "(" + " + ".join(terms) + ")", fails
+
+
 def extract_checks(wb, tr, cellmap):
     ws, wv = wb.wf["Checks"], wb.wv["Checks"]
     rules, cmap, verify = [], [], []
@@ -484,13 +512,25 @@ def extract_checks(wb, tr, cellmap):
         if coded:
             cid, col, level = str(a_), 4, ws.cell(r, 3).value
             raw = ws.cell(r, 4).value
-            if isf(raw):
+            if cid in ("H3", "I3"):
+                ex, fails = manual_l1(wb, tr, cid)
+                why = ("未涵蓋：" + "；".join(fails)) if fails else None
+                if len(fails) <= 2:
+                    rules.append({"check_id": cid, "cell": f"Checks!D{r}", "role": "count", "expr": ex, "consts": "",
+                                  "note_zh": f"v22.6 原公式 {raw}；改寫：逐列（L1 第 5–200 列）寫成規則"})
+                    cellmap.append({"sheet": "Checks", "cell": f"D{r}", "kind": "check_rule", "rule": f"checks_rules:Checks!D{r}"})
+                else:
+                    ex = None
+                if ex is not None and why:
+                    rules[-1]["note_zh"] += f"；{why}"
+            elif isf(raw):
                 ex, why = try_rule(r, 4, "count", cid)
             else:
                 ex, why = None, "常數（建置時靜態檢查，活頁簿裡是寫死的數字）"
             cmap.append(dict(base, check_id=cid, title_zh=str(b_)[:80], level=level, kind_zh=txt(ws.cell(r, 7).value),
                              wb_cell=f"Checks!D{r}", wb_result_v22_6=txt(wv.cell(r, 4).value),
-                             program="tools/textdb_gov.py checks()：規則算式" if ex else "", status="rule" if ex else "pending",
+                             program="tools/textdb_gov.py checks()：規則算式" if ex else "",
+                             status=("rule" if not why else "partial") if ex else "pending",
                              why=why or ""))
         else:
             cid = f"B{r}"
@@ -541,6 +581,14 @@ def extract_govmap(wb, tr):
         row["model_link"] = q[1:] if isinstance(q, str) and q.startswith("=") else txt(q)
         row["src_link"] = rr[1:] if isinstance(rr, str) and rr.startswith("=") else txt(rr)
         row["formula_note"] = " ｜ ".join(fnotes)
+        for col, fld in ((11, "low_rule"), (12, "high_rule")):
+            raw = ws.cell(r, col).value
+            row[fld] = ""
+            if isinstance(raw, str) and raw.startswith("="):
+                try:
+                    row[fld] = tr.formula("Gov_Map", raw)
+                except Untranslatable:
+                    pass
         rows.append(row)
         # 登錄格 ↔ 輸入表的列
         sh, ce = row["sheet"], row["cell"]
@@ -562,7 +610,9 @@ def extract_govmap(wb, tr):
             status = "unparsed"
         imap.append({"gm_id": row["gm_id"], "xlsx_row": r, "sheet": sh, "cell": ce, "status": status,
                      "textdb": ";".join(targets), "missing_cells": ";".join(missing)})
-    write(rel("data/gov/gov_map.csv"), rows, ["xlsx_row"] + [f for _, f in GM_COLS] + ["model_link", "src_link", "formula_note"])
+    write(rel("data/gov/gov_map.csv"), rows, ["xlsx_row"] + [f for _, f in GM_COLS] + ["model_link", "src_link", "low_rule", "high_rule", "formula_note"])
+    nf = sum(1 for x in rows if "low＝" in x["formula_note"]) + sum(1 for x in rows if "high＝" in x["formula_note"])
+    print(f"Gov_Map 低、高是公式的格 {nf}，其中寫成規則 {sum(1 for x in rows for k in ('low_rule', 'high_rule') if x[k])}")
     write(rel("data/names/_gov_input_map.csv"), imap, ["gm_id", "xlsx_row", "sheet", "cell", "status", "textdb", "missing_cells"])
     from collections import Counter
     print(f"Gov_Map：{len(rows)} 個登錄格；與輸入表對照 {dict(Counter(i['status'] for i in imap))}")
@@ -649,8 +699,6 @@ OVERRIDE = {
     "K6": ("pending", "", "Load_Bearing 頁未搬：要用「建置日」減審查日；建置日是 builder 建檔當天，文字資料庫沒有對應的日期，需 Project 決定用什麼日期"),
     "I1": ("pending", "", "DB_Evidence 頁（證據資料庫，全部是常數）未搬進文字資料庫"),
     "I2": ("pending", "", "DB_Evidence 頁未搬"),
-    "I3": ("pending", "", "L1 頁 P 欄（與外部區間比較的判讀文字）未搬：屬 L1 的說明欄，要等 L1 剩餘欄位搬完"),
-    "H3": ("pending", "", "L1 頁第 5–200 列全部列的 D、E、F 三欄順序檢查；目前只有下游名稱的 L1 列有文字資料庫位置，未涵蓋全部列"),
     "B65": ("partial", None, "B 欄讀的 Har_In 第 77–80 列（METR 隱含 β，顯示用公式）未搬"),
     "B68": ("pending", "", "Sens_Har 頁未搬"),
 }

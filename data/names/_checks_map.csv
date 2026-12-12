@@ -71,7 +71,7 @@ W1,87,G. 治理檢查,利害關係方 Active 紀錄缺第二來源,WARN,治理�
 W2,88,G. 治理檢查,3 級紀錄被 CC 高段敏感度參數使用,WARN,治理（結構檢查）,Checks!D88,0,program,tools/textdb_govmap.py counts()['W2']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 I1,89,G. 治理檢查,DB_Evidence 待判定,INFO,治理（結構檢查）,Checks!D89,8,pending,,DB_Evidence 頁（證據資料庫，全部是常數）未搬進文字資料庫
 I2,90,G. 治理檢查,DB_Evidence 待 Andy,INFO,治理（結構檢查）,Checks!D90,0,pending,,DB_Evidence 頁未搬
-I3,91,G. 治理檢查,L1 落在外部區間外或差距 >20% 的列,INFO,治理（結構檢查）,Checks!D91,18,pending,,L1 頁 P 欄（與外部區間比較的判讀文字）未搬：屬 L1 的說明欄，要等 L1 剩餘欄位搬完
+I3,91,G. 治理檢查,L1 落在外部區間外或差距 >20% 的列,INFO,治理（結構檢查）,Checks!D91,18,rule,tools/textdb_gov.py checks()：規則算式,
 I4,92,G. 治理檢查,原始數據 G0-2 保留藍字（Stage 2 佇列）,INFO,治理（結構檢查）,Checks!D92,14,program,tools/textdb_govmap.py counts()['I4']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 I5,93,G. 治理檢查,Derived 寫死待改公式,INFO,治理（結構檢查）,Checks!D93,0,program,tools/textdb_govmap.py counts()['I5']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 I6,94,G. 治理檢查,結構選擇（無數值區間）,INFO,治理（結構檢查）,Checks!D94,26,program,tools/textdb_govmap.py counts()['I6']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
@@ -82,7 +82,7 @@ GOV_Warnings,98,G. 治理檢查,WARN 合計（含 H3、K1、M1–M4、RG1、RG2�
 GOV_Info,99,G. 治理檢查,INFO 合計（含 K4–K7、M5）,合計,,Checks!D99,183,program,tools/textdb_govmap.py gov_totals()：把各條程式檢查的筆數照活頁簿的加總清單相加,合計列
 H1,104,H. Alloc 與 L1 檢查,服務世代組合 Hopper＋GB200＋GB300＋VR200 合計 ≠ 100%（容差 1e-9）,ERROR,恆等式（非驗證）,Checks!D104,0,rule,tools/textdb_gov.py checks()：規則算式,
 H2,105,H. Alloc 與 L1 檢查,Alloc G 節自我檢查不等於基準的列數（兩邊皆為文字時不報錯）,ERROR,恆等式（非驗證）,Checks!D105,0,rule,tools/textdb_gov.py checks()：規則算式,
-H3,106,H. Alloc 與 L1 檢查,L1 的 D、E、F 皆為數字，但不滿足 E ≤ D ≤ F 的列數,WARN,治理（結構檢查）,Checks!D106,0,pending,,L1 頁第 5–200 列全部列的 D、E、F 三欄順序檢查；目前只有下游名稱的 L1 列有文字資料庫位置，未涵蓋全部列
+H3,106,H. Alloc 與 L1 檢查,L1 的 D、E、F 皆為數字，但不滿足 E ≤ D ≤ F 的列數,WARN,治理（結構檢查）,Checks!D106,0,partial,tools/textdb_gov.py checks()：規則算式,未涵蓋：L1 第 65 列：公式格 Sens_Har!C33 尚未搬進文字資料庫
 X1,110,X. 生產折減並列輸出檢查,生產折減並列輸出的自我檢查：替代值改回 Serving!C18 時，七個 _Prod 列不等於對應基準列的格數,ERROR,恆等式（非驗證）,Checks!D110,0,covered,tests/calc/test_textdb_prodf2.py：Theory_Rev_Prod 第 90–96 列自我檢查 105 格由測試以折減改回基準重算,公式格 Theory_Rev_Prod!C90 尚未搬進文字資料庫
 X7,114,Y. 營收實現並列輸出檢查,營收實現別名：Interface 的 IF_*_Life 不等於對應 IFW_*_Life 的格數（絕對差 > 1e-9；文字列須相同；v6.0 D7-3）,ERROR,恆等式（非驗證）,Checks!D114,0,rule,tools/textdb_gov.py checks()：規則算式,
 K1,118,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,Confidence 為「—」的 Interface 列數（反查不到 Gov_Map 格）,WARN,治理（結構檢查）,Checks!D118,0,program,tools/textdb_govmap.py counts()['K1']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,

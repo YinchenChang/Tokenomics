@@ -57,6 +57,15 @@ def model_value(g, target):
     return v if err is None else None
 
 
+def low_high(g, row, fld):
+    rule = row.get(f"{fld}_rule")
+    if rule:
+        v, err = g.try_eval(rule)
+        if err is None:
+            return v
+    return typed(row[fld])
+
+
 def flags(g):
     """每個登錄格的 S、T 與各旗標（規則照活頁簿 Gov_Map 第 5 列起的公式）。"""
     idx = src_index()
@@ -66,7 +75,9 @@ def flags(g):
     for r in read_csv(gpath("gov_map.csv")):
         F, G_, H, J, M_, N, P, U = (r["category"], r["range_role"], r["src_id"], r["decision_id"], r["range_text"],
                                     r["reason"], r["sens_band"], r["build_state"])
-        K, L = typed(r["low"]), typed(r["high"])
+        # 低、高：有規則算式的（活頁簿裡是連到輸入頁低／高欄的公式）即時重算；其餘用表裡的原值
+        K = low_high(g, r, "low")
+        L = low_high(g, r, "high")
         has_id = H not in BLANK
         rec = idx.get(H) if has_id else None
         S = "—" if not has_id else (rec[2] if rec else "不存在")

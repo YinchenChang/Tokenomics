@@ -18,6 +18,7 @@
   forward   直接轉接：公式只是一個引用（=頁!格、=本頁格、=具名單格、=INDEX(範圍, 索引)），
             經 Interface／L1 的轉接一路追到第一個不在 Interface／L1 的格
   operation 在 Interface／L1 上另有運算（不是單純引用）；名稱本身在計算頁時（RNG_StaleFlag）亦記此類
+            段 2F 起：這類格的公式若已就地翻成某個模組的算式（格對照表 status=face），視為已在文字模組
 INDEX 的索引以活頁簿快取值計算（例：Unit_Cost 第 6 列的世代索引，常數），索引用到的格記在 index_from。
 本檔沒有任何數值參數；版面常數（第幾列是表頭、L1 的 D／E／F 欄）與 import_tokenomics.py 的讀法相同。
 """
@@ -292,9 +293,16 @@ def text_index(wb):
     for path in sorted(glob.glob(rel("tests/calc/*cellmap*.csv"))):
         for row in read_csv(path):
             ok = row.get("status") == "ok" or row.get("kind") in ("data", "mirror")
-            if not ok or not row["name"]:
+            face = row.get("status") == "face"
+            if not (ok or face) or not row["name"]:
                 continue
             coords = dict(x.split("=", 1) for x in row["coords"].split(";") if x)
+            if face:
+                # 段 2F：Interface／L1 上另有運算的格，公式已就地翻成某個模組的算式（這些頁不另成模組，所以不查 _sheet_owner）
+                if row["sheet"] in FACE:
+                    out.setdefault((row["sheet"], row["cell"]), (row["module"], row["name"], coords,
+                                                                 os.path.relpath(path, REPO) + "（就地翻譯）"))
+                continue
             put(row["sheet"], row["cell"], row["module"], row["name"], coords, os.path.relpath(path, REPO))
     # 輸入表 source 欄寫的活頁簿位址（例 Train_In!C13）；橋接檔不算
     dimnames = {r["dim"] for r in read_csv(rel("data/dims.csv"))}
@@ -399,6 +407,12 @@ def build(xlsx):
             elif cls == "forward" and fin and (fin[0], a1(fin[1], fin[2])) in tix:
                 mod, nm, co, why = tix[(fin[0], a1(fin[1], fin[2]))]
                 tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
+            elif cls == "operation":
+                # 段 2F：另有運算的格（本格，或經轉接到的 Interface／L1 格）若已就地翻成算式（對照表 status=face）→ 可出值
+                op = fin if fin else (csh, c, r)
+                if op[0] in FACE and (op[0], a1(op[1], op[2])) in tix:
+                    mod, nm, co, why = tix[(op[0], a1(op[1], op[2]))]
+                    tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
             if role == "value" or role.startswith(("by_name", "record:")) or role in ("range_lo", "range_hi", "ext_lo", "ext_hi"):
                 if cls != "empty":  # 空白格照抄空白，不擋
                     n_val += 1

@@ -25,8 +25,9 @@ alloc_in,,alloc_in_bridge,v22.6 Alloc_In 頁搬家（段 2C）：Block 6 輸入�
 cap_in,,cap_in_bridge,v22.6 Cap_In 頁搬家（段 2C）：全部常數格與 A 段公式；讀 Alloc（B 段）或其他未搬頁的公式格凍結在 cap_in_bridge，待 Alloc 等頁搬家後改成算式
 price_frontier,,,v22.6 Price_Frontier 頁搬家（段 2C）：單價前緣；讀 cap_in、serving、tech_registry；讀未搬頁或計算器表達不了的格凍結在 price_frontier_bridge
 unit_cost,,,v22.6 Unit_Cost 頁搬家（段 2D-1）：每 M token 成本（世代 × 成本情境 × 層級；新鮮 prefill／快取 prefill／decode）；每 GPU 小時持有成本讀 dc_cost、基準利用率讀 serving、每 M token GPU 秒讀 perf（Rubin Ultra 讀 _ru 名稱）；沒有輸入與橋接
-fleet_1gw,,fleet_1gw_bridge,v22.6 Fleet_1GW 頁搬家（段 2D-2）：1 GW 參考機隊的用途配置與服務 token；讀 cap_in、serving、training、perf；Perf 的 Rubin Ultra 欄（未搬）凍結在 fleet_1gw_bridge
-cache_store,,cache_store_bridge,v22.6 Cache_Store 頁搬家（段 2D-2）：快取儲存成本；讀 cap_in、arch、spec_rack；Unit_Cost 第 8 列（每 GPU 小時持有成本，待 unit_cost 模組）凍結在 cache_store_bridge
+fleet_1gw,,,v22.6 Fleet_1GW 頁搬家（段 2D-2）：1 GW 參考機隊的用途配置與服務 token；讀 cap_in、serving、training、perf；Rubin Ultra 讀 perf 的 _ru 名稱（段 2F 起；不讀橋接檔）
+cache_store,,,v22.6 Cache_Store 頁搬家（段 2D-2）：快取儲存成本；讀 cap_in、arch、spec_rack；每 GPU 小時持有成本讀 unit_cost（段 2F 起；不讀橋接檔）
 rl_validate_step,,,強化學習單步驗證（段 3B）：INTELLECT-3、LlamaRL 405B、RollArt Qwen3-8B 代入 rl_compute 與 perf_batch 的同一組算式（@ 沿用），算每步 GPU 秒的預測 ÷ 實際與時間分解；另列「併發上限」對照；不讀橋接檔
-amortize,,amortize_bridge,v22.6 Amortize 頁搬家（段 2E）：訓練攤提（自下而上、由上而下、下游預設 (c)、(d)）；讀 training、fleet_1gw、cache_store、cap_in、serving、price_frontier；Unit_Cost 的格（待 unit_cost 模組）凍結在 amortize_bridge
-harness,,harness_bridge,v22.6 Harness 頁搬家（段 2E）：每成功任務的 token、成本與營收；讀 workload、har_in、cap_in、cache_store、price_frontier；Unit_Cost 的格（待 unit_cost 模組）凍結在 harness_bridge
+amortize,,,v22.6 Amortize 頁搬家（段 2E）：訓練攤提（自下而上、由上而下、下游預設 (c)、(d)）；讀 training、fleet_1gw、cache_store、cap_in、serving、price_frontier、unit_cost（段 2F 起；不讀橋接檔）
+harness,,,v22.6 Harness 頁搬家（段 2E）：每成功任務的 token、成本與營收；讀 workload、har_in、cap_in、cache_store、price_frontier、unit_cost（段 2F 起；不讀橋接檔）
+theory_rev,,theory_rev_bridge,v22.6 Theory_Rev 頁搬家（段 2F）：每 GW 理論營收、全成本與理論毛利率（單一層級滿載與 1 GW 參考機隊）；讀 perf、serving、price_frontier、amortize、fleet_1gw、dc_cost；讀 _Prod 複本頁與 Interface 的 IFW_* 列（未搬）的格凍結在 theory_rev_bridge

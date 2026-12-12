@@ -16,3 +16,7 @@ IF_AmortTD_Astra,am_amort_td,tier=Astra,Interface!C132:Q132（15 格）逐格轉
 IF_AmortTD_Luna,am_amort_td,tier=Luna,Interface!C96:Q96（15 格）逐格轉接到 Amortize!C15 起的同列各欄
 IF_AmortTD_Sol,am_amort_td,tier=Sol,Interface!C114:Q114（15 格）逐格轉接到 Amortize!C24 起的同列各欄
 IF_AmortTD_Terra,am_amort_td,tier=Terra,Interface!C415:Q415（15 格）逐格轉接到 Amortize!C58 起的同列各欄
+IF_TrainCost_Astra,am_train_cost,tier=Astra,Interface!C73:Q73（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（段 2F）
+IF_TrainCost_Luna,am_train_cost,tier=Luna,Interface!C55:Q55（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（段 2F）
+IF_TrainCost_Sol,am_train_cost,tier=Sol,Interface!C64:Q64（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（段 2F）
+IF_TrainCost_Terra,am_train_cost,tier=Terra,Interface!C397:Q397（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（段 2F）

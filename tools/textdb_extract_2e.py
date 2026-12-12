@@ -12,6 +12,7 @@
   2. Harness：5 欄（任務）→ task；標準／現行／選定檔案三組相同的列折成 hprof；Luna／Sol／Astra／Terra 折成 tier；
      VR200／GB300 兩組折成 hgen（本段新增的兩個維度 hprof、hgen；hgen 以 dims.csv 的對應接到 gen、chip）。
      只有其中幾組才有的列（例：A 節的輪數只有標準與選定檔案）不折，名稱帶 _std／_sel 等字尾。
+- 【段 2F 起：Unit_Cost 已搬家，UPSTREAM 清空，下面這一項改成跨模組引用 unit_cost，兩個橋接檔移除】
 - 上游值橋接（工作單 C 項）：讀到 Unit_Cost（尚未搬家；由段 2D-1 搬成 unit_cost）的格時，把「上游那一格的值」
   凍結在 data/inputs/<模組>_bridge.csv（tag Derived；note 寫上游格的原算式與「待 X 搬家後改成算式」），
   本頁自己的公式照常翻成算式。上游搬家後把橋接名稱改成跨模組引用即可。
@@ -48,13 +49,13 @@ SHEET = {"amortize": "Amortize", "harness": "Harness"}
 PREFIX = {"amortize": "am", "harness": "ha"}
 MOD_NOTE = {
     "amortize": "v22.6 Amortize 頁搬家（段 2E）：訓練攤提（自下而上、由上而下、下游預設 (c)、(d)）；讀 training、fleet_1gw、"
-                "cache_store、cap_in、serving、price_frontier；Unit_Cost 的格（待 unit_cost 模組）凍結在 amortize_bridge",
+                "cache_store、cap_in、serving、price_frontier、unit_cost（段 2F 起；不讀橋接檔）",
     "harness": "v22.6 Harness 頁搬家（段 2E）：每成功任務的 token、成本與營收；讀 workload、har_in、cap_in、cache_store、"
-               "price_frontier；Unit_Cost 的格（待 unit_cost 模組）凍結在 harness_bridge",
+               "price_frontier、unit_cost（段 2F 起；不讀橋接檔）",
 }
 OWNER_NOTE = {
-    "amortize": "段 2E（Unit_Cost 第 8 列與各層級「經濟、100%」成本列為凍結值，在 amortize_bridge）",
-    "harness": "段 2E（Unit_Cost 各層級「經濟、基準利用率」成本列的 VR200、GB300 基準欄為凍結值，在 harness_bridge）",
+    "amortize": "段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除",
+    "harness": "段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除",
 }
 DIM_ORDER = ["gen", "hgen", "cost", "tier", "hprof", "task"]
 TIERS = ["Luna", "Sol", "Astra", "Terra"]
@@ -135,14 +136,11 @@ UC_KIND = ["pre", "cache", "dec"]
 
 
 def _upstream_table():
-    up = {("amortize", "Unit_Cost", 8): dict(name="am_uc_gpu_hold_cost_hr")}
-    for t, base in UC_BASE.items():
-        for k, kind in enumerate(UC_KIND):
-            up[("amortize", "Unit_Cost", base + k)] = dict(name=f"am_uc_cost_{kind}_full_util", tier=t)
-            up[("harness", "Unit_Cost", base + 3 + k)] = dict(name=f"ha_uc_cost_{kind}_base_util", tier=t)
-    for v in up.values():
-        v.update(wait="Unit_Cost", how="跨模組引用 unit_cost 的對應名稱")
-    return up
+    """段 2F：Unit_Cost 已搬成 unit_cost 模組，本表清空——讀 Unit_Cost 的格由一般的參照解析接到 unit_cost 的名稱
+    （跨模組引用），amortize_bridge.csv、harness_bridge.csv 移除。原本的對應（供追溯）：
+    Amortize 讀 Unit_Cost 第 8 列 → am_uc_gpu_hold_cost_hr；各層級「經濟、100%」三列（UC_BASE 起）→ am_uc_cost_*_full_util；
+    Harness 讀各層級「經濟、基準利用率」三列（UC_BASE＋3 起）→ ha_uc_cost_*_base_util。"""
+    return {}
 
 
 UPSTREAM = _upstream_table()
@@ -377,9 +375,9 @@ def main(argv):
         allmap += cm
         c2.write_inputs(os.path.join(REPO, "data", "inputs", f"{mod}.csv"), [])
         write_formulas(os.path.join(REPO, "data", "formulas", f"{mod}.csv"), formulas)
-        c2.write_inputs(os.path.join(REPO, "data", "inputs", f"{mod}_bridge.csv"), bridges + frozen)
-        append_rows(os.path.join(REPO, "data", "modules.csv"), [(mod, "", f"{mod}_bridge", MOD_NOTE[mod])], lambda r: r[0])
-        append_rows(os.path.join(REPO, "data", "names", "_sheet_owner.csv"), [(SHEET[mod], mod, OWNER_NOTE[mod])],
+        extra = d2.write_bridge(mod, bridges + frozen)
+        d2.set_rows(os.path.join(REPO, "data", "modules.csv"), [(mod, "", extra, MOD_NOTE[mod])], lambda r: r[0])
+        d2.set_rows(os.path.join(REPO, "data", "names", "_sheet_owner.csv"), [(SHEET[mod], mod, OWNER_NOTE[mod])],
                     lambda r: (r[0], r[1]))
         st = {}
         for r in cm:

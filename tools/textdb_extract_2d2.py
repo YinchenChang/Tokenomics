@@ -11,11 +11,13 @@
      對照表把每一格都指到同一個名稱，測試逐格比對。
   2. INDEX(範圍, 索引)：索引只用到本頁第 6、7 列的世代索引／欄索引常數，以活頁簿的值直接算出指到哪一格
      （第 6、7 列是版面用的索引，文字資料庫以維度取代）。
-  3. 上游值橋接（工作單 C 項）：讀到尚未搬家的上游格（Unit_Cost 第 8 列；Perf 第 98 列的 Rubin Ultra 欄）時，
+  3. 上游值橋接（工作單 C 項）：【段 2F 起本項已不適用於這兩頁：Unit_Cost 與 Perf 的 Rubin Ultra 欄都已搬家，
+     UPSTREAM 清空，改成跨模組引用，兩個橋接檔移除；機制保留給其他段落沿用】
+     讀到尚未搬家的上游格（Unit_Cost 第 8 列；Perf 第 98 列的 Rubin Ultra 欄）時，
      把「上游那一格的值」凍結在 data/inputs/<模組>_bridge.csv（tag Derived；note 寫上游格的原算式與
      「待 X 搬家後改成算式」），本頁自己的公式照常翻成算式。上游搬家後把橋接名稱改成跨模組引用即可。
   4. Perf 第 98 列（每 GW 年產出）：前四個世代讀 perf.tok_gw_year（gen 以 dims.csv 的對應接到 chip），
-     Rubin Ultra 讀橋接值，合成本模組的 fl_tok_gw_year（gen, tier）。
+     Rubin Ultra 讀 perf.tok_gw_year_ru（段 2F 起；原為橋接值），合成本模組的 fl_tok_gw_year（gen, tier）。
 - 文字結果的公式（Fleet_1GW 第 43 列，用到 TRIM）不能凍結成數值輸入 → 不搬（untranslated）。
 
 產出：data/inputs、formulas、names/<模組>.csv、data/inputs/<模組>_bridge.csv、tests/calc/textdb_2d2_cellmap.csv；
@@ -43,13 +45,13 @@ SHEET = {"fleet_1gw": "Fleet_1GW", "cache_store": "Cache_Store"}
 PREFIX = {"fleet_1gw": "fl", "cache_store": "cs"}
 MOD_NOTE = {
     "fleet_1gw": "v22.6 Fleet_1GW 頁搬家（段 2D-2）：1 GW 參考機隊的用途配置與服務 token；讀 cap_in、serving、training、perf；"
-                 "Perf 的 Rubin Ultra 欄（未搬）凍結在 fleet_1gw_bridge",
+                 "Rubin Ultra 讀 perf 的 _ru 名稱（段 2F 起；不讀橋接檔）",
     "cache_store": "v22.6 Cache_Store 頁搬家（段 2D-2）：快取儲存成本；讀 cap_in、arch、spec_rack；"
-                   "Unit_Cost 第 8 列（每 GPU 小時持有成本，待 unit_cost 模組）凍結在 cache_store_bridge",
+                   "每 GPU 小時持有成本讀 unit_cost（段 2F 起；不讀橋接檔）",
 }
 OWNER_NOTE = {
-    "fleet_1gw": "段 2D-2（第 43 列排除層級文字未搬；Perf 的 Rubin Ultra 產出為凍結值，在 fleet_1gw_bridge）",
-    "cache_store": "段 2D-2（Unit_Cost 第 8 列為凍結值，在 cache_store_bridge）",
+    "fleet_1gw": "段 2D-2（第 43 列排除層級文字未搬）；段 2F：Perf 的 Rubin Ultra 產出改讀 perf 的 _ru 名稱，橋接檔移除",
+    "cache_store": "段 2D-2；段 2F：Unit_Cost 第 8 列改讀 unit_cost，橋接檔移除",
 }
 COLS = "CDEFGHIJKLMNOPQ"            # 15 欄；世代、成本情境由第 6、5 列讀出（不寫死）
 TIER_OF_ROWSET = ["Luna", "Sol", "Astra", "Terra"]
@@ -74,14 +76,13 @@ ROWS = {
 }
 LABEL_ROWS = {4: "gen", 5: "cost"}      # 文字表頭（=Unit_Cost!C4 等）→ dims.csv 的標籤
 INDEX_ROWS = {6: "gen_order", 7: "col_order"}   # 版面索引常數
-# 上游未搬的格 → 橋接名稱（值在執行時讀活頁簿）
-UPSTREAM = {
-    ("cache_store", "Unit_Cost", 8): dict(name="cs_uc_gpu_hold_cost_hr", wait="Unit_Cost",
-                                          how="跨模組引用 unit_cost 的對應名稱"),
-}
+# 上游未搬的格 → 橋接名稱（值在執行時讀活頁簿）。
+# 段 2F：Unit_Cost 已搬成 unit_cost 模組、Perf 的 Rubin Ultra 欄已搬成 perf 的 _ru 名稱，本表清空：
+# 原本凍結在 <模組>_bridge.csv 的上游值改成跨模組引用（由一般的參照解析接到已搬模組），橋接檔移除。
+UPSTREAM = {}
 PERF_TOK_ROW = 98
 PERF_HELPER = "fl_tok_gw_year"
-PERF_RU_BRIDGE = "fl_perf_ru_tok_gw_year"
+PERF_RU_NAME = "tok_gw_year_ru"       # 段 2F：perf 模組的 Rubin Ultra 名稱（段 2D-1 搬入），取代原本的橋接值
 
 
 class Ex2(c2.Ex):
@@ -180,14 +181,9 @@ class Ex2(c2.Ex):
         co = {"gen": self.di[("gen", g)], "tier": self.di[("tier", t)]}
         cell = f"{col}{PERF_TOK_ROW}"
         hit = self.ext.get((sheet, cell))
-        if hit is None:
-            self._bridge(mod, PERF_RU_BRIDGE, {"tier": co["tier"]}, sheet, cell,
-                         clean(self.wbf[sheet][f"B{PERF_TOK_ROW}"].value),
-                         f"讀 Perf 頁尚未搬家的 {co['gen']} 世代欄（perf 模組只含前四個世代）",
-                         "Perf 的 Rubin Ultra 世代欄", "perf.tok_gw_year")
+        assert hit is not None and hit[0] == "perf" and hit[1] in ("tok_gw_year", PERF_RU_NAME), (cell, hit)
+        if hit[1] == PERF_RU_NAME:      # Rubin Ultra 欄：perf 的 _ru 名稱（只帶 tier）
             self.ru_gen = co["gen"]
-        else:
-            assert hit[:2] == ("perf", "tok_gw_year"), hit
         self.upcheck.append((mod, sheet, cell, PERF_HELPER, co))
         return self._name_text(dict(module=mod, name=PERF_HELPER, coords=co), ctx)
 
@@ -196,10 +192,10 @@ class Ex2(c2.Ex):
             return []
         unit = clean(self.wbf["Perf"][f"B{PERF_TOK_ROW}"].value)
         return [dict(name=PERF_HELPER, dims="gen,tier",
-                     expr=f'where(gen == "{self.ru_gen}", {PERF_RU_BRIDGE}, perf.tok_gw_year)', unit=unit,
+                     expr=f'where(gen == "{self.ru_gen}", perf.{PERF_RU_NAME}, perf.tok_gw_year)', unit=unit,
                      note_zh=f"{VER} Perf 第 {PERF_TOK_ROW} 列（每 GW 年產出；Fleet_1GW 經 Interface 的 IF_TokGW_* 與 Perf!C98:V98 讀取）："
-                             f"前四個世代讀 perf.tok_gw_year（gen 以 dims.csv 的對應接到 chip），{self.ru_gen} 讀橋接值 "
-                             f"{PERF_RU_BRIDGE}；待 Perf 的 Rubin Ultra 世代欄搬家後改成直接讀 perf")]
+                             f"前四個世代讀 perf.tok_gw_year（gen 以 dims.csv 的對應接到 chip），{self.ru_gen} 讀 perf.{PERF_RU_NAME}"
+                             f"（perf 模組的 Rubin Ultra 名稱；段 2F 起由橋接值改成跨模組引用）")]
 
     # ------------------------------------------------------------ INDEX：索引以版面常數直接算出
     def _static(self, node, ctx):
@@ -333,6 +329,32 @@ def names_rows(ex, cm_all):
     return out
 
 
+def set_rows(path, rows, keyf):
+    """同 append_rows，但鍵已存在而內容不同的列就地改寫（段 2F：橋接移除後更新模組登記與頁說明）。"""
+    with open(path, encoding="utf-8") as fh:
+        rd = list(csv.reader(fh))
+    ncol = len(rd[0])
+    new = {keyf(list(x)): list(x) + [""] * (ncol - len(x)) for x in rows}
+    out = [new.pop(keyf(r), r) if r else r for r in rd[1:]]
+    out += list(new.values())
+    if out != rd[1:]:
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh, lineterminator="\n")
+            w.writerow(rd[0])
+            w.writerows(out)
+
+
+def write_bridge(mod, rows):
+    """橋接檔：有列才寫；沒有列就移除檔案。回傳模組登記表 inputs 欄要填的字。"""
+    path = os.path.join(REPO, "data", "inputs", f"{mod}_bridge.csv")
+    if rows:
+        c2.write_inputs(path, rows)
+        return f"{mod}_bridge"
+    if os.path.exists(path):
+        os.remove(path)
+    return ""
+
+
 def main(argv):
     wb = argv[0] if argv and argv[0].endswith(".xlsx") else c2.DEFAULT_WB
     # 借用段 2C 抽取器的版面表（只在本行程內擴充，不改檔）
@@ -351,10 +373,10 @@ def main(argv):
         allmap += cm
         c2.write_inputs(os.path.join(REPO, "data", "inputs", f"{mod}.csv"), [])
         write_formulas(os.path.join(REPO, "data", "formulas", f"{mod}.csv"), formulas)
-        c2.write_inputs(os.path.join(REPO, "data", "inputs", f"{mod}_bridge.csv"), bridges)
-        append_rows(os.path.join(REPO, "data", "modules.csv"), [(mod, "", f"{mod}_bridge", MOD_NOTE[mod])], lambda r: r[0])
-        append_rows(os.path.join(REPO, "data", "names", "_sheet_owner.csv"), [(SHEET[mod], mod, OWNER_NOTE[mod])],
-                    lambda r: (r[0], r[1]))
+        extra = write_bridge(mod, bridges)
+        set_rows(os.path.join(REPO, "data", "modules.csv"), [(mod, "", extra, MOD_NOTE[mod])], lambda r: r[0])
+        set_rows(os.path.join(REPO, "data", "names", "_sheet_owner.csv"), [(SHEET[mod], mod, OWNER_NOTE[mod])],
+                 lambda r: (r[0], r[1]))
         st = {}
         for r in cm:
             st[r[5]] = st.get(r[5], 0) + 1

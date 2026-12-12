@@ -1,0 +1,1466 @@
+module,sheet,cell,name,coords,status,note_zh
+theory_rev,Theory_Rev,C4,,,label,dims:gen:H100
+theory_rev,Theory_Rev,D4,,,label,dims:gen:H100
+theory_rev,Theory_Rev,E4,,,label,dims:gen:H100
+theory_rev,Theory_Rev,F4,,,label,dims:gen:GB200
+theory_rev,Theory_Rev,G4,,,label,dims:gen:GB200
+theory_rev,Theory_Rev,H4,,,label,dims:gen:GB200
+theory_rev,Theory_Rev,I4,,,label,dims:gen:GB300
+theory_rev,Theory_Rev,J4,,,label,dims:gen:GB300
+theory_rev,Theory_Rev,K4,,,label,dims:gen:GB300
+theory_rev,Theory_Rev,L4,,,label,dims:gen:VR200
+theory_rev,Theory_Rev,M4,,,label,dims:gen:VR200
+theory_rev,Theory_Rev,N4,,,label,dims:gen:VR200
+theory_rev,Theory_Rev,O4,,,label,dims:gen:RubinUltra
+theory_rev,Theory_Rev,P4,,,label,dims:gen:RubinUltra
+theory_rev,Theory_Rev,Q4,,,label,dims:gen:RubinUltra
+theory_rev,Theory_Rev,C5,,,label,dims:cost:Low
+theory_rev,Theory_Rev,D5,,,label,dims:cost:Base
+theory_rev,Theory_Rev,E5,,,label,dims:cost:High
+theory_rev,Theory_Rev,F5,,,label,dims:cost:Low
+theory_rev,Theory_Rev,G5,,,label,dims:cost:Base
+theory_rev,Theory_Rev,H5,,,label,dims:cost:High
+theory_rev,Theory_Rev,I5,,,label,dims:cost:Low
+theory_rev,Theory_Rev,J5,,,label,dims:cost:Base
+theory_rev,Theory_Rev,K5,,,label,dims:cost:High
+theory_rev,Theory_Rev,L5,,,label,dims:cost:Low
+theory_rev,Theory_Rev,M5,,,label,dims:cost:Base
+theory_rev,Theory_Rev,N5,,,label,dims:cost:High
+theory_rev,Theory_Rev,O5,,,label,dims:cost:Low
+theory_rev,Theory_Rev,P5,,,label,dims:cost:Base
+theory_rev,Theory_Rev,Q5,,,label,dims:cost:High
+theory_rev,Theory_Rev,C6,,gen=H100;cost=Low,index,gen_order
+theory_rev,Theory_Rev,D6,,gen=H100;cost=Base,index,gen_order
+theory_rev,Theory_Rev,E6,,gen=H100;cost=High,index,gen_order
+theory_rev,Theory_Rev,F6,,gen=GB200;cost=Low,index,gen_order
+theory_rev,Theory_Rev,G6,,gen=GB200;cost=Base,index,gen_order
+theory_rev,Theory_Rev,H6,,gen=GB200;cost=High,index,gen_order
+theory_rev,Theory_Rev,I6,,gen=GB300;cost=Low,index,gen_order
+theory_rev,Theory_Rev,J6,,gen=GB300;cost=Base,index,gen_order
+theory_rev,Theory_Rev,K6,,gen=GB300;cost=High,index,gen_order
+theory_rev,Theory_Rev,L6,,gen=VR200;cost=Low,index,gen_order
+theory_rev,Theory_Rev,M6,,gen=VR200;cost=Base,index,gen_order
+theory_rev,Theory_Rev,N6,,gen=VR200;cost=High,index,gen_order
+theory_rev,Theory_Rev,O6,,gen=RubinUltra;cost=Low,index,gen_order
+theory_rev,Theory_Rev,P6,,gen=RubinUltra;cost=Base,index,gen_order
+theory_rev,Theory_Rev,Q6,,gen=RubinUltra;cost=High,index,gen_order
+theory_rev,Theory_Rev,C7,,gen=H100;cost=Low,index,col_order
+theory_rev,Theory_Rev,D7,,gen=H100;cost=Base,index,col_order
+theory_rev,Theory_Rev,E7,,gen=H100;cost=High,index,col_order
+theory_rev,Theory_Rev,F7,,gen=GB200;cost=Low,index,col_order
+theory_rev,Theory_Rev,G7,,gen=GB200;cost=Base,index,col_order
+theory_rev,Theory_Rev,H7,,gen=GB200;cost=High,index,col_order
+theory_rev,Theory_Rev,I7,,gen=GB300;cost=Low,index,col_order
+theory_rev,Theory_Rev,J7,,gen=GB300;cost=Base,index,col_order
+theory_rev,Theory_Rev,K7,,gen=GB300;cost=High,index,col_order
+theory_rev,Theory_Rev,L7,,gen=VR200;cost=Low,index,col_order
+theory_rev,Theory_Rev,M7,,gen=VR200;cost=Base,index,col_order
+theory_rev,Theory_Rev,N7,,gen=VR200;cost=High,index,col_order
+theory_rev,Theory_Rev,O7,,gen=RubinUltra;cost=Low,index,col_order
+theory_rev,Theory_Rev,P7,,gen=RubinUltra;cost=Base,index,col_order
+theory_rev,Theory_Rev,Q7,,gen=RubinUltra;cost=High,index,col_order
+theory_rev,Theory_Rev,C10,tr_tok_gw_util,gen=H100;tier=Luna,ok,
+theory_rev,Theory_Rev,D10,tr_tok_gw_util,gen=H100;tier=Luna,ok,重複格：算式同 C10
+theory_rev,Theory_Rev,E10,tr_tok_gw_util,gen=H100;tier=Luna,ok,重複格：算式同 C10
+theory_rev,Theory_Rev,F10,tr_tok_gw_util,gen=GB200;tier=Luna,ok,
+theory_rev,Theory_Rev,G10,tr_tok_gw_util,gen=GB200;tier=Luna,ok,重複格：算式同 F10
+theory_rev,Theory_Rev,H10,tr_tok_gw_util,gen=GB200;tier=Luna,ok,重複格：算式同 F10
+theory_rev,Theory_Rev,I10,tr_tok_gw_util,gen=GB300;tier=Luna,ok,
+theory_rev,Theory_Rev,J10,tr_tok_gw_util,gen=GB300;tier=Luna,ok,重複格：算式同 I10
+theory_rev,Theory_Rev,K10,tr_tok_gw_util,gen=GB300;tier=Luna,ok,重複格：算式同 I10
+theory_rev,Theory_Rev,L10,tr_tok_gw_util,gen=VR200;tier=Luna,ok,
+theory_rev,Theory_Rev,M10,tr_tok_gw_util,gen=VR200;tier=Luna,ok,重複格：算式同 L10
+theory_rev,Theory_Rev,N10,tr_tok_gw_util,gen=VR200;tier=Luna,ok,重複格：算式同 L10
+theory_rev,Theory_Rev,O10,tr_tok_gw_util,gen=RubinUltra;tier=Luna,ok,
+theory_rev,Theory_Rev,P10,tr_tok_gw_util,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O10
+theory_rev,Theory_Rev,Q10,tr_tok_gw_util,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O10
+theory_rev,Theory_Rev,C11,tr_rev_gw,gen=H100;tier=Luna,ok,
+theory_rev,Theory_Rev,D11,tr_rev_gw,gen=H100;tier=Luna,ok,重複格：算式同 C11
+theory_rev,Theory_Rev,E11,tr_rev_gw,gen=H100;tier=Luna,ok,重複格：算式同 C11
+theory_rev,Theory_Rev,F11,tr_rev_gw,gen=GB200;tier=Luna,ok,
+theory_rev,Theory_Rev,G11,tr_rev_gw,gen=GB200;tier=Luna,ok,重複格：算式同 F11
+theory_rev,Theory_Rev,H11,tr_rev_gw,gen=GB200;tier=Luna,ok,重複格：算式同 F11
+theory_rev,Theory_Rev,I11,tr_rev_gw,gen=GB300;tier=Luna,ok,
+theory_rev,Theory_Rev,J11,tr_rev_gw,gen=GB300;tier=Luna,ok,重複格：算式同 I11
+theory_rev,Theory_Rev,K11,tr_rev_gw,gen=GB300;tier=Luna,ok,重複格：算式同 I11
+theory_rev,Theory_Rev,L11,tr_rev_gw,gen=VR200;tier=Luna,ok,
+theory_rev,Theory_Rev,M11,tr_rev_gw,gen=VR200;tier=Luna,ok,重複格：算式同 L11
+theory_rev,Theory_Rev,N11,tr_rev_gw,gen=VR200;tier=Luna,ok,重複格：算式同 L11
+theory_rev,Theory_Rev,O11,tr_rev_gw,gen=RubinUltra;tier=Luna,ok,
+theory_rev,Theory_Rev,P11,tr_rev_gw,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O11
+theory_rev,Theory_Rev,Q11,tr_rev_gw,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O11
+theory_rev,Theory_Rev,C12,tr_rev_gw_front,gen=H100;tier=Luna,ok,
+theory_rev,Theory_Rev,D12,tr_rev_gw_front,gen=H100;tier=Luna,ok,重複格：算式同 C12
+theory_rev,Theory_Rev,E12,tr_rev_gw_front,gen=H100;tier=Luna,ok,重複格：算式同 C12
+theory_rev,Theory_Rev,F12,tr_rev_gw_front,gen=GB200;tier=Luna,ok,
+theory_rev,Theory_Rev,G12,tr_rev_gw_front,gen=GB200;tier=Luna,ok,重複格：算式同 F12
+theory_rev,Theory_Rev,H12,tr_rev_gw_front,gen=GB200;tier=Luna,ok,重複格：算式同 F12
+theory_rev,Theory_Rev,I12,tr_rev_gw_front,gen=GB300;tier=Luna,ok,
+theory_rev,Theory_Rev,J12,tr_rev_gw_front,gen=GB300;tier=Luna,ok,重複格：算式同 I12
+theory_rev,Theory_Rev,K12,tr_rev_gw_front,gen=GB300;tier=Luna,ok,重複格：算式同 I12
+theory_rev,Theory_Rev,L12,tr_rev_gw_front,gen=VR200;tier=Luna,ok,
+theory_rev,Theory_Rev,M12,tr_rev_gw_front,gen=VR200;tier=Luna,ok,重複格：算式同 L12
+theory_rev,Theory_Rev,N12,tr_rev_gw_front,gen=VR200;tier=Luna,ok,重複格：算式同 L12
+theory_rev,Theory_Rev,O12,tr_rev_gw_front,gen=RubinUltra;tier=Luna,ok,
+theory_rev,Theory_Rev,P12,tr_rev_gw_front,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O12
+theory_rev,Theory_Rev,Q12,tr_rev_gw_front,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O12
+theory_rev,Theory_Rev,C14,tr_hold_econ_year,gen=H100;cost=Low,ok,
+theory_rev,Theory_Rev,D14,tr_hold_econ_year,gen=H100;cost=Base,ok,
+theory_rev,Theory_Rev,E14,tr_hold_econ_year,gen=H100;cost=High,ok,
+theory_rev,Theory_Rev,F14,tr_hold_econ_year,gen=GB200;cost=Low,ok,
+theory_rev,Theory_Rev,G14,tr_hold_econ_year,gen=GB200;cost=Base,ok,
+theory_rev,Theory_Rev,H14,tr_hold_econ_year,gen=GB200;cost=High,ok,
+theory_rev,Theory_Rev,I14,tr_hold_econ_year,gen=GB300;cost=Low,ok,
+theory_rev,Theory_Rev,J14,tr_hold_econ_year,gen=GB300;cost=Base,ok,
+theory_rev,Theory_Rev,K14,tr_hold_econ_year,gen=GB300;cost=High,ok,
+theory_rev,Theory_Rev,L14,tr_hold_econ_year,gen=VR200;cost=Low,ok,
+theory_rev,Theory_Rev,M14,tr_hold_econ_year,gen=VR200;cost=Base,ok,
+theory_rev,Theory_Rev,N14,tr_hold_econ_year,gen=VR200;cost=High,ok,
+theory_rev,Theory_Rev,O14,tr_hold_econ_year,gen=RubinUltra;cost=Low,ok,
+theory_rev,Theory_Rev,P14,tr_hold_econ_year,gen=RubinUltra;cost=Base,ok,
+theory_rev,Theory_Rev,Q14,tr_hold_econ_year,gen=RubinUltra;cost=High,ok,
+theory_rev,Theory_Rev,C15,tr_rev_over_hold,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D15,tr_rev_over_hold,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E15,tr_rev_over_hold,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F15,tr_rev_over_hold,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G15,tr_rev_over_hold,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H15,tr_rev_over_hold,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I15,tr_rev_over_hold,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J15,tr_rev_over_hold,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K15,tr_rev_over_hold,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L15,tr_rev_over_hold,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M15,tr_rev_over_hold,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N15,tr_rev_over_hold,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O15,tr_rev_over_hold,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P15,tr_rev_over_hold,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q15,tr_rev_over_hold,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C16,tr_rev_front_over_hold,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D16,tr_rev_front_over_hold,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E16,tr_rev_front_over_hold,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F16,tr_rev_front_over_hold,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G16,tr_rev_front_over_hold,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H16,tr_rev_front_over_hold,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I16,tr_rev_front_over_hold,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J16,tr_rev_front_over_hold,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K16,tr_rev_front_over_hold,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L16,tr_rev_front_over_hold,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M16,tr_rev_front_over_hold,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N16,tr_rev_front_over_hold,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O16,tr_rev_front_over_hold,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P16,tr_rev_front_over_hold,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q16,tr_rev_front_over_hold,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C17,tr_serve_cost,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D17,tr_serve_cost,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E17,tr_serve_cost,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F17,tr_serve_cost,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G17,tr_serve_cost,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H17,tr_serve_cost,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I17,tr_serve_cost,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J17,tr_serve_cost,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K17,tr_serve_cost,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L17,tr_serve_cost,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M17,tr_serve_cost,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N17,tr_serve_cost,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O17,tr_serve_cost,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P17,tr_serve_cost,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q17,tr_serve_cost,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C18,tr_full_cost_bu,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D18,tr_full_cost_bu,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E18,tr_full_cost_bu,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F18,tr_full_cost_bu,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G18,tr_full_cost_bu,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H18,tr_full_cost_bu,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I18,tr_full_cost_bu,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J18,tr_full_cost_bu,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K18,tr_full_cost_bu,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L18,tr_full_cost_bu,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M18,tr_full_cost_bu,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N18,tr_full_cost_bu,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O18,tr_full_cost_bu,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P18,tr_full_cost_bu,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q18,tr_full_cost_bu,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C19,tr_full_cost_td,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D19,tr_full_cost_td,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E19,tr_full_cost_td,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F19,tr_full_cost_td,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G19,tr_full_cost_td,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H19,tr_full_cost_td,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I19,tr_full_cost_td,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J19,tr_full_cost_td,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K19,tr_full_cost_td,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L19,tr_full_cost_td,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M19,tr_full_cost_td,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N19,tr_full_cost_td,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O19,tr_full_cost_td,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P19,tr_full_cost_td,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q19,tr_full_cost_td,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C20,tr_full_cost_default,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D20,tr_full_cost_default,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E20,tr_full_cost_default,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F20,tr_full_cost_default,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G20,tr_full_cost_default,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H20,tr_full_cost_default,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I20,tr_full_cost_default,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J20,tr_full_cost_default,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K20,tr_full_cost_default,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L20,tr_full_cost_default,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M20,tr_full_cost_default,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N20,tr_full_cost_default,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O20,tr_full_cost_default,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P20,tr_full_cost_default,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q20,tr_full_cost_default,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C21,tr_gm_serve,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D21,tr_gm_serve,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E21,tr_gm_serve,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F21,tr_gm_serve,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G21,tr_gm_serve,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H21,tr_gm_serve,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I21,tr_gm_serve,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J21,tr_gm_serve,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K21,tr_gm_serve,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L21,tr_gm_serve,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M21,tr_gm_serve,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N21,tr_gm_serve,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O21,tr_gm_serve,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P21,tr_gm_serve,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q21,tr_gm_serve,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C22,tr_gm_bu,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D22,tr_gm_bu,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E22,tr_gm_bu,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F22,tr_gm_bu,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G22,tr_gm_bu,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H22,tr_gm_bu,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I22,tr_gm_bu,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J22,tr_gm_bu,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K22,tr_gm_bu,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L22,tr_gm_bu,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M22,tr_gm_bu,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N22,tr_gm_bu,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O22,tr_gm_bu,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P22,tr_gm_bu,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q22,tr_gm_bu,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C23,tr_gm_td,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D23,tr_gm_td,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E23,tr_gm_td,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F23,tr_gm_td,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G23,tr_gm_td,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H23,tr_gm_td,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I23,tr_gm_td,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J23,tr_gm_td,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K23,tr_gm_td,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L23,tr_gm_td,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M23,tr_gm_td,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N23,tr_gm_td,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O23,tr_gm_td,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P23,tr_gm_td,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q23,tr_gm_td,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C24,tr_gm_default,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D24,tr_gm_default,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E24,tr_gm_default,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F24,tr_gm_default,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G24,tr_gm_default,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H24,tr_gm_default,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I24,tr_gm_default,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J24,tr_gm_default,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K24,tr_gm_default,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L24,tr_gm_default,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M24,tr_gm_default,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N24,tr_gm_default,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O24,tr_gm_default,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P24,tr_gm_default,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q24,tr_gm_default,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C25,tr_gm_front_td,gen=H100;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,D25,tr_gm_front_td,gen=H100;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,E25,tr_gm_front_td,gen=H100;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,F25,tr_gm_front_td,gen=GB200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,G25,tr_gm_front_td,gen=GB200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,H25,tr_gm_front_td,gen=GB200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,I25,tr_gm_front_td,gen=GB300;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,J25,tr_gm_front_td,gen=GB300;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,K25,tr_gm_front_td,gen=GB300;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,L25,tr_gm_front_td,gen=VR200;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,M25,tr_gm_front_td,gen=VR200;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,N25,tr_gm_front_td,gen=VR200;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,O25,tr_gm_front_td,gen=RubinUltra;cost=Low;tier=Luna,ok,
+theory_rev,Theory_Rev,P25,tr_gm_front_td,gen=RubinUltra;cost=Base;tier=Luna,ok,
+theory_rev,Theory_Rev,Q25,tr_gm_front_td,gen=RubinUltra;cost=High;tier=Luna,ok,
+theory_rev,Theory_Rev,C28,tr_tok_gw_util,gen=H100;tier=Sol,ok,
+theory_rev,Theory_Rev,D28,tr_tok_gw_util,gen=H100;tier=Sol,ok,重複格：算式同 C28
+theory_rev,Theory_Rev,E28,tr_tok_gw_util,gen=H100;tier=Sol,ok,重複格：算式同 C28
+theory_rev,Theory_Rev,F28,tr_tok_gw_util,gen=GB200;tier=Sol,ok,
+theory_rev,Theory_Rev,G28,tr_tok_gw_util,gen=GB200;tier=Sol,ok,重複格：算式同 F28
+theory_rev,Theory_Rev,H28,tr_tok_gw_util,gen=GB200;tier=Sol,ok,重複格：算式同 F28
+theory_rev,Theory_Rev,I28,tr_tok_gw_util,gen=GB300;tier=Sol,ok,
+theory_rev,Theory_Rev,J28,tr_tok_gw_util,gen=GB300;tier=Sol,ok,重複格：算式同 I28
+theory_rev,Theory_Rev,K28,tr_tok_gw_util,gen=GB300;tier=Sol,ok,重複格：算式同 I28
+theory_rev,Theory_Rev,L28,tr_tok_gw_util,gen=VR200;tier=Sol,ok,
+theory_rev,Theory_Rev,M28,tr_tok_gw_util,gen=VR200;tier=Sol,ok,重複格：算式同 L28
+theory_rev,Theory_Rev,N28,tr_tok_gw_util,gen=VR200;tier=Sol,ok,重複格：算式同 L28
+theory_rev,Theory_Rev,O28,tr_tok_gw_util,gen=RubinUltra;tier=Sol,ok,
+theory_rev,Theory_Rev,P28,tr_tok_gw_util,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O28
+theory_rev,Theory_Rev,Q28,tr_tok_gw_util,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O28
+theory_rev,Theory_Rev,C29,tr_rev_gw,gen=H100;tier=Sol,ok,
+theory_rev,Theory_Rev,D29,tr_rev_gw,gen=H100;tier=Sol,ok,重複格：算式同 C29
+theory_rev,Theory_Rev,E29,tr_rev_gw,gen=H100;tier=Sol,ok,重複格：算式同 C29
+theory_rev,Theory_Rev,F29,tr_rev_gw,gen=GB200;tier=Sol,ok,
+theory_rev,Theory_Rev,G29,tr_rev_gw,gen=GB200;tier=Sol,ok,重複格：算式同 F29
+theory_rev,Theory_Rev,H29,tr_rev_gw,gen=GB200;tier=Sol,ok,重複格：算式同 F29
+theory_rev,Theory_Rev,I29,tr_rev_gw,gen=GB300;tier=Sol,ok,
+theory_rev,Theory_Rev,J29,tr_rev_gw,gen=GB300;tier=Sol,ok,重複格：算式同 I29
+theory_rev,Theory_Rev,K29,tr_rev_gw,gen=GB300;tier=Sol,ok,重複格：算式同 I29
+theory_rev,Theory_Rev,L29,tr_rev_gw,gen=VR200;tier=Sol,ok,
+theory_rev,Theory_Rev,M29,tr_rev_gw,gen=VR200;tier=Sol,ok,重複格：算式同 L29
+theory_rev,Theory_Rev,N29,tr_rev_gw,gen=VR200;tier=Sol,ok,重複格：算式同 L29
+theory_rev,Theory_Rev,O29,tr_rev_gw,gen=RubinUltra;tier=Sol,ok,
+theory_rev,Theory_Rev,P29,tr_rev_gw,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O29
+theory_rev,Theory_Rev,Q29,tr_rev_gw,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O29
+theory_rev,Theory_Rev,C30,tr_rev_gw_front,gen=H100;tier=Sol,ok,
+theory_rev,Theory_Rev,D30,tr_rev_gw_front,gen=H100;tier=Sol,ok,重複格：算式同 C30
+theory_rev,Theory_Rev,E30,tr_rev_gw_front,gen=H100;tier=Sol,ok,重複格：算式同 C30
+theory_rev,Theory_Rev,F30,tr_rev_gw_front,gen=GB200;tier=Sol,ok,
+theory_rev,Theory_Rev,G30,tr_rev_gw_front,gen=GB200;tier=Sol,ok,重複格：算式同 F30
+theory_rev,Theory_Rev,H30,tr_rev_gw_front,gen=GB200;tier=Sol,ok,重複格：算式同 F30
+theory_rev,Theory_Rev,I30,tr_rev_gw_front,gen=GB300;tier=Sol,ok,
+theory_rev,Theory_Rev,J30,tr_rev_gw_front,gen=GB300;tier=Sol,ok,重複格：算式同 I30
+theory_rev,Theory_Rev,K30,tr_rev_gw_front,gen=GB300;tier=Sol,ok,重複格：算式同 I30
+theory_rev,Theory_Rev,L30,tr_rev_gw_front,gen=VR200;tier=Sol,ok,
+theory_rev,Theory_Rev,M30,tr_rev_gw_front,gen=VR200;tier=Sol,ok,重複格：算式同 L30
+theory_rev,Theory_Rev,N30,tr_rev_gw_front,gen=VR200;tier=Sol,ok,重複格：算式同 L30
+theory_rev,Theory_Rev,O30,tr_rev_gw_front,gen=RubinUltra;tier=Sol,ok,
+theory_rev,Theory_Rev,P30,tr_rev_gw_front,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O30
+theory_rev,Theory_Rev,Q30,tr_rev_gw_front,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O30
+theory_rev,Theory_Rev,C32,tr_hold_econ_year,gen=H100;cost=Low,ok,重複格：算式同 C14
+theory_rev,Theory_Rev,D32,tr_hold_econ_year,gen=H100;cost=Base,ok,重複格：算式同 D14
+theory_rev,Theory_Rev,E32,tr_hold_econ_year,gen=H100;cost=High,ok,重複格：算式同 E14
+theory_rev,Theory_Rev,F32,tr_hold_econ_year,gen=GB200;cost=Low,ok,重複格：算式同 F14
+theory_rev,Theory_Rev,G32,tr_hold_econ_year,gen=GB200;cost=Base,ok,重複格：算式同 G14
+theory_rev,Theory_Rev,H32,tr_hold_econ_year,gen=GB200;cost=High,ok,重複格：算式同 H14
+theory_rev,Theory_Rev,I32,tr_hold_econ_year,gen=GB300;cost=Low,ok,重複格：算式同 I14
+theory_rev,Theory_Rev,J32,tr_hold_econ_year,gen=GB300;cost=Base,ok,重複格：算式同 J14
+theory_rev,Theory_Rev,K32,tr_hold_econ_year,gen=GB300;cost=High,ok,重複格：算式同 K14
+theory_rev,Theory_Rev,L32,tr_hold_econ_year,gen=VR200;cost=Low,ok,重複格：算式同 L14
+theory_rev,Theory_Rev,M32,tr_hold_econ_year,gen=VR200;cost=Base,ok,重複格：算式同 M14
+theory_rev,Theory_Rev,N32,tr_hold_econ_year,gen=VR200;cost=High,ok,重複格：算式同 N14
+theory_rev,Theory_Rev,O32,tr_hold_econ_year,gen=RubinUltra;cost=Low,ok,重複格：算式同 O14
+theory_rev,Theory_Rev,P32,tr_hold_econ_year,gen=RubinUltra;cost=Base,ok,重複格：算式同 P14
+theory_rev,Theory_Rev,Q32,tr_hold_econ_year,gen=RubinUltra;cost=High,ok,重複格：算式同 Q14
+theory_rev,Theory_Rev,C33,tr_rev_over_hold,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D33,tr_rev_over_hold,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E33,tr_rev_over_hold,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F33,tr_rev_over_hold,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G33,tr_rev_over_hold,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H33,tr_rev_over_hold,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I33,tr_rev_over_hold,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J33,tr_rev_over_hold,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K33,tr_rev_over_hold,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L33,tr_rev_over_hold,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M33,tr_rev_over_hold,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N33,tr_rev_over_hold,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O33,tr_rev_over_hold,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P33,tr_rev_over_hold,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q33,tr_rev_over_hold,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C34,tr_rev_front_over_hold,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D34,tr_rev_front_over_hold,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E34,tr_rev_front_over_hold,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F34,tr_rev_front_over_hold,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G34,tr_rev_front_over_hold,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H34,tr_rev_front_over_hold,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I34,tr_rev_front_over_hold,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J34,tr_rev_front_over_hold,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K34,tr_rev_front_over_hold,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L34,tr_rev_front_over_hold,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M34,tr_rev_front_over_hold,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N34,tr_rev_front_over_hold,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O34,tr_rev_front_over_hold,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P34,tr_rev_front_over_hold,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q34,tr_rev_front_over_hold,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C35,tr_serve_cost,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D35,tr_serve_cost,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E35,tr_serve_cost,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F35,tr_serve_cost,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G35,tr_serve_cost,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H35,tr_serve_cost,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I35,tr_serve_cost,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J35,tr_serve_cost,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K35,tr_serve_cost,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L35,tr_serve_cost,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M35,tr_serve_cost,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N35,tr_serve_cost,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O35,tr_serve_cost,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P35,tr_serve_cost,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q35,tr_serve_cost,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C36,tr_full_cost_bu,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D36,tr_full_cost_bu,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E36,tr_full_cost_bu,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F36,tr_full_cost_bu,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G36,tr_full_cost_bu,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H36,tr_full_cost_bu,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I36,tr_full_cost_bu,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J36,tr_full_cost_bu,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K36,tr_full_cost_bu,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L36,tr_full_cost_bu,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M36,tr_full_cost_bu,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N36,tr_full_cost_bu,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O36,tr_full_cost_bu,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P36,tr_full_cost_bu,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q36,tr_full_cost_bu,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C37,tr_full_cost_td,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D37,tr_full_cost_td,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E37,tr_full_cost_td,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F37,tr_full_cost_td,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G37,tr_full_cost_td,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H37,tr_full_cost_td,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I37,tr_full_cost_td,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J37,tr_full_cost_td,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K37,tr_full_cost_td,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L37,tr_full_cost_td,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M37,tr_full_cost_td,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N37,tr_full_cost_td,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O37,tr_full_cost_td,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P37,tr_full_cost_td,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q37,tr_full_cost_td,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C38,tr_full_cost_default,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D38,tr_full_cost_default,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E38,tr_full_cost_default,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F38,tr_full_cost_default,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G38,tr_full_cost_default,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H38,tr_full_cost_default,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I38,tr_full_cost_default,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J38,tr_full_cost_default,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K38,tr_full_cost_default,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L38,tr_full_cost_default,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M38,tr_full_cost_default,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N38,tr_full_cost_default,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O38,tr_full_cost_default,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P38,tr_full_cost_default,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q38,tr_full_cost_default,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C39,tr_gm_serve,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D39,tr_gm_serve,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E39,tr_gm_serve,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F39,tr_gm_serve,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G39,tr_gm_serve,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H39,tr_gm_serve,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I39,tr_gm_serve,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J39,tr_gm_serve,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K39,tr_gm_serve,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L39,tr_gm_serve,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M39,tr_gm_serve,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N39,tr_gm_serve,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O39,tr_gm_serve,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P39,tr_gm_serve,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q39,tr_gm_serve,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C40,tr_gm_bu,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D40,tr_gm_bu,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E40,tr_gm_bu,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F40,tr_gm_bu,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G40,tr_gm_bu,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H40,tr_gm_bu,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I40,tr_gm_bu,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J40,tr_gm_bu,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K40,tr_gm_bu,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L40,tr_gm_bu,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M40,tr_gm_bu,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N40,tr_gm_bu,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O40,tr_gm_bu,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P40,tr_gm_bu,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q40,tr_gm_bu,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C41,tr_gm_td,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D41,tr_gm_td,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E41,tr_gm_td,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F41,tr_gm_td,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G41,tr_gm_td,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H41,tr_gm_td,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I41,tr_gm_td,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J41,tr_gm_td,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K41,tr_gm_td,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L41,tr_gm_td,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M41,tr_gm_td,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N41,tr_gm_td,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O41,tr_gm_td,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P41,tr_gm_td,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q41,tr_gm_td,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C42,tr_gm_default,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D42,tr_gm_default,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E42,tr_gm_default,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F42,tr_gm_default,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G42,tr_gm_default,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H42,tr_gm_default,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I42,tr_gm_default,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J42,tr_gm_default,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K42,tr_gm_default,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L42,tr_gm_default,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M42,tr_gm_default,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N42,tr_gm_default,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O42,tr_gm_default,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P42,tr_gm_default,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q42,tr_gm_default,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C43,tr_gm_front_td,gen=H100;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,D43,tr_gm_front_td,gen=H100;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,E43,tr_gm_front_td,gen=H100;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,F43,tr_gm_front_td,gen=GB200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,G43,tr_gm_front_td,gen=GB200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,H43,tr_gm_front_td,gen=GB200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,I43,tr_gm_front_td,gen=GB300;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,J43,tr_gm_front_td,gen=GB300;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,K43,tr_gm_front_td,gen=GB300;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,L43,tr_gm_front_td,gen=VR200;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,M43,tr_gm_front_td,gen=VR200;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,N43,tr_gm_front_td,gen=VR200;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,O43,tr_gm_front_td,gen=RubinUltra;cost=Low;tier=Sol,ok,
+theory_rev,Theory_Rev,P43,tr_gm_front_td,gen=RubinUltra;cost=Base;tier=Sol,ok,
+theory_rev,Theory_Rev,Q43,tr_gm_front_td,gen=RubinUltra;cost=High;tier=Sol,ok,
+theory_rev,Theory_Rev,C46,tr_tok_gw_util,gen=H100;tier=Astra,ok,
+theory_rev,Theory_Rev,D46,tr_tok_gw_util,gen=H100;tier=Astra,ok,重複格：算式同 C46
+theory_rev,Theory_Rev,E46,tr_tok_gw_util,gen=H100;tier=Astra,ok,重複格：算式同 C46
+theory_rev,Theory_Rev,F46,tr_tok_gw_util,gen=GB200;tier=Astra,ok,
+theory_rev,Theory_Rev,G46,tr_tok_gw_util,gen=GB200;tier=Astra,ok,重複格：算式同 F46
+theory_rev,Theory_Rev,H46,tr_tok_gw_util,gen=GB200;tier=Astra,ok,重複格：算式同 F46
+theory_rev,Theory_Rev,I46,tr_tok_gw_util,gen=GB300;tier=Astra,ok,
+theory_rev,Theory_Rev,J46,tr_tok_gw_util,gen=GB300;tier=Astra,ok,重複格：算式同 I46
+theory_rev,Theory_Rev,K46,tr_tok_gw_util,gen=GB300;tier=Astra,ok,重複格：算式同 I46
+theory_rev,Theory_Rev,L46,tr_tok_gw_util,gen=VR200;tier=Astra,ok,
+theory_rev,Theory_Rev,M46,tr_tok_gw_util,gen=VR200;tier=Astra,ok,重複格：算式同 L46
+theory_rev,Theory_Rev,N46,tr_tok_gw_util,gen=VR200;tier=Astra,ok,重複格：算式同 L46
+theory_rev,Theory_Rev,O46,tr_tok_gw_util,gen=RubinUltra;tier=Astra,ok,
+theory_rev,Theory_Rev,P46,tr_tok_gw_util,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O46
+theory_rev,Theory_Rev,Q46,tr_tok_gw_util,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O46
+theory_rev,Theory_Rev,C47,tr_rev_gw,gen=H100;tier=Astra,ok,
+theory_rev,Theory_Rev,D47,tr_rev_gw,gen=H100;tier=Astra,ok,重複格：算式同 C47
+theory_rev,Theory_Rev,E47,tr_rev_gw,gen=H100;tier=Astra,ok,重複格：算式同 C47
+theory_rev,Theory_Rev,F47,tr_rev_gw,gen=GB200;tier=Astra,ok,
+theory_rev,Theory_Rev,G47,tr_rev_gw,gen=GB200;tier=Astra,ok,重複格：算式同 F47
+theory_rev,Theory_Rev,H47,tr_rev_gw,gen=GB200;tier=Astra,ok,重複格：算式同 F47
+theory_rev,Theory_Rev,I47,tr_rev_gw,gen=GB300;tier=Astra,ok,
+theory_rev,Theory_Rev,J47,tr_rev_gw,gen=GB300;tier=Astra,ok,重複格：算式同 I47
+theory_rev,Theory_Rev,K47,tr_rev_gw,gen=GB300;tier=Astra,ok,重複格：算式同 I47
+theory_rev,Theory_Rev,L47,tr_rev_gw,gen=VR200;tier=Astra,ok,
+theory_rev,Theory_Rev,M47,tr_rev_gw,gen=VR200;tier=Astra,ok,重複格：算式同 L47
+theory_rev,Theory_Rev,N47,tr_rev_gw,gen=VR200;tier=Astra,ok,重複格：算式同 L47
+theory_rev,Theory_Rev,O47,tr_rev_gw,gen=RubinUltra;tier=Astra,ok,
+theory_rev,Theory_Rev,P47,tr_rev_gw,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O47
+theory_rev,Theory_Rev,Q47,tr_rev_gw,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O47
+theory_rev,Theory_Rev,C48,tr_rev_gw_front,gen=H100;tier=Astra,ok,
+theory_rev,Theory_Rev,D48,tr_rev_gw_front,gen=H100;tier=Astra,ok,重複格：算式同 C48
+theory_rev,Theory_Rev,E48,tr_rev_gw_front,gen=H100;tier=Astra,ok,重複格：算式同 C48
+theory_rev,Theory_Rev,F48,tr_rev_gw_front,gen=GB200;tier=Astra,ok,
+theory_rev,Theory_Rev,G48,tr_rev_gw_front,gen=GB200;tier=Astra,ok,重複格：算式同 F48
+theory_rev,Theory_Rev,H48,tr_rev_gw_front,gen=GB200;tier=Astra,ok,重複格：算式同 F48
+theory_rev,Theory_Rev,I48,tr_rev_gw_front,gen=GB300;tier=Astra,ok,
+theory_rev,Theory_Rev,J48,tr_rev_gw_front,gen=GB300;tier=Astra,ok,重複格：算式同 I48
+theory_rev,Theory_Rev,K48,tr_rev_gw_front,gen=GB300;tier=Astra,ok,重複格：算式同 I48
+theory_rev,Theory_Rev,L48,tr_rev_gw_front,gen=VR200;tier=Astra,ok,
+theory_rev,Theory_Rev,M48,tr_rev_gw_front,gen=VR200;tier=Astra,ok,重複格：算式同 L48
+theory_rev,Theory_Rev,N48,tr_rev_gw_front,gen=VR200;tier=Astra,ok,重複格：算式同 L48
+theory_rev,Theory_Rev,O48,tr_rev_gw_front,gen=RubinUltra;tier=Astra,ok,
+theory_rev,Theory_Rev,P48,tr_rev_gw_front,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O48
+theory_rev,Theory_Rev,Q48,tr_rev_gw_front,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O48
+theory_rev,Theory_Rev,C50,tr_hold_econ_year,gen=H100;cost=Low,ok,重複格：算式同 C14
+theory_rev,Theory_Rev,D50,tr_hold_econ_year,gen=H100;cost=Base,ok,重複格：算式同 D14
+theory_rev,Theory_Rev,E50,tr_hold_econ_year,gen=H100;cost=High,ok,重複格：算式同 E14
+theory_rev,Theory_Rev,F50,tr_hold_econ_year,gen=GB200;cost=Low,ok,重複格：算式同 F14
+theory_rev,Theory_Rev,G50,tr_hold_econ_year,gen=GB200;cost=Base,ok,重複格：算式同 G14
+theory_rev,Theory_Rev,H50,tr_hold_econ_year,gen=GB200;cost=High,ok,重複格：算式同 H14
+theory_rev,Theory_Rev,I50,tr_hold_econ_year,gen=GB300;cost=Low,ok,重複格：算式同 I14
+theory_rev,Theory_Rev,J50,tr_hold_econ_year,gen=GB300;cost=Base,ok,重複格：算式同 J14
+theory_rev,Theory_Rev,K50,tr_hold_econ_year,gen=GB300;cost=High,ok,重複格：算式同 K14
+theory_rev,Theory_Rev,L50,tr_hold_econ_year,gen=VR200;cost=Low,ok,重複格：算式同 L14
+theory_rev,Theory_Rev,M50,tr_hold_econ_year,gen=VR200;cost=Base,ok,重複格：算式同 M14
+theory_rev,Theory_Rev,N50,tr_hold_econ_year,gen=VR200;cost=High,ok,重複格：算式同 N14
+theory_rev,Theory_Rev,O50,tr_hold_econ_year,gen=RubinUltra;cost=Low,ok,重複格：算式同 O14
+theory_rev,Theory_Rev,P50,tr_hold_econ_year,gen=RubinUltra;cost=Base,ok,重複格：算式同 P14
+theory_rev,Theory_Rev,Q50,tr_hold_econ_year,gen=RubinUltra;cost=High,ok,重複格：算式同 Q14
+theory_rev,Theory_Rev,C51,tr_rev_over_hold,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D51,tr_rev_over_hold,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E51,tr_rev_over_hold,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F51,tr_rev_over_hold,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G51,tr_rev_over_hold,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H51,tr_rev_over_hold,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I51,tr_rev_over_hold,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J51,tr_rev_over_hold,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K51,tr_rev_over_hold,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L51,tr_rev_over_hold,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M51,tr_rev_over_hold,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N51,tr_rev_over_hold,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O51,tr_rev_over_hold,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P51,tr_rev_over_hold,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q51,tr_rev_over_hold,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C52,tr_rev_front_over_hold,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D52,tr_rev_front_over_hold,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E52,tr_rev_front_over_hold,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F52,tr_rev_front_over_hold,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G52,tr_rev_front_over_hold,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H52,tr_rev_front_over_hold,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I52,tr_rev_front_over_hold,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J52,tr_rev_front_over_hold,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K52,tr_rev_front_over_hold,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L52,tr_rev_front_over_hold,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M52,tr_rev_front_over_hold,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N52,tr_rev_front_over_hold,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O52,tr_rev_front_over_hold,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P52,tr_rev_front_over_hold,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q52,tr_rev_front_over_hold,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C53,tr_serve_cost,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D53,tr_serve_cost,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E53,tr_serve_cost,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F53,tr_serve_cost,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G53,tr_serve_cost,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H53,tr_serve_cost,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I53,tr_serve_cost,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J53,tr_serve_cost,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K53,tr_serve_cost,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L53,tr_serve_cost,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M53,tr_serve_cost,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N53,tr_serve_cost,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O53,tr_serve_cost,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P53,tr_serve_cost,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q53,tr_serve_cost,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C54,tr_full_cost_bu,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D54,tr_full_cost_bu,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E54,tr_full_cost_bu,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F54,tr_full_cost_bu,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G54,tr_full_cost_bu,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H54,tr_full_cost_bu,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I54,tr_full_cost_bu,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J54,tr_full_cost_bu,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K54,tr_full_cost_bu,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L54,tr_full_cost_bu,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M54,tr_full_cost_bu,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N54,tr_full_cost_bu,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O54,tr_full_cost_bu,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P54,tr_full_cost_bu,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q54,tr_full_cost_bu,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C55,tr_full_cost_td,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D55,tr_full_cost_td,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E55,tr_full_cost_td,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F55,tr_full_cost_td,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G55,tr_full_cost_td,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H55,tr_full_cost_td,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I55,tr_full_cost_td,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J55,tr_full_cost_td,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K55,tr_full_cost_td,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L55,tr_full_cost_td,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M55,tr_full_cost_td,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N55,tr_full_cost_td,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O55,tr_full_cost_td,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P55,tr_full_cost_td,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q55,tr_full_cost_td,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C56,tr_full_cost_default,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D56,tr_full_cost_default,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E56,tr_full_cost_default,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F56,tr_full_cost_default,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G56,tr_full_cost_default,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H56,tr_full_cost_default,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I56,tr_full_cost_default,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J56,tr_full_cost_default,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K56,tr_full_cost_default,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L56,tr_full_cost_default,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M56,tr_full_cost_default,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N56,tr_full_cost_default,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O56,tr_full_cost_default,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P56,tr_full_cost_default,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q56,tr_full_cost_default,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C57,tr_gm_serve,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D57,tr_gm_serve,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E57,tr_gm_serve,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F57,tr_gm_serve,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G57,tr_gm_serve,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H57,tr_gm_serve,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I57,tr_gm_serve,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J57,tr_gm_serve,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K57,tr_gm_serve,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L57,tr_gm_serve,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M57,tr_gm_serve,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N57,tr_gm_serve,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O57,tr_gm_serve,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P57,tr_gm_serve,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q57,tr_gm_serve,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C58,tr_gm_bu,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D58,tr_gm_bu,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E58,tr_gm_bu,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F58,tr_gm_bu,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G58,tr_gm_bu,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H58,tr_gm_bu,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I58,tr_gm_bu,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J58,tr_gm_bu,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K58,tr_gm_bu,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L58,tr_gm_bu,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M58,tr_gm_bu,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N58,tr_gm_bu,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O58,tr_gm_bu,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P58,tr_gm_bu,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q58,tr_gm_bu,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C59,tr_gm_td,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D59,tr_gm_td,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E59,tr_gm_td,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F59,tr_gm_td,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G59,tr_gm_td,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H59,tr_gm_td,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I59,tr_gm_td,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J59,tr_gm_td,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K59,tr_gm_td,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L59,tr_gm_td,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M59,tr_gm_td,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N59,tr_gm_td,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O59,tr_gm_td,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P59,tr_gm_td,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q59,tr_gm_td,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C60,tr_gm_default,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D60,tr_gm_default,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E60,tr_gm_default,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F60,tr_gm_default,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G60,tr_gm_default,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H60,tr_gm_default,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I60,tr_gm_default,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J60,tr_gm_default,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K60,tr_gm_default,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L60,tr_gm_default,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M60,tr_gm_default,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N60,tr_gm_default,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O60,tr_gm_default,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P60,tr_gm_default,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q60,tr_gm_default,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C61,tr_gm_front_td,gen=H100;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,D61,tr_gm_front_td,gen=H100;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,E61,tr_gm_front_td,gen=H100;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,F61,tr_gm_front_td,gen=GB200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,G61,tr_gm_front_td,gen=GB200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,H61,tr_gm_front_td,gen=GB200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,I61,tr_gm_front_td,gen=GB300;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,J61,tr_gm_front_td,gen=GB300;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,K61,tr_gm_front_td,gen=GB300;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,L61,tr_gm_front_td,gen=VR200;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,M61,tr_gm_front_td,gen=VR200;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,N61,tr_gm_front_td,gen=VR200;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,O61,tr_gm_front_td,gen=RubinUltra;cost=Low;tier=Astra,ok,
+theory_rev,Theory_Rev,P61,tr_gm_front_td,gen=RubinUltra;cost=Base;tier=Astra,ok,
+theory_rev,Theory_Rev,Q61,tr_gm_front_td,gen=RubinUltra;cost=High;tier=Astra,ok,
+theory_rev,Theory_Rev,C64,tr_fleet_rev,gen=H100;tier=Luna,ok,
+theory_rev,Theory_Rev,D64,tr_fleet_rev,gen=H100;tier=Luna,ok,重複格：算式同 C64
+theory_rev,Theory_Rev,E64,tr_fleet_rev,gen=H100;tier=Luna,ok,重複格：算式同 C64
+theory_rev,Theory_Rev,F64,tr_fleet_rev,gen=GB200;tier=Luna,ok,
+theory_rev,Theory_Rev,G64,tr_fleet_rev,gen=GB200;tier=Luna,ok,重複格：算式同 F64
+theory_rev,Theory_Rev,H64,tr_fleet_rev,gen=GB200;tier=Luna,ok,重複格：算式同 F64
+theory_rev,Theory_Rev,I64,tr_fleet_rev,gen=GB300;tier=Luna,ok,
+theory_rev,Theory_Rev,J64,tr_fleet_rev,gen=GB300;tier=Luna,ok,重複格：算式同 I64
+theory_rev,Theory_Rev,K64,tr_fleet_rev,gen=GB300;tier=Luna,ok,重複格：算式同 I64
+theory_rev,Theory_Rev,L64,tr_fleet_rev,gen=VR200;tier=Luna,ok,
+theory_rev,Theory_Rev,M64,tr_fleet_rev,gen=VR200;tier=Luna,ok,重複格：算式同 L64
+theory_rev,Theory_Rev,N64,tr_fleet_rev,gen=VR200;tier=Luna,ok,重複格：算式同 L64
+theory_rev,Theory_Rev,O64,tr_fleet_rev,gen=RubinUltra;tier=Luna,ok,
+theory_rev,Theory_Rev,P64,tr_fleet_rev,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O64
+theory_rev,Theory_Rev,Q64,tr_fleet_rev,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O64
+theory_rev,Theory_Rev,C65,tr_fleet_rev,gen=H100;tier=Sol,ok,
+theory_rev,Theory_Rev,D65,tr_fleet_rev,gen=H100;tier=Sol,ok,重複格：算式同 C65
+theory_rev,Theory_Rev,E65,tr_fleet_rev,gen=H100;tier=Sol,ok,重複格：算式同 C65
+theory_rev,Theory_Rev,F65,tr_fleet_rev,gen=GB200;tier=Sol,ok,
+theory_rev,Theory_Rev,G65,tr_fleet_rev,gen=GB200;tier=Sol,ok,重複格：算式同 F65
+theory_rev,Theory_Rev,H65,tr_fleet_rev,gen=GB200;tier=Sol,ok,重複格：算式同 F65
+theory_rev,Theory_Rev,I65,tr_fleet_rev,gen=GB300;tier=Sol,ok,
+theory_rev,Theory_Rev,J65,tr_fleet_rev,gen=GB300;tier=Sol,ok,重複格：算式同 I65
+theory_rev,Theory_Rev,K65,tr_fleet_rev,gen=GB300;tier=Sol,ok,重複格：算式同 I65
+theory_rev,Theory_Rev,L65,tr_fleet_rev,gen=VR200;tier=Sol,ok,
+theory_rev,Theory_Rev,M65,tr_fleet_rev,gen=VR200;tier=Sol,ok,重複格：算式同 L65
+theory_rev,Theory_Rev,N65,tr_fleet_rev,gen=VR200;tier=Sol,ok,重複格：算式同 L65
+theory_rev,Theory_Rev,O65,tr_fleet_rev,gen=RubinUltra;tier=Sol,ok,
+theory_rev,Theory_Rev,P65,tr_fleet_rev,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O65
+theory_rev,Theory_Rev,Q65,tr_fleet_rev,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O65
+theory_rev,Theory_Rev,C66,tr_fleet_rev,gen=H100;tier=Astra,ok,
+theory_rev,Theory_Rev,D66,tr_fleet_rev,gen=H100;tier=Astra,ok,重複格：算式同 C66
+theory_rev,Theory_Rev,E66,tr_fleet_rev,gen=H100;tier=Astra,ok,重複格：算式同 C66
+theory_rev,Theory_Rev,F66,tr_fleet_rev,gen=GB200;tier=Astra,ok,
+theory_rev,Theory_Rev,G66,tr_fleet_rev,gen=GB200;tier=Astra,ok,重複格：算式同 F66
+theory_rev,Theory_Rev,H66,tr_fleet_rev,gen=GB200;tier=Astra,ok,重複格：算式同 F66
+theory_rev,Theory_Rev,I66,tr_fleet_rev,gen=GB300;tier=Astra,ok,
+theory_rev,Theory_Rev,J66,tr_fleet_rev,gen=GB300;tier=Astra,ok,重複格：算式同 I66
+theory_rev,Theory_Rev,K66,tr_fleet_rev,gen=GB300;tier=Astra,ok,重複格：算式同 I66
+theory_rev,Theory_Rev,L66,tr_fleet_rev,gen=VR200;tier=Astra,ok,
+theory_rev,Theory_Rev,M66,tr_fleet_rev,gen=VR200;tier=Astra,ok,重複格：算式同 L66
+theory_rev,Theory_Rev,N66,tr_fleet_rev,gen=VR200;tier=Astra,ok,重複格：算式同 L66
+theory_rev,Theory_Rev,O66,tr_fleet_rev,gen=RubinUltra;tier=Astra,ok,
+theory_rev,Theory_Rev,P66,tr_fleet_rev,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O66
+theory_rev,Theory_Rev,Q66,tr_fleet_rev,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O66
+theory_rev,Theory_Rev,C67,tr_fleet_rev_total,gen=H100,ok,
+theory_rev,Theory_Rev,D67,tr_fleet_rev_total,gen=H100,ok,重複格：算式同 C67
+theory_rev,Theory_Rev,E67,tr_fleet_rev_total,gen=H100,ok,重複格：算式同 C67
+theory_rev,Theory_Rev,F67,tr_fleet_rev_total,gen=GB200,ok,
+theory_rev,Theory_Rev,G67,tr_fleet_rev_total,gen=GB200,ok,重複格：算式同 F67
+theory_rev,Theory_Rev,H67,tr_fleet_rev_total,gen=GB200,ok,重複格：算式同 F67
+theory_rev,Theory_Rev,I67,tr_fleet_rev_total,gen=GB300,ok,
+theory_rev,Theory_Rev,J67,tr_fleet_rev_total,gen=GB300,ok,重複格：算式同 I67
+theory_rev,Theory_Rev,K67,tr_fleet_rev_total,gen=GB300,ok,重複格：算式同 I67
+theory_rev,Theory_Rev,L67,tr_fleet_rev_total,gen=VR200,ok,
+theory_rev,Theory_Rev,M67,tr_fleet_rev_total,gen=VR200,ok,重複格：算式同 L67
+theory_rev,Theory_Rev,N67,tr_fleet_rev_total,gen=VR200,ok,重複格：算式同 L67
+theory_rev,Theory_Rev,O67,tr_fleet_rev_total,gen=RubinUltra,ok,
+theory_rev,Theory_Rev,P67,tr_fleet_rev_total,gen=RubinUltra,ok,重複格：算式同 O67
+theory_rev,Theory_Rev,Q67,tr_fleet_rev_total,gen=RubinUltra,ok,重複格：算式同 O67
+theory_rev,Theory_Rev,C68,tr_fleet_rev_front,gen=H100;tier=Luna,ok,
+theory_rev,Theory_Rev,D68,tr_fleet_rev_front,gen=H100;tier=Luna,ok,重複格：算式同 C68
+theory_rev,Theory_Rev,E68,tr_fleet_rev_front,gen=H100;tier=Luna,ok,重複格：算式同 C68
+theory_rev,Theory_Rev,F68,tr_fleet_rev_front,gen=GB200;tier=Luna,ok,
+theory_rev,Theory_Rev,G68,tr_fleet_rev_front,gen=GB200;tier=Luna,ok,重複格：算式同 F68
+theory_rev,Theory_Rev,H68,tr_fleet_rev_front,gen=GB200;tier=Luna,ok,重複格：算式同 F68
+theory_rev,Theory_Rev,I68,tr_fleet_rev_front,gen=GB300;tier=Luna,ok,
+theory_rev,Theory_Rev,J68,tr_fleet_rev_front,gen=GB300;tier=Luna,ok,重複格：算式同 I68
+theory_rev,Theory_Rev,K68,tr_fleet_rev_front,gen=GB300;tier=Luna,ok,重複格：算式同 I68
+theory_rev,Theory_Rev,L68,tr_fleet_rev_front,gen=VR200;tier=Luna,ok,
+theory_rev,Theory_Rev,M68,tr_fleet_rev_front,gen=VR200;tier=Luna,ok,重複格：算式同 L68
+theory_rev,Theory_Rev,N68,tr_fleet_rev_front,gen=VR200;tier=Luna,ok,重複格：算式同 L68
+theory_rev,Theory_Rev,O68,tr_fleet_rev_front,gen=RubinUltra;tier=Luna,ok,
+theory_rev,Theory_Rev,P68,tr_fleet_rev_front,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O68
+theory_rev,Theory_Rev,Q68,tr_fleet_rev_front,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O68
+theory_rev,Theory_Rev,C69,tr_fleet_rev_front,gen=H100;tier=Sol,ok,
+theory_rev,Theory_Rev,D69,tr_fleet_rev_front,gen=H100;tier=Sol,ok,重複格：算式同 C69
+theory_rev,Theory_Rev,E69,tr_fleet_rev_front,gen=H100;tier=Sol,ok,重複格：算式同 C69
+theory_rev,Theory_Rev,F69,tr_fleet_rev_front,gen=GB200;tier=Sol,ok,
+theory_rev,Theory_Rev,G69,tr_fleet_rev_front,gen=GB200;tier=Sol,ok,重複格：算式同 F69
+theory_rev,Theory_Rev,H69,tr_fleet_rev_front,gen=GB200;tier=Sol,ok,重複格：算式同 F69
+theory_rev,Theory_Rev,I69,tr_fleet_rev_front,gen=GB300;tier=Sol,ok,
+theory_rev,Theory_Rev,J69,tr_fleet_rev_front,gen=GB300;tier=Sol,ok,重複格：算式同 I69
+theory_rev,Theory_Rev,K69,tr_fleet_rev_front,gen=GB300;tier=Sol,ok,重複格：算式同 I69
+theory_rev,Theory_Rev,L69,tr_fleet_rev_front,gen=VR200;tier=Sol,ok,
+theory_rev,Theory_Rev,M69,tr_fleet_rev_front,gen=VR200;tier=Sol,ok,重複格：算式同 L69
+theory_rev,Theory_Rev,N69,tr_fleet_rev_front,gen=VR200;tier=Sol,ok,重複格：算式同 L69
+theory_rev,Theory_Rev,O69,tr_fleet_rev_front,gen=RubinUltra;tier=Sol,ok,
+theory_rev,Theory_Rev,P69,tr_fleet_rev_front,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O69
+theory_rev,Theory_Rev,Q69,tr_fleet_rev_front,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O69
+theory_rev,Theory_Rev,C70,tr_fleet_rev_front,gen=H100;tier=Astra,ok,
+theory_rev,Theory_Rev,D70,tr_fleet_rev_front,gen=H100;tier=Astra,ok,重複格：算式同 C70
+theory_rev,Theory_Rev,E70,tr_fleet_rev_front,gen=H100;tier=Astra,ok,重複格：算式同 C70
+theory_rev,Theory_Rev,F70,tr_fleet_rev_front,gen=GB200;tier=Astra,ok,
+theory_rev,Theory_Rev,G70,tr_fleet_rev_front,gen=GB200;tier=Astra,ok,重複格：算式同 F70
+theory_rev,Theory_Rev,H70,tr_fleet_rev_front,gen=GB200;tier=Astra,ok,重複格：算式同 F70
+theory_rev,Theory_Rev,I70,tr_fleet_rev_front,gen=GB300;tier=Astra,ok,
+theory_rev,Theory_Rev,J70,tr_fleet_rev_front,gen=GB300;tier=Astra,ok,重複格：算式同 I70
+theory_rev,Theory_Rev,K70,tr_fleet_rev_front,gen=GB300;tier=Astra,ok,重複格：算式同 I70
+theory_rev,Theory_Rev,L70,tr_fleet_rev_front,gen=VR200;tier=Astra,ok,
+theory_rev,Theory_Rev,M70,tr_fleet_rev_front,gen=VR200;tier=Astra,ok,重複格：算式同 L70
+theory_rev,Theory_Rev,N70,tr_fleet_rev_front,gen=VR200;tier=Astra,ok,重複格：算式同 L70
+theory_rev,Theory_Rev,O70,tr_fleet_rev_front,gen=RubinUltra;tier=Astra,ok,
+theory_rev,Theory_Rev,P70,tr_fleet_rev_front,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O70
+theory_rev,Theory_Rev,Q70,tr_fleet_rev_front,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O70
+theory_rev,Theory_Rev,C71,tr_fleet_rev_front_total,gen=H100,ok,
+theory_rev,Theory_Rev,D71,tr_fleet_rev_front_total,gen=H100,ok,重複格：算式同 C71
+theory_rev,Theory_Rev,E71,tr_fleet_rev_front_total,gen=H100,ok,重複格：算式同 C71
+theory_rev,Theory_Rev,F71,tr_fleet_rev_front_total,gen=GB200,ok,
+theory_rev,Theory_Rev,G71,tr_fleet_rev_front_total,gen=GB200,ok,重複格：算式同 F71
+theory_rev,Theory_Rev,H71,tr_fleet_rev_front_total,gen=GB200,ok,重複格：算式同 F71
+theory_rev,Theory_Rev,I71,tr_fleet_rev_front_total,gen=GB300,ok,
+theory_rev,Theory_Rev,J71,tr_fleet_rev_front_total,gen=GB300,ok,重複格：算式同 I71
+theory_rev,Theory_Rev,K71,tr_fleet_rev_front_total,gen=GB300,ok,重複格：算式同 I71
+theory_rev,Theory_Rev,L71,tr_fleet_rev_front_total,gen=VR200,ok,
+theory_rev,Theory_Rev,M71,tr_fleet_rev_front_total,gen=VR200,ok,重複格：算式同 L71
+theory_rev,Theory_Rev,N71,tr_fleet_rev_front_total,gen=VR200,ok,重複格：算式同 L71
+theory_rev,Theory_Rev,O71,tr_fleet_rev_front_total,gen=RubinUltra,ok,
+theory_rev,Theory_Rev,P71,tr_fleet_rev_front_total,gen=RubinUltra,ok,重複格：算式同 O71
+theory_rev,Theory_Rev,Q71,tr_fleet_rev_front_total,gen=RubinUltra,ok,重複格：算式同 O71
+theory_rev,Theory_Rev,C72,tr_hold_econ_year,gen=H100;cost=Low,ok,重複格：算式同 C14
+theory_rev,Theory_Rev,D72,tr_hold_econ_year,gen=H100;cost=Base,ok,重複格：算式同 D14
+theory_rev,Theory_Rev,E72,tr_hold_econ_year,gen=H100;cost=High,ok,重複格：算式同 E14
+theory_rev,Theory_Rev,F72,tr_hold_econ_year,gen=GB200;cost=Low,ok,重複格：算式同 F14
+theory_rev,Theory_Rev,G72,tr_hold_econ_year,gen=GB200;cost=Base,ok,重複格：算式同 G14
+theory_rev,Theory_Rev,H72,tr_hold_econ_year,gen=GB200;cost=High,ok,重複格：算式同 H14
+theory_rev,Theory_Rev,I72,tr_hold_econ_year,gen=GB300;cost=Low,ok,重複格：算式同 I14
+theory_rev,Theory_Rev,J72,tr_hold_econ_year,gen=GB300;cost=Base,ok,重複格：算式同 J14
+theory_rev,Theory_Rev,K72,tr_hold_econ_year,gen=GB300;cost=High,ok,重複格：算式同 K14
+theory_rev,Theory_Rev,L72,tr_hold_econ_year,gen=VR200;cost=Low,ok,重複格：算式同 L14
+theory_rev,Theory_Rev,M72,tr_hold_econ_year,gen=VR200;cost=Base,ok,重複格：算式同 M14
+theory_rev,Theory_Rev,N72,tr_hold_econ_year,gen=VR200;cost=High,ok,重複格：算式同 N14
+theory_rev,Theory_Rev,O72,tr_hold_econ_year,gen=RubinUltra;cost=Low,ok,重複格：算式同 O14
+theory_rev,Theory_Rev,P72,tr_hold_econ_year,gen=RubinUltra;cost=Base,ok,重複格：算式同 P14
+theory_rev,Theory_Rev,Q72,tr_hold_econ_year,gen=RubinUltra;cost=High,ok,重複格：算式同 Q14
+theory_rev,Theory_Rev,C73,tr_fleet_rev_over_hold,gen=H100;cost=Low,ok,
+theory_rev,Theory_Rev,D73,tr_fleet_rev_over_hold,gen=H100;cost=Base,ok,
+theory_rev,Theory_Rev,E73,tr_fleet_rev_over_hold,gen=H100;cost=High,ok,
+theory_rev,Theory_Rev,F73,tr_fleet_rev_over_hold,gen=GB200;cost=Low,ok,
+theory_rev,Theory_Rev,G73,tr_fleet_rev_over_hold,gen=GB200;cost=Base,ok,
+theory_rev,Theory_Rev,H73,tr_fleet_rev_over_hold,gen=GB200;cost=High,ok,
+theory_rev,Theory_Rev,I73,tr_fleet_rev_over_hold,gen=GB300;cost=Low,ok,
+theory_rev,Theory_Rev,J73,tr_fleet_rev_over_hold,gen=GB300;cost=Base,ok,
+theory_rev,Theory_Rev,K73,tr_fleet_rev_over_hold,gen=GB300;cost=High,ok,
+theory_rev,Theory_Rev,L73,tr_fleet_rev_over_hold,gen=VR200;cost=Low,ok,
+theory_rev,Theory_Rev,M73,tr_fleet_rev_over_hold,gen=VR200;cost=Base,ok,
+theory_rev,Theory_Rev,N73,tr_fleet_rev_over_hold,gen=VR200;cost=High,ok,
+theory_rev,Theory_Rev,O73,tr_fleet_rev_over_hold,gen=RubinUltra;cost=Low,ok,
+theory_rev,Theory_Rev,P73,tr_fleet_rev_over_hold,gen=RubinUltra;cost=Base,ok,
+theory_rev,Theory_Rev,Q73,tr_fleet_rev_over_hold,gen=RubinUltra;cost=High,ok,
+theory_rev,Theory_Rev,C77,,,label,dims:task:chat
+theory_rev,Theory_Rev,D77,,,label,dims:task:rchat
+theory_rev,Theory_Rev,E77,,,label,dims:task:agent1
+theory_rev,Theory_Rev,F77,,,label,dims:task:multiagent
+theory_rev,Theory_Rev,G77,,,label,dims:task:coding
+theory_rev,Theory_Rev,C90,tr_rev_gw_life_luna,gen=H100;cost=Low,bridge,Interface!C236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D90,tr_rev_gw_life_luna,gen=H100;cost=Base,bridge,Interface!D236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E90,tr_rev_gw_life_luna,gen=H100;cost=High,bridge,Interface!E236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F90,tr_rev_gw_life_luna,gen=GB200;cost=Low,bridge,Interface!F236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G90,tr_rev_gw_life_luna,gen=GB200;cost=Base,bridge,Interface!G236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H90,tr_rev_gw_life_luna,gen=GB200;cost=High,bridge,Interface!H236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I90,tr_rev_gw_life_luna,gen=GB300;cost=Low,bridge,Interface!I236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J90,tr_rev_gw_life_luna,gen=GB300;cost=Base,bridge,Interface!J236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K90,tr_rev_gw_life_luna,gen=GB300;cost=High,bridge,Interface!K236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L90,tr_rev_gw_life_luna,gen=VR200;cost=Low,bridge,Interface!L236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M90,tr_rev_gw_life_luna,gen=VR200;cost=Base,bridge,Interface!M236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N90,tr_rev_gw_life_luna,gen=VR200;cost=High,bridge,Interface!N236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O90,tr_rev_gw_life_luna,gen=RubinUltra;cost=Low,bridge,Interface!O236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P90,tr_rev_gw_life_luna,gen=RubinUltra;cost=Base,bridge,Interface!P236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q90,tr_rev_gw_life_luna,gen=RubinUltra;cost=High,bridge,Interface!Q236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C91,tr_rev_gw_life_sol,gen=H100;cost=Low,bridge,Interface!C241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D91,tr_rev_gw_life_sol,gen=H100;cost=Base,bridge,Interface!D241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E91,tr_rev_gw_life_sol,gen=H100;cost=High,bridge,Interface!E241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F91,tr_rev_gw_life_sol,gen=GB200;cost=Low,bridge,Interface!F241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G91,tr_rev_gw_life_sol,gen=GB200;cost=Base,bridge,Interface!G241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H91,tr_rev_gw_life_sol,gen=GB200;cost=High,bridge,Interface!H241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I91,tr_rev_gw_life_sol,gen=GB300;cost=Low,bridge,Interface!I241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J91,tr_rev_gw_life_sol,gen=GB300;cost=Base,bridge,Interface!J241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K91,tr_rev_gw_life_sol,gen=GB300;cost=High,bridge,Interface!K241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L91,tr_rev_gw_life_sol,gen=VR200;cost=Low,bridge,Interface!L241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M91,tr_rev_gw_life_sol,gen=VR200;cost=Base,bridge,Interface!M241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N91,tr_rev_gw_life_sol,gen=VR200;cost=High,bridge,Interface!N241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O91,tr_rev_gw_life_sol,gen=RubinUltra;cost=Low,bridge,Interface!O241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P91,tr_rev_gw_life_sol,gen=RubinUltra;cost=Base,bridge,Interface!P241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q91,tr_rev_gw_life_sol,gen=RubinUltra;cost=High,bridge,Interface!Q241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C92,tr_rev_gw_life_astra,gen=H100;cost=Low,bridge,Interface!C246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D92,tr_rev_gw_life_astra,gen=H100;cost=Base,bridge,Interface!D246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E92,tr_rev_gw_life_astra,gen=H100;cost=High,bridge,Interface!E246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F92,tr_rev_gw_life_astra,gen=GB200;cost=Low,bridge,Interface!F246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G92,tr_rev_gw_life_astra,gen=GB200;cost=Base,bridge,Interface!G246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H92,tr_rev_gw_life_astra,gen=GB200;cost=High,bridge,Interface!H246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I92,tr_rev_gw_life_astra,gen=GB300;cost=Low,bridge,Interface!I246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J92,tr_rev_gw_life_astra,gen=GB300;cost=Base,bridge,Interface!J246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K92,tr_rev_gw_life_astra,gen=GB300;cost=High,bridge,Interface!K246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L92,tr_rev_gw_life_astra,gen=VR200;cost=Low,bridge,Interface!L246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M92,tr_rev_gw_life_astra,gen=VR200;cost=Base,bridge,Interface!M246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N92,tr_rev_gw_life_astra,gen=VR200;cost=High,bridge,Interface!N246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O92,tr_rev_gw_life_astra,gen=RubinUltra;cost=Low,bridge,Interface!O246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P92,tr_rev_gw_life_astra,gen=RubinUltra;cost=Base,bridge,Interface!P246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q92,tr_rev_gw_life_astra,gen=RubinUltra;cost=High,bridge,Interface!Q246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C93,tr_fleet_rev_life,gen=H100;cost=Low,bridge,Interface!C251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D93,tr_fleet_rev_life,gen=H100;cost=Base,bridge,Interface!D251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E93,tr_fleet_rev_life,gen=H100;cost=High,bridge,Interface!E251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F93,tr_fleet_rev_life,gen=GB200;cost=Low,bridge,Interface!F251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G93,tr_fleet_rev_life,gen=GB200;cost=Base,bridge,Interface!G251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H93,tr_fleet_rev_life,gen=GB200;cost=High,bridge,Interface!H251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I93,tr_fleet_rev_life,gen=GB300;cost=Low,bridge,Interface!I251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J93,tr_fleet_rev_life,gen=GB300;cost=Base,bridge,Interface!J251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K93,tr_fleet_rev_life,gen=GB300;cost=High,bridge,Interface!K251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L93,tr_fleet_rev_life,gen=VR200;cost=Low,bridge,Interface!L251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M93,tr_fleet_rev_life,gen=VR200;cost=Base,bridge,Interface!M251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N93,tr_fleet_rev_life,gen=VR200;cost=High,bridge,Interface!N251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O93,tr_fleet_rev_life,gen=RubinUltra;cost=Low,bridge,Interface!O251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P93,tr_fleet_rev_life,gen=RubinUltra;cost=Base,bridge,Interface!P251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q93,tr_fleet_rev_life,gen=RubinUltra;cost=High,bridge,Interface!Q251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C96,tr_chk_life_alias_luna,gen=H100;cost=Low,bridge,Interface!C236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D96,tr_chk_life_alias_luna,gen=H100;cost=Base,bridge,Interface!D236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E96,tr_chk_life_alias_luna,gen=H100;cost=High,bridge,Interface!E236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F96,tr_chk_life_alias_luna,gen=GB200;cost=Low,bridge,Interface!F236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G96,tr_chk_life_alias_luna,gen=GB200;cost=Base,bridge,Interface!G236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H96,tr_chk_life_alias_luna,gen=GB200;cost=High,bridge,Interface!H236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I96,tr_chk_life_alias_luna,gen=GB300;cost=Low,bridge,Interface!I236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J96,tr_chk_life_alias_luna,gen=GB300;cost=Base,bridge,Interface!J236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K96,tr_chk_life_alias_luna,gen=GB300;cost=High,bridge,Interface!K236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L96,tr_chk_life_alias_luna,gen=VR200;cost=Low,bridge,Interface!L236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M96,tr_chk_life_alias_luna,gen=VR200;cost=Base,bridge,Interface!M236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N96,tr_chk_life_alias_luna,gen=VR200;cost=High,bridge,Interface!N236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O96,tr_chk_life_alias_luna,gen=RubinUltra;cost=Low,bridge,Interface!O236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P96,tr_chk_life_alias_luna,gen=RubinUltra;cost=Base,bridge,Interface!P236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q96,tr_chk_life_alias_luna,gen=RubinUltra;cost=High,bridge,Interface!Q236 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C97,tr_chk_life_alias_sol,gen=H100;cost=Low,bridge,Interface!C241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D97,tr_chk_life_alias_sol,gen=H100;cost=Base,bridge,Interface!D241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E97,tr_chk_life_alias_sol,gen=H100;cost=High,bridge,Interface!E241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F97,tr_chk_life_alias_sol,gen=GB200;cost=Low,bridge,Interface!F241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G97,tr_chk_life_alias_sol,gen=GB200;cost=Base,bridge,Interface!G241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H97,tr_chk_life_alias_sol,gen=GB200;cost=High,bridge,Interface!H241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I97,tr_chk_life_alias_sol,gen=GB300;cost=Low,bridge,Interface!I241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J97,tr_chk_life_alias_sol,gen=GB300;cost=Base,bridge,Interface!J241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K97,tr_chk_life_alias_sol,gen=GB300;cost=High,bridge,Interface!K241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L97,tr_chk_life_alias_sol,gen=VR200;cost=Low,bridge,Interface!L241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M97,tr_chk_life_alias_sol,gen=VR200;cost=Base,bridge,Interface!M241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N97,tr_chk_life_alias_sol,gen=VR200;cost=High,bridge,Interface!N241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O97,tr_chk_life_alias_sol,gen=RubinUltra;cost=Low,bridge,Interface!O241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P97,tr_chk_life_alias_sol,gen=RubinUltra;cost=Base,bridge,Interface!P241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q97,tr_chk_life_alias_sol,gen=RubinUltra;cost=High,bridge,Interface!Q241 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C98,tr_chk_life_alias_astra,gen=H100;cost=Low,bridge,Interface!C246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D98,tr_chk_life_alias_astra,gen=H100;cost=Base,bridge,Interface!D246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E98,tr_chk_life_alias_astra,gen=H100;cost=High,bridge,Interface!E246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F98,tr_chk_life_alias_astra,gen=GB200;cost=Low,bridge,Interface!F246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G98,tr_chk_life_alias_astra,gen=GB200;cost=Base,bridge,Interface!G246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H98,tr_chk_life_alias_astra,gen=GB200;cost=High,bridge,Interface!H246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I98,tr_chk_life_alias_astra,gen=GB300;cost=Low,bridge,Interface!I246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J98,tr_chk_life_alias_astra,gen=GB300;cost=Base,bridge,Interface!J246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K98,tr_chk_life_alias_astra,gen=GB300;cost=High,bridge,Interface!K246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L98,tr_chk_life_alias_astra,gen=VR200;cost=Low,bridge,Interface!L246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M98,tr_chk_life_alias_astra,gen=VR200;cost=Base,bridge,Interface!M246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N98,tr_chk_life_alias_astra,gen=VR200;cost=High,bridge,Interface!N246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O98,tr_chk_life_alias_astra,gen=RubinUltra;cost=Low,bridge,Interface!O246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P98,tr_chk_life_alias_astra,gen=RubinUltra;cost=Base,bridge,Interface!P246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q98,tr_chk_life_alias_astra,gen=RubinUltra;cost=High,bridge,Interface!Q246 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C99,tr_chk_life_alias_fleet,gen=H100;cost=Low,bridge,Interface!C251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D99,tr_chk_life_alias_fleet,gen=H100;cost=Base,bridge,Interface!D251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E99,tr_chk_life_alias_fleet,gen=H100;cost=High,bridge,Interface!E251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F99,tr_chk_life_alias_fleet,gen=GB200;cost=Low,bridge,Interface!F251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G99,tr_chk_life_alias_fleet,gen=GB200;cost=Base,bridge,Interface!G251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H99,tr_chk_life_alias_fleet,gen=GB200;cost=High,bridge,Interface!H251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I99,tr_chk_life_alias_fleet,gen=GB300;cost=Low,bridge,Interface!I251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J99,tr_chk_life_alias_fleet,gen=GB300;cost=Base,bridge,Interface!J251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K99,tr_chk_life_alias_fleet,gen=GB300;cost=High,bridge,Interface!K251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L99,tr_chk_life_alias_fleet,gen=VR200;cost=Low,bridge,Interface!L251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M99,tr_chk_life_alias_fleet,gen=VR200;cost=Base,bridge,Interface!M251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N99,tr_chk_life_alias_fleet,gen=VR200;cost=High,bridge,Interface!N251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O99,tr_chk_life_alias_fleet,gen=RubinUltra;cost=Low,bridge,Interface!O251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P99,tr_chk_life_alias_fleet,gen=RubinUltra;cost=Base,bridge,Interface!P251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q99,tr_chk_life_alias_fleet,gen=RubinUltra;cost=High,bridge,Interface!Q251 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C102,tr_chk_prod_rev_luna,gen=H100;cost=Low,bridge,Interface!C235 轉接到 Theory_Rev_Prod!C11：讀尚未搬家的頁 Theory_Rev_Prod（C11）
+theory_rev,Theory_Rev,D102,tr_chk_prod_rev_luna,gen=H100;cost=Base,bridge,Interface!D235 轉接到 Theory_Rev_Prod!D11：讀尚未搬家的頁 Theory_Rev_Prod（D11）
+theory_rev,Theory_Rev,E102,tr_chk_prod_rev_luna,gen=H100;cost=High,bridge,Interface!E235 轉接到 Theory_Rev_Prod!E11：讀尚未搬家的頁 Theory_Rev_Prod（E11）
+theory_rev,Theory_Rev,F102,tr_chk_prod_rev_luna,gen=GB200;cost=Low,bridge,Interface!F235 轉接到 Theory_Rev_Prod!F11：讀尚未搬家的頁 Theory_Rev_Prod（F11）
+theory_rev,Theory_Rev,G102,tr_chk_prod_rev_luna,gen=GB200;cost=Base,bridge,Interface!G235 轉接到 Theory_Rev_Prod!G11：讀尚未搬家的頁 Theory_Rev_Prod（G11）
+theory_rev,Theory_Rev,H102,tr_chk_prod_rev_luna,gen=GB200;cost=High,bridge,Interface!H235 轉接到 Theory_Rev_Prod!H11：讀尚未搬家的頁 Theory_Rev_Prod（H11）
+theory_rev,Theory_Rev,I102,tr_chk_prod_rev_luna,gen=GB300;cost=Low,bridge,Interface!I235 轉接到 Theory_Rev_Prod!I11：讀尚未搬家的頁 Theory_Rev_Prod（I11）
+theory_rev,Theory_Rev,J102,tr_chk_prod_rev_luna,gen=GB300;cost=Base,bridge,Interface!J235 轉接到 Theory_Rev_Prod!J11：讀尚未搬家的頁 Theory_Rev_Prod（J11）
+theory_rev,Theory_Rev,K102,tr_chk_prod_rev_luna,gen=GB300;cost=High,bridge,Interface!K235 轉接到 Theory_Rev_Prod!K11：讀尚未搬家的頁 Theory_Rev_Prod（K11）
+theory_rev,Theory_Rev,L102,tr_chk_prod_rev_luna,gen=VR200;cost=Low,bridge,Interface!L235 轉接到 Theory_Rev_Prod!L11：讀尚未搬家的頁 Theory_Rev_Prod（L11）
+theory_rev,Theory_Rev,M102,tr_chk_prod_rev_luna,gen=VR200;cost=Base,bridge,Interface!M235 轉接到 Theory_Rev_Prod!M11：讀尚未搬家的頁 Theory_Rev_Prod（M11）
+theory_rev,Theory_Rev,N102,tr_chk_prod_rev_luna,gen=VR200;cost=High,bridge,Interface!N235 轉接到 Theory_Rev_Prod!N11：讀尚未搬家的頁 Theory_Rev_Prod（N11）
+theory_rev,Theory_Rev,O102,tr_chk_prod_rev_luna,gen=RubinUltra;cost=Low,bridge,Interface!O235 轉接到 Theory_Rev_Prod!O11：讀尚未搬家的頁 Theory_Rev_Prod（O11）
+theory_rev,Theory_Rev,P102,tr_chk_prod_rev_luna,gen=RubinUltra;cost=Base,bridge,Interface!P235 轉接到 Theory_Rev_Prod!P11：讀尚未搬家的頁 Theory_Rev_Prod（P11）
+theory_rev,Theory_Rev,Q102,tr_chk_prod_rev_luna,gen=RubinUltra;cost=High,bridge,Interface!Q235 轉接到 Theory_Rev_Prod!Q11：讀尚未搬家的頁 Theory_Rev_Prod（Q11）
+theory_rev,Theory_Rev,C103,tr_chk_prod_rev_sol,gen=H100;cost=Low,bridge,Interface!C240 轉接到 Theory_Rev_Prod!C29：讀尚未搬家的頁 Theory_Rev_Prod（C29）
+theory_rev,Theory_Rev,D103,tr_chk_prod_rev_sol,gen=H100;cost=Base,bridge,Interface!D240 轉接到 Theory_Rev_Prod!D29：讀尚未搬家的頁 Theory_Rev_Prod（D29）
+theory_rev,Theory_Rev,E103,tr_chk_prod_rev_sol,gen=H100;cost=High,bridge,Interface!E240 轉接到 Theory_Rev_Prod!E29：讀尚未搬家的頁 Theory_Rev_Prod（E29）
+theory_rev,Theory_Rev,F103,tr_chk_prod_rev_sol,gen=GB200;cost=Low,bridge,Interface!F240 轉接到 Theory_Rev_Prod!F29：讀尚未搬家的頁 Theory_Rev_Prod（F29）
+theory_rev,Theory_Rev,G103,tr_chk_prod_rev_sol,gen=GB200;cost=Base,bridge,Interface!G240 轉接到 Theory_Rev_Prod!G29：讀尚未搬家的頁 Theory_Rev_Prod（G29）
+theory_rev,Theory_Rev,H103,tr_chk_prod_rev_sol,gen=GB200;cost=High,bridge,Interface!H240 轉接到 Theory_Rev_Prod!H29：讀尚未搬家的頁 Theory_Rev_Prod（H29）
+theory_rev,Theory_Rev,I103,tr_chk_prod_rev_sol,gen=GB300;cost=Low,bridge,Interface!I240 轉接到 Theory_Rev_Prod!I29：讀尚未搬家的頁 Theory_Rev_Prod（I29）
+theory_rev,Theory_Rev,J103,tr_chk_prod_rev_sol,gen=GB300;cost=Base,bridge,Interface!J240 轉接到 Theory_Rev_Prod!J29：讀尚未搬家的頁 Theory_Rev_Prod（J29）
+theory_rev,Theory_Rev,K103,tr_chk_prod_rev_sol,gen=GB300;cost=High,bridge,Interface!K240 轉接到 Theory_Rev_Prod!K29：讀尚未搬家的頁 Theory_Rev_Prod（K29）
+theory_rev,Theory_Rev,L103,tr_chk_prod_rev_sol,gen=VR200;cost=Low,bridge,Interface!L240 轉接到 Theory_Rev_Prod!L29：讀尚未搬家的頁 Theory_Rev_Prod（L29）
+theory_rev,Theory_Rev,M103,tr_chk_prod_rev_sol,gen=VR200;cost=Base,bridge,Interface!M240 轉接到 Theory_Rev_Prod!M29：讀尚未搬家的頁 Theory_Rev_Prod（M29）
+theory_rev,Theory_Rev,N103,tr_chk_prod_rev_sol,gen=VR200;cost=High,bridge,Interface!N240 轉接到 Theory_Rev_Prod!N29：讀尚未搬家的頁 Theory_Rev_Prod（N29）
+theory_rev,Theory_Rev,O103,tr_chk_prod_rev_sol,gen=RubinUltra;cost=Low,bridge,Interface!O240 轉接到 Theory_Rev_Prod!O29：讀尚未搬家的頁 Theory_Rev_Prod（O29）
+theory_rev,Theory_Rev,P103,tr_chk_prod_rev_sol,gen=RubinUltra;cost=Base,bridge,Interface!P240 轉接到 Theory_Rev_Prod!P29：讀尚未搬家的頁 Theory_Rev_Prod（P29）
+theory_rev,Theory_Rev,Q103,tr_chk_prod_rev_sol,gen=RubinUltra;cost=High,bridge,Interface!Q240 轉接到 Theory_Rev_Prod!Q29：讀尚未搬家的頁 Theory_Rev_Prod（Q29）
+theory_rev,Theory_Rev,C104,tr_chk_prod_rev_astra,gen=H100;cost=Low,bridge,Interface!C245 轉接到 Theory_Rev_Prod!C47：讀尚未搬家的頁 Theory_Rev_Prod（C47）
+theory_rev,Theory_Rev,D104,tr_chk_prod_rev_astra,gen=H100;cost=Base,bridge,Interface!D245 轉接到 Theory_Rev_Prod!D47：讀尚未搬家的頁 Theory_Rev_Prod（D47）
+theory_rev,Theory_Rev,E104,tr_chk_prod_rev_astra,gen=H100;cost=High,bridge,Interface!E245 轉接到 Theory_Rev_Prod!E47：讀尚未搬家的頁 Theory_Rev_Prod（E47）
+theory_rev,Theory_Rev,F104,tr_chk_prod_rev_astra,gen=GB200;cost=Low,bridge,Interface!F245 轉接到 Theory_Rev_Prod!F47：讀尚未搬家的頁 Theory_Rev_Prod（F47）
+theory_rev,Theory_Rev,G104,tr_chk_prod_rev_astra,gen=GB200;cost=Base,bridge,Interface!G245 轉接到 Theory_Rev_Prod!G47：讀尚未搬家的頁 Theory_Rev_Prod（G47）
+theory_rev,Theory_Rev,H104,tr_chk_prod_rev_astra,gen=GB200;cost=High,bridge,Interface!H245 轉接到 Theory_Rev_Prod!H47：讀尚未搬家的頁 Theory_Rev_Prod（H47）
+theory_rev,Theory_Rev,I104,tr_chk_prod_rev_astra,gen=GB300;cost=Low,bridge,Interface!I245 轉接到 Theory_Rev_Prod!I47：讀尚未搬家的頁 Theory_Rev_Prod（I47）
+theory_rev,Theory_Rev,J104,tr_chk_prod_rev_astra,gen=GB300;cost=Base,bridge,Interface!J245 轉接到 Theory_Rev_Prod!J47：讀尚未搬家的頁 Theory_Rev_Prod（J47）
+theory_rev,Theory_Rev,K104,tr_chk_prod_rev_astra,gen=GB300;cost=High,bridge,Interface!K245 轉接到 Theory_Rev_Prod!K47：讀尚未搬家的頁 Theory_Rev_Prod（K47）
+theory_rev,Theory_Rev,L104,tr_chk_prod_rev_astra,gen=VR200;cost=Low,bridge,Interface!L245 轉接到 Theory_Rev_Prod!L47：讀尚未搬家的頁 Theory_Rev_Prod（L47）
+theory_rev,Theory_Rev,M104,tr_chk_prod_rev_astra,gen=VR200;cost=Base,bridge,Interface!M245 轉接到 Theory_Rev_Prod!M47：讀尚未搬家的頁 Theory_Rev_Prod（M47）
+theory_rev,Theory_Rev,N104,tr_chk_prod_rev_astra,gen=VR200;cost=High,bridge,Interface!N245 轉接到 Theory_Rev_Prod!N47：讀尚未搬家的頁 Theory_Rev_Prod（N47）
+theory_rev,Theory_Rev,O104,tr_chk_prod_rev_astra,gen=RubinUltra;cost=Low,bridge,Interface!O245 轉接到 Theory_Rev_Prod!O47：讀尚未搬家的頁 Theory_Rev_Prod（O47）
+theory_rev,Theory_Rev,P104,tr_chk_prod_rev_astra,gen=RubinUltra;cost=Base,bridge,Interface!P245 轉接到 Theory_Rev_Prod!P47：讀尚未搬家的頁 Theory_Rev_Prod（P47）
+theory_rev,Theory_Rev,Q104,tr_chk_prod_rev_astra,gen=RubinUltra;cost=High,bridge,Interface!Q245 轉接到 Theory_Rev_Prod!Q47：讀尚未搬家的頁 Theory_Rev_Prod（Q47）
+theory_rev,Theory_Rev,C105,tr_chk_prod_front_luna,gen=H100;cost=Low,bridge,Interface!C255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D105,tr_chk_prod_front_luna,gen=H100;cost=Base,bridge,Interface!D255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E105,tr_chk_prod_front_luna,gen=H100;cost=High,bridge,Interface!E255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F105,tr_chk_prod_front_luna,gen=GB200;cost=Low,bridge,Interface!F255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G105,tr_chk_prod_front_luna,gen=GB200;cost=Base,bridge,Interface!G255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H105,tr_chk_prod_front_luna,gen=GB200;cost=High,bridge,Interface!H255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I105,tr_chk_prod_front_luna,gen=GB300;cost=Low,bridge,Interface!I255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J105,tr_chk_prod_front_luna,gen=GB300;cost=Base,bridge,Interface!J255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K105,tr_chk_prod_front_luna,gen=GB300;cost=High,bridge,Interface!K255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L105,tr_chk_prod_front_luna,gen=VR200;cost=Low,bridge,Interface!L255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M105,tr_chk_prod_front_luna,gen=VR200;cost=Base,bridge,Interface!M255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N105,tr_chk_prod_front_luna,gen=VR200;cost=High,bridge,Interface!N255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O105,tr_chk_prod_front_luna,gen=RubinUltra;cost=Low,bridge,Interface!O255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P105,tr_chk_prod_front_luna,gen=RubinUltra;cost=Base,bridge,Interface!P255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q105,tr_chk_prod_front_luna,gen=RubinUltra;cost=High,bridge,Interface!Q255 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C106,tr_chk_prod_front_sol,gen=H100;cost=Low,bridge,Interface!C260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D106,tr_chk_prod_front_sol,gen=H100;cost=Base,bridge,Interface!D260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E106,tr_chk_prod_front_sol,gen=H100;cost=High,bridge,Interface!E260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F106,tr_chk_prod_front_sol,gen=GB200;cost=Low,bridge,Interface!F260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G106,tr_chk_prod_front_sol,gen=GB200;cost=Base,bridge,Interface!G260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H106,tr_chk_prod_front_sol,gen=GB200;cost=High,bridge,Interface!H260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I106,tr_chk_prod_front_sol,gen=GB300;cost=Low,bridge,Interface!I260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J106,tr_chk_prod_front_sol,gen=GB300;cost=Base,bridge,Interface!J260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K106,tr_chk_prod_front_sol,gen=GB300;cost=High,bridge,Interface!K260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L106,tr_chk_prod_front_sol,gen=VR200;cost=Low,bridge,Interface!L260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M106,tr_chk_prod_front_sol,gen=VR200;cost=Base,bridge,Interface!M260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N106,tr_chk_prod_front_sol,gen=VR200;cost=High,bridge,Interface!N260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O106,tr_chk_prod_front_sol,gen=RubinUltra;cost=Low,bridge,Interface!O260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P106,tr_chk_prod_front_sol,gen=RubinUltra;cost=Base,bridge,Interface!P260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q106,tr_chk_prod_front_sol,gen=RubinUltra;cost=High,bridge,Interface!Q260 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C107,tr_chk_prod_front_astra,gen=H100;cost=Low,bridge,Interface!C265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,D107,tr_chk_prod_front_astra,gen=H100;cost=Base,bridge,Interface!D265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,E107,tr_chk_prod_front_astra,gen=H100;cost=High,bridge,Interface!E265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,F107,tr_chk_prod_front_astra,gen=GB200;cost=Low,bridge,Interface!F265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,G107,tr_chk_prod_front_astra,gen=GB200;cost=Base,bridge,Interface!G265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,H107,tr_chk_prod_front_astra,gen=GB200;cost=High,bridge,Interface!H265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,I107,tr_chk_prod_front_astra,gen=GB300;cost=Low,bridge,Interface!I265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,J107,tr_chk_prod_front_astra,gen=GB300;cost=Base,bridge,Interface!J265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,K107,tr_chk_prod_front_astra,gen=GB300;cost=High,bridge,Interface!K265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,L107,tr_chk_prod_front_astra,gen=VR200;cost=Low,bridge,Interface!L265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,M107,tr_chk_prod_front_astra,gen=VR200;cost=Base,bridge,Interface!M265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,N107,tr_chk_prod_front_astra,gen=VR200;cost=High,bridge,Interface!N265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,O107,tr_chk_prod_front_astra,gen=RubinUltra;cost=Low,bridge,Interface!O265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,P107,tr_chk_prod_front_astra,gen=RubinUltra;cost=Base,bridge,Interface!P265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,Q107,tr_chk_prod_front_astra,gen=RubinUltra;cost=High,bridge,Interface!Q265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C110,tr_tok_gw_util,gen=H100;tier=Terra,ok,
+theory_rev,Theory_Rev,D110,tr_tok_gw_util,gen=H100;tier=Terra,ok,重複格：算式同 C110
+theory_rev,Theory_Rev,E110,tr_tok_gw_util,gen=H100;tier=Terra,ok,重複格：算式同 C110
+theory_rev,Theory_Rev,F110,tr_tok_gw_util,gen=GB200;tier=Terra,ok,
+theory_rev,Theory_Rev,G110,tr_tok_gw_util,gen=GB200;tier=Terra,ok,重複格：算式同 F110
+theory_rev,Theory_Rev,H110,tr_tok_gw_util,gen=GB200;tier=Terra,ok,重複格：算式同 F110
+theory_rev,Theory_Rev,I110,tr_tok_gw_util,gen=GB300;tier=Terra,ok,
+theory_rev,Theory_Rev,J110,tr_tok_gw_util,gen=GB300;tier=Terra,ok,重複格：算式同 I110
+theory_rev,Theory_Rev,K110,tr_tok_gw_util,gen=GB300;tier=Terra,ok,重複格：算式同 I110
+theory_rev,Theory_Rev,L110,tr_tok_gw_util,gen=VR200;tier=Terra,ok,
+theory_rev,Theory_Rev,M110,tr_tok_gw_util,gen=VR200;tier=Terra,ok,重複格：算式同 L110
+theory_rev,Theory_Rev,N110,tr_tok_gw_util,gen=VR200;tier=Terra,ok,重複格：算式同 L110
+theory_rev,Theory_Rev,O110,tr_tok_gw_util,gen=RubinUltra;tier=Terra,ok,
+theory_rev,Theory_Rev,P110,tr_tok_gw_util,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O110
+theory_rev,Theory_Rev,Q110,tr_tok_gw_util,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O110
+theory_rev,Theory_Rev,C111,tr_rev_gw,gen=H100;tier=Terra,ok,
+theory_rev,Theory_Rev,D111,tr_rev_gw,gen=H100;tier=Terra,ok,重複格：算式同 C111
+theory_rev,Theory_Rev,E111,tr_rev_gw,gen=H100;tier=Terra,ok,重複格：算式同 C111
+theory_rev,Theory_Rev,F111,tr_rev_gw,gen=GB200;tier=Terra,ok,
+theory_rev,Theory_Rev,G111,tr_rev_gw,gen=GB200;tier=Terra,ok,重複格：算式同 F111
+theory_rev,Theory_Rev,H111,tr_rev_gw,gen=GB200;tier=Terra,ok,重複格：算式同 F111
+theory_rev,Theory_Rev,I111,tr_rev_gw,gen=GB300;tier=Terra,ok,
+theory_rev,Theory_Rev,J111,tr_rev_gw,gen=GB300;tier=Terra,ok,重複格：算式同 I111
+theory_rev,Theory_Rev,K111,tr_rev_gw,gen=GB300;tier=Terra,ok,重複格：算式同 I111
+theory_rev,Theory_Rev,L111,tr_rev_gw,gen=VR200;tier=Terra,ok,
+theory_rev,Theory_Rev,M111,tr_rev_gw,gen=VR200;tier=Terra,ok,重複格：算式同 L111
+theory_rev,Theory_Rev,N111,tr_rev_gw,gen=VR200;tier=Terra,ok,重複格：算式同 L111
+theory_rev,Theory_Rev,O111,tr_rev_gw,gen=RubinUltra;tier=Terra,ok,
+theory_rev,Theory_Rev,P111,tr_rev_gw,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O111
+theory_rev,Theory_Rev,Q111,tr_rev_gw,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O111
+theory_rev,Theory_Rev,C112,tr_rev_gw_front,gen=H100;tier=Terra,ok,
+theory_rev,Theory_Rev,D112,tr_rev_gw_front,gen=H100;tier=Terra,ok,重複格：算式同 C112
+theory_rev,Theory_Rev,E112,tr_rev_gw_front,gen=H100;tier=Terra,ok,重複格：算式同 C112
+theory_rev,Theory_Rev,F112,tr_rev_gw_front,gen=GB200;tier=Terra,ok,
+theory_rev,Theory_Rev,G112,tr_rev_gw_front,gen=GB200;tier=Terra,ok,重複格：算式同 F112
+theory_rev,Theory_Rev,H112,tr_rev_gw_front,gen=GB200;tier=Terra,ok,重複格：算式同 F112
+theory_rev,Theory_Rev,I112,tr_rev_gw_front,gen=GB300;tier=Terra,ok,
+theory_rev,Theory_Rev,J112,tr_rev_gw_front,gen=GB300;tier=Terra,ok,重複格：算式同 I112
+theory_rev,Theory_Rev,K112,tr_rev_gw_front,gen=GB300;tier=Terra,ok,重複格：算式同 I112
+theory_rev,Theory_Rev,L112,tr_rev_gw_front,gen=VR200;tier=Terra,ok,
+theory_rev,Theory_Rev,M112,tr_rev_gw_front,gen=VR200;tier=Terra,ok,重複格：算式同 L112
+theory_rev,Theory_Rev,N112,tr_rev_gw_front,gen=VR200;tier=Terra,ok,重複格：算式同 L112
+theory_rev,Theory_Rev,O112,tr_rev_gw_front,gen=RubinUltra;tier=Terra,ok,
+theory_rev,Theory_Rev,P112,tr_rev_gw_front,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O112
+theory_rev,Theory_Rev,Q112,tr_rev_gw_front,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O112
+theory_rev,Theory_Rev,C113,tr_hold_econ_year,gen=H100;cost=Low,ok,重複格：算式同 C14
+theory_rev,Theory_Rev,D113,tr_hold_econ_year,gen=H100;cost=Base,ok,重複格：算式同 D14
+theory_rev,Theory_Rev,E113,tr_hold_econ_year,gen=H100;cost=High,ok,重複格：算式同 E14
+theory_rev,Theory_Rev,F113,tr_hold_econ_year,gen=GB200;cost=Low,ok,重複格：算式同 F14
+theory_rev,Theory_Rev,G113,tr_hold_econ_year,gen=GB200;cost=Base,ok,重複格：算式同 G14
+theory_rev,Theory_Rev,H113,tr_hold_econ_year,gen=GB200;cost=High,ok,重複格：算式同 H14
+theory_rev,Theory_Rev,I113,tr_hold_econ_year,gen=GB300;cost=Low,ok,重複格：算式同 I14
+theory_rev,Theory_Rev,J113,tr_hold_econ_year,gen=GB300;cost=Base,ok,重複格：算式同 J14
+theory_rev,Theory_Rev,K113,tr_hold_econ_year,gen=GB300;cost=High,ok,重複格：算式同 K14
+theory_rev,Theory_Rev,L113,tr_hold_econ_year,gen=VR200;cost=Low,ok,重複格：算式同 L14
+theory_rev,Theory_Rev,M113,tr_hold_econ_year,gen=VR200;cost=Base,ok,重複格：算式同 M14
+theory_rev,Theory_Rev,N113,tr_hold_econ_year,gen=VR200;cost=High,ok,重複格：算式同 N14
+theory_rev,Theory_Rev,O113,tr_hold_econ_year,gen=RubinUltra;cost=Low,ok,重複格：算式同 O14
+theory_rev,Theory_Rev,P113,tr_hold_econ_year,gen=RubinUltra;cost=Base,ok,重複格：算式同 P14
+theory_rev,Theory_Rev,Q113,tr_hold_econ_year,gen=RubinUltra;cost=High,ok,重複格：算式同 Q14
+theory_rev,Theory_Rev,C114,tr_rev_over_hold,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D114,tr_rev_over_hold,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E114,tr_rev_over_hold,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F114,tr_rev_over_hold,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G114,tr_rev_over_hold,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H114,tr_rev_over_hold,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I114,tr_rev_over_hold,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J114,tr_rev_over_hold,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K114,tr_rev_over_hold,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L114,tr_rev_over_hold,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M114,tr_rev_over_hold,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N114,tr_rev_over_hold,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O114,tr_rev_over_hold,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P114,tr_rev_over_hold,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q114,tr_rev_over_hold,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C115,tr_rev_front_over_hold,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D115,tr_rev_front_over_hold,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E115,tr_rev_front_over_hold,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F115,tr_rev_front_over_hold,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G115,tr_rev_front_over_hold,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H115,tr_rev_front_over_hold,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I115,tr_rev_front_over_hold,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J115,tr_rev_front_over_hold,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K115,tr_rev_front_over_hold,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L115,tr_rev_front_over_hold,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M115,tr_rev_front_over_hold,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N115,tr_rev_front_over_hold,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O115,tr_rev_front_over_hold,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P115,tr_rev_front_over_hold,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q115,tr_rev_front_over_hold,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C116,tr_serve_cost,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D116,tr_serve_cost,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E116,tr_serve_cost,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F116,tr_serve_cost,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G116,tr_serve_cost,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H116,tr_serve_cost,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I116,tr_serve_cost,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J116,tr_serve_cost,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K116,tr_serve_cost,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L116,tr_serve_cost,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M116,tr_serve_cost,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N116,tr_serve_cost,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O116,tr_serve_cost,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P116,tr_serve_cost,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q116,tr_serve_cost,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C117,tr_full_cost_bu,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D117,tr_full_cost_bu,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E117,tr_full_cost_bu,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F117,tr_full_cost_bu,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G117,tr_full_cost_bu,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H117,tr_full_cost_bu,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I117,tr_full_cost_bu,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J117,tr_full_cost_bu,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K117,tr_full_cost_bu,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L117,tr_full_cost_bu,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M117,tr_full_cost_bu,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N117,tr_full_cost_bu,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O117,tr_full_cost_bu,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P117,tr_full_cost_bu,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q117,tr_full_cost_bu,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C118,tr_full_cost_td,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D118,tr_full_cost_td,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E118,tr_full_cost_td,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F118,tr_full_cost_td,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G118,tr_full_cost_td,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H118,tr_full_cost_td,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I118,tr_full_cost_td,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J118,tr_full_cost_td,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K118,tr_full_cost_td,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L118,tr_full_cost_td,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M118,tr_full_cost_td,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N118,tr_full_cost_td,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O118,tr_full_cost_td,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P118,tr_full_cost_td,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q118,tr_full_cost_td,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C119,tr_full_cost_default,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D119,tr_full_cost_default,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E119,tr_full_cost_default,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F119,tr_full_cost_default,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G119,tr_full_cost_default,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H119,tr_full_cost_default,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I119,tr_full_cost_default,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J119,tr_full_cost_default,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K119,tr_full_cost_default,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L119,tr_full_cost_default,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M119,tr_full_cost_default,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N119,tr_full_cost_default,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O119,tr_full_cost_default,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P119,tr_full_cost_default,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q119,tr_full_cost_default,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C120,tr_gm_serve,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D120,tr_gm_serve,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E120,tr_gm_serve,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F120,tr_gm_serve,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G120,tr_gm_serve,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H120,tr_gm_serve,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I120,tr_gm_serve,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J120,tr_gm_serve,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K120,tr_gm_serve,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L120,tr_gm_serve,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M120,tr_gm_serve,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N120,tr_gm_serve,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O120,tr_gm_serve,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P120,tr_gm_serve,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q120,tr_gm_serve,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C121,tr_gm_bu,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D121,tr_gm_bu,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E121,tr_gm_bu,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F121,tr_gm_bu,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G121,tr_gm_bu,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H121,tr_gm_bu,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I121,tr_gm_bu,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J121,tr_gm_bu,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K121,tr_gm_bu,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L121,tr_gm_bu,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M121,tr_gm_bu,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N121,tr_gm_bu,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O121,tr_gm_bu,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P121,tr_gm_bu,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q121,tr_gm_bu,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C122,tr_gm_td,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D122,tr_gm_td,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E122,tr_gm_td,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F122,tr_gm_td,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G122,tr_gm_td,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H122,tr_gm_td,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I122,tr_gm_td,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J122,tr_gm_td,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K122,tr_gm_td,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L122,tr_gm_td,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M122,tr_gm_td,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N122,tr_gm_td,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O122,tr_gm_td,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P122,tr_gm_td,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q122,tr_gm_td,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C123,tr_gm_default,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D123,tr_gm_default,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E123,tr_gm_default,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F123,tr_gm_default,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G123,tr_gm_default,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H123,tr_gm_default,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I123,tr_gm_default,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J123,tr_gm_default,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K123,tr_gm_default,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L123,tr_gm_default,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M123,tr_gm_default,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N123,tr_gm_default,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O123,tr_gm_default,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P123,tr_gm_default,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q123,tr_gm_default,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C124,tr_gm_front_td,gen=H100;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,D124,tr_gm_front_td,gen=H100;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,E124,tr_gm_front_td,gen=H100;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,F124,tr_gm_front_td,gen=GB200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,G124,tr_gm_front_td,gen=GB200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,H124,tr_gm_front_td,gen=GB200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,I124,tr_gm_front_td,gen=GB300;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,J124,tr_gm_front_td,gen=GB300;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,K124,tr_gm_front_td,gen=GB300;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,L124,tr_gm_front_td,gen=VR200;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,M124,tr_gm_front_td,gen=VR200;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,N124,tr_gm_front_td,gen=VR200;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,O124,tr_gm_front_td,gen=RubinUltra;cost=Low;tier=Terra,ok,
+theory_rev,Theory_Rev,P124,tr_gm_front_td,gen=RubinUltra;cost=Base;tier=Terra,ok,
+theory_rev,Theory_Rev,Q124,tr_gm_front_td,gen=RubinUltra;cost=High;tier=Terra,ok,
+theory_rev,Theory_Rev,C125,tr_fleet_rev,gen=H100;tier=Terra,ok,
+theory_rev,Theory_Rev,D125,tr_fleet_rev,gen=H100;tier=Terra,ok,重複格：算式同 C125
+theory_rev,Theory_Rev,E125,tr_fleet_rev,gen=H100;tier=Terra,ok,重複格：算式同 C125
+theory_rev,Theory_Rev,F125,tr_fleet_rev,gen=GB200;tier=Terra,ok,
+theory_rev,Theory_Rev,G125,tr_fleet_rev,gen=GB200;tier=Terra,ok,重複格：算式同 F125
+theory_rev,Theory_Rev,H125,tr_fleet_rev,gen=GB200;tier=Terra,ok,重複格：算式同 F125
+theory_rev,Theory_Rev,I125,tr_fleet_rev,gen=GB300;tier=Terra,ok,
+theory_rev,Theory_Rev,J125,tr_fleet_rev,gen=GB300;tier=Terra,ok,重複格：算式同 I125
+theory_rev,Theory_Rev,K125,tr_fleet_rev,gen=GB300;tier=Terra,ok,重複格：算式同 I125
+theory_rev,Theory_Rev,L125,tr_fleet_rev,gen=VR200;tier=Terra,ok,
+theory_rev,Theory_Rev,M125,tr_fleet_rev,gen=VR200;tier=Terra,ok,重複格：算式同 L125
+theory_rev,Theory_Rev,N125,tr_fleet_rev,gen=VR200;tier=Terra,ok,重複格：算式同 L125
+theory_rev,Theory_Rev,O125,tr_fleet_rev,gen=RubinUltra;tier=Terra,ok,
+theory_rev,Theory_Rev,P125,tr_fleet_rev,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O125
+theory_rev,Theory_Rev,Q125,tr_fleet_rev,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O125
+theory_rev,Theory_Rev,C126,tr_fleet_rev_front,gen=H100;tier=Terra,ok,
+theory_rev,Theory_Rev,D126,tr_fleet_rev_front,gen=H100;tier=Terra,ok,重複格：算式同 C126
+theory_rev,Theory_Rev,E126,tr_fleet_rev_front,gen=H100;tier=Terra,ok,重複格：算式同 C126
+theory_rev,Theory_Rev,F126,tr_fleet_rev_front,gen=GB200;tier=Terra,ok,
+theory_rev,Theory_Rev,G126,tr_fleet_rev_front,gen=GB200;tier=Terra,ok,重複格：算式同 F126
+theory_rev,Theory_Rev,H126,tr_fleet_rev_front,gen=GB200;tier=Terra,ok,重複格：算式同 F126
+theory_rev,Theory_Rev,I126,tr_fleet_rev_front,gen=GB300;tier=Terra,ok,
+theory_rev,Theory_Rev,J126,tr_fleet_rev_front,gen=GB300;tier=Terra,ok,重複格：算式同 I126
+theory_rev,Theory_Rev,K126,tr_fleet_rev_front,gen=GB300;tier=Terra,ok,重複格：算式同 I126
+theory_rev,Theory_Rev,L126,tr_fleet_rev_front,gen=VR200;tier=Terra,ok,
+theory_rev,Theory_Rev,M126,tr_fleet_rev_front,gen=VR200;tier=Terra,ok,重複格：算式同 L126
+theory_rev,Theory_Rev,N126,tr_fleet_rev_front,gen=VR200;tier=Terra,ok,重複格：算式同 L126
+theory_rev,Theory_Rev,O126,tr_fleet_rev_front,gen=RubinUltra;tier=Terra,ok,
+theory_rev,Theory_Rev,P126,tr_fleet_rev_front,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O126
+theory_rev,Theory_Rev,Q126,tr_fleet_rev_front,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O126
+theory_rev,Perf,C98,tr_tok_gw_year,gen=H100;tier=Luna,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,G98,tr_tok_gw_year,gen=GB200;tier=Luna,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,K98,tr_tok_gw_year,gen=GB300;tier=Luna,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,O98,tr_tok_gw_year,gen=VR200;tier=Luna,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,S98,tr_tok_gw_year,gen=RubinUltra;tier=Luna,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,D98,tr_tok_gw_year,gen=H100;tier=Sol,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,H98,tr_tok_gw_year,gen=GB200;tier=Sol,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,L98,tr_tok_gw_year,gen=GB300;tier=Sol,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,P98,tr_tok_gw_year,gen=VR200;tier=Sol,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,T98,tr_tok_gw_year,gen=RubinUltra;tier=Sol,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,E98,tr_tok_gw_year,gen=H100;tier=Astra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,I98,tr_tok_gw_year,gen=GB200;tier=Astra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,M98,tr_tok_gw_year,gen=GB300;tier=Astra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,Q98,tr_tok_gw_year,gen=VR200;tier=Astra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,U98,tr_tok_gw_year,gen=RubinUltra;tier=Astra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,F98,tr_tok_gw_year,gen=H100;tier=Terra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,J98,tr_tok_gw_year,gen=GB200;tier=Terra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,N98,tr_tok_gw_year,gen=GB300;tier=Terra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,R98,tr_tok_gw_year,gen=VR200;tier=Terra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Perf,V98,tr_tok_gw_year,gen=RubinUltra;tier=Terra,upstream,上游格（不屬本頁）：本模組的彙整名稱須等於此格
+theory_rev,Interface,C13,tr_hold_econ_year,gen=H100;cost=Low,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,D13,tr_hold_econ_year,gen=H100;cost=Base,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,E13,tr_hold_econ_year,gen=H100;cost=High,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,F13,tr_hold_econ_year,gen=GB200;cost=Low,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,G13,tr_hold_econ_year,gen=GB200;cost=Base,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,H13,tr_hold_econ_year,gen=GB200;cost=High,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,I13,tr_hold_econ_year,gen=GB300;cost=Low,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,J13,tr_hold_econ_year,gen=GB300;cost=Base,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,K13,tr_hold_econ_year,gen=GB300;cost=High,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,L13,tr_hold_econ_year,gen=VR200;cost=Low,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,M13,tr_hold_econ_year,gen=VR200;cost=Base,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,N13,tr_hold_econ_year,gen=VR200;cost=High,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,O13,tr_hold_econ_year,gen=RubinUltra;cost=Low,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,P13,tr_hold_econ_year,gen=RubinUltra;cost=Base,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,Q13,tr_hold_econ_year,gen=RubinUltra;cost=High,upstream,上游格（Interface 上另有運算，公式已就地翻成本模組的算式）：本模組的名稱須等於此格
+theory_rev,Interface,C248,tr_fleet_rev_full_util,gen=H100;cost=Low,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,D248,tr_fleet_rev_full_util,gen=H100;cost=Base,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,E248,tr_fleet_rev_full_util,gen=H100;cost=High,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,F248,tr_fleet_rev_full_util,gen=GB200;cost=Low,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,G248,tr_fleet_rev_full_util,gen=GB200;cost=Base,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,H248,tr_fleet_rev_full_util,gen=GB200;cost=High,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,I248,tr_fleet_rev_full_util,gen=GB300;cost=Low,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,J248,tr_fleet_rev_full_util,gen=GB300;cost=Base,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,K248,tr_fleet_rev_full_util,gen=GB300;cost=High,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,L248,tr_fleet_rev_full_util,gen=VR200;cost=Low,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,M248,tr_fleet_rev_full_util,gen=VR200;cost=Base,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,N248,tr_fleet_rev_full_util,gen=VR200;cost=High,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,O248,tr_fleet_rev_full_util,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,P248,tr_fleet_rev_full_util,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+theory_rev,Interface,Q248,tr_fleet_rev_full_util,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IFW_RevGWFleet_100）：公式已就地翻成 theory_rev.tr_fleet_rev_full_util，算出的值須等於此格
+amortize,Interface,C55,am_train_cost,gen=H100;cost=Low;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,D55,am_train_cost,gen=H100;cost=Base;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,E55,am_train_cost,gen=H100;cost=High;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,F55,am_train_cost,gen=GB200;cost=Low;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,G55,am_train_cost,gen=GB200;cost=Base;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,H55,am_train_cost,gen=GB200;cost=High;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,I55,am_train_cost,gen=GB300;cost=Low;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,J55,am_train_cost,gen=GB300;cost=Base;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,K55,am_train_cost,gen=GB300;cost=High;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,L55,am_train_cost,gen=VR200;cost=Low;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,M55,am_train_cost,gen=VR200;cost=Base;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,N55,am_train_cost,gen=VR200;cost=High;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,O55,am_train_cost,gen=RubinUltra;cost=Low;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,P55,am_train_cost,gen=RubinUltra;cost=Base;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,Q55,am_train_cost,gen=RubinUltra;cost=High;tier=Luna,face,Interface 上另有運算的格（IF_TrainCost_Luna）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,C64,am_train_cost,gen=H100;cost=Low;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,D64,am_train_cost,gen=H100;cost=Base;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,E64,am_train_cost,gen=H100;cost=High;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,F64,am_train_cost,gen=GB200;cost=Low;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,G64,am_train_cost,gen=GB200;cost=Base;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,H64,am_train_cost,gen=GB200;cost=High;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,I64,am_train_cost,gen=GB300;cost=Low;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,J64,am_train_cost,gen=GB300;cost=Base;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,K64,am_train_cost,gen=GB300;cost=High;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,L64,am_train_cost,gen=VR200;cost=Low;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,M64,am_train_cost,gen=VR200;cost=Base;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,N64,am_train_cost,gen=VR200;cost=High;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,O64,am_train_cost,gen=RubinUltra;cost=Low;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,P64,am_train_cost,gen=RubinUltra;cost=Base;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,Q64,am_train_cost,gen=RubinUltra;cost=High;tier=Sol,face,Interface 上另有運算的格（IF_TrainCost_Sol）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,C73,am_train_cost,gen=H100;cost=Low;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,D73,am_train_cost,gen=H100;cost=Base;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,E73,am_train_cost,gen=H100;cost=High;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,F73,am_train_cost,gen=GB200;cost=Low;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,G73,am_train_cost,gen=GB200;cost=Base;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,H73,am_train_cost,gen=GB200;cost=High;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,I73,am_train_cost,gen=GB300;cost=Low;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,J73,am_train_cost,gen=GB300;cost=Base;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,K73,am_train_cost,gen=GB300;cost=High;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,L73,am_train_cost,gen=VR200;cost=Low;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,M73,am_train_cost,gen=VR200;cost=Base;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,N73,am_train_cost,gen=VR200;cost=High;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,O73,am_train_cost,gen=RubinUltra;cost=Low;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,P73,am_train_cost,gen=RubinUltra;cost=Base;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,Q73,am_train_cost,gen=RubinUltra;cost=High;tier=Astra,face,Interface 上另有運算的格（IF_TrainCost_Astra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,C397,am_train_cost,gen=H100;cost=Low;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,D397,am_train_cost,gen=H100;cost=Base;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,E397,am_train_cost,gen=H100;cost=High;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,F397,am_train_cost,gen=GB200;cost=Low;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,G397,am_train_cost,gen=GB200;cost=Base;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,H397,am_train_cost,gen=GB200;cost=High;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,I397,am_train_cost,gen=GB300;cost=Low;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,J397,am_train_cost,gen=GB300;cost=Base;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,K397,am_train_cost,gen=GB300;cost=High;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,L397,am_train_cost,gen=VR200;cost=Low;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,M397,am_train_cost,gen=VR200;cost=Base;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,N397,am_train_cost,gen=VR200;cost=High;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,O397,am_train_cost,gen=RubinUltra;cost=Low;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,P397,am_train_cost,gen=RubinUltra;cost=Base;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格
+amortize,Interface,Q397,am_train_cost,gen=RubinUltra;cost=High;tier=Terra,face,Interface 上另有運算的格（IF_TrainCost_Terra）：公式已就地翻成 amortize.am_train_cost，算出的值須等於此格

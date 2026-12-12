@@ -544,6 +544,54 @@ tok_gw_year,VR200,Luna,1229271098522.2844,M tok/年
 tok_gw_year,VR200,Sol,318984897819.0533,M tok/年
 tok_gw_year,VR200,Terra,510837493320.11163,M tok/年
 tok_gw_year,VR200,Astra,69625193603.67775,M tok/年
+tok_per_chip_s,H100,Luna,5834.9088756582505,tok/s/顆
+tok_per_chip_s,H100,Sol,1485.3550181336332,tok/s/顆
+tok_per_chip_s,H100,Terra,2322.342799494234,tok/s/顆
+tok_per_chip_s,H100,Astra,300.6940883466101,tok/s/顆
+tok_per_chip_s,GB200,Luna,41532.98217221534,tok/s/顆
+tok_per_chip_s,GB200,Sol,10346.206938341216,tok/s/顆
+tok_per_chip_s,GB200,Terra,16641.80109651906,tok/s/顆
+tok_per_chip_s,GB200,Astra,2128.115623736296,tok/s/顆
+tok_per_chip_s,GB300,Luna,55484.758099468745,tok/s/顆
+tok_per_chip_s,GB300,Sol,13825.393347341016,tok/s/顆
+tok_per_chip_s,GB300,Terra,22205.890767713227,tok/s/顆
+tok_per_chip_s,GB300,Astra,2556.133706626445,tok/s/顆
+tok_per_chip_s,VR200,Luna,133610.0513662506,tok/s/顆
+tok_per_chip_s,VR200,Sol,34670.61792463455,tok/s/顆
+tok_per_chip_s,VR200,Terra,55523.16637424753,tok/s/顆
+tok_per_chip_s,VR200,Astra,7567.5948982736845,tok/s/顆
+tok_per_mw_s,H100,Luna,4189744.648348655,tok/s/MW
+tok_per_mw_s,H100,Sol,1066556.200060819,tok/s/MW
+tok_per_mw_s,H100,Terra,1667553.6024912358,tok/s/MW
+tok_per_mw_s,H100,Astra,215912.78874910666,tok/s/MW
+tok_per_mw_s,GB200,Luna,20839921.39858815,tok/s/MW
+tok_per_mw_s,GB200,Sol,5191395.563037596,tok/s/MW
+tok_per_mw_s,GB200,Terra,8350323.252598174,tok/s/MW
+tok_per_mw_s,GB200,Astra,1067820.3202909138,tok/s/MW
+tok_per_mw_s,GB300,Luna,27021521.072506074,tok/s/MW
+tok_per_mw_s,GB300,Sol,6733077.163301853,tok/s/MW
+tok_per_mw_s,GB300,Terra,10814446.451002484,tok/s/MW
+tok_per_mw_s,GB300,Astra,1244857.564196732,tok/s/MW
+tok_per_mw_s,VR200,Luna,38979930.82579543,tok/s/MW
+tok_per_mw_s,VR200,Sol,10114944.755804583,tok/s/MW
+tok_per_mw_s,VR200,Terra,16198550.650688471,tok/s/MW
+tok_per_mw_s,VR200,Astra,2207800.406001958,tok/s/MW
+tok_per_kwh,H100,Luna,15083080.734055158,tok/kWh
+tok_per_kwh,H100,Sol,3839602.320218948,tok/kWh
+tok_per_kwh,H100,Terra,6003192.968968448,tok/kWh
+tok_per_kwh,H100,Astra,777286.039496784,tok/kWh
+tok_per_kwh,GB200,Luna,75023717.03491734,tok/kWh
+tok_per_kwh,GB200,Sol,18689024.026935346,tok/kWh
+tok_per_kwh,GB200,Terra,30061163.70935343,tok/kWh
+tok_per_kwh,GB200,Astra,3844153.1530472897,tok/kWh
+tok_per_kwh,GB300,Luna,97277475.86102186,tok/kWh
+tok_per_kwh,GB300,Sol,24239077.78788667,tok/kWh
+tok_per_kwh,GB300,Terra,38932007.22360894,tok/kWh
+tok_per_kwh,GB300,Astra,4481487.231108234,tok/kWh
+tok_per_kwh,VR200,Luna,140327750.97286353,tok/kWh
+tok_per_kwh,VR200,Sol,36413801.1208965,tok/kWh
+tok_per_kwh,VR200,Terra,58314782.3424785,tok/kWh
+tok_per_kwh,VR200,Astra,7948081.461607049,tok/kWh
 tok_gw_year_decode,H100,Luna,14680865247.81369,M tok/年
 tok_gw_year_decode,H100,Sol,3737212925.01311,M tok/年
 tok_gw_year_decode,H100,Terra,5843107823.129291,M tok/年

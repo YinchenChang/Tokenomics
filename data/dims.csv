@@ -133,6 +133,57 @@ pt,q35fix_TPUv7_064,35,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值
 pt,q35fix_TPUv7_042,36,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜42 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_042;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_033,37,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜33 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_033;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_026,38,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜26 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_026;bchip=TPUv7;bset=q35_fp8
+ixpt,r1z_GB300_036p6,80,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜36.6 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_036p6,39,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜36.6 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_036p6;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_056p2,81,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜56.2 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_056p2,40,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜56.2 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_056p2;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_073p7,82,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜73.7 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_073p7,41,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜73.7 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_073p7;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_115p0,83,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜115 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_115p0,42,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜115 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_115p0;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_169p0,84,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜169 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_169p0,43,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜169 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_169p0;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_231p0,85,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜231 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_231p0,44,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜231 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_231p0;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB200_046p9,86,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜46.9 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_046p9,45,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜46.9 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_046p9;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_074p5,87,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜74.5 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_074p5,46,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜74.5 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_074p5;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_092p6,88,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜92.6 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_092p6,47,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜92.6 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_092p6;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_120p0,89,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜120 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_120p0,48,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜120 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_120p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_147p0,90,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜147 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_147p0,49,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜147 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_147p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_174p0,91,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜174 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_174p0,50,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜174 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_174p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_209p0,92,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜209 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_209p0,51,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜209 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_209p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_H100_028p8,93,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜28.8 tok/s/user,排除於擬合：不單調（28.8 的 509 低於 39.9 的 850，可能是不同並行設定，表上分不出來）,
+pt,r1z_H100_028p8,52,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜28.8 tok/s/user,排除於擬合：不單調（28.8 的 509 低於 39.9 的 850，可能是不同並行設定，表上分不出來）,ixpt=r1z_H100_028p8;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_039p9,94,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜39.9 tok/s/user,擬合（B1z）,
+pt,r1z_H100_039p9,53,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜39.9 tok/s/user,擬合（B1z）,ixpt=r1z_H100_039p9;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_078p0,95,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜78 tok/s/user,擬合（B1z）,
+pt,r1z_H100_078p0,54,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜78 tok/s/user,擬合（B1z）,ixpt=r1z_H100_078p0;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_117p0,96,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜117 tok/s/user,擬合（B1z）,
+pt,r1z_H100_117p0,55,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜117 tok/s/user,擬合（B1z）,ixpt=r1z_H100_117p0;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_122p0,97,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜122 tok/s/user,擬合（B1z）,
+pt,r1z_H100_122p0,56,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜122 tok/s/user,擬合（B1z）,ixpt=r1z_H100_122p0;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H200_012p9,98,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜12.9 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_021p3,99,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜21.3 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_031p8,100,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜31.8 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_043p0,101,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜43 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_061p0,102,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜61 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_086p0,103,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜86 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_118p0,104,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜118 tok/s/user,只作對照（模型沒有 H200）,
+chip_x,TPUv7,1,TPU v7 Ironwood,perf_nonnv：效率用段 1B-1 兩點粗校準,cand_chip=TPUv7
+chip_x,Trn3,2,Trainium3（甲法：借 GB300 校準效率）,perf_nonnv；缺 8K/1K 實測點與每顆功耗,cand_chip=Trn3
+chip_x,Trn2g,3,Trainium2（借 GB300 校準效率）,perf_nonnv；缺 Trainium2 推論實測點；只有 FP8,
+chip_x,Trn2h,4,Trainium2（借 H100 校準效率）,perf_nonnv；缺 Trainium2 推論實測點；只有 FP8,
+chip_x,GB300ref,5,GB300 參考（perf 的 GB300 在本模組重算）,perf_nonnv：供 Trainium3 乙法乘比值，並檢查與 perf 相同,
+nx_chip,TPUv7,1,TPU v7 Ironwood,perf_nonnv 彙總,
+nx_chip,Trn3,2,Trainium3,perf_nonnv 彙總（甲、乙兩法包絡）,
+nx_chip,Trn2,3,Trainium2,perf_nonnv 彙總（借 GB300、借 H100 兩值包絡）,
 gen,H100,1,Hopper H100,v22.6 Training 世代索引 1（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,chip=H100
 gen,GB200,2,GB200 NVL72,v22.6 Training 世代索引 2（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,chip=GB200
 gen,GB300,3,GB300 NVL72,v22.6 Training 世代索引 3（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,chip=GB300
@@ -143,6 +194,135 @@ cost,Base,2,基準,v22.6 DC_Cost 成本情境；Inputs 第 E 欄,
 cost,High,3,高成本,v22.6 DC_Cost 成本情境；Inputs 第 F 欄,
 vendor,OpenAI,1,OpenAI,段 1E training_cards（預訓練規格卡，各家一級模型）,
 vendor,Anthropic,2,Anthropic,段 1E training_cards（預訓練規格卡，各家一級模型）,
+ixpt,r1z4_GB300_029p8,200,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜29.8 tok/s/user,擬合（B1z4）,
+pt,r1z4_GB300_029p8,100,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜29.8 tok/s/user,擬合（B1z4）,ixpt=r1z4_GB300_029p8;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_068p7,201,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜68.7 tok/s/user,擬合（B1z4）,
+pt,r1z4_GB300_068p7,101,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜68.7 tok/s/user,擬合（B1z4）,ixpt=r1z4_GB300_068p7;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_096p9,202,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜96.9 tok/s/user,擬合（B1z4）,
+pt,r1z4_GB300_096p9,102,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜96.9 tok/s/user,擬合（B1z4）,ixpt=r1z4_GB300_096p9;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_150p0,203,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜150 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB300_150p0,103,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜150 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB300_150p0;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_167p0,204,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜167 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB300_167p0,104,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜167 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB300_167p0;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_197p0,205,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜197 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB300_197p0,105,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜197 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB300_197p0;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_237p0,206,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜237 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB300_237p0,106,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜237 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB300_237p0;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_263p0,207,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜263 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB300_263p0,107,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜263 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB300_263p0;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB300_312p0,208,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜312 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB300_312p0,108,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB300 NVL72｜312 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB300_312p0;bchip=GB300;bset=r1_fp4;chip=GB300
+ixpt,r1z4_GB200_027p1,209,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜27.1 tok/s/user,擬合（B1z4）,
+pt,r1z4_GB200_027p1,109,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜27.1 tok/s/user,擬合（B1z4）,ixpt=r1z4_GB200_027p1;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_066p5,210,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜66.5 tok/s/user,擬合（B1z4）,
+pt,r1z4_GB200_066p5,110,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜66.5 tok/s/user,擬合（B1z4）,ixpt=r1z4_GB200_066p5;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_125p0,211,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜125 tok/s/user,擬合（B1z4）,
+pt,r1z4_GB200_125p0,111,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜125 tok/s/user,擬合（B1z4）,ixpt=r1z4_GB200_125p0;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_162p0,212,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜162 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB200_162p0,112,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜162 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB200_162p0;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_198p0,213,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜198 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB200_198p0,113,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜198 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB200_198p0;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_222p0,214,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜222 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB200_222p0,114,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜222 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB200_222p0;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_253p0,215,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜253 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB200_253p0,115,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜253 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB200_253p0;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_268p0,216,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜268 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB200_268p0,116,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜268 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB200_268p0;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_GB200_300p0,217,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜300 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,
+pt,r1z4_GB200_300p0,117,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜GB200 NVL72｜300 tok/s/user,超出運作範圍（每用戶 >125 tok/s），未用於擬合,ixpt=r1z4_GB200_300p0;bchip=GB200;bset=r1_fp4;chip=GB200
+ixpt,r1z4_B300_026p0,218,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B300｜26 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B300_042p5,219,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B300｜42.5 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B300_095p2,220,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B300｜95.2 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B300_142p0,221,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B300｜142 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B300_237p0,222,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B300｜237 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B300_319p0,223,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B300｜319 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_029p9,224,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜29.9 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_035p7,225,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜35.7 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_054p3,226,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜54.3 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_075p7,227,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜75.7 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_106p0,228,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜106 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_151p0,229,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜151 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_197p0,230,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜197 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_223p0,231,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜223 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_255p0,232,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜255 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_281p0,233,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜281 tok/s/user,只作對照（perf 沒有 B300、B200）,
+ixpt,r1z4_B200_289p0,234,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜289 tok/s/user,只作對照（perf 沒有 B300、B200）,
+vp,v4p_072,1,V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v4p_130,2,V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v12,3,V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v13,4,V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v14,5,V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v1,6,V1 MLPerf v5.1 server Hopper（H100 規格）,樣本外驗證點（v22.6 Checks V 節）,chip=H100
+vp,v2,7,V2 MLPerf v6.0 server GB200,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v3,8,V3 MLPerf v6.0 server GB300,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v4,9,V4 MLPerf v6.1 interactive GB300,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v5,10,V5 MLPerf v6.0 interactive GB200,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v6,11,V6 MLPerf v6.1 interactive VR200（預覽）,樣本外驗證點（v22.6 Checks V 節）,chip=VR200
+vp,v7,12,V7 LMSYS H100 decode（條件對齊）,樣本外驗證點（v22.6 Checks V 節）,chip=H100
+vp,v8,13,V8 LMSYS GB200 decode（條件對齊）,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v15,14,V15 DeepSeek 線上服務 H800 decode,樣本外驗證點（v22.6 Checks V 節）,chip=H100
+vp,v21,15,V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v22,16,V22 TensorRT-LLM H200 8 GPU（批次口徑）,樣本外驗證點（v22.6 Checks V 節）,chip=H100
+tech,T01,1,MTP 推測解碼,v22.6 Tech_Registry 第 5 列｜ID：T01｜作用物理量：Serving!C6:C8（N、α）｜證據標記：Verified｜來源／說明：DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準｜下次檢查觸發：—,
+tech,T02,2,壓縮／稀疏注意力（CSA/HCA 類）,v22.6 Tech_Registry 第 6 列｜ID：T02｜作用物理量：Arch 列 16–19｜證據標記：Verified｜來源／說明：DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）｜下次檢查觸發：—,
+tech,T03,3,FP4 權重推論（NVFP4／MXFP4）,v22.6 Tech_Registry 第 7 列｜ID：T03｜作用物理量：Spec_Rack 專家 bytes/param｜證據標記：Verified｜來源／說明：DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準｜下次檢查觸發：—,
+tech,T04,4,FP4 量化感知訓練（後訓練）,v22.6 Tech_Registry 第 8 列｜ID：T04｜作用物理量：Spec_Rack 專家 bytes/param｜證據標記：Interested-party｜來源／說明：DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）｜下次檢查觸發：—,
+tech,T05,5,On-policy 蒸餾（多專家整合）,v22.6 Tech_Registry 第 9 列｜ID：T05｜作用物理量：Training G 節｜證據標記：Interested-party｜來源／說明：DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準｜下次檢查觸發：—,
+tech,T06,6,Muon 優化器,v22.6 Tech_Registry 第 10 列｜ID：T06｜作用物理量：預訓練所需 token｜證據標記：Interested-party｜來源／說明：Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數｜下次檢查觸發：第三家前沿實驗室採用，或公開同品質 token 節省的對照實驗,
+tech,T07,7,NVFP4 預訓練,v22.6 Tech_Registry 第 11 列｜ID：T07｜作用物理量：訓練峰值｜證據標記：Interested-party｜來源／說明：倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計｜下次檢查觸發：任一前沿實驗室公開以 FP4 完成主預訓練,
+tech,T08,8,Looped transformer（權重共享迴圈）— 計算量,v22.6 Tech_Registry 第 12 列｜ID：T08｜作用物理量：每 token FLOPs｜證據標記：Assumed｜來源／說明：同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理｜下次檢查觸發：前沿模型卡或技術報告揭露迴圈深度,
+tech,T09,9,Looped transformer — 每層延遲,v22.6 Tech_Registry 第 13 列｜ID：T09｜作用物理量：每步逐層延遲｜證據標記：Assumed｜來源／說明：迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關｜下次檢查觸發：同 T08,
+tech,T10,10,非同步 RL（rollout 與訓練解耦、部分 rollout）,v22.6 Tech_Registry 第 14 列｜ID：T10｜作用物理量：rollout 效率｜證據標記：Interested-party｜來源／說明：旗艦模型公開採用：DeepSeek V4.1（幾乎全部 RL 與 OPD，S45）、Zhipu GLM-5（slime，S46）、Moonshot Kimi-Researcher（完全非同步 rollout，S47）、Meta Llama 3（LlamaRL，S48）。閉源四家未找到披露。v5.6 起併入基準：Train_In rollout 效率 0.85（Andy 2026-10-01 決定 (a)）｜下次檢查觸發：閉源實驗室披露同步做法，或前沿規模對照實驗顯示 off-policy 偏差抵銷吞吐增益,
+tech,T11,11,KV 快取壓縮（FP4 KV 等）,v22.6 Tech_Registry 第 15 列｜ID：T11｜作用物理量：KV bytes/token｜證據標記：Assumed｜來源／說明：FP8 → FP4 KV：bytes × 0.5；準確率損失待查｜下次檢查觸發：第二家實驗室在生產服務公開採用,
+tech,T12,12,Harness（代理框架）,"v22.6 Tech_Registry 第 16 列｜ID：T12｜作用物理量：Har_In 選定檔案（混合權重 w＝開關 × 採用比例）｜證據標記：Assumed｜來源／說明：v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估｜下次檢查觸發：中立方（ARC Prize、METR、Artificial Analysis）在同條件下測得第二個 harness 對照",
+hook,H_ETAD,1,decode η_d 倍數,v22.6 Tech_Registry 第 20 列｜作用位置：Perf／Perf_Batch：etadm 列,
+hook,H_TL,2,每層延遲倍數,v22.6 Tech_Registry 第 21 列｜作用位置：Perf／Perf_Batch：tlm 列,
+hook,H_FLOP,3,每 token FLOPs 倍數（推論與訓練）,v22.6 Tech_Registry 第 22 列｜作用位置：Perf／Perf_Batch：hflop 列；Training：hflop 列,
+hook,H_KV,4,KV bytes/token 倍數,v22.6 Tech_Registry 第 23 列｜作用位置：Perf／Perf_Batch：hkv 列,
+hook,H_WB,5,權重 bytes/param 倍數,v22.6 Tech_Registry 第 24 列｜作用位置：Perf／Perf_Batch：hwb 列,
+hook,H_TPK,6,訓練峰值倍數,v22.6 Tech_Registry 第 25 列｜作用位置：Training：htpk 列,
+hook,H_MFU,7,訓練 MFU 倍數,v22.6 Tech_Registry 第 26 列｜作用位置：Training：hmfu 列,
+hook,H_TOK,8,達同等預訓練品質所需 token 倍數,v22.6 Tech_Registry 第 27 列｜作用位置：Training：htok 列,
+hook,H_ROLL,9,rollout 效率倍數,v22.6 Tech_Registry 第 28 列｜作用位置：Training：hroll 列,
+hook,H_CAP,10,能力增量（Block 4 占位，尚無作用）,v22.6 Tech_Registry 第 29 列｜作用位置：Block 4,
+hook,H_HAR,11,harness（v5.9 起不作倍數；T12 的開關 × 採用比例＝Har_In 混合權重 w）,v22.6 Tech_Registry 第 30 列｜作用位置：Har_In → Workload B 節、Harness,
+trstat,main,1,主流,Tech_Registry I 欄「狀態」的分類（段 2A；以 0／1 輸入 tr_status_is 表示）,
+trstat,early,2,早期採用,Tech_Registry I 欄「狀態」的分類（段 2A；以 0／1 輸入 tr_status_is 表示）,
+trstat,research,3,研究,Tech_Registry I 欄「狀態」的分類（段 2A；以 0／1 輸入 tr_status_is 表示）,
+trstat,tracking,4,追蹤中,Tech_Registry I 欄「狀態」的分類（段 2A；以 0／1 輸入 tr_status_is 表示）,
+task,chat,1,一般聊天,v22.6 Workload 第 C 欄任務（Har_In 欄頭）｜任務期程類別：短程,
+task,rchat,2,推理聊天,v22.6 Workload 第 D 欄任務（Har_In 欄頭）｜任務期程類別：短程,
+task,agent1,3,單代理（工具迴圈）,v22.6 Workload 第 E 欄任務（Har_In 欄頭）｜任務期程類別：短程,
+task,multiagent,4,多代理研究,v22.6 Workload 第 F 欄任務（Har_In 欄頭）｜任務期程類別：長程,
+task,coding,5,Coding agent（長程）,v22.6 Workload 第 G 欄任務（Har_In 欄頭）｜任務期程類別：長程,
+metrm,gpt5,1,GPT-5,v22.6 Har_In 第 77 列：METR TH1.1 證據模型,
+metrm,gpt52,2,GPT-5.2（high）,v22.6 Har_In 第 78 列：METR TH1.1 證據模型,
+metrm,gpt54,3,GPT-5.4（xhigh）,v22.6 Har_In 第 79 列：METR TH1.1 證據模型,
+metrm,gem31,4,Gemini 3.1 Pro,v22.6 Har_In 第 80 列：METR TH1.1 證據模型,
+calpt,f_fit1,1,GB300 NVL72｜擬合點 1｜72 tok/s,v22.6 Calib B 節錨點｜用途：擬合點 1｜軟體／日期：InferenceX 最佳前緣（約 2026-07）｜來源：S22｜量測平台（獨立性）：InferenceX（SemiAnalysis）｜口徑：總 token（輸入＋輸出）｜判讀：擬合點：應為 1.00,
+calpt,f_fit2,2,GB300 NVL72｜擬合點 2｜130 tok/s,v22.6 Calib B 節錨點｜用途：擬合點 2｜軟體／日期：InferenceX 最佳前緣（約 2026-07）｜來源：S22｜量測平台（獨立性）：InferenceX（SemiAnalysis）｜口徑：總 token（輸入＋輸出）｜判讀：擬合點：應為 1.00,
+calpt,f_sglang,3,GB300 NVL72｜驗證｜50 tok/s,v22.6 Calib B 節錨點｜用途：驗證｜軟體／日期：SGLang＋MTP，2026-06｜來源：S21｜量測平台（獨立性）：InferenceX（SemiAnalysis）｜口徑：總 token（輸入＋輸出）｜判讀：同世代、不同日期與引擎：檢驗前緣形狀,
+calpt,f_vllm_gb300,4,GB300 NVL72｜驗證（舊軟體）｜27 tok/s,v22.6 Calib B 節錨點｜用途：驗證（舊軟體）｜軟體／日期：vLLM 無 MTP，2026-05-22｜來源：S20｜量測平台（獨立性）：InferenceX（SemiAnalysis）｜口徑：總 token（輸入＋輸出）｜判讀：舊軟體：模型應高於實測（軟體差距）,
+calpt,f_vllm_gb200,5,GB200 NVL72｜驗證（舊軟體；容量受限點，不用於 η 驗證）｜27 tok/s,v22.6 Calib B 節錨點｜用途：驗證（舊軟體；容量受限點，不用於 η 驗證）｜軟體／日期：vLLM 無 MTP，2026-05-22｜來源：S20｜量測平台（獨立性）：InferenceX（SemiAnalysis）｜口徑：總 token（輸入＋輸出）｜判讀：舊軟體＋GB200 記憶體限制配方（S20 說明）,
+calpt,f_cmp_gb200,6,GB200 NVL72｜驗證（口徑待查）｜110 tok/s,v22.6 Calib B 節錨點｜用途：驗證（口徑待查）｜軟體／日期：InferenceX 比較頁（0813）｜來源：S23｜量測平台（獨立性）：InferenceX（SemiAnalysis）｜口徑：總 token（輸入＋輸出）｜判讀：工作負載標示不明（頁面預設為 agentic）,
+calpt,f_cmp_gb300,7,GB300 NVL72｜驗證（口徑待查）｜110 tok/s,v22.6 Calib B 節錨點｜用途：驗證（口徑待查）｜軟體／日期：InferenceX 比較頁（0813）｜來源：S23｜量測平台（獨立性）：InferenceX（SemiAnalysis）｜口徑：總 token（輸入＋輸出）｜判讀：同上,
+etapc,ep_lo,1,η_p＝0.15,v22.6 Calib G 節 η_p 敏感度欄,
+etapc,ep_base,2,η_p＝0.3,v22.6 Calib G 節 η_p 敏感度欄,
+etapc,ep_hi,3,η_p＝0.45,v22.6 Calib G 節 η_p 敏感度欄,
+mlpt,m_gb300_int,1,GB300 interactive（v6.1）,v22.6 Calib H 節 MLPerf 驗證點｜量測平台（獨立性）：MLPerf（MLCommons 稽核）／NVIDIA 提交｜口徑：輸出 token,
+mlpt,m_gb200_int,2,GB200 interactive（v6.0）,v22.6 Calib H 節 MLPerf 驗證點｜量測平台（獨立性）：MLPerf（MLCommons 稽核）／NVIDIA 提交｜口徑：輸出 token,
+mlpt,m_vr200_int,3,VR200 interactive（v6.1 預覽）,v22.6 Calib H 節 MLPerf 驗證點｜量測平台（獨立性）：MLPerf（MLCommons 稽核）／NVIDIA 提交（預覽類）｜口徑：輸出 token,
+mlpt,m_gb300_srv,4,GB300 server（v6.0；NVIDIA 72 GPU 機櫃）,v22.6 Calib H 節 MLPerf 驗證點｜量測平台（獨立性）：MLPerf（MLCommons 稽核）／NVIDIA 提交（v6.0 原始資料）｜口徑：輸出 token,
+mlpt,m_h200_srv,5,Hopper server（v5.1，H200；模型為 H100 規格）,v22.6 Calib H 節 MLPerf 驗證點｜量測平台（獨立性）：NVIDIA 自測（Interested-party；未經 MLCommons 驗證；NVIDIA 技術部落格表 2，v5.1 DGX H200）｜口徑：輸出 token,
+mlpt,m_gb200_srv,6,GB200 server（v6.0；NVIDIA 72 GPU）,v22.6 Calib H 節 MLPerf 驗證點｜量測平台（獨立性）：MLPerf（MLCommons 稽核）／NVIDIA 提交（v6.0 原始資料）｜口徑：輸出 token,
+jpt,j_hopper_cal,1,Hopper 校準點：DeepSeek profile（H800，批次 128，4K，EP128）,v22.6 Calib J 節 η 校準與條件對齊點,
+jpt,j_gb200_cal,2,GB200 校準點：vLLM WideEP（2K／2K，批次填滿 HBM，無 SLO，8 GPU 實例）,v22.6 Calib J 節 η 校準與條件對齊點,
+jpt,j_v15,3,"Hopper 驗證點 V15：DeepSeek 線上服務（H800，24 小時平均，KV 4,989，EP144，約 21 tok/s/user）",v22.6 Calib J 節 η 校準與條件對齊點,
+jpt,j_v7,4,"Hopper 驗證點 V7：LMSYS 條件對齊（DeepSeek-V3 規模，輸入 2,000，ITL 100 ms）",v22.6 Calib J 節 η 校準與條件對齊點,
+jpt,j_v8,5,GB200 驗證點 V8：LMSYS 條件對齊（同上，NVFP4 實測）,v22.6 Calib J 節 η 校準與條件對齊點,
+lpt,l_v20,1,"V20：GB200 NVL72 — MLPerf v6.0 offline（NVIDIA 72 GPU；輸入 800／輸出 3,880；無 SLO；批次填滿 HBM）",v22.6 Calib L 節大批次驗證點,
+lpt,l_v21,2,V21：GB300 NVL72 — MLPerf v6.0 offline（同上）,v22.6 Calib L 節大批次驗證點,
+lpt,l_v22,3,"V22：Hopper H200 8 GPU — TensorRT-LLM（輸入 1K／輸出 2K；並行 1,024＝每 rank 128；EP8；無 SLO）",v22.6 Calib L 節大批次驗證點,
 pbx,VR200_Sol_fp8,1,VR200 NVL72 · Sol（FP8 rollout 情境）,v22.6 Perf_Batch W 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Sol
 pbx,VR200_Astra_fp8,2,VR200 NVL72 · Astra（FP8 rollout 情境）,v22.6 Perf_Batch X 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Astra
 rlv,olmo3_32b,1,V1 Olmo 3 Think 32B（750 步；H100）,段 3A rl_validate；P5-R A1、(c) V1,gen=H100;chip=H100

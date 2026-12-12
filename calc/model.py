@@ -88,9 +88,11 @@ def _float(text, where):
 
 
 class Model:
-    def __init__(self, root, module, _stack=()):
+    def __init__(self, root, module, _stack=(), inputs_dir=None):
         self.root = root
         self.module = module
+        # v0.3：指定輸入資料夾（預設 data/inputs）；只作用在本模組，被引用的模組仍讀 data/inputs
+        self.inputs_dir = inputs_dir or os.path.join(root, "data", "inputs")
         self._stack = tuple(_stack) + (module,)
         self.ext = {}         # 跨模組引用：模組名 -> Model
         self.dim_map = {}     # (dim, key) -> {另一維度: 鍵}
@@ -123,7 +125,7 @@ class Model:
 
     def _load(self):
         self._load_dims()
-        inp_dir = os.path.join(self.root, "data", "inputs")
+        inp_dir = self.inputs_dir
         files = [os.path.join(inp_dir, f"{self.module}.csv")]
         if not os.path.exists(files[0]):
             raise CalcError(f"找不到輸入表 {self._rel(files[0])}")
@@ -439,6 +441,75 @@ class Model:
         self.values = vals
         return vals
 
+    # ------------------------------------------------------------ cases（v0.3）
+    CASES = ("low", "base", "high")
+
+    def cases_path(self):
+        return os.path.join(self.root, "data", "cases", f"{self.module}.csv")
+
+    def case_table(self):
+        """data/cases/<模組>.csv：name、low_case（low 情境取該輸入的 low 或 high）、note_zh。
+        沒有這個檔＝沒有情境。high 情境一律取 low_case 的相反端。"""
+        path = self.cases_path()
+        if not os.path.exists(path):
+            return []
+        _, rows = _read_csv(path)
+        out, errs = [], []
+        for ln, r in rows:
+            where = f"{self._rel(path)}:{ln}"
+            name, side = (r.get("name") or "").strip(), (r.get("low_case") or "").strip()
+            if name not in self.inputs:
+                errs.append(f"{where}：{name} 不是本模組的輸入")
+            elif side not in ("low", "high"):
+                errs.append(f"{where}：low_case 必須是 low 或 high，看到 {side!r}")
+            else:
+                out.append((name, side))
+        if errs:
+            raise CalcError("\n".join(errs))
+        return out
+
+    def case_overrides(self, case):
+        """情境 case（low／base／high）→ (overrides, 缺端的格清單)。缺 low 或 high 的格沿用 value。"""
+        if case not in self.CASES:
+            raise CalcError(f"情境必須是 {self.CASES} 之一，看到 {case!r}")
+        ov, missing = {}, []
+        if case == "base":
+            return ov, missing
+        for name, side in self.case_table():
+            pick = side if case == "low" else ("high" if side == "low" else "low")
+            cells = {}
+            for c, row in self.inputs[name]["cells"].items():
+                txt = (row.get(pick) or "").strip()
+                if txt:
+                    cells[c] = float(txt)
+                else:
+                    cells[c] = row["_value"]
+                    missing.append(f"{name}{list(c)} 缺 {pick}，沿用 value")
+            ov[name] = cells
+        return ov, missing
+
+    def case_rows(self):
+        """三個情境各算一次；回傳 (header, rows, 缺端清單)。欄位＝case＋結果表欄位。"""
+        header, rows, notes = None, [], []
+        for case in self.CASES:
+            ov, miss = self.case_overrides(case)
+            notes += [f"{case}：{x}" for x in miss]
+            self.compute(overrides=ov)
+            h, rs = self.result_rows()
+            header = ["case"] + h
+            rows += [[case] + r for r in rs]
+        self.compute()
+        return header, rows, notes
+
+    def write_cases(self, path=None):
+        path = path or os.path.join(self.root, "data", "results", f"{self.module}_cases.csv")
+        header, rows, notes = self.case_rows()
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f, lineterminator="\n")
+            w.writerow(header)
+            w.writerows(rows)
+        return path, notes
+
     # ------------------------------------------------------------ output
     def results_path(self):
         return os.path.join(self.root, "data", "results", f"{self.module}.csv")
@@ -474,5 +545,5 @@ def fmt_value(v):
     return str(v)
 
 
-def load(module, root=None):
-    return Model(root or default_root(), module)
+def load(module, root=None, inputs_dir=None):
+    return Model(root or default_root(), module, inputs_dir=inputs_dir)

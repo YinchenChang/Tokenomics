@@ -1,0 +1,134 @@
+name,tier,task,metrm,value,unit,tag,low,high,source,date,note_zh
+hi_profile,,,,2.0,選擇,Decision,,,v22.6 活頁簿 Har_In!C5；來源欄：Decision｜只在 w > 0 或 Harness 頁『選定檔案全採用』欄起作用,,
+hi_p_min,,,,0.5,%,Decision,,,v22.6 活頁簿 Har_In!C8；來源欄：Decision｜M1 (b)（Andy 2026-10-02）：低於此成功率的組合不列入前緣（不可靠的便宜組合不算前緣）；0＝不設下限（等同 (a)）。基準 50%＝METR 時間範圍的定義點,,
+hi_p2_turns,,chat,,1.0,x,Assumed,0.7,1.7,v22.6 活頁簿 Har_In!C12；來源欄：Assumed｜保留推理狀態後重複探索減少；以 ARC-AGI-3『少用約 49% token』校準（Checks Block 5）；區間 0.7–1.7（3A Q3：SWE Atlas 顯示原生 scaffold 工具呼叫多 1.5–2 倍，與 0.7 方向相反；0.7 只有 ARC token 比一個來源）。基準位於區間下端。,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_turns,,rchat,,1.0,x,Assumed,0.7,1.7,v22.6 活頁簿 Har_In!D12；來源欄：Assumed｜保留推理狀態後重複探索減少；以 ARC-AGI-3『少用約 49% token』校準（Checks Block 5）；區間 0.7–1.7（3A Q3：SWE Atlas 顯示原生 scaffold 工具呼叫多 1.5–2 倍，與 0.7 方向相反；0.7 只有 ARC token 比一個來源）。基準位於區間下端。,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_turns,,agent1,,0.7,x,Assumed,0.7,1.7,v22.6 活頁簿 Har_In!E12；來源欄：Assumed｜保留推理狀態後重複探索減少；以 ARC-AGI-3『少用約 49% token』校準（Checks Block 5）；區間 0.7–1.7（3A Q3：SWE Atlas 顯示原生 scaffold 工具呼叫多 1.5–2 倍，與 0.7 方向相反；0.7 只有 ARC token 比一個來源）。基準位於區間下端。,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_turns,,multiagent,,0.7,x,Assumed,0.7,1.7,v22.6 活頁簿 Har_In!F12；來源欄：Assumed｜保留推理狀態後重複探索減少；以 ARC-AGI-3『少用約 49% token』校準（Checks Block 5）；區間 0.7–1.7（3A Q3：SWE Atlas 顯示原生 scaffold 工具呼叫多 1.5–2 倍，與 0.7 方向相反；0.7 只有 ARC token 比一個來源）。基準位於區間下端。,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_turns,,coding,,0.7,x,Assumed,0.7,1.7,v22.6 活頁簿 Har_In!G12；來源欄：Assumed｜保留推理狀態後重複探索減少；以 ARC-AGI-3『少用約 49% token』校準（Checks Block 5）；區間 0.7–1.7（3A Q3：SWE Atlas 顯示原生 scaffold 工具呼叫多 1.5–2 倍，與 0.7 方向相反；0.7 只有 ARC token 比一個來源）。基準位於區間下端。,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_rho,,chat,,0.0,%,Verified,,,v22.6 活頁簿 Har_In!C13；來源欄：Verified（機制）｜Provider Adapter 在請求之間保留不透明推理狀態（S58）；單輪任務無作用,,
+hi_p2_rho,,rchat,,0.0,%,Verified,,,v22.6 活頁簿 Har_In!D13；來源欄：Verified（機制）｜Provider Adapter 在請求之間保留不透明推理狀態（S58）；單輪任務無作用,,
+hi_p2_rho,,agent1,,1.0,%,Verified,,,v22.6 活頁簿 Har_In!E13；來源欄：Verified（機制）｜Provider Adapter 在請求之間保留不透明推理狀態（S58）；單輪任務無作用,,
+hi_p2_rho,,multiagent,,1.0,%,Verified,,,v22.6 活頁簿 Har_In!F13；來源欄：Verified（機制）｜Provider Adapter 在請求之間保留不透明推理狀態（S58）；單輪任務無作用,,
+hi_p2_rho,,coding,,1.0,%,Verified,,,v22.6 活頁簿 Har_In!G13；來源欄：Verified（機制）｜Provider Adapter 在請求之間保留不透明推理狀態（S58）；單輪任務無作用,,
+hi_p2_think,,chat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!C14；來源欄：Assumed｜前輪推理可見，每輪重推減少,,區間待補
+hi_p2_think,,rchat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D14；來源欄：Assumed｜前輪推理可見，每輪重推減少,,區間待補
+hi_p2_think,,agent1,,0.8,x,Assumed,,,v22.6 活頁簿 Har_In!E14；來源欄：Assumed｜前輪推理可見，每輪重推減少,,區間待補
+hi_p2_think,,multiagent,,0.8,x,Assumed,,,v22.6 活頁簿 Har_In!F14；來源欄：Assumed｜前輪推理可見，每輪重推減少,,區間待補
+hi_p2_think,,coding,,0.8,x,Assumed,,,v22.6 活頁簿 Har_In!G14；來源欄：Assumed｜前輪推理可見，每輪重推減少,,區間待補
+hi_p2_hist,,chat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!C15；來源欄：Assumed｜壓縮較長的對話（S58）；壓縮比例未揭露,,區間待補
+hi_p2_hist,,rchat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D15；來源欄：Assumed｜壓縮較長的對話（S58）；壓縮比例未揭露,,區間待補
+hi_p2_hist,,agent1,,0.7,x,Assumed,,,v22.6 活頁簿 Har_In!E15；來源欄：Assumed｜壓縮較長的對話（S58）；壓縮比例未揭露,,區間待補
+hi_p2_hist,,multiagent,,0.7,x,Assumed,,,v22.6 活頁簿 Har_In!F15；來源欄：Assumed｜壓縮較長的對話（S58）；壓縮比例未揭露,,區間待補
+hi_p2_hist,,coding,,0.7,x,Assumed,,,v22.6 活頁簿 Har_In!G15；來源欄：Assumed｜壓縮較長的對話（S58）；壓縮比例未揭露,,區間待補
+hi_p2_cache_dpp,,chat,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!C16；來源欄：Assumed｜加在 Workload 列 11 之上,,區間待補
+hi_p2_cache_dpp,,rchat,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!D16；來源欄：Assumed｜加在 Workload 列 11 之上,,區間待補
+hi_p2_cache_dpp,,agent1,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!E16；來源欄：Assumed｜加在 Workload 列 11 之上,,區間待補
+hi_p2_cache_dpp,,multiagent,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!F16；來源欄：Assumed｜加在 Workload 列 11 之上,,區間待補
+hi_p2_cache_dpp,,coding,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!G16；來源欄：Assumed｜加在 Workload 列 11 之上,,區間待補
+hi_p2_subagents,,chat,,0.0,個,Assumed,,,v22.6 活頁簿 Har_In!C17；來源欄：Assumed｜加在 Workload 列 12 之上,,區間待補
+hi_p2_subagents,,rchat,,0.0,個,Assumed,,,v22.6 活頁簿 Har_In!D17；來源欄：Assumed｜加在 Workload 列 12 之上,,區間待補
+hi_p2_subagents,,agent1,,0.0,個,Assumed,,,v22.6 活頁簿 Har_In!E17；來源欄：Assumed｜加在 Workload 列 12 之上,,區間待補
+hi_p2_subagents,,multiagent,,0.0,個,Assumed,,,v22.6 活頁簿 Har_In!F17；來源欄：Assumed｜加在 Workload 列 12 之上,,區間待補
+hi_p2_subagents,,coding,,0.0,個,Assumed,,,v22.6 活頁簿 Har_In!G17；來源欄：Assumed｜加在 Workload 列 12 之上,,區間待補
+hi_p2_ret_hr,,chat,,0.0833333333333333,hr,Analogy,,,v22.6 活頁簿 Har_In!C18；來源欄：Analogy｜ARC-AGI-3 每局約 40 分鐘（S58）；單輪任務沿用 5 分鐘 TTL,,區間待補
+hi_p2_ret_hr,,rchat,,0.0833333333333333,hr,Analogy,,,v22.6 活頁簿 Har_In!D18；來源欄：Analogy｜ARC-AGI-3 每局約 40 分鐘（S58）；單輪任務沿用 5 分鐘 TTL,,區間待補
+hi_p2_ret_hr,,agent1,,0.67,hr,Analogy,,,v22.6 活頁簿 Har_In!E18；來源欄：Analogy｜ARC-AGI-3 每局約 40 分鐘（S58）；單輪任務沿用 5 分鐘 TTL,,區間待補
+hi_p2_ret_hr,,multiagent,,0.67,hr,Analogy,,,v22.6 活頁簿 Har_In!F18；來源欄：Analogy｜ARC-AGI-3 每局約 40 分鐘（S58）；單輪任務沿用 5 分鐘 TTL,,區間待補
+hi_p2_ret_hr,,coding,,0.67,hr,Analogy,,,v22.6 活頁簿 Har_In!G18；來源欄：Analogy｜ARC-AGI-3 每局約 40 分鐘（S58）；單輪任務沿用 5 分鐘 TTL,,區間待補
+hi_p2_horizon,,chat,,1.0,x,Assumed,1.0,4.0,v22.6 活頁簿 Har_In!C19；來源欄：Assumed｜L2：harness 乘在層級 50% 時間範圍上；短程 1.2、長程 2（區間 1–4，D 節）。ARC 結果無法換算為此倍數（Checks）,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_horizon,,rchat,,1.0,x,Assumed,1.0,4.0,v22.6 活頁簿 Har_In!D19；來源欄：Assumed｜L2：harness 乘在層級 50% 時間範圍上；短程 1.2、長程 2（區間 1–4，D 節）。ARC 結果無法換算為此倍數（Checks）,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_horizon,,agent1,,1.2,x,Assumed,1.0,4.0,v22.6 活頁簿 Har_In!E19；來源欄：Assumed｜L2：harness 乘在層級 50% 時間範圍上；短程 1.2、長程 2（區間 1–4，D 節）。ARC 結果無法換算為此倍數（Checks）,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_horizon,,multiagent,,2.0,x,Assumed,1.0,4.0,v22.6 活頁簿 Har_In!F19；來源欄：Assumed｜L2：harness 乘在層級 50% 時間範圍上；短程 1.2、長程 2（區間 1–4，D 節）。ARC 結果無法換算為此倍數（Checks）,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p2_horizon,,coding,,2.0,x,Assumed,1.0,4.0,v22.6 活頁簿 Har_In!G19；來源欄：Assumed｜L2：harness 乘在層級 50% 時間範圍上；短程 1.2、長程 2（區間 1–4，D 節）。ARC 結果無法換算為此倍數（Checks）,,low／high 取自活頁簿說明欄文字「區間…」
+hi_p3_turns,,chat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!C24；來源欄：Assumed｜,,區間待補
+hi_p3_turns,,rchat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D24；來源欄：Assumed｜,,區間待補
+hi_p3_turns,,agent1,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!E24；來源欄：Assumed｜,,區間待補
+hi_p3_turns,,multiagent,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!F24；來源欄：Assumed｜,,區間待補
+hi_p3_turns,,coding,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!G24；來源欄：Assumed｜,,區間待補
+hi_p3_rho,,chat,,0.0,%,Assumed,,,v22.6 活頁簿 Har_In!C25；來源欄：Assumed｜,,區間待補
+hi_p3_rho,,rchat,,0.0,%,Assumed,,,v22.6 活頁簿 Har_In!D25；來源欄：Assumed｜,,區間待補
+hi_p3_rho,,agent1,,0.0,%,Assumed,,,v22.6 活頁簿 Har_In!E25；來源欄：Assumed｜,,區間待補
+hi_p3_rho,,multiagent,,0.0,%,Assumed,,,v22.6 活頁簿 Har_In!F25；來源欄：Assumed｜,,區間待補
+hi_p3_rho,,coding,,0.0,%,Assumed,,,v22.6 活頁簿 Har_In!G25；來源欄：Assumed｜,,區間待補
+hi_p3_think,,chat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!C26；來源欄：Assumed｜,,區間待補
+hi_p3_think,,rchat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D26；來源欄：Assumed｜,,區間待補
+hi_p3_think,,agent1,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!E26；來源欄：Assumed｜,,區間待補
+hi_p3_think,,multiagent,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!F26；來源欄：Assumed｜,,區間待補
+hi_p3_think,,coding,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!G26；來源欄：Assumed｜,,區間待補
+hi_p3_hist,,chat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!C27；來源欄：Assumed｜,,區間待補
+hi_p3_hist,,rchat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D27；來源欄：Assumed｜,,區間待補
+hi_p3_hist,,agent1,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!E27；來源欄：Assumed｜,,區間待補
+hi_p3_hist,,multiagent,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!F27；來源欄：Assumed｜,,區間待補
+hi_p3_hist,,coding,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!G27；來源欄：Assumed｜,,區間待補
+hi_p3_cache_dpp,,chat,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!C28；來源欄：Assumed｜,,區間待補
+hi_p3_cache_dpp,,rchat,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!D28；來源欄：Assumed｜,,區間待補
+hi_p3_cache_dpp,,agent1,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!E28；來源欄：Assumed｜,,區間待補
+hi_p3_cache_dpp,,multiagent,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!F28；來源欄：Assumed｜,,區間待補
+hi_p3_cache_dpp,,coding,,0.0,百分點,Assumed,,,v22.6 活頁簿 Har_In!G28；來源欄：Assumed｜,,區間待補
+hi_p3_subagents,,chat,,0.0,個,Analogy,,,v22.6 活頁簿 Har_In!C29；來源欄：Analogy｜Anthropic 多代理：token 約單代理 4 倍（S25；Interested-party）；多代理研究已含 3 個子代理,,區間待補
+hi_p3_subagents,,rchat,,0.0,個,Analogy,,,v22.6 活頁簿 Har_In!D29；來源欄：Analogy｜Anthropic 多代理：token 約單代理 4 倍（S25；Interested-party）；多代理研究已含 3 個子代理,,區間待補
+hi_p3_subagents,,agent1,,3.0,個,Analogy,,,v22.6 活頁簿 Har_In!E29；來源欄：Analogy｜Anthropic 多代理：token 約單代理 4 倍（S25；Interested-party）；多代理研究已含 3 個子代理,,區間待補
+hi_p3_subagents,,multiagent,,0.0,個,Analogy,,,v22.6 活頁簿 Har_In!F29；來源欄：Analogy｜Anthropic 多代理：token 約單代理 4 倍（S25；Interested-party）；多代理研究已含 3 個子代理,,區間待補
+hi_p3_subagents,,coding,,3.0,個,Analogy,,,v22.6 活頁簿 Har_In!G29；來源欄：Analogy｜Anthropic 多代理：token 約單代理 4 倍（S25；Interested-party）；多代理研究已含 3 個子代理,,區間待補
+hi_p3_ret_hr,,chat,,0.0833333333333333,hr,Assumed,,,v22.6 活頁簿 Har_In!C30；來源欄：Assumed｜,,區間待補
+hi_p3_ret_hr,,rchat,,0.0833333333333333,hr,Assumed,,,v22.6 活頁簿 Har_In!D30；來源欄：Assumed｜,,區間待補
+hi_p3_ret_hr,,agent1,,0.0833333333333333,hr,Assumed,,,v22.6 活頁簿 Har_In!E30；來源欄：Assumed｜,,區間待補
+hi_p3_ret_hr,,multiagent,,0.0833333333333333,hr,Assumed,,,v22.6 活頁簿 Har_In!F30；來源欄：Assumed｜,,區間待補
+hi_p3_ret_hr,,coding,,0.0833333333333333,hr,Assumed,,,v22.6 活頁簿 Har_In!G30；來源欄：Assumed｜,,區間待補
+hi_p3_horizon,,chat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!C31；來源欄：Assumed｜Anthropic 自報評測分數 +90.2%（內建知識，待查核；非成功率）只作對照（L7）,,區間待補
+hi_p3_horizon,,rchat,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D31；來源欄：Assumed｜Anthropic 自報評測分數 +90.2%（內建知識，待查核；非成功率）只作對照（L7）,,區間待補
+hi_p3_horizon,,agent1,,1.2,x,Assumed,,,v22.6 活頁簿 Har_In!E31；來源欄：Assumed｜Anthropic 自報評測分數 +90.2%（內建知識，待查核；非成功率）只作對照（L7）,,區間待補
+hi_p3_horizon,,multiagent,,1.5,x,Assumed,,,v22.6 活頁簿 Har_In!F31；來源欄：Assumed｜Anthropic 自報評測分數 +90.2%（內建知識，待查核；非成功率）只作對照（L7）,,區間待補
+hi_p3_horizon,,coding,,1.5,x,Assumed,,,v22.6 活頁簿 Har_In!G31；來源欄：Assumed｜Anthropic 自報評測分數 +90.2%（內建知識，待查核；非成功率）只作對照（L7）,,區間待補
+hi_task_len_hr,,chat,,0.02,hr,Assumed,,,v22.6 活頁簿 Har_In!C53；來源欄：Assumed｜新增假設（L2）；一般聊天約 1 分鐘、長程 coding 約一個工作日,,區間待補
+hi_task_len_hr,,rchat,,0.1,hr,Assumed,,,v22.6 活頁簿 Har_In!D53；來源欄：Assumed｜新增假設（L2）；一般聊天約 1 分鐘、長程 coding 約一個工作日,,區間待補
+hi_task_len_hr,,agent1,,0.5,hr,Assumed,,,v22.6 活頁簿 Har_In!E53；來源欄：Assumed｜新增假設（L2）；一般聊天約 1 分鐘、長程 coding 約一個工作日,,區間待補
+hi_task_len_hr,,multiagent,,2.0,hr,Assumed,,,v22.6 活頁簿 Har_In!F53；來源欄：Assumed｜新增假設（L2）；一般聊天約 1 分鐘、長程 coding 約一個工作日,,區間待補
+hi_task_len_hr,,coding,,8.0,hr,Assumed,,,v22.6 活頁簿 Har_In!G53；來源欄：Assumed｜新增假設（L2）；一般聊天約 1 分鐘、長程 coding 約一個工作日,,區間待補
+hi_h50_hr,Luna,,,1.5,hr,Analogy,0.5,4.0,v22.6 活頁簿 Har_In!C48；來源欄：Analogy｜METR TH1.1：GPT-5.6 Sol 11.3 小時、Claude Mythos Preview 17.4 小時（最高；套件 16 小時以上量不準）（S59）。GPT-6 各層級未發布；Luna 無對應錨點,,low／high 取自同欄第 49、50 列（50% 時間範圍 低／高）
+hi_h50_hr,Sol,,,8.0,hr,Analogy,4.0,12.0,v22.6 活頁簿 Har_In!D48；來源欄：Analogy｜METR TH1.1：GPT-5.6 Sol 11.3 小時、Claude Mythos Preview 17.4 小時（最高；套件 16 小時以上量不準）（S59）。GPT-6 各層級未發布；Luna 無對應錨點,,low／high 取自同欄第 49、50 列（50% 時間範圍 低／高）
+hi_h50_hr,Astra,,,16.0,hr,Analogy,11.0,40.0,v22.6 活頁簿 Har_In!E48；來源欄：Analogy｜METR TH1.1：GPT-5.6 Sol 11.3 小時、Claude Mythos Preview 17.4 小時（最高；套件 16 小時以上量不準）（S59）。GPT-6 各層級未發布；Luna 無對應錨點,,low／high 取自同欄第 49、50 列（50% 時間範圍 低／高）
+hi_h50_hr,Terra,,,6.0,hr,Analogy,3.0,10.0,v22.6 活頁簿 Har_In!F48；來源欄：Analogy｜METR TH1.1：GPT-5.6 Sol 11.3 小時、Claude Mythos Preview 17.4 小時（最高；套件 16 小時以上量不準）（S59）。GPT-6 各層級未發布；Luna 無對應錨點,,low／high 取自同欄第 49、50 列（50% 時間範圍 低／高）
+hi_h50_lo_hr,Luna,,,0.5,hr,Analogy,,,v22.6 活頁簿 Har_In!C49；來源欄：Analogy｜,,區間待補
+hi_h50_lo_hr,Sol,,,4.0,hr,Analogy,,,v22.6 活頁簿 Har_In!D49；來源欄：Analogy｜,,區間待補
+hi_h50_lo_hr,Astra,,,11.0,hr,Analogy,,,v22.6 活頁簿 Har_In!E49；來源欄：Analogy｜,,區間待補
+hi_h50_lo_hr,Terra,,,3.0,hr,Analogy,,,v22.6 活頁簿 Har_In!F49；來源欄：Analogy｜,,區間待補
+hi_h50_hi_hr,Luna,,,4.0,hr,Analogy,,,v22.6 活頁簿 Har_In!C50；來源欄：Analogy｜Astra 高值參照 Mythos 級以 ECI 推估 18.8–40 小時（第三方，S59）,,區間待補
+hi_h50_hi_hr,Sol,,,12.0,hr,Analogy,,,v22.6 活頁簿 Har_In!D50；來源欄：Analogy｜Astra 高值參照 Mythos 級以 ECI 推估 18.8–40 小時（第三方，S59）,,區間待補
+hi_h50_hi_hr,Astra,,,40.0,hr,Analogy,,,v22.6 活頁簿 Har_In!E50；來源欄：Analogy｜Astra 高值參照 Mythos 級以 ECI 推估 18.8–40 小時（第三方，S59）,,區間待補
+hi_h50_hi_hr,Terra,,,10.0,hr,Analogy,,,v22.6 活頁簿 Har_In!F50；來源欄：Analogy｜Astra 高值參照 Mythos 級以 ECI 推估 18.8–40 小時（第三方，S59）,,區間待補
+hi_beta,,,,0.75,x,Derived,0.65,1.0,v22.6 活頁簿 Har_In!C51；來源欄：Derived｜由 METR 50% ÷ 80% 時間範圍比反推：β＝ln4 ÷ ln（比值）；GPT-5、5.2、5.4 約 0.70–0.75，Gemini 3.1 Pro 約 1.0（見 E 節）,,low／high 取自 D51、E51（斜率 β 低／高）
+hi_beta_lo,,,,0.65,x,Derived,,,v22.6 活頁簿 Har_In!D51；來源欄：Derived｜由 METR 50% ÷ 80% 時間範圍比反推：β＝ln4 ÷ ln（比值）；GPT-5、5.2、5.4 約 0.70–0.75，Gemini 3.1 Pro 約 1.0（見 E 節）,,
+hi_beta_hi,,,,1.0,x,Derived,,,v22.6 活頁簿 Har_In!E51；來源欄：Derived｜由 METR 50% ÷ 80% 時間範圍比反推：β＝ln4 ÷ ln（比值）；GPT-5、5.2、5.4 約 0.70–0.75，Gemini 3.1 Pro 約 1.0（見 E 節）,,
+hi_sens_turns_lo,,,,0.7,x,Assumed,,,v22.6 活頁簿 Har_In!C61；來源欄：Assumed｜,,區間待補
+hi_sens_turns_hi,,,,1.7,x,Assumed,,,v22.6 活頁簿 Har_In!D61；來源欄：Assumed｜,,區間待補
+hi_sens_think_lo,,,,0.6,x,Assumed,,,v22.6 活頁簿 Har_In!C62；來源欄：Assumed｜,,區間待補
+hi_sens_think_hi,,,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D62；來源欄：Assumed｜,,區間待補
+hi_sens_rho_lo,,,,0.5,%,Assumed,,,v22.6 活頁簿 Har_In!C63；來源欄：Assumed｜,,區間待補
+hi_sens_rho_hi,,,,1.0,%,Assumed,,,v22.6 活頁簿 Har_In!D63；來源欄：Assumed｜,,區間待補
+hi_sens_hist_lo,,,,0.5,x,Assumed,,,v22.6 活頁簿 Har_In!C64；來源欄：Assumed｜,,區間待補
+hi_sens_hist_hi,,,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!D64；來源欄：Assumed｜,,區間待補
+hi_sens_horizon_lo,,,,1.0,x,Assumed,,,v22.6 活頁簿 Har_In!C65；來源欄：Assumed｜1＝harness 不提高成功率,,區間待補
+hi_sens_horizon_hi,,,,4.0,x,Assumed,,,v22.6 活頁簿 Har_In!D65；來源欄：Assumed｜1＝harness 不提高成功率,,區間待補
+hi_sens_ret_lo_hr,,,,0.0833333333333333,hr,Assumed,,,v22.6 活頁簿 Har_In!C66；來源欄：Assumed｜hr,,區間待補
+hi_sens_ret_hi_hr,,,,2.0,hr,Assumed,,,v22.6 活頁簿 Har_In!D66；來源欄：Assumed｜hr,,區間待補
+hi_arc_astra_std_succ,,,,0.627,%,Verified,,,SRC_HAR_003（v22.6 活頁簿 Har_In!C70；SRC 表 SRC_Harness!C7）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_003（ARC-AGI-3：GPT-6 Astra 標準 harness 成功率（最高推理））；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（ARC Prize 自測，經二手轉述）
+hi_arc_astra_std_cost,,,,26098.0,$,Verified,,,SRC_HAR_004（v22.6 活頁簿 Har_In!D70；SRC 表 SRC_Harness!C8）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_004（ARC-AGI-3：GPT-6 Astra 標準 harness 成本）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（ARC Prize 自測，經二手轉述）
+hi_arc_astra_pa_succ,,,,0.986,%,Verified,,,SRC_HAR_005（v22.6 活頁簿 Har_In!C71；SRC 表 SRC_Harness!C9）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_005（ARC-AGI-3：Provider Adapter 最高推理成功率）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（同上）
+hi_arc_astra_pa_cost,,,,17332.0,$,Verified,,,SRC_HAR_006（v22.6 活頁簿 Har_In!D71；SRC 表 SRC_Harness!C10）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_006（ARC-AGI-3：Provider Adapter 最高推理成本）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（同上）
+hi_arc_astra_pah_succ,,,,0.999,%,Interested-party,,,SRC_HAR_007（v22.6 活頁簿 Har_In!C72；SRC 表 SRC_Harness!C11）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_007（ARC-AGI-3：Provider Adapter 高推理成功率）；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（同上）
+hi_arc_astra_pah_cost,,,,18817.0,$,Verified,,,SRC_HAR_008（v22.6 活頁簿 Har_In!D72；SRC 表 SRC_Harness!C12）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_008（ARC-AGI-3：Provider Adapter 高推理成本）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（同上）
+hi_arc_astra_pah_tok_ratio,,,,0.51,x,Verified,,,SRC_HAR_010（v22.6 活頁簿 Har_In!E72；SRC 表 SRC_Harness!C14）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_010（ARC-AGI-3：Adapter token ÷ 標準）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（同上）
+hi_arc_opus5_std_succ,,,,0.302,%,Verified,,,SRC_HAR_012（v22.6 活頁簿 Har_In!C73；SRC 表 SRC_Harness!C16）：thenextweb、ibl.ai、ecosistemastartup 等轉述,2026-09,引用 SRC_HAR_012（ARC-AGI-3：Claude Opus 5 標準 harness 成功率）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（同上）
+hi_arc_opus5_nv_succ,,,,1.0,%,Interested-party,,,SRC_HAR_015（v22.6 活頁簿 Har_In!C74；SRC 表 SRC_Harness!C19）：thenextweb 轉述,2026-09,引用 SRC_HAR_015（ARC-AGI-3：Opus 5＋Nvidia harness 成功率）；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Interested-party（Nvidia）
+hi_metr_h50_hr,,,gpt5,3.5667,hr,Verified,,,SRC_CAP_012（v22.6 活頁簿 Har_In!C77；SRC 表 SRC_Cap!C16）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_012（METR 50% 時間範圍：GPT-5）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_metr_h50_hr,,,gpt52,6.5667,hr,Verified,,,SRC_CAP_014（v22.6 活頁簿 Har_In!C78；SRC 表 SRC_Cap!C18）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_014（METR 50% 時間範圍：GPT-5.2（high））；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_metr_h50_hr,,,gpt54,5.7,hr,Verified,,,SRC_CAP_016（v22.6 活頁簿 Har_In!C79；SRC 表 SRC_Cap!C20）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_016（METR 50% 時間範圍：GPT-5.4（xhigh））；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_metr_h50_hr,,,gem31,5.8333,hr,Verified,,,SRC_CAP_018（v22.6 活頁簿 Har_In!C80；SRC 表 SRC_Cap!C22）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_018（METR 50% 時間範圍：Gemini 3.1 Pro）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_metr_h80_hr,,,gpt5,0.5333,hr,Verified,,,SRC_CAP_013（v22.6 活頁簿 Har_In!D77；SRC 表 SRC_Cap!C17）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_013（METR 80% 時間範圍：GPT-5）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_metr_h80_hr,,,gpt52,0.9167,hr,Verified,,,SRC_CAP_015（v22.6 活頁簿 Har_In!D78；SRC 表 SRC_Cap!C19）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_015（METR 80% 時間範圍：GPT-5.2（high））；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_metr_h80_hr,,,gpt54,0.9,hr,Verified,,,SRC_CAP_017（v22.6 活頁簿 Har_In!D79；SRC 表 SRC_Cap!C21）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_017（METR 80% 時間範圍：GPT-5.4（xhigh））；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_metr_h80_hr,,,gem31,1.5,hr,Verified,,,SRC_CAP_019（v22.6 活頁簿 Har_In!D80；SRC 表 SRC_Cap!C23）：Wikipedia METR 條目、futuresearch 轉述 metr.org,2026,引用 SRC_CAP_019（METR 80% 時間範圍：Gemini 3.1 Pro）；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）；Har_In 標記欄 H：Verified-measured（METR）
+hi_src_har_002,,,,15.0,x,Interested-party,,,SRC_HAR_002（SRC 表 v22.6 活頁簿 SRC_Harness!C6）：Anthropic Engineering Blog（經多方轉述核對）,2025-06,SRC_HAR_002（Anthropic：多代理 token ÷ 聊天）為 Har_In 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+hi_src_har_001,,,,4.0,x,Interested-party,,,SRC_HAR_001（SRC 表 v22.6 活頁簿 SRC_Harness!C5）：Anthropic Engineering Blog（經多方轉述核對）,2025-06,SRC_HAR_001（Anthropic：單代理 token ÷ 聊天）為 Har_In 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）

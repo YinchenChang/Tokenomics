@@ -1,5 +1,9 @@
 """搬家驗收：文字資料庫 Perf 模組 vs v22.6 活頁簿（LibreOffice 重算後存檔的值）。
 
+段 1B-2 起 perf 改值（calib_eta_d、calib_layer_lat_us 改由實測擬合），現行輸入不再等於活頁簿。
+本檔改為「以凍結的 v22.6 輸入（tests/calc/baseline_v22_6/）＋現行算式表重算，仍逐格等於活頁簿」：
+任何人改動 perf 的算式，這裡都還有逐格保護。現行結果表是否最新，另以現行輸入檢查。
+
 比對 Perf 第 10–120 列中所有資料列（對照表 tests/calc/perf_rowmap.csv），
 四晶片 × 四層級 16 欄逐格比對；數值相對誤差 ≤ 1e-9，文字逐字相同。
 """
@@ -17,6 +21,7 @@ from calc.model import fmt_value
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WB = os.path.join(REPO, "model", "20261212_Tokenomics_v22.6.xlsx")
+BASELINE = os.path.join(REPO, "tests", "calc", "baseline_v22_6")
 RTOL = 1e-9
 # 鍵 → v22.6 Perf 的世代索引（第 6 列）與層級索引（第 7 列）
 GEN = {"H100": 1, "GB200": 2, "GB300": 3, "VR200": 4}
@@ -32,6 +37,15 @@ def wb():
 
 @pytest.fixture(scope="module")
 def model():
+    """凍結的 v22.6 輸入＋現行算式表。"""
+    m = load("perf", REPO, inputs_dir=BASELINE)
+    m.compute()
+    return m
+
+
+@pytest.fixture(scope="module")
+def live():
+    """現行輸入（data/inputs）＋現行算式表。"""
     m = load("perf", REPO)
     m.compute()
     return m
@@ -116,8 +130,8 @@ def test_units_match_perf_column_b(wb, model):
 
 
 def _input_files():
-    return [os.path.join(REPO, "data", "inputs", "perf.csv")] + sorted(
-        glob.glob(os.path.join(REPO, "data", "inputs", "_bridge_*.csv")))
+    return [os.path.join(BASELINE, "perf.csv")] + sorted(
+        glob.glob(os.path.join(BASELINE, "_bridge_*.csv")))
 
 
 def test_inputs_equal_their_source_cells(wb):
@@ -135,9 +149,9 @@ def test_inputs_equal_their_source_cells(wb):
     assert n > 0
 
 
-def test_results_file_up_to_date(model):
-    header, rows = model.result_rows()
-    with open(model.results_path(), encoding="utf-8") as f:
+def test_results_file_up_to_date(live):
+    header, rows = live.result_rows()
+    with open(live.results_path(), encoding="utf-8") as f:
         on_disk = list(csv.reader(f))
     assert on_disk[0] == header
     assert on_disk[1:] == [[str(x) for x in r] for r in rows], "data/results/perf.csv 未更新：請跑 python -m calc build perf"
@@ -158,6 +172,22 @@ def test_no_numeric_parameters_in_calc_code():
 
 def test_fmt_roundtrip():
     assert float(fmt_value(0.1 + 0.2)) == 0.1 + 0.2
+
+
+def test_baseline_differs_only_in_calibrated_inputs(model, live):
+    """現行輸入與凍結基線的差別（值、low、high、tag），只能出現在段 1B-2 寫回的兩個名稱（其他輸入一格不差）。"""
+    diff = set()
+    for name, ent in model.inputs.items():
+        assert name in live.inputs, name
+        for c, row in ent["cells"].items():
+            new = live.inputs[name]["cells"][c]
+            if any(new.get(k) != row.get(k) for k in ("_value", "low", "high", "tag")):
+                diff.add(name)
+    # perf 登記讀全部橋接檔：其他模組新增的橋接檔（段 1C、1D）會讓現行多出名稱，但不得來自 perf.csv 或基線已有的檔
+    base_files = {os.path.basename(f) for f in _input_files()}
+    for name in set(live.inputs) - set(model.inputs):
+        assert not {os.path.basename(f) for f in live.inputs[name]["files"]} & base_files, name
+    assert diff == {"calib_eta_d", "calib_layer_lat_us"}
 
 
 def test_names_map_resolves(model):

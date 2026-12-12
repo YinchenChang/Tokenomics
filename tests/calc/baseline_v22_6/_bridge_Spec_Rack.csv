@@ -1,0 +1,8 @@
+name,chip,tier,value,unit,tag,low,high,source,date,note_zh
+peak_pf,H100,,1.979,PF/GPU,Derived,,,v22.6 活頁簿 Spec_Rack!C35,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(Serving!$C$16=2,C24,C23)"
+peak_pf,GB200,,10.0,PF/GPU,Derived,,,v22.6 活頁簿 Spec_Rack!D35,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(Serving!$C$16=2,D24,D23)"
+peak_pf,GB300,,15.0,PF/GPU,Derived,,,v22.6 活頁簿 Spec_Rack!E35,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(Serving!$C$16=2,E24,E23)"
+peak_pf,VR200,,35.0,PF/GPU,Derived,,,v22.6 活頁簿 Spec_Rack!F35,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(Serving!$C$16=2,F24,F23)"
+ep_bw_tbs,H100,,0.05,TB/s/GPU,Derived,,,v22.6 活頁簿 Spec_Rack!C27,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =SRC_HW_060/8/1000
+gpu_power_w,VR200,,1800.0,W,Derived,,,v22.6 活頁簿 Spec_Rack!F33,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =SRC_HW_046*1000
+hbm_pj_per_b,VR200,,20.0,pJ/B,Derived,,,v22.6 活頁簿 Spec_Rack!F34,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =SRC_HW_034*8

@@ -39,12 +39,12 @@ ixpt,r1run_GB300_050,29,DeepSeek-R1 8K/1K（/run/ 頁，每檔精度與配置不
 ixpt,r1run_GB300_075,30,DeepSeek-R1 8K/1K（/run/ 頁，每檔精度與配置不同）｜GB300 NVL72｜75 tok/s/user,不用（/run/ 頁）,
 ixpt,r1run_GB300_100,31,DeepSeek-R1 8K/1K（/run/ 頁，每檔精度與配置不同）｜GB300 NVL72｜100 tok/s/user,不用（/run/ 頁）,
 ixpt,r1run_GB300_150,32,DeepSeek-R1 8K/1K（/run/ 頁，每檔精度與配置不同）｜GB300 NVL72｜150 tok/s/user,不用（/run/ 頁）,
-ixpt,r1fp4_GB300_093,33,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜93 tok/s/user,樣本外（B2）,
-ixpt,r1fp4_GB300_162,34,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜162 tok/s/user,樣本外（B2）,
-ixpt,r1fp4_GB300_231,35,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜231 tok/s/user,樣本外（B2）,
-ixpt,r1fp4_GB200_093,36,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜93 tok/s/user,樣本外（B2）,
-ixpt,r1fp4_GB200_162,37,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜162 tok/s/user,樣本外（B2）,
-ixpt,r1fp4_GB200_231,38,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜231 tok/s/user,樣本外（B2）,
+ixpt,r1fp4_GB300_093,33,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜93 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,
+ixpt,r1fp4_GB300_162,34,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜162 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,
+ixpt,r1fp4_GB300_231,35,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜231 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,
+ixpt,r1fp4_GB200_093,36,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜93 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,
+ixpt,r1fp4_GB200_162,37,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜162 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,
+ixpt,r1fp4_GB200_231,38,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜231 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,
 ixpt,q35fp8_GB300_084,39,Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜84 tok/s/user,樣本外（B3）,
 ixpt,q35fp8_GB300_121,40,Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜121 tok/s/user,樣本外（B3）,
 ixpt,q35fp8_GB300_158,41,Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜158 tok/s/user,樣本外（B3）,
@@ -113,12 +113,12 @@ pt,r1fp8_H100_071,15,DeepSeek-R1 8K/1K FP8｜H100｜71 tok/s/user,擬合（B1）
 pt,r1fp8_H100_077,16,DeepSeek-R1 8K/1K FP8｜H100｜77 tok/s/user,擬合（B1）,ixpt=r1fp8_H100_077;bchip=H100;bset=r1_fp8;chip=H100
 pt,r1fp8_H100_097,17,DeepSeek-R1 8K/1K FP8｜H100｜97 tok/s/user,擬合（B1）,ixpt=r1fp8_H100_097;bchip=H100;bset=r1_fp8;chip=H100
 pt,r1fp8_H100_100,18,DeepSeek-R1 8K/1K FP8｜H100｜100 tok/s/user,擬合（B1）,ixpt=r1fp8_H100_100;bchip=H100;bset=r1_fp8;chip=H100
-pt,r1fp4_GB300_093,19,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜93 tok/s/user,樣本外（B2）,ixpt=r1fp4_GB300_093;bchip=GB300;bset=r1_fp4;chip=GB300
-pt,r1fp4_GB300_162,20,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜162 tok/s/user,樣本外（B2）,ixpt=r1fp4_GB300_162;bchip=GB300;bset=r1_fp4;chip=GB300
-pt,r1fp4_GB300_231,21,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜231 tok/s/user,樣本外（B2）,ixpt=r1fp4_GB300_231;bchip=GB300;bset=r1_fp4;chip=GB300
-pt,r1fp4_GB200_093,22,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜93 tok/s/user,樣本外（B2）,ixpt=r1fp4_GB200_093;bchip=GB200;bset=r1_fp4;chip=GB200
-pt,r1fp4_GB200_162,23,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜162 tok/s/user,樣本外（B2）,ixpt=r1fp4_GB200_162;bchip=GB200;bset=r1_fp4;chip=GB200
-pt,r1fp4_GB200_231,24,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜231 tok/s/user,樣本外（B2）,ixpt=r1fp4_GB200_231;bchip=GB200;bset=r1_fp4;chip=GB200
+pt,r1fp4_GB300_093,19,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜93 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,ixpt=r1fp4_GB300_093;bchip=GB300;bset=r1_fp4;chip=GB300
+pt,r1fp4_GB300_162,20,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜162 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,ixpt=r1fp4_GB300_162;bchip=GB300;bset=r1_fp4;chip=GB300
+pt,r1fp4_GB300_231,21,DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜231 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,ixpt=r1fp4_GB300_231;bchip=GB300;bset=r1_fp4;chip=GB300
+pt,r1fp4_GB200_093,22,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜93 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,ixpt=r1fp4_GB200_093;bchip=GB200;bset=r1_fp4;chip=GB200
+pt,r1fp4_GB200_162,23,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜162 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,ixpt=r1fp4_GB200_162;bchip=GB200;bset=r1_fp4;chip=GB200
+pt,r1fp4_GB200_231,24,DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜231 tok/s/user,FP4 內插點（對 v22.6 與 8 位元擬合是樣本外；對 4 位元擬合是擬合點的內插）,ixpt=r1fp4_GB200_231;bchip=GB200;bset=r1_fp4;chip=GB200
 pt,q35fp8_GB300_084,25,Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜84 tok/s/user,樣本外（B3）,ixpt=q35fp8_GB300_084;bchip=GB300;bset=q35_fp8;chip=GB300
 pt,q35fp8_GB300_121,26,Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜121 tok/s/user,樣本外（B3）,ixpt=q35fp8_GB300_121;bchip=GB300;bset=q35_fp8;chip=GB300
 pt,q35fp8_GB300_158,27,Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜158 tok/s/user,樣本外（B3）,ixpt=q35fp8_GB300_158;bchip=GB300;bset=q35_fp8;chip=GB300
@@ -247,22 +247,22 @@ ixpt,r1z4_B200_223p0,231,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜223 t
 ixpt,r1z4_B200_255p0,232,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜255 tok/s/user,只作對照（perf 沒有 B300、B200）,
 ixpt,r1z4_B200_281p0,233,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜281 tok/s/user,只作對照（perf 沒有 B300、B200）,
 ixpt,r1z4_B200_289p0,234,DeepSeek-R1 8K/1K FP4 原始點（MTP）｜B200｜289 tok/s/user,只作對照（perf 沒有 B300、B200）,
-vp,v4p_072,1,V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
-vp,v4p_130,2,V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
-vp,v12,3,V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
-vp,v13,4,V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
-vp,v14,5,V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
-vp,v1,6,V1 MLPerf v5.1 server Hopper（H100 規格）,樣本外驗證點（v22.6 Checks V 節）,chip=H100
-vp,v2,7,V2 MLPerf v6.0 server GB200,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
-vp,v3,8,V3 MLPerf v6.0 server GB300,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
-vp,v4,9,V4 MLPerf v6.1 interactive GB300,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
-vp,v5,10,V5 MLPerf v6.0 interactive GB200,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
-vp,v6,11,V6 MLPerf v6.1 interactive VR200（預覽）,樣本外驗證點（v22.6 Checks V 節）,chip=VR200
-vp,v7,12,V7 LMSYS H100 decode（條件對齊）,樣本外驗證點（v22.6 Checks V 節）,chip=H100
-vp,v8,13,V8 LMSYS GB200 decode（條件對齊）,樣本外驗證點（v22.6 Checks V 節）,chip=GB200
-vp,v15,14,V15 DeepSeek 線上服務 H800 decode,樣本外驗證點（v22.6 Checks V 節）,chip=H100
-vp,v21,15,V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
-vp,v22,16,V22 TensorRT-LLM H200 8 GPU（批次口徑）,樣本外驗證點（v22.6 Checks V 節）,chip=H100
+vp,v4p_072,1,V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）,既有驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v4p_130,2,V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）,既有驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v12,3,V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）,既有驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v13,4,V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）,既有驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v14,5,V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）,既有驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v1,6,V1 MLPerf v5.1 server Hopper（H100 規格）,既有驗證點（v22.6 Checks V 節）,chip=H100
+vp,v2,7,V2 MLPerf v6.0 server GB200,既有驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v3,8,V3 MLPerf v6.0 server GB300,既有驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v4,9,V4 MLPerf v6.1 interactive GB300,既有驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v5,10,V5 MLPerf v6.0 interactive GB200,既有驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v6,11,V6 MLPerf v6.1 interactive VR200（預覽）,既有驗證點（v22.6 Checks V 節）,chip=VR200
+vp,v7,12,V7 LMSYS H100 decode（條件對齊）,既有驗證點（v22.6 Checks V 節）,chip=H100
+vp,v8,13,V8 LMSYS GB200 decode（條件對齊）,既有驗證點（v22.6 Checks V 節）,chip=GB200
+vp,v15,14,V15 DeepSeek 線上服務 H800 decode,既有驗證點（v22.6 Checks V 節）,chip=H100
+vp,v21,15,V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）,既有驗證點（v22.6 Checks V 節）,chip=GB300
+vp,v22,16,V22 TensorRT-LLM H200 8 GPU（批次口徑）,既有驗證點（v22.6 Checks V 節）,chip=H100
 tech,T01,1,MTP 推測解碼,v22.6 Tech_Registry 第 5 列｜ID：T01｜作用物理量：Serving!C6:C8（N、α）｜證據標記：Verified｜來源／說明：DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準｜下次檢查觸發：—,
 tech,T02,2,壓縮／稀疏注意力（CSA/HCA 類）,v22.6 Tech_Registry 第 6 列｜ID：T02｜作用物理量：Arch 列 16–19｜證據標記：Verified｜來源／說明：DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）｜下次檢查觸發：—,
 tech,T03,3,FP4 權重推論（NVFP4／MXFP4）,v22.6 Tech_Registry 第 7 列｜ID：T03｜作用物理量：Spec_Rack 專家 bytes/param｜證據標記：Verified｜來源／說明：DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準｜下次檢查觸發：—,

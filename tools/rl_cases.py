@@ -4,12 +4,13 @@
   1. 同向區間（工作單步驟 4）：形狀與等待輸入全部取 low／base／high；
   2. 兩層區間（第二輪補充第 6 點）：「只動效率」＝解碼效率（perf.csv 的 low／high，延遲成對）、trainer 利用率三項，
      每項各取使 rollout÷trainer（占用）最小／最大的一端；「效率加等待」＝再加四項等待；
-  3. 情境：trainer 效率取 Olmo 3 隱含的 FP8 口徑值；rollout 時間依低互動度實測點縮放（rl_engine_check）；
+  3. 情境：trainer 效率取 Olmo 3 隱含的 FP8 口徑值（另列保留世代倍數）；rollout 時間依同精度的低互動度實測點縮放
+     （rl_engine_check；精度不同的點另列僅供參考）；VR200 不乘批次口徑倍數（及其再縮放）；
      rollout 相對 trainer 的每秒運算量比與 Olmo 3 在 H100 上一樣（只有一條類比路徑）；
   4. 一次一項敏感度；5. 驗證點敏感度（Verified 輸入不動）；6. 批次引擎檢驗點的效率區間；
   7. 非 NVIDIA 晶片（perf_nonnv 的互動服務引擎，改用強化學習長度與速度下限）。
 所有數值都從輸入表讀；本檔不寫參數。
-輸出：data/results/rl_compute_cases.csv、rl_compute_sens.csv、rl_validate_sens.csv、rl_engine_check_cases.csv、rl_nonnv.csv
+輸出：data/results/rl_compute_cases.csv、rl_compute_sens.csv、rl_validate_sens.csv、rl_validate_cases.csv、rl_engine_check_cases.csv、rl_nonnv.csv
 用法：python3 tools/rl_cases.py
 """
 import csv
@@ -43,6 +44,8 @@ METRICS = ["ratio_occ", "ratio_eff", "ratio_flops", "roll_eff_s", "roll_occ_s", 
 SENS_METRICS = ["ratio_occ", "ratio_eff", "rl_occ_gpuh", "roll_occ_gpuh", "trainer_occ_gpuh"]
 VAL_METRICS = ["r_total", "r_roll", "r_trainer", "pred_roll_eff_gpuh", "pred_trainer_eff_gpuh", "pred_ratio_eff",
                "implied_roll_wait", "need_trainer_util", "f_speed_act_min", "f_speed_act_max", "act_ratio_eff_min", "act_ratio_eff_max"]
+VAL_CASE_METRICS = ["peak_pf", "train_peak_pf", "r_roll", "r_trainer", "r_total", "pred_roll_eff_gpuh", "pred_total_eff_gpuh",
+                    "pred_ratio_eff", "f_speed_model", "f_speed_act_min", "f_speed_act_max", "act_ratio_eff_min", "act_ratio_eff_max"]
 
 
 def num(x):
@@ -187,30 +190,79 @@ def main():
     case_rows += envelope(rc, keys_eff, "eff", dirs)
     case_rows += envelope(rc, keys_eff + keys_wait, "effwait", dirs)
 
-    # 情境：trainer 效率取 Olmo 3 隱含的 FP8 口徑值（rl_validate.need_trainer_util，V1）
+    # 效率端點再加形狀端點（段 3A 修正 A3）：步長、輸出長度、輸入長度只作用在 rollout，單獨動時變化大
+    for tag, extra in (("effstep", ["step_s"]), ("effosl_isl", ["osl", "isl"]), ("effstep_osl_isl", ["step_s", "osl", "isl"])):
+        case_rows += envelope(rc, keys_eff + extra, tag, dirs)
+
+    # 情境：trainer 的「訓練利用率 × 有效時間」取 Olmo 3（H100）隱含的 FP8 口徑值（rl_validate.need_trainer_util，V1）
     mv = load("rl_validate", REPO)
     vb = mv.compute()
     need = vb["need_trainer_util"][("olmo3_32b",)]
     gp = b["goodput"][()]
     case_rows += rows_for(m, rc.run({"trainer_util": {c: need / gp for c in b["trainer_util"]}}), "olmo3_trainer_eff", METRICS)
+    # 同上，但保留世代倍數（mfu_pre 各世代 ÷ Olmo 所在世代；VR200 為 0.9）
+    og = mv.dim_map[("rlv", "olmo3_32b")]["gen"]
+    gmult = {c: rc.mfu_base[c] / rc.mfu_base[(og,)] for c in b["trainer_util"]}
+    case_rows += rows_for(m, rc.run({"trainer_util": {c: need / gp * gmult[c] for c in b["trainer_util"]}}),
+                          "olmo3_trainer_eff_genmult", METRICS)
 
-    # 情境：rollout 時間依低互動度實測點縮放（rl_engine_check.roll_time_scale；VR200 以 GB300 類比；Rubin Ultra 不縮放）
+    # 情境：rollout 時間依低互動度實測點縮放（rl_engine_check.roll_time_scale；段 3A 修正 A1）
+    #   只用與 rollout 同精度的點（實測點峰值＝rl_compute 該晶片的 rollout 峰值）；VR200 以 GB300 類比；Rubin Ultra 不縮放。
+    #   精度不同的點（GB300 FP8：4 位元口徑效率 × 8 位元峰值）另成「僅供參考」情境。
     me = load("rl_engine_check", REPO)
     ve = me.compute()
-    scale = {}
+    same, other = {}, {}
     for (p,), s in ve["roll_time_scale"].items():
         chip = me.dim_map[("rxp", p)]["chip"]
-        scale.setdefault(chip, []).append(s)
+        (same if ve["peak_pf"][(p,)] == b["peak_pf"][(chip,)] else other).setdefault(chip, []).append(s)
+    for chip, ss in same.items():
+        if len(ss) != 1:
+            raise ValueError(f"{chip} 同精度實測點不只一個：{ss}")
     gmap = {"H100": "H100", "GB200": "GB200", "GB300": "GB300", "VR200": "GB300"}
     rdims = m.dims_of("roll_eff_s")
-    for which in ("min", "max"):
+
+    def scaled(src, table):
         ov = {}
-        for c, x in b["roll_eff_s"].items():
+        for c, x in src.items():
             g = dict(zip(rdims, c))["gen"]
-            if g in gmap and num(x):
-                ss = scale[gmap[g]]
-                ov[c] = x * (min(ss) if which == "min" else max(ss))
-        case_rows += rows_for(m, rc.run({"roll_eff_s": ov}), f"ixcal_{which}", METRICS)
+            if g in gmap and gmap[g] in table and num(x):
+                ov[c] = x * table[gmap[g]][0]
+        return ov
+    case_rows += rows_for(m, rc.run({"roll_eff_s": scaled(b["roll_eff_s"], same)}), "ixcal_sameprec", METRICS)
+    case_rows += rows_for(m, rc.run({"roll_eff_s": scaled(b["roll_eff_s"], other)}), "ixcal_otherprec_ref", METRICS)
+    # 情境：VR200 照 GB300 不乘批次口徑倍數（perf_batch.pbc_cal_batch_eta_d，v22.6 為 0.75；GB300 檢驗點為 1）
+    gens = rc.m.dims_of("eta_d")
+    nomult = {"eta_d": {c: x / rc.pb["pbc_cal_batch_eta_d"][c] for c, x in b["eta_d"].items()
+                        if dict(zip(gens, c))["gen"] == "VR200"}}
+    vn = rc.run(nomult)
+    case_rows += rows_for(m, vn, "vr200_nomult", METRICS)
+    vr_only = {c: x for c, x in vn["roll_eff_s"].items() if dict(zip(rdims, c))["gen"] == "VR200"}
+    case_rows += rows_for(m, rc.run(merged(nomult, {"roll_eff_s": scaled(vr_only, same)})), "vr200_nomult_ixcal", METRICS)
+
+    # 必須成立什麼：占用比要到 Olmo 3 32B 的顆數比（actor ÷ learner）時，rollout 時間要乘幾倍、步長要短到幾秒
+    target = vb["rv_gpus_rollout"][("olmo3_32b",)] / vb["rv_gpus_trainer"][("olmo3_32b",)]
+    srow = rc.m.ext["rl_inputs"].inputs["rl_step_s"]["cells"][()]
+    s_lo, s_hi = float(srow["low"]), float(srow["high"])
+    rq = rc.m.dims_of("ratio_occ")
+    for c, x in b["ratio_occ"].items():
+        if not num(x):
+            continue
+        d = dict(zip(rq, c))
+        need_step = "區間內達不到"
+        f_lo = rc.run({"step_s": {(): s_lo}})["ratio_occ"][c]
+        f_hi = rc.run({"step_s": {(): s_hi}})["ratio_occ"][c]
+        if num(f_lo) and num(f_hi) and min(f_lo, f_hi) <= target <= max(f_lo, f_hi):
+            a, z = s_lo, s_hi
+            for _ in range(60):
+                mid = (a * z) ** (1 / 2)
+                y = rc.run({"step_s": {(): mid}})["ratio_occ"][c]
+                if num(y) and y > target:
+                    a = mid
+                else:
+                    z = mid
+            need_step = (a * z) ** (1 / 2)
+        for n, val in (("target_ratio_occ", target), ("need_roll_time_mult", target / x), ("need_step_s", need_step)):
+            case_rows.append({"case": "must_target", "gen": d.get("gen", ""), "tier": d.get("tier", ""), "name": n, "value": fmt(val)})
 
     # 情境：rollout 相對效率與 Olmo 3 在 H100 上一樣（f_speed 取 Olmo 實況的區間；單一類比路径）
     for which, nm in (("min", "f_speed_act_min"), ("max", "f_speed_act_max")):
@@ -251,6 +303,16 @@ def main():
                                           "calib_layer_lat_us": {c: la for c in vb["calib_layer_lat_us"]}}))
     mv.compute()
     write("rl_validate_sens.csv", vrows, ["input", "cell", "end", "rlv", "name", "value", "base"])
+
+    # ---- 驗證點的另一種讀法（段 3A 修正 建議改 1）：把 H100 解碼效率當絕對算力（η × FP8 峰值），BF16 rollout 照樣保有 FP8 口徑的算力 ----
+    vcrows = []
+    alt = {"peak_pf": {c: vb["train_peak_pf"][c] for c in vb["peak_pf"]}}
+    for case, v in (("base", vb), ("eta_abs_fp8", mv.compute(alt))):
+        for n in VAL_CASE_METRICS:
+            for (k,), x in v[n].items():
+                vcrows.append({"case": case, "rlv": k, "name": n, "value": fmt(x)})
+    mv.compute()
+    write("rl_validate_cases.csv", vcrows, ["case", "rlv", "name", "value"])
 
     # ---- 批次引擎檢驗點：解碼效率 low／high ----
     erows = []

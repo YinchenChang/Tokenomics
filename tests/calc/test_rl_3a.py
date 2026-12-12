@@ -242,7 +242,7 @@ def test_validation_reuses_rl_compute(rv):
 
 def test_cases_files_up_to_date(tmp_path, monkeypatch):
     import tools.rl_cases as t
-    files = ["rl_compute_cases.csv", "rl_compute_sens.csv", "rl_validate_sens.csv", "rl_engine_check_cases.csv", "rl_nonnv.csv"]
+    files = ["rl_compute_cases.csv", "rl_compute_sens.csv", "rl_validate_sens.csv", "rl_validate_cases.csv", "rl_engine_check_cases.csv", "rl_nonnv.csv"]
     monkeypatch.setattr(t, "OUT", str(tmp_path))
     t.main()
     for f in files:
@@ -270,3 +270,19 @@ def test_no_numbers_in_tools(tool):
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, float):
             raise AssertionError(f"{tool} 第 {node.lineno} 行有小數 {node.value}")
+
+
+def test_ixcal_uses_same_precision_only(rc):
+    """段 3A 修正 A1：依實測點縮放只用與 rollout 同精度的點（實測點峰值＝rollout 峰值）。"""
+    rows = list(csv.DictReader(open(os.path.join(REPO, "data", "results", "rl_compute_cases.csv"), encoding="utf-8")))
+    got = {(r["case"], r["gen"]): r["value"] for r in rows if r["tier"] == "Astra" and r["name"] == "roll_eff_s"}
+    me = load("rl_engine_check", REPO)
+    ve = me.compute()
+    same = [s for (p,), s in ve["roll_time_scale"].items()
+            if me.dim_map[("rxp", p)]["chip"] == "GB300" and ve["peak_pf"][(p,)] == rc.values["peak_pf"][("GB300",)]]
+    assert len(same) == 1
+    for g in ("GB300", "VR200"):
+        assert close(float(got[("ixcal_sameprec", g)]), float(got[("base", g)]) * same[0]), g
+    # 不乘批次口徑倍數：VR200 rollout 時間×倍數（批次比例另隨效率變，只檢方向與量級）
+    assert float(got[("vr200_nomult", "VR200")]) < float(got[("base", "VR200")])
+    assert float(got[("vr200_nomult", "GB300")]) == float(got[("base", "GB300")])

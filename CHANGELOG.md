@@ -2,6 +2,14 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-12 文字資料庫改值：強化學習占用比採用一致做法（**判斷類；只動 `rl_inputs`、`rl_compute`；`rl_*` 以外的結果檔 0 變動；沒有 Excel 新版本**）
+
+- 分支 `claude/value-rl-consistent`；工作單 `docs/workorders/20261212_改值_強化學習占用比一致做法.md`；報告 `docs/reports/20261212_改值_強化學習占用比一致做法.md`。決定：Andy 2026-12-12 21:49 照 chat 端建議（Decisions 表尚未搬家，紀錄在此與工作單）。
+- 輸入：新增 `rl_conc_cap`（每顆同時軌跡上限 8，4–32.9，Interested-party／Analogy）、`rl_conc_cap_on`（1）、`rl_wait_roll_total`（0.5677，0.0865–0.796，Analogy；由加併發上限後五個驗證點的幾何平均推得）；`rl_step_s` 2,095.71 → 2,271.56 秒（366–12,000 → 430–12,000）。原值逐字留在說明欄。
+- 算式：`batch_engine`＝@perf_batch.batch；`batch`＝開關開時 min(batch_engine, conc_cap)；`roll_wait`＝wait_roll_total（原為三個分項相加，改列 `roll_wait_parts`；差額 `roll_wait_gap`）；`cap_binds`。
+- 結果：一級 VR200 rollout ÷ trainer（占用）0.781 → 2.314；同在 H100 上 1.257 → 1.817。工具：`tools/rl_before.py`（改值前狀態；`rl_3b_proposal.csv`、`rl_page_v2_fix.csv` 逐格不變）、`tools/rl_consistent_cases.py`（推導核對與對照情境）；`tools/rl_cases.py` 的等待改為兩項並新增「加步長」「加併發上限」兩層區間。
+- 驗收：`tests/calc` 659 通過、2 暫停（v2 頁重產與對數；v2 是改值前的快照）。
+
 ## 20261212_Tokenomics_v22.6.xlsx（取代 v22.5；**修補版：只新增 DB_Evidence E583–E586 與 Decisions SL76-01；所有模型數值、公式、具名範圍、藍字輸入、SRC 值欄不變**）
 
 - 分支 `claude/v22-6-openai-evidence`；PR 與 SHA 見報告 `docs/reports/20261212_v22.6修補版_OpenAI營收證據登錄.md`；進度檔 `docs/reports/20261212_v22.6修補版_進度.md`。工作單 `docs/workorders/20261212_v22.6修補版_OpenAI營收證據登錄.md`，證據 `docs/evidence/20261212_OpenAI_Q4營收落後內部目標/`。**不合併**（工作單明文例外：chat 端派未參與代理核對後合併）。

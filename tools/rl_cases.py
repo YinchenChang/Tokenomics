@@ -3,7 +3,8 @@
 用計算器的覆寫重算 Model.compute(overrides)（規格 v0.2 第 6 節），不寫任何輸入檔：
   1. 同向區間（工作單步驟 4）：形狀與等待輸入全部取 low／base／high；
   2. 兩層區間（第二輪補充第 6 點）：「只動效率」＝解碼效率（perf.csv 的 low／high，延遲成對）、trainer 利用率三項，
-     每項各取使 rollout÷trainer（占用）最小／最大的一端；「效率加等待」＝再加四項等待；
+     每項各取使 rollout÷trainer（占用）最小／最大的一端；「效率加等待」＝再加等待（改值 2026-12-12 起：trainer 等資料、
+     rollout 等待合計兩項）；「加步長」＝再加允許步長；「加併發上限」＝再加每顆同時軌跡上限；
   3. 情境：trainer 效率取 Olmo 3 隱含的 FP8 口徑值（另列保留世代倍數）；rollout 時間依同精度的低互動度實測點縮放
      （rl_engine_check；精度不同的點另列僅供參考）；VR200 不乘批次口徑倍數（及其再縮放）；
      rollout 相對 trainer 的每秒運算量比與 Olmo 3 在 H100 上一樣（只有一條類比路徑）；
@@ -29,8 +30,10 @@ SHAPE = [("tasks", "training", "rl_tasks"), ("group", "training", "grpo_group"),
          ("isl", "training", "rollout_ref_isl"), ("osl", "training", "rollout_ref_osl"),
          ("epochs", "training", "rl_epochs"), ("turns", "rl_inputs", "rl_turns"),
          ("prefix_shared", "rl_inputs", "rl_prefix_shared"), ("step_s", "rl_inputs", "rl_step_s")]
-WAITS = [("wait_trainer", "rl_inputs", "rl_wait_trainer_data"), ("wait_env", "rl_inputs", "rl_wait_env"),
-         ("wait_sched", "rl_inputs", "rl_wait_sched"), ("wait_sync", "rl_inputs", "rl_wait_sync")]
+# 改值 2026-12-12（強化學習占用比一致做法）：rollout 等待合計改由 rl_wait_roll_total 輸入（三個分項只供對照、不進占用），
+# 所以等待只動 trainer 等資料與 rollout 等待合計兩項；併發上限（rl_conc_cap）另列一層
+WAITS = [("wait_trainer", "rl_inputs", "rl_wait_trainer_data"), ("wait_roll_total", "rl_inputs", "rl_wait_roll_total")]
+CAP = [("conc_cap", "rl_inputs", "rl_conc_cap")]
 TRAINER_EFF = [("rl_trainer_mfu_coef", "training", "rl_trainer_mfu_coef"), ("goodput", "training", "goodput")]
 SWITCHES = [("ref_fwd", "training", "ref_model_fwd"), ("value_fwd", "rl_inputs", "rl_value_fwd"),
             ("grad_passes", "rl_inputs", "rl_grad_passes")]
@@ -119,7 +122,7 @@ class RC:
             return self.eta(end)
         if key == MFU:
             return self.mfu(end)
-        spec = [s for s in SHAPE + WAITS + TRAINER_EFF + SWITCHES if s[0] == key][0]
+        spec = [s for s in SHAPE + WAITS + CAP + TRAINER_EFF + SWITCHES if s[0] == key][0]
         return self.alias([spec], end)
 
     def run(self, ov):
@@ -175,7 +178,8 @@ def main():
         case_rows += rows_for(m, rc.run(rc.eta(end)), f"eta_{end}", METRICS)
     keys_eff = [ETA, MFU] + [s[0] for s in TRAINER_EFF]
     keys_wait = [s[0] for s in WAITS]
-    all_keys = keys_eff + keys_wait + [s[0] for s in SHAPE] + [s[0] for s in SWITCHES]
+    keys_cap = [s[0] for s in CAP]
+    all_keys = keys_eff + keys_wait + [s[0] for s in SHAPE] + [s[0] for s in SWITCHES] + keys_cap
     dirs, sens_rows = {}, []
     for k in all_keys:
         for end in ("low", "high"):
@@ -189,6 +193,9 @@ def main():
                                       "value": fmt(x), "base": fmt(b[n][c])})
     case_rows += envelope(rc, keys_eff, "eff", dirs)
     case_rows += envelope(rc, keys_eff + keys_wait, "effwait", dirs)
+    # 改值 2026-12-12：效率加等待再加步長、再加併發上限（各層區間）
+    case_rows += envelope(rc, keys_eff + keys_wait + ["step_s"], "effwaitstep", dirs)
+    case_rows += envelope(rc, keys_eff + keys_wait + ["step_s"] + keys_cap, "effwaitstepcap", dirs)
 
     # 效率端點再加形狀端點（段 3A 修正 A3）：步長、輸出長度、輸入長度只作用在 rollout，單獨動時變化大
     for tag, extra in (("effstep", ["step_s"]), ("effosl_isl", ["osl", "isl"]), ("effstep_osl_isl", ["step_s", "osl", "isl"])):
@@ -343,6 +350,8 @@ def main():
                 ov[nm] = {c: end_value(row, case) for c, row in mn.inputs[nm]["cells"].items()}
         v0 = mn.compute(ov)
         ov["ttft_ok"] = {c: "是" for c in v0["ttft_ok"]}   # 強化學習 rollout 沒有首 token 時間上限
+        if b["conc_cap_on"][()] == 1:   # 改值 2026-12-12：與 rl_compute 相同，批次加每顆同時軌跡上限
+            ov["batch"] = {c: min(x, b["conc_cap"][()]) for c, x in v0["batch"].items()}
         v = mn.compute(ov)
         ndims = mn.dims_of("gpu_s_per_m_decode")
         for c, dec in v["gpu_s_per_m_decode"].items():

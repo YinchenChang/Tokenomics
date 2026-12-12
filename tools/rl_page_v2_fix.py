@@ -9,6 +9,8 @@
   4. 一致做法（M4）：五列都先加併發上限（Olmo 3／3.1 用 olmo_inflight 的 low／base／high；新三列用 rl_validate_step.r_roll_capped），
      再由加上限後的五列推等待，與 rl_compute 的併發上限（批次 ≤ 每顆軌跡數）同時套用；
   5. RollArt 依記帳規則把環境初始化算進 rollout 占用後的比值（S2）。
+改值 2026-12-12（強化學習占用比一致做法）後：rl_compute 一律先套 tools/rl_before.py 的改值前狀態，結果檔與改值前逐格相同
+（這些取法是相對改值前的基準算的；採用後的值見 tools/rl_consistent_cases.py）。
 輸出：data/results/rl_page_v2_fix.csv（scenario, gen, tier, name, value）
 用法：python3 tools/rl_page_v2_fix.py
 """
@@ -20,6 +22,8 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 from calc import load  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, "tools"))
+import rl_before  # noqa: E402
 
 OUT = os.path.join(REPO, "data", "results")
 H100_POINT_CHIP = "H100"
@@ -54,7 +58,8 @@ def main():
     re_ = load("rl_engine_check", REPO)
     e = re_.compute()
     rc = load("rl_compute", REPO)
-    base = rc.compute()
+    before = rl_before.overrides(rc)
+    base = rc.compute(before)
     rows = []
 
     def put(sc, name, val, gen="", tier=""):
@@ -79,7 +84,7 @@ def main():
         ov = {"roll_wait": {k: wait for k in base["roll_wait"]}}
         if with_cap:
             ov["batch"] = {k: min(v, cap) if isinstance(v, float) else v for k, v in base["batch"].items()}
-        v = rc.compute(ov)
+        v = rc.compute(rl_before.merged(before, ov))
         for n in METRICS:
             for key, x in v[n].items():
                 d = dict(zip(rc.dims_of(n), key))

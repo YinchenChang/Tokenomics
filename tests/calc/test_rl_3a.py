@@ -64,12 +64,15 @@ def test_rl_inputs_tags_ranges_sources():
 def test_occupancy_conversion(rc):
     v = rc.values
     w_r = v["roll_wait"][()]
-    assert close(w_r, v["wait_env"][()] + v["wait_sched"][()] + v["wait_sync"][()])
+    # 改值 2026-12-12（一致做法）：合計改由輸入 rl_wait_roll_total；三個分項只供對照（roll_wait_parts），差額另列
+    assert close(w_r, v["wait_roll_total"][()])
+    assert close(v["roll_wait_parts"][()], v["wait_env"][()] + v["wait_sched"][()] + v["wait_sync"][()])
+    assert close(v["roll_wait_gap"][()], w_r - v["roll_wait_parts"][()])
     for c, eff in v["roll_eff_s"].items():
         assert close(v["roll_occ_s"][c], eff / (1 - w_r)), c
         assert close(v["trainer_occ_s"][c], v["trainer_side_eff_s"][c] / (1 - v["wait_trainer"][()])), c
         assert close(v["ratio_occ_check"][c], v["ratio_occ"][c]), c
-    zero = {n: {(): 0.0} for n in ("wait_env", "wait_sched", "wait_sync", "wait_trainer")}
+    zero = {n: {(): 0.0} for n in ("wait_roll_total", "wait_trainer")}
     v0 = rc.compute(zero)
     for c, eff in v0["roll_eff_s"].items():
         assert close(v0["roll_occ_s"][c], eff) and close(v0["trainer_occ_s"][c], v0["trainer_side_eff_s"][c])
@@ -101,7 +104,7 @@ def test_engine_reuse_reproduces_perf_batch(rc):
     """把長度換回 perf_batch 的值（單回合）時，批次引擎的每 M token GPU 秒與 perf_batch 逐格相同。"""
     pb = rc.ext["perf_batch"].values
     ov = {"isl": dict(pb["isl"]), "osl": dict(pb["osl"]), "turns": {(): 1.0}, "prefix_shared": {(): 0.0},
-          "slo_tps": dict(pb["slo_tps"])}
+          "slo_tps": dict(pb["slo_tps"]), "conc_cap_on": {(): 0.0}}   # 不加併發上限時才與 perf_batch 相同
     v = rc.compute(ov)
     for n in ("gpu_s_per_m_prefill", "gpu_s_per_m_decode", "gpu_s_per_m_cached", "flops_decode_g", "flops_prefill_g", "batch"):
         for c, x in pb[n].items():
@@ -115,7 +118,8 @@ def test_engine_rows_are_reused_from_perf_batch(rc):
     reused = [n for n, f in rc.formulas.items() if f["reused_from"] and f["reused_from"].startswith("perf_batch.")]
     assert len(reused) >= 20
     for n in reused:
-        assert rc.formulas[n]["expr"] == pb.formulas[n]["expr"], n
+        src = rc.formulas[n]["reused_from"].split(".", 1)[1]   # batch_engine 沿用 perf_batch.batch（改值 2026-12-12）
+        assert rc.formulas[n]["expr"] == pb.formulas[src]["expr"], n
 
 
 def test_trainer_flops_matches_training_at_same_lengths(rc):

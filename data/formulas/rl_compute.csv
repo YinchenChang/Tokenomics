@@ -15,6 +15,9 @@ wait_env,,rl_inputs.rl_wait_env,%,rollout 等環境比例＝rl_inputs.rl_wait_en
 wait_sched,,rl_inputs.rl_wait_sched,%,rollout 排程空檔比例＝rl_inputs.rl_wait_sched
 wait_sync,,rl_inputs.rl_wait_sync,%,rollout 權重同步比例＝rl_inputs.rl_wait_sync
 borrow_frac,,rl_inputs.rl_borrow_frac,%,rollout 可借用離峰比例＝rl_inputs.rl_borrow_frac（只作顯示）
+conc_cap,,rl_inputs.rl_conc_cap,條/GPU,每顆 GPU 同時最多幾條軌跡＝rl_inputs.rl_conc_cap（改值 2026-12-12（強化學習占用比一致做法） 新增）
+conc_cap_on,,rl_inputs.rl_conc_cap_on,選擇,併發上限開關（1＝開）＝rl_inputs.rl_conc_cap_on（改值 2026-12-12（強化學習占用比一致做法） 新增）
+wait_roll_total,,rl_inputs.rl_wait_roll_total,%,rollout 等待合計＝rl_inputs.rl_wait_roll_total（改值 2026-12-12（強化學習占用比一致做法） 新增）
 in_turn,tier,isl / turns,tok,每回合新輸入（假設各回合平均分配）
 out_turn,tier,osl / turns,tok,每回合輸出（假設各回合平均分配）
 in_fresh,tier,prefix_shared * in_turn / group + (1 - prefix_shared) * in_turn + (isl - in_turn),tok,每個樣本要真正 prefill 的新輸入：第一回合輸入中共用的部分由同題 group 個樣本分攤（只算一次），不共用的部分與後續回合的新輸入各自算
@@ -70,7 +73,9 @@ t_seq_ms,"gen,tier",@perf_batch.t_seq_ms,ms,沿用 perf_batch.t_seq_ms 的算式
 seq_bind,"gen,tier",@perf_batch.seq_bind,,沿用 perf_batch.seq_bind 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
 batch_slo,"gen,tier",@perf_batch.batch_slo,序列/GPU,沿用 perf_batch.batch_slo 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
 batch_hbm,"gen,tier",@perf_batch.batch_hbm,序列/GPU,沿用 perf_batch.batch_hbm 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
-batch,"gen,tier",@perf_batch.batch,序列/GPU,沿用 perf_batch.batch 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+batch_engine,"gen,tier",@perf_batch.batch,序列/GPU,批次引擎算出的批次（速度下限與 HBM 容量取小；沿用 perf_batch.batch 的算式）。改值 2026-12-12（強化學習占用比一致做法）：原名 batch，改名後由下一列 batch 加併發上限
+batch,"gen,tier","where(conc_cap_on == 1, min(batch_engine, conc_cap), batch_engine)",序列/GPU,"採用的 rollout 批次（每顆 GPU 同時在生成的序列）＝開啟併發上限時取 min(批次引擎的批次, 每顆同時軌跡上限)，否則＝批次引擎的批次。改值 2026-12-12（強化學習占用比一致做法） 新增；改值前＝@perf_batch.batch（無上限）。下游 decode_tps_gpu、user_tps 等沿用 perf_batch 的算式，讀本列"
+cap_binds,"gen,tier","where(conc_cap_on == 1, where(conc_cap < batch_engine, ""是"", ""否""), ""未開"")",,併發上限是否真的壓低了批次（是＝批次由上限決定；binding 欄仍顯示批次引擎本身的綁定）。改值 2026-12-12（強化學習占用比一致做法） 新增
 decode_tps_gpu,"gen,tier",@perf_batch.decode_tps_gpu,tok/s,沿用 perf_batch.decode_tps_gpu 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
 user_tps,"gen,tier",@perf_batch.user_tps,tok/s,沿用 perf_batch.user_tps 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
 binding,"gen,tier",@perf_batch.binding,,沿用 perf_batch.binding 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
@@ -84,7 +89,9 @@ roll_prefill_s,"gen,tier",in_fresh * gpu_s_per_m_prefill / 1e6,GPU-s,rollout 每
 roll_cached_s,"gen,tier",in_cached * gpu_s_per_m_cached / 1e6,GPU-s,rollout 每個樣本：快取輸入載入有效 GPU 秒（共用開頭＋多回合重讀）
 roll_decode_s,"gen,tier","where(isnum(gpu_s_per_m_decode), osl * gpu_s_per_m_decode / 1e6, gpu_s_per_m_decode)",GPU-s,rollout 每個樣本：輸出 decode 有效 GPU 秒（文字＝批次引擎不可達）
 roll_eff_s,"gen,tier","where(isnum(roll_decode_s), roll_prefill_s + roll_cached_s + roll_decode_s, roll_decode_s)",GPU-s,rollout 每個樣本有效 GPU 秒（真的在算）
-roll_wait,,wait_env + wait_sched + wait_sync,%,rollout 等待比例合計（等環境＋排程空檔＋權重同步）
+roll_wait_parts,,wait_env + wait_sched + wait_sync,%,已知的 rollout 等待分項合計（等環境＋排程空檔＋權重同步）；改值 2026-12-12（強化學習占用比一致做法） 起只供對照，不進占用換算。改值前這就是 roll_wait（0.362）
+roll_wait,,wait_roll_total,%,rollout 等待比例合計＝rl_inputs.rl_wait_roll_total（由加併發上限後的公開驗證點推得；差額先全算成等待）。改值 2026-12-12（強化學習占用比一致做法）；改值前算式為 wait_env + wait_sched + wait_sync（原說明：rollout 等待比例合計（等環境＋排程空檔＋權重同步））
+roll_wait_gap,,roll_wait - roll_wait_parts,%,合計與已知分項的差額：現有資料分不開的部分（模型可能高估 rollout 效率、驗證點回應長度假設偏短、未量測的等待）。改值 2026-12-12（強化學習占用比一致做法） 新增
 roll_occ_s,"gen,tier","where(isnum(roll_eff_s), roll_eff_s / (1 - roll_wait), roll_eff_s)",GPU-s,rollout 每個樣本占用 GPU 秒＝有效 ÷（1 − 等待合計）
 rl_sample_isl,tier,isl,tok,供沿用 training 算式的名稱（＝isl）
 rl_sample_osl,tier,osl,tok,供沿用 training 算式的名稱（＝osl）

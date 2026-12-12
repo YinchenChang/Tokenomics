@@ -48,7 +48,13 @@ FUNCS = {
     "isnum": (1, 1), "concat": (1, None),
     "and": (1, None), "or": (1, None), "not": (1, 1),
     "sum_over": (2, None),  # sum_over(x, 維度1[, 維度2…])：沿列出的維度加總（規格 v0.2 第 4.3 節）
+    # 規格 v0.4 第 4.3 節：自然對數、指數；沿維度取最小、最大、連乘（參數與檢查比照 sum_over）
+    "ln": (1, 1), "exp": (1, 1),
+    "min_over": (2, None), "max_over": (2, None), "prod_over": (2, None),
 }
+
+# 沿維度彙總的函式（第 1 個參數是被彙總的算式，第 2 個起是維度名稱）
+OVER_FUNCS = ("sum_over", "min_over", "max_over", "prod_over")
 
 _CMP = ("==", "!=", "<", "<=", ">", ">=")
 
@@ -151,12 +157,12 @@ class _Parser:
                 lo, hi = FUNCS[val]
                 if len(args) < lo or (hi is not None and len(args) > hi):
                     raise CalcError(f"函式 {val}() 參數數目不對：{len(args)}")
-                if val == "sum_over":
+                if val in OVER_FUNCS:
                     names = [a[1] for a in args[1:] if a[0] == "dim"]
                     if len(names) != len(args) - 1:
-                        raise CalcError("sum_over(x, 維度…)：第 2 個起的參數必須是維度名稱")
+                        raise CalcError(f"{val}(x, 維度…)：第 2 個起的參數必須是維度名稱")
                     if len(set(names)) != len(names):
-                        raise CalcError("sum_over：同一維度列了兩次")
+                        raise CalcError(f"{val}：同一維度列了兩次")
                 return ("call", val, args)
             if "." not in val and val in self.dim_names:
                 return ("dim", val)
@@ -205,7 +211,7 @@ def refs(node, out=None):
 
 def required_dims(node, ref_dims, maps_to=None):
     """算式需要本格提供的維度（廣播檢查用）。ref_dims(name, sel) → 該引用未被指定掉的維度集合。
-    sum_over(x, d…) 內的 d 由函式自己走訪，不需要外層提供；d 必須是 x 需要的維度，否則報錯。
+    sum_over／min_over／max_over／prod_over(x, d…) 內的 d 由函式自己走訪，不需要外層提供；d 必須是 x 需要的維度，否則報錯。
     maps_to＝{維度: 可對應到的維度集合}（dims.csv map 欄）；被加總維度可對應到的維度也一併由函式提供。"""
     maps_to = maps_to or {}
     t = node[0]
@@ -218,12 +224,13 @@ def required_dims(node, ref_dims, maps_to=None):
     if t == "bin":
         return required_dims(node[2], ref_dims, maps_to) | required_dims(node[3], ref_dims, maps_to)
     if t == "call":
-        if node[1] == "sum_over":
+        if node[1] in OVER_FUNCS:
             inner = required_dims(node[2][0], ref_dims, maps_to)
             summed = [a[1] for a in node[2][1:]]
             missing = [d for d in summed if d not in inner]
             if missing:
-                raise CalcError(f"sum_over：被加總的維度 {missing} 不在 x 的維度 {sorted(inner)} 內")
+                word = "加總" if node[1] == "sum_over" else "彙總"
+                raise CalcError(f"{node[1]}：被{word}的維度 {missing} 不在 x 的維度 {sorted(inner)} 內")
             covered = set(summed)
             for d in summed:
                 covered |= set(maps_to.get(d, ()))
@@ -340,19 +347,29 @@ def evaluate(node, lookup, coords, dim_keys=None):
                 if v:
                     return True
             return False
-        if f == "sum_over":
+        if f in OVER_FUNCS:
             if dim_keys is None:
-                raise CalcError("sum_over 需要維度表")
+                raise CalcError(f"{f} 需要維度表")
             dims = [a[1] for a in args[1:]]
-            total = 0.0
+            word = "被加總值" if f == "sum_over" else "被彙總值"
+            acc = None
             for combo in itertools.product(*[dim_keys[d] for d in dims]):
                 extra = dict(zip(dims, combo))
                 v = evaluate(args[0], lookup, _extend(coords, extra), dim_keys)
                 if not _isnum(v):
                     where = ", ".join(f"{d}={k}" for d, k in extra.items())
-                    raise CalcError(f"sum_over 的被加總值在 [{where}] 不是數值：{v!r}")
-                total += v
-            return total
+                    raise CalcError(f"{f} 的{word}在 [{where}] 不是數值：{v!r}")
+                if f == "sum_over":
+                    acc = (0.0 if acc is None else acc) + v
+                elif f == "prod_over":
+                    acc = (1.0 if acc is None else acc) * v
+                elif f == "min_over":
+                    acc = v if acc is None else min(acc, v)
+                else:
+                    acc = v if acc is None else max(acc, v)
+            if acc is None:
+                raise CalcError(f"{f}：維度 {dims} 沒有任何鍵")
+            return acc
         vals = [evaluate(a, lookup, coords, dim_keys) for a in args]
         if f == "not":
             if not isinstance(vals[0], bool):
@@ -377,6 +394,15 @@ def evaluate(node, lookup, coords, dim_keys=None):
             if nums[0] < 0:
                 raise CalcError("sqrt 負數")
             return math.sqrt(nums[0])
+        if f == "ln":
+            if nums[0] <= 0:
+                raise CalcError("ln 的引數須大於 0")
+            return math.log(nums[0])
+        if f == "exp":
+            try:
+                return math.exp(nums[0])
+            except OverflowError:
+                raise CalcError("exp 溢位")
     raise CalcError(f"未知節點 {t}")
 
 

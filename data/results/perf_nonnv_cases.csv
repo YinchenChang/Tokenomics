@@ -1199,52 +1199,52 @@ low,nx_tok_per_kwh_hi,Astra,,TPUv7,,,399206.9624629324,tok/kWh
 low,nx_tok_per_kwh_hi,Astra,,Trn3,,,1354617.316703047,tok/kWh
 low,nx_tok_per_kwh_hi,Astra,,Trn2,,,869646.0172581215,tok/kWh
 low,nx_tok_gw_year_mid,Luna,,TPUv7,,,68915192344.56822,M tok/年
-low,nx_tok_gw_year_mid,Luna,,Trn3,,,186449565894.25656,M tok/年
+low,nx_tok_gw_year_mid,Luna,,Trn3,,,162370117360.34702,M tok/年
 low,nx_tok_gw_year_mid,Luna,,Trn2,,,65521608304.4529,M tok/年
 low,nx_tok_gw_year_mid,Sol,,TPUv7,,,15711132749.22572,M tok/年
-low,nx_tok_gw_year_mid,Sol,,Trn3,,,45382516475.50499,M tok/年
+low,nx_tok_gw_year_mid,Sol,,Trn3,,,38606168346.693665,M tok/年
 low,nx_tok_gw_year_mid,Sol,,Trn2,,,15255055014.762169,M tok/年
 low,nx_tok_gw_year_mid,Terra,,TPUv7,,,26720600813.895836,M tok/年
-low,nx_tok_gw_year_mid,Terra,,Trn3,,,73028955730.67941,M tok/年
+low,nx_tok_gw_year_mid,Terra,,Trn3,,,62241353805.2028,M tok/年
 low,nx_tok_gw_year_mid,Terra,,Trn2,,,20598198340.886574,M tok/年
 low,nx_tok_gw_year_mid,Astra,,TPUv7,,,3497052991.175288,M tok/年
-low,nx_tok_gw_year_mid,Astra,,Trn3,,,8635750544.512674,M tok/年
+low,nx_tok_gw_year_mid,Astra,,Trn3,,,7560902861.991062,M tok/年
 low,nx_tok_gw_year_mid,Astra,,Trn2,,,TTFT 不可達,M tok/年
 low,nx_tok_per_chip_s_mid,Luna,,TPUv7,,,2840.8723378975988,tok/s/顆
-low,nx_tok_per_chip_s_mid,Luna,,Trn3,,,10346.484662447647,tok/s/顆
+low,nx_tok_per_chip_s_mid,Luna,,Trn3,,,9010.264630283082,tok/s/顆
 low,nx_tok_per_chip_s_mid,Luna,,Trn2,,,1753.039605748419,tok/s/顆
 low,nx_tok_per_chip_s_mid,Sol,,TPUv7,,,647.6557766994367,tok/s/顆
-low,nx_tok_per_chip_s_mid,Sol,,Trn3,,,2518.3727749915574,tok/s/顆
+low,nx_tok_per_chip_s_mid,Sol,,Trn3,,,2142.338743236743,tok/s/顆
 low,nx_tok_per_chip_s_mid,Sol,,Trn2,,,408.1510866535255,tok/s/顆
 low,nx_tok_per_chip_s_mid,Terra,,TPUv7,,,1101.496101536802,tok/s/顆
-low,nx_tok_per_chip_s_mid,Terra,,Trn3,,,4052.5327412699444,tok/s/顆
+low,nx_tok_per_chip_s_mid,Terra,,Trn3,,,3453.9056684140314,tok/s/顆
 low,nx_tok_per_chip_s_mid,Terra,,Trn2,,,551.1076182814259,tok/s/顆
 low,nx_tok_per_chip_s_mid,Astra,,TPUv7,,,144.15806977828115,tok/s/顆
-low,nx_tok_per_chip_s_mid,Astra,,Trn3,,,479.2162434328127,tok/s/顆
+low,nx_tok_per_chip_s_mid,Astra,,Trn3,,,419.5706496855771,tok/s/顆
 low,nx_tok_per_chip_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/顆
 low,nx_tok_per_mw_s_mid,Luna,,TPUv7,,,2185286.4137673834,tok/s/MW
-low,nx_tok_per_mw_s_mid,Luna,,Trn3,,,5912276.949970084,tok/s/MW
+low,nx_tok_per_mw_s_mid,Luna,,Trn3,,,5148722.645876047,tok/s/MW
 low,nx_tok_per_mw_s_mid,Luna,,Trn2,,,2077676.569775904,tok/s/MW
 low,nx_tok_per_mw_s_mid,Sol,,TPUv7,,,498196.751307259,tok/s/MW
-low,nx_tok_per_mw_s_mid,Sol,,Trn3,,,1439070.1571380326,tok/s/MW
+low,nx_tok_per_mw_s_mid,Sol,,Trn3,,,1224193.567563853,tok/s/MW
 low,nx_tok_per_mw_s_mid,Sol,,Trn2,,,483734.6212189932,tok/s/MW
 low,nx_tok_per_mw_s_mid,Terra,,TPUv7,,,847304.6934898477,tok/s/MW
-low,nx_tok_per_mw_s_mid,Terra,,Trn3,,,2315732.9950113967,tok/s/MW
+low,nx_tok_per_mw_s_mid,Terra,,Trn3,,,1973660.381950875,tok/s/MW
 low,nx_tok_per_mw_s_mid,Terra,,Trn2,,,653164.584629838,tok/s/MW
 low,nx_tok_per_mw_s_mid,Astra,,TPUv7,,,110890.82290637011,tok/s/MW
-low,nx_tok_per_mw_s_mid,Astra,,Trn3,,,273837.85339017864,tok/s/MW
+low,nx_tok_per_mw_s_mid,Astra,,Trn3,,,239754.6569631869,tok/s/MW
 low,nx_tok_per_mw_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/MW
 low,nx_tok_per_kwh_mid,Luna,,TPUv7,,,7867031.08956258,tok/kWh
-low,nx_tok_per_kwh_mid,Luna,,Trn3,,,21284197.0198923,tok/kWh
+low,nx_tok_per_kwh_mid,Luna,,Trn3,,,18535401.52515377,tok/kWh
 low,nx_tok_per_kwh_mid,Luna,,Trn2,,,7479635.651193254,tok/kWh
 low,nx_tok_per_kwh_mid,Sol,,TPUv7,,,1793508.3047061325,tok/kWh
-low,nx_tok_per_kwh_mid,Sol,,Trn3,,,5180652.5656969175,tok/kWh
+low,nx_tok_per_kwh_mid,Sol,,Trn3,,,4407096.843229871,tok/kWh
 low,nx_tok_per_kwh_mid,Sol,,Trn2,,,1741444.6363883754,tok/kWh
 low,nx_tok_per_kwh_mid,Terra,,TPUv7,,,3050296.8965634517,tok/kWh
-low,nx_tok_per_kwh_mid,Terra,,Trn3,,,8336638.782041028,tok/kWh
+low,nx_tok_per_kwh_mid,Terra,,Trn3,,,7105177.375023151,tok/kWh
 low,nx_tok_per_kwh_mid,Terra,,Trn2,,,2351392.504667417,tok/kWh
 low,nx_tok_per_kwh_mid,Astra,,TPUv7,,,399206.9624629324,tok/kWh
-low,nx_tok_per_kwh_mid,Astra,,Trn3,,,985816.2722046431,tok/kWh
+low,nx_tok_per_kwh_mid,Astra,,Trn3,,,863116.7650674728,tok/kWh
 low,nx_tok_per_kwh_mid,Astra,,Trn2,,,TTFT 不可達,tok/kWh
 low,nx_chips_per_gw,,,TPUv7,,,769230.7692307692,顆/GW
 low,nx_chips_per_gw,,,Trn3,,,571428.5714285714,顆/GW
@@ -2449,52 +2449,52 @@ base,nx_tok_per_kwh_hi,Astra,,TPUv7,,,1321354.6608064242,tok/kWh
 base,nx_tok_per_kwh_hi,Astra,,Trn3,,,1837659.150566149,tok/kWh
 base,nx_tok_per_kwh_hi,Astra,,Trn2,,,869646.0172581215,tok/kWh
 base,nx_tok_gw_year_mid,Luna,,TPUv7,,,226353042931.48666,M tok/年
-base,nx_tok_gw_year_mid,Luna,,Trn3,,,252935457608.48758,M tok/年
+base,nx_tok_gw_year_mid,Luna,,Trn3,,,220269539054.7343,M tok/年
 base,nx_tok_gw_year_mid,Luna,,Trn2,,,141191296051.61517,M tok/年
 base,nx_tok_gw_year_mid,Sol,,TPUv7,,,52053298409.313736,M tok/年
-base,nx_tok_gw_year_mid,Sol,,Trn3,,,61565429327.23546,M tok/年
+base,nx_tok_gw_year_mid,Sol,,Trn3,,,52372708997.45266,M tok/年
 base,nx_tok_gw_year_mid,Sol,,Trn2,,,34126246344.802814,M tok/年
 base,nx_tok_gw_year_mid,Terra,,TPUv7,,,87986558901.9745,M tok/年
-base,nx_tok_gw_year_mid,Terra,,Trn3,,,99070288781.92943,M tok/年
+base,nx_tok_gw_year_mid,Terra,,Trn3,,,84435945084.57744,M tok/年
 base,nx_tok_gw_year_mid,Terra,,Trn2,,,43275557347.60993,M tok/年
 base,nx_tok_gw_year_mid,Astra,,TPUv7,,,11575066828.664274,M tok/年
-base,nx_tok_gw_year_mid,Astra,,Trn3,,,11715165467.362154,M tok/年
+base,nx_tok_gw_year_mid,Astra,,Trn3,,,10257038766.266945,M tok/年
 base,nx_tok_gw_year_mid,Astra,,Trn2,,,TTFT 不可達,M tok/年
 base,nx_tok_per_chip_s_mid,Luna,,TPUv7,,,7787.704578280792,tok/s/顆
-base,nx_tok_per_chip_s_mid,Luna,,Trn3,,,10346.484662447647,tok/s/顆
+base,nx_tok_per_chip_s_mid,Luna,,Trn3,,,9010.264630283082,tok/s/顆
 base,nx_tok_per_chip_s_mid,Luna,,Trn2,,,3777.592467134395,tok/s/顆
 base,nx_tok_per_chip_s_mid,Sol,,TPUv7,,,1790.9002021215565,tok/s/顆
-base,nx_tok_per_chip_s_mid,Sol,,Trn3,,,2518.3727749915574,tok/s/顆
+base,nx_tok_per_chip_s_mid,Sol,,Trn3,,,2142.338743236743,tok/s/顆
 base,nx_tok_per_chip_s_mid,Sol,,Trn2,,,913.0523957834657,tok/s/顆
 base,nx_tok_per_chip_s_mid,Terra,,TPUv7,,,3027.1884959615145,tok/s/顆
-base,nx_tok_per_chip_s_mid,Terra,,Trn3,,,4052.5327412699444,tok/s/顆
+base,nx_tok_per_chip_s_mid,Terra,,Trn3,,,3453.9056684140314,tok/s/顆
 base,nx_tok_per_chip_s_mid,Terra,,Trn2,,,1157.8434649938445,tok/s/顆
 base,nx_tok_per_chip_s_mid,Astra,,TPUv7,,,398.2416130486028,tok/s/顆
-base,nx_tok_per_chip_s_mid,Astra,,Trn3,,,479.2162434328127,tok/s/顆
+base,nx_tok_per_chip_s_mid,Astra,,Trn3,,,419.5706496855771,tok/s/顆
 base,nx_tok_per_chip_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/顆
 base,nx_tok_per_mw_s_mid,Luna,,TPUv7,,,7177607.906249577,tok/s/MW
-base,nx_tok_per_mw_s_mid,Luna,,Trn3,,,8020530.746083447,tok/s/MW
+base,nx_tok_per_mw_s_mid,Luna,,Trn3,,,6984701.263785334,tok/s/MW
 base,nx_tok_per_mw_s_mid,Luna,,Trn2,,,4477146.627714839,tok/s/MW
 base,nx_tok_per_mw_s_mid,Sol,,TPUv7,,,1650599.2646281626,tok/s/MW
-base,nx_tok_per_mw_s_mid,Sol,,Trn3,,,1952226.9573577961,tok/s/MW
+base,nx_tok_per_mw_s_mid,Sol,,Trn3,,,1660727.7079354597,tok/s/MW
 base,nx_tok_per_mw_s_mid,Sol,,Trn2,,,1082136.1727804036,tok/s/MW
 base,nx_tok_per_mw_s_mid,Terra,,TPUv7,,,2790035.480148861,tok/s/MW
-base,nx_tok_per_mw_s_mid,Terra,,Trn3,,,3141498.2490464677,tok/s/MW
+base,nx_tok_per_mw_s_mid,Terra,,Trn3,,,2677446.25458452,tok/s/MW
 base,nx_tok_per_mw_s_mid,Terra,,Trn2,,,1372258.921474186,tok/s/MW
 base,nx_tok_per_mw_s_mid,Astra,,TPUv7,,,367042.9613351178,tok/s/MW
-base,nx_tok_per_mw_s_mid,Astra,,Trn3,,,371485.4600254362,tok/s/MW
+base,nx_tok_per_mw_s_mid,Astra,,Trn3,,,325248.56564773415,tok/s/MW
 base,nx_tok_per_mw_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/MW
 base,nx_tok_per_kwh_mid,Luna,,TPUv7,,,25839388.46249848,tok/kWh
-base,nx_tok_per_kwh_mid,Luna,,Trn3,,,28873910.68590041,tok/kWh
+base,nx_tok_per_kwh_mid,Luna,,Trn3,,,25144924.549627203,tok/kWh
 base,nx_tok_per_kwh_mid,Luna,,Trn2,,,16117727.85977342,tok/kWh
 base,nx_tok_per_kwh_mid,Sol,,TPUv7,,,5942157.352661385,tok/kWh
-base,nx_tok_per_kwh_mid,Sol,,Trn3,,,7028017.046488066,tok/kWh
+base,nx_tok_per_kwh_mid,Sol,,Trn3,,,5978619.748567655,tok/kWh
 base,nx_tok_per_kwh_mid,Sol,,Trn2,,,3895690.2220094535,tok/kWh
 base,nx_tok_per_kwh_mid,Terra,,TPUv7,,,10044127.7285359,tok/kWh
-base,nx_tok_per_kwh_mid,Terra,,Trn3,,,11309393.696567286,tok/kWh
+base,nx_tok_per_kwh_mid,Terra,,Trn3,,,9638806.516504273,tok/kWh
 base,nx_tok_per_kwh_mid,Terra,,Trn2,,,4940132.11730707,tok/kWh
 base,nx_tok_per_kwh_mid,Astra,,TPUv7,,,1321354.6608064242,tok/kWh
-base,nx_tok_per_kwh_mid,Astra,,Trn3,,,1337347.6560915702,tok/kWh
+base,nx_tok_per_kwh_mid,Astra,,Trn3,,,1170894.836331843,tok/kWh
 base,nx_tok_per_kwh_mid,Astra,,Trn2,,,TTFT 不可達,tok/kWh
 base,nx_chips_per_gw,,,TPUv7,,,921658.9861751152,顆/GW
 base,nx_chips_per_gw,,,Trn3,,,775193.7984496123,顆/GW
@@ -3699,52 +3699,52 @@ high,nx_tok_per_kwh_hi,Astra,,TPUv7,,,1448151.3201767376,tok/kWh
 high,nx_tok_per_kwh_hi,Astra,,Trn3,,,3561343.1888006874,tok/kWh
 high,nx_tok_per_kwh_hi,Astra,,Trn2,,,1376470.4999949746,tok/kWh
 high,nx_tok_gw_year_mid,Luna,,TPUv7,,,248073789475.4172,M tok/年
-high,nx_tok_gw_year_mid,Luna,,Trn3,,,488671049475.2241,M tok/年
+high,nx_tok_gw_year_mid,Luna,,Trn3,,,425737751527.79724,M tok/年
 high,nx_tok_gw_year_mid,Luna,,Trn2,,,277412857300.1115,M tok/年
 high,nx_tok_gw_year_mid,Sol,,TPUv7,,,57048311893.03576,M tok/年
-high,nx_tok_gw_year_mid,Sol,,Trn3,,,120468738286.97322,M tok/年
+high,nx_tok_gw_year_mid,Sol,,Trn3,,,102654590798.76483,M tok/年
 high,nx_tok_gw_year_mid,Sol,,Trn2,,,67505656078.36478,M tok/年
 high,nx_tok_gw_year_mid,Terra,,TPUv7,,,96429713544.08315,M tok/年
-high,nx_tok_gw_year_mid,Terra,,Trn3,,,191926133204.11295,M tok/年
+high,nx_tok_gw_year_mid,Terra,,Trn3,,,163676106202.3192,M tok/年
 high,nx_tok_gw_year_mid,Terra,,Trn2,,,89620615459.02515,M tok/年
 high,nx_tok_gw_year_mid,Astra,,TPUv7,,,12685805564.74822,M tok/年
-high,nx_tok_gw_year_mid,Astra,,Trn3,,,22693725510.23222,M tok/年
+high,nx_tok_gw_year_mid,Astra,,Trn3,,,19860394596.83914,M tok/年
 high,nx_tok_gw_year_mid,Astra,,Trn2,,,TTFT 不可達,M tok/年
 high,nx_tok_per_chip_s_mid,Luna,,TPUv7,,,7787.704578280792,tok/s/顆
-high,nx_tok_per_chip_s_mid,Luna,,Trn3,,,14565.91788770645,tok/s/顆
+high,nx_tok_per_chip_s_mid,Luna,,Trn3,,,12690.052208147177,tok/s/顆
 high,nx_tok_per_chip_s_mid,Luna,,Trn2,,,6597.527998956228,tok/s/顆
 high,nx_tok_per_chip_s_mid,Sol,,TPUv7,,,1790.9002021215565,tok/s/顆
-high,nx_tok_per_chip_s_mid,Sol,,Trn3,,,3590.836313728907,tok/s/顆
+high,nx_tok_per_chip_s_mid,Sol,,Trn3,,,3059.846377182868,tok/s/顆
 high,nx_tok_per_chip_s_mid,Sol,,Trn2,,,1605.4427339793754,tok/s/顆
 high,nx_tok_per_chip_s_mid,Terra,,TPUv7,,,3027.1884959615145,tok/s/顆
-high,nx_tok_per_chip_s_mid,Terra,,Trn3,,,5720.78149454167,tok/s/顆
+high,nx_tok_per_chip_s_mid,Terra,,Trn3,,,4878.727163564815,tok/s/顆
 high,nx_tok_per_chip_s_mid,Terra,,Trn2,,,2131.3883052469832,tok/s/顆
 high,nx_tok_per_chip_s_mid,Astra,,TPUv7,,,398.2416130486028,tok/s/顆
-high,nx_tok_per_chip_s_mid,Astra,,Trn3,,,676.4365163501484,tok/s/顆
+high,nx_tok_per_chip_s_mid,Astra,,Trn3,,,591.982842498376,tok/s/顆
 high,nx_tok_per_chip_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/顆
 high,nx_tok_per_mw_s_mid,Luna,,TPUv7,,,7866368.2608896885,tok/s/MW
-high,nx_tok_per_mw_s_mid,Luna,,Trn3,,,15495657.32734729,tok/s/MW
+high,nx_tok_per_mw_s_mid,Luna,,Trn3,,,13500055.540582104,tok/s/MW
 high,nx_tok_per_mw_s_mid,Luna,,Trn2,,,8796703.998608304,tok/s/MW
 high,nx_tok_per_mw_s_mid,Sol,,TPUv7,,,1808990.1031530874,tok/s/MW
-high,nx_tok_per_mw_s_mid,Sol,,Trn3,,,3820038.6316264975,tok/s/MW
+high,nx_tok_per_mw_s_mid,Sol,,Trn3,,,3255155.7204073067,tok/s/MW
 high,nx_tok_per_mw_s_mid,Sol,,Trn2,,,2140590.3119725008,tok/s/MW
 high,nx_tok_per_mw_s_mid,Terra,,TPUv7,,,3057766.1575368834,tok/s/MW
-high,nx_tok_per_mw_s_mid,Terra,,Trn3,,,6085937.760150715,tok/s/MW
+high,nx_tok_per_mw_s_mid,Terra,,Trn3,,,5190135.280388102,tok/s/MW
 high,nx_tok_per_mw_s_mid,Terra,,Trn2,,,2841851.0736626443,tok/s/MW
 high,nx_tok_per_mw_s_mid,Astra,,TPUv7,,,402264.2556046493,tok/s/MW
-high,nx_tok_per_mw_s_mid,Astra,,Trn3,,,719613.3152661155,tok/s/MW
+high,nx_tok_per_mw_s_mid,Astra,,Trn3,,,629768.9813812512,tok/s/MW
 high,nx_tok_per_mw_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/MW
 high,nx_tok_per_kwh_mid,Luna,,TPUv7,,,28318925.739202876,tok/kWh
-high,nx_tok_per_kwh_mid,Luna,,Trn3,,,55784366.37845024,tok/kWh
+high,nx_tok_per_kwh_mid,Luna,,Trn3,,,48600199.94609557,tok/kWh
 high,nx_tok_per_kwh_mid,Luna,,Trn2,,,31668134.394989897,tok/kWh
 high,nx_tok_per_kwh_mid,Sol,,TPUv7,,,6512364.371351115,tok/kWh
-high,nx_tok_per_kwh_mid,Sol,,Trn3,,,13752139.07385539,tok/kWh
+high,nx_tok_per_kwh_mid,Sol,,Trn3,,,11718560.593466304,tok/kWh
 high,nx_tok_per_kwh_mid,Sol,,Trn2,,,7706125.123101002,tok/kWh
 high,nx_tok_per_kwh_mid,Terra,,TPUv7,,,11007958.16713278,tok/kWh
-high,nx_tok_per_kwh_mid,Terra,,Trn3,,,21909375.936542574,tok/kWh
+high,nx_tok_per_kwh_mid,Terra,,Trn3,,,18684487.009397168,tok/kWh
 high,nx_tok_per_kwh_mid,Terra,,Trn2,,,10230663.86518552,tok/kWh
 high,nx_tok_per_kwh_mid,Astra,,TPUv7,,,1448151.3201767376,tok/kWh
-high,nx_tok_per_kwh_mid,Astra,,Trn3,,,2590607.934958016,tok/kWh
+high,nx_tok_per_kwh_mid,Astra,,Trn3,,,2267168.3329725047,tok/kWh
 high,nx_tok_per_kwh_mid,Astra,,Trn2,,,TTFT 不可達,tok/kWh
 high,nx_chips_per_gw,,,TPUv7,,,1010101.0101010101,顆/GW
 high,nx_chips_per_gw,,,Trn3,,,1063829.7872340428,顆/GW

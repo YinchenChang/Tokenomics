@@ -1,0 +1,79 @@
+case,rlv,name,value
+base,olmo3_32b,peak_pf,0.989
+base,olmo31_32b,peak_pf,0.989
+base,r1zero,peak_pf,1.979
+base,olmo3_32b,train_peak_pf,1.979
+base,olmo31_32b,train_peak_pf,1.979
+base,r1zero,train_peak_pf,1.979
+base,olmo3_32b,r_roll,0.3118114480358969
+base,olmo31_32b,r_roll,0.17075042911416544
+base,r1zero,r_roll,共用 GPU
+base,olmo3_32b,r_trainer,1.4126463018379953
+base,olmo31_32b,r_trainer,0.9158900469753629
+base,r1zero,r_trainer,共用 GPU
+base,olmo3_32b,r_total,0.29407187570047955
+base,olmo31_32b,r_total,0.16822402529851424
+base,r1zero,r_total,0.27312517540569065
+base,olmo3_32b,pred_roll_eff_gpuh,7888.2750104693605
+base,olmo31_32b,pred_roll_eff_gpuh,13769.314603766301
+base,r1zero,pred_roll_eff_gpuh,13537.037754128112
+base,olmo3_32b,pred_total_eff_gpuh,10415.293537728116
+base,olmo31_32b,pred_total_eff_gpuh,18991.819560101063
+base,r1zero,pred_total_eff_gpuh,27688.337781927294
+base,olmo3_32b,pred_ratio_eff,3.1215738726800546
+base,olmo31_32b,pred_ratio_eff,2.636534521056698
+base,r1zero,pred_ratio_eff,0.9565932265965392
+base,olmo3_32b,f_speed_model,9.479112280028366
+base,olmo31_32b,f_speed_model,8.006219866842411
+base,r1zero,f_speed_model,3.9242463699766823
+base,olmo3_32b,f_speed_act_min,13.390632907089202
+base,olmo31_32b,f_speed_act_min,7.332817089937381
+base,r1zero,f_speed_act_min,共用 GPU
+base,olmo3_32b,f_speed_act_max,42.94464809241905
+base,olmo31_32b,f_speed_act_max,42.94464809241906
+base,r1zero,f_speed_act_max,共用 GPU
+base,olmo3_32b,act_ratio_eff_min,4.409679787155589
+base,olmo31_32b,act_ratio_eff_min,2.414775726342785
+base,r1zero,act_ratio_eff_min,共用 GPU
+base,olmo3_32b,act_ratio_eff_max,14.14213562373095
+base,olmo31_32b,act_ratio_eff_max,14.14213562373095
+base,r1zero,act_ratio_eff_max,共用 GPU
+eta_abs_fp8,olmo3_32b,peak_pf,1.979
+eta_abs_fp8,olmo31_32b,peak_pf,1.979
+eta_abs_fp8,r1zero,peak_pf,1.979
+eta_abs_fp8,olmo3_32b,train_peak_pf,1.979
+eta_abs_fp8,olmo31_32b,train_peak_pf,1.979
+eta_abs_fp8,r1zero,train_peak_pf,1.979
+eta_abs_fp8,olmo3_32b,r_roll,0.15582826143130626
+eta_abs_fp8,olmo31_32b,r_roll,0.09369852451543986
+eta_abs_fp8,r1zero,r_roll,共用 GPU
+eta_abs_fp8,olmo3_32b,r_trainer,1.4126463018379953
+eta_abs_fp8,olmo31_32b,r_trainer,0.9158900469753629
+eta_abs_fp8,r1zero,r_trainer,共用 GPU
+eta_abs_fp8,olmo3_32b,r_total,0.1826553138400577
+eta_abs_fp8,olmo31_32b,r_total,0.11318695058513882
+eta_abs_fp8,r1zero,r_total,0.27312517540569065
+eta_abs_fp8,olmo3_32b,pred_roll_eff_gpuh,3942.177839576781
+eta_abs_fp8,olmo31_32b,pred_roll_eff_gpuh,7555.849016925071
+eta_abs_fp8,r1zero,pred_roll_eff_gpuh,13537.037754128112
+eta_abs_fp8,olmo3_32b,pred_total_eff_gpuh,6469.1963668355365
+eta_abs_fp8,olmo31_32b,pred_total_eff_gpuh,12778.353973259833
+eta_abs_fp8,r1zero,pred_total_eff_gpuh,27688.337781927294
+eta_abs_fp8,olmo3_32b,pred_ratio_eff,1.5600114510648857
+eta_abs_fp8,olmo31_32b,pred_ratio_eff,1.4467863755227317
+eta_abs_fp8,r1zero,pred_ratio_eff,0.9565932265965392
+eta_abs_fp8,olmo3_32b,f_speed_model,4.737201266384918
+eta_abs_fp8,olmo31_32b,f_speed_model,4.393376885558299
+eta_abs_fp8,r1zero,f_speed_model,3.9242463699766823
+eta_abs_fp8,olmo3_32b,f_speed_act_min,6.691989850020923
+eta_abs_fp8,olmo31_32b,f_speed_act_min,4.0238501620944644
+eta_abs_fp8,r1zero,f_speed_act_min,共用 GPU
+eta_abs_fp8,olmo3_32b,f_speed_act_max,42.94464809241905
+eta_abs_fp8,olmo31_32b,f_speed_act_max,42.94464809241906
+eta_abs_fp8,r1zero,f_speed_act_max,共用 GPU
+eta_abs_fp8,olmo3_32b,act_ratio_eff_min,2.203744407171736
+eta_abs_fp8,olmo31_32b,act_ratio_eff_min,1.3250972414408297
+eta_abs_fp8,r1zero,act_ratio_eff_min,共用 GPU
+eta_abs_fp8,olmo3_32b,act_ratio_eff_max,14.14213562373095
+eta_abs_fp8,olmo31_32b,act_ratio_eff_max,14.14213562373095
+eta_abs_fp8,r1zero,act_ratio_eff_max,共用 GPU

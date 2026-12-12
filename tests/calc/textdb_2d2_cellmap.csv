@@ -1,0 +1,921 @@
+module,sheet,cell,name,coords,status,note_zh
+fleet_1gw,Fleet_1GW,C4,,,label,dims:gen:H100
+fleet_1gw,Fleet_1GW,D4,,,label,dims:gen:H100
+fleet_1gw,Fleet_1GW,E4,,,label,dims:gen:H100
+fleet_1gw,Fleet_1GW,F4,,,label,dims:gen:GB200
+fleet_1gw,Fleet_1GW,G4,,,label,dims:gen:GB200
+fleet_1gw,Fleet_1GW,H4,,,label,dims:gen:GB200
+fleet_1gw,Fleet_1GW,I4,,,label,dims:gen:GB300
+fleet_1gw,Fleet_1GW,J4,,,label,dims:gen:GB300
+fleet_1gw,Fleet_1GW,K4,,,label,dims:gen:GB300
+fleet_1gw,Fleet_1GW,L4,,,label,dims:gen:VR200
+fleet_1gw,Fleet_1GW,M4,,,label,dims:gen:VR200
+fleet_1gw,Fleet_1GW,N4,,,label,dims:gen:VR200
+fleet_1gw,Fleet_1GW,O4,,,label,dims:gen:RubinUltra
+fleet_1gw,Fleet_1GW,P4,,,label,dims:gen:RubinUltra
+fleet_1gw,Fleet_1GW,Q4,,,label,dims:gen:RubinUltra
+fleet_1gw,Fleet_1GW,C5,,,label,dims:cost:Low
+fleet_1gw,Fleet_1GW,D5,,,label,dims:cost:Base
+fleet_1gw,Fleet_1GW,E5,,,label,dims:cost:High
+fleet_1gw,Fleet_1GW,F5,,,label,dims:cost:Low
+fleet_1gw,Fleet_1GW,G5,,,label,dims:cost:Base
+fleet_1gw,Fleet_1GW,H5,,,label,dims:cost:High
+fleet_1gw,Fleet_1GW,I5,,,label,dims:cost:Low
+fleet_1gw,Fleet_1GW,J5,,,label,dims:cost:Base
+fleet_1gw,Fleet_1GW,K5,,,label,dims:cost:High
+fleet_1gw,Fleet_1GW,L5,,,label,dims:cost:Low
+fleet_1gw,Fleet_1GW,M5,,,label,dims:cost:Base
+fleet_1gw,Fleet_1GW,N5,,,label,dims:cost:High
+fleet_1gw,Fleet_1GW,O5,,,label,dims:cost:Low
+fleet_1gw,Fleet_1GW,P5,,,label,dims:cost:Base
+fleet_1gw,Fleet_1GW,Q5,,,label,dims:cost:High
+fleet_1gw,Fleet_1GW,C6,,gen=H100;cost=Low,index,gen_order
+fleet_1gw,Fleet_1GW,D6,,gen=H100;cost=Base,index,gen_order
+fleet_1gw,Fleet_1GW,E6,,gen=H100;cost=High,index,gen_order
+fleet_1gw,Fleet_1GW,F6,,gen=GB200;cost=Low,index,gen_order
+fleet_1gw,Fleet_1GW,G6,,gen=GB200;cost=Base,index,gen_order
+fleet_1gw,Fleet_1GW,H6,,gen=GB200;cost=High,index,gen_order
+fleet_1gw,Fleet_1GW,I6,,gen=GB300;cost=Low,index,gen_order
+fleet_1gw,Fleet_1GW,J6,,gen=GB300;cost=Base,index,gen_order
+fleet_1gw,Fleet_1GW,K6,,gen=GB300;cost=High,index,gen_order
+fleet_1gw,Fleet_1GW,L6,,gen=VR200;cost=Low,index,gen_order
+fleet_1gw,Fleet_1GW,M6,,gen=VR200;cost=Base,index,gen_order
+fleet_1gw,Fleet_1GW,N6,,gen=VR200;cost=High,index,gen_order
+fleet_1gw,Fleet_1GW,O6,,gen=RubinUltra;cost=Low,index,gen_order
+fleet_1gw,Fleet_1GW,P6,,gen=RubinUltra;cost=Base,index,gen_order
+fleet_1gw,Fleet_1GW,Q6,,gen=RubinUltra;cost=High,index,gen_order
+fleet_1gw,Fleet_1GW,C7,,gen=H100;cost=Low,index,col_order
+fleet_1gw,Fleet_1GW,D7,,gen=H100;cost=Base,index,col_order
+fleet_1gw,Fleet_1GW,E7,,gen=H100;cost=High,index,col_order
+fleet_1gw,Fleet_1GW,F7,,gen=GB200;cost=Low,index,col_order
+fleet_1gw,Fleet_1GW,G7,,gen=GB200;cost=Base,index,col_order
+fleet_1gw,Fleet_1GW,H7,,gen=GB200;cost=High,index,col_order
+fleet_1gw,Fleet_1GW,I7,,gen=GB300;cost=Low,index,col_order
+fleet_1gw,Fleet_1GW,J7,,gen=GB300;cost=Base,index,col_order
+fleet_1gw,Fleet_1GW,K7,,gen=GB300;cost=High,index,col_order
+fleet_1gw,Fleet_1GW,L7,,gen=VR200;cost=Low,index,col_order
+fleet_1gw,Fleet_1GW,M7,,gen=VR200;cost=Base,index,col_order
+fleet_1gw,Fleet_1GW,N7,,gen=VR200;cost=High,index,col_order
+fleet_1gw,Fleet_1GW,O7,,gen=RubinUltra;cost=Low,index,col_order
+fleet_1gw,Fleet_1GW,P7,,gen=RubinUltra;cost=Base,index,col_order
+fleet_1gw,Fleet_1GW,Q7,,gen=RubinUltra;cost=High,index,col_order
+fleet_1gw,Fleet_1GW,C10,fl_serve_gw,,ok,
+fleet_1gw,Fleet_1GW,D10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,E10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,F10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,G10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,H10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,I10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,J10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,K10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,L10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,M10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,N10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,O10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,P10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,Q10,fl_serve_gw,,ok,重複格：算式同 C10
+fleet_1gw,Fleet_1GW,C11,fl_paid_gw,,ok,
+fleet_1gw,Fleet_1GW,D11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,E11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,F11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,G11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,H11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,I11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,J11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,K11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,L11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,M11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,N11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,O11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,P11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,Q11,fl_paid_gw,,ok,重複格：算式同 C11
+fleet_1gw,Fleet_1GW,C12,fl_free_gw,,ok,
+fleet_1gw,Fleet_1GW,D12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,E12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,F12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,G12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,H12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,I12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,J12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,K12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,L12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,M12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,N12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,O12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,P12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,Q12,fl_free_gw,,ok,重複格：算式同 C12
+fleet_1gw,Fleet_1GW,C13,fl_train_rd_gw,,ok,
+fleet_1gw,Fleet_1GW,D13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,E13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,F13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,G13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,H13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,I13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,J13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,K13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,L13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,M13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,N13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,O13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,P13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,Q13,fl_train_rd_gw,,ok,重複格：算式同 C13
+fleet_1gw,Fleet_1GW,C14,fl_final_train_gw,,ok,
+fleet_1gw,Fleet_1GW,D14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,E14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,F14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,G14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,H14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,I14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,J14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,K14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,L14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,M14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,N14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,O14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,P14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,Q14,fl_final_train_gw,,ok,重複格：算式同 C14
+fleet_1gw,Fleet_1GW,C15,fl_rd_exp_gw,,ok,
+fleet_1gw,Fleet_1GW,D15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,E15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,F15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,G15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,H15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,I15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,J15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,K15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,L15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,M15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,N15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,O15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,P15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,Q15,fl_rd_exp_gw,,ok,重複格：算式同 C15
+fleet_1gw,Fleet_1GW,C18,fl_servable,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D18,fl_servable,gen=H100,ok,重複格：算式同 C18
+fleet_1gw,Fleet_1GW,E18,fl_servable,gen=H100,ok,重複格：算式同 C18
+fleet_1gw,Fleet_1GW,F18,fl_servable,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G18,fl_servable,gen=GB200,ok,重複格：算式同 F18
+fleet_1gw,Fleet_1GW,H18,fl_servable,gen=GB200,ok,重複格：算式同 F18
+fleet_1gw,Fleet_1GW,I18,fl_servable,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J18,fl_servable,gen=GB300,ok,重複格：算式同 I18
+fleet_1gw,Fleet_1GW,K18,fl_servable,gen=GB300,ok,重複格：算式同 I18
+fleet_1gw,Fleet_1GW,L18,fl_servable,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M18,fl_servable,gen=VR200,ok,重複格：算式同 L18
+fleet_1gw,Fleet_1GW,N18,fl_servable,gen=VR200,ok,重複格：算式同 L18
+fleet_1gw,Fleet_1GW,O18,fl_servable,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P18,fl_servable,gen=RubinUltra,ok,重複格：算式同 O18
+fleet_1gw,Fleet_1GW,Q18,fl_servable,gen=RubinUltra,ok,重複格：算式同 O18
+fleet_1gw,Fleet_1GW,C19,fl_paid_tok_total,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D19,fl_paid_tok_total,gen=H100,ok,重複格：算式同 C19
+fleet_1gw,Fleet_1GW,E19,fl_paid_tok_total,gen=H100,ok,重複格：算式同 C19
+fleet_1gw,Fleet_1GW,F19,fl_paid_tok_total,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G19,fl_paid_tok_total,gen=GB200,ok,重複格：算式同 F19
+fleet_1gw,Fleet_1GW,H19,fl_paid_tok_total,gen=GB200,ok,重複格：算式同 F19
+fleet_1gw,Fleet_1GW,I19,fl_paid_tok_total,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J19,fl_paid_tok_total,gen=GB300,ok,重複格：算式同 I19
+fleet_1gw,Fleet_1GW,K19,fl_paid_tok_total,gen=GB300,ok,重複格：算式同 I19
+fleet_1gw,Fleet_1GW,L19,fl_paid_tok_total,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M19,fl_paid_tok_total,gen=VR200,ok,重複格：算式同 L19
+fleet_1gw,Fleet_1GW,N19,fl_paid_tok_total,gen=VR200,ok,重複格：算式同 L19
+fleet_1gw,Fleet_1GW,O19,fl_paid_tok_total,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P19,fl_paid_tok_total,gen=RubinUltra,ok,重複格：算式同 O19
+fleet_1gw,Fleet_1GW,Q19,fl_paid_tok_total,gen=RubinUltra,ok,重複格：算式同 O19
+fleet_1gw,Fleet_1GW,C20,fl_free_tok_total,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D20,fl_free_tok_total,gen=H100,ok,重複格：算式同 C20
+fleet_1gw,Fleet_1GW,E20,fl_free_tok_total,gen=H100,ok,重複格：算式同 C20
+fleet_1gw,Fleet_1GW,F20,fl_free_tok_total,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G20,fl_free_tok_total,gen=GB200,ok,重複格：算式同 F20
+fleet_1gw,Fleet_1GW,H20,fl_free_tok_total,gen=GB200,ok,重複格：算式同 F20
+fleet_1gw,Fleet_1GW,I20,fl_free_tok_total,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J20,fl_free_tok_total,gen=GB300,ok,重複格：算式同 I20
+fleet_1gw,Fleet_1GW,K20,fl_free_tok_total,gen=GB300,ok,重複格：算式同 I20
+fleet_1gw,Fleet_1GW,L20,fl_free_tok_total,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M20,fl_free_tok_total,gen=VR200,ok,重複格：算式同 L20
+fleet_1gw,Fleet_1GW,N20,fl_free_tok_total,gen=VR200,ok,重複格：算式同 L20
+fleet_1gw,Fleet_1GW,O20,fl_free_tok_total,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P20,fl_free_tok_total,gen=RubinUltra,ok,重複格：算式同 O20
+fleet_1gw,Fleet_1GW,Q20,fl_free_tok_total,gen=RubinUltra,ok,重複格：算式同 O20
+fleet_1gw,Fleet_1GW,C21,fl_paid_tok,gen=H100;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,D21,fl_paid_tok,gen=H100;tier=Luna,ok,重複格：算式同 C21
+fleet_1gw,Fleet_1GW,E21,fl_paid_tok,gen=H100;tier=Luna,ok,重複格：算式同 C21
+fleet_1gw,Fleet_1GW,F21,fl_paid_tok,gen=GB200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,G21,fl_paid_tok,gen=GB200;tier=Luna,ok,重複格：算式同 F21
+fleet_1gw,Fleet_1GW,H21,fl_paid_tok,gen=GB200;tier=Luna,ok,重複格：算式同 F21
+fleet_1gw,Fleet_1GW,I21,fl_paid_tok,gen=GB300;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,J21,fl_paid_tok,gen=GB300;tier=Luna,ok,重複格：算式同 I21
+fleet_1gw,Fleet_1GW,K21,fl_paid_tok,gen=GB300;tier=Luna,ok,重複格：算式同 I21
+fleet_1gw,Fleet_1GW,L21,fl_paid_tok,gen=VR200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,M21,fl_paid_tok,gen=VR200;tier=Luna,ok,重複格：算式同 L21
+fleet_1gw,Fleet_1GW,N21,fl_paid_tok,gen=VR200;tier=Luna,ok,重複格：算式同 L21
+fleet_1gw,Fleet_1GW,O21,fl_paid_tok,gen=RubinUltra;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,P21,fl_paid_tok,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O21
+fleet_1gw,Fleet_1GW,Q21,fl_paid_tok,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O21
+fleet_1gw,Fleet_1GW,C22,fl_free_tok,gen=H100;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,D22,fl_free_tok,gen=H100;tier=Luna,ok,重複格：算式同 C22
+fleet_1gw,Fleet_1GW,E22,fl_free_tok,gen=H100;tier=Luna,ok,重複格：算式同 C22
+fleet_1gw,Fleet_1GW,F22,fl_free_tok,gen=GB200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,G22,fl_free_tok,gen=GB200;tier=Luna,ok,重複格：算式同 F22
+fleet_1gw,Fleet_1GW,H22,fl_free_tok,gen=GB200;tier=Luna,ok,重複格：算式同 F22
+fleet_1gw,Fleet_1GW,I22,fl_free_tok,gen=GB300;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,J22,fl_free_tok,gen=GB300;tier=Luna,ok,重複格：算式同 I22
+fleet_1gw,Fleet_1GW,K22,fl_free_tok,gen=GB300;tier=Luna,ok,重複格：算式同 I22
+fleet_1gw,Fleet_1GW,L22,fl_free_tok,gen=VR200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,M22,fl_free_tok,gen=VR200;tier=Luna,ok,重複格：算式同 L22
+fleet_1gw,Fleet_1GW,N22,fl_free_tok,gen=VR200;tier=Luna,ok,重複格：算式同 L22
+fleet_1gw,Fleet_1GW,O22,fl_free_tok,gen=RubinUltra;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,P22,fl_free_tok,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O22
+fleet_1gw,Fleet_1GW,Q22,fl_free_tok,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O22
+fleet_1gw,Fleet_1GW,C23,fl_tier_serve_gw,gen=H100;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,D23,fl_tier_serve_gw,gen=H100;tier=Luna,ok,重複格：算式同 C23
+fleet_1gw,Fleet_1GW,E23,fl_tier_serve_gw,gen=H100;tier=Luna,ok,重複格：算式同 C23
+fleet_1gw,Fleet_1GW,F23,fl_tier_serve_gw,gen=GB200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,G23,fl_tier_serve_gw,gen=GB200;tier=Luna,ok,重複格：算式同 F23
+fleet_1gw,Fleet_1GW,H23,fl_tier_serve_gw,gen=GB200;tier=Luna,ok,重複格：算式同 F23
+fleet_1gw,Fleet_1GW,I23,fl_tier_serve_gw,gen=GB300;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,J23,fl_tier_serve_gw,gen=GB300;tier=Luna,ok,重複格：算式同 I23
+fleet_1gw,Fleet_1GW,K23,fl_tier_serve_gw,gen=GB300;tier=Luna,ok,重複格：算式同 I23
+fleet_1gw,Fleet_1GW,L23,fl_tier_serve_gw,gen=VR200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,M23,fl_tier_serve_gw,gen=VR200;tier=Luna,ok,重複格：算式同 L23
+fleet_1gw,Fleet_1GW,N23,fl_tier_serve_gw,gen=VR200;tier=Luna,ok,重複格：算式同 L23
+fleet_1gw,Fleet_1GW,O23,fl_tier_serve_gw,gen=RubinUltra;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,P23,fl_tier_serve_gw,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O23
+fleet_1gw,Fleet_1GW,Q23,fl_tier_serve_gw,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O23
+fleet_1gw,Fleet_1GW,C24,fl_paid_tok,gen=H100;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,D24,fl_paid_tok,gen=H100;tier=Sol,ok,重複格：算式同 C24
+fleet_1gw,Fleet_1GW,E24,fl_paid_tok,gen=H100;tier=Sol,ok,重複格：算式同 C24
+fleet_1gw,Fleet_1GW,F24,fl_paid_tok,gen=GB200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,G24,fl_paid_tok,gen=GB200;tier=Sol,ok,重複格：算式同 F24
+fleet_1gw,Fleet_1GW,H24,fl_paid_tok,gen=GB200;tier=Sol,ok,重複格：算式同 F24
+fleet_1gw,Fleet_1GW,I24,fl_paid_tok,gen=GB300;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,J24,fl_paid_tok,gen=GB300;tier=Sol,ok,重複格：算式同 I24
+fleet_1gw,Fleet_1GW,K24,fl_paid_tok,gen=GB300;tier=Sol,ok,重複格：算式同 I24
+fleet_1gw,Fleet_1GW,L24,fl_paid_tok,gen=VR200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,M24,fl_paid_tok,gen=VR200;tier=Sol,ok,重複格：算式同 L24
+fleet_1gw,Fleet_1GW,N24,fl_paid_tok,gen=VR200;tier=Sol,ok,重複格：算式同 L24
+fleet_1gw,Fleet_1GW,O24,fl_paid_tok,gen=RubinUltra;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,P24,fl_paid_tok,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O24
+fleet_1gw,Fleet_1GW,Q24,fl_paid_tok,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O24
+fleet_1gw,Fleet_1GW,C25,fl_free_tok,gen=H100;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,D25,fl_free_tok,gen=H100;tier=Sol,ok,重複格：算式同 C25
+fleet_1gw,Fleet_1GW,E25,fl_free_tok,gen=H100;tier=Sol,ok,重複格：算式同 C25
+fleet_1gw,Fleet_1GW,F25,fl_free_tok,gen=GB200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,G25,fl_free_tok,gen=GB200;tier=Sol,ok,重複格：算式同 F25
+fleet_1gw,Fleet_1GW,H25,fl_free_tok,gen=GB200;tier=Sol,ok,重複格：算式同 F25
+fleet_1gw,Fleet_1GW,I25,fl_free_tok,gen=GB300;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,J25,fl_free_tok,gen=GB300;tier=Sol,ok,重複格：算式同 I25
+fleet_1gw,Fleet_1GW,K25,fl_free_tok,gen=GB300;tier=Sol,ok,重複格：算式同 I25
+fleet_1gw,Fleet_1GW,L25,fl_free_tok,gen=VR200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,M25,fl_free_tok,gen=VR200;tier=Sol,ok,重複格：算式同 L25
+fleet_1gw,Fleet_1GW,N25,fl_free_tok,gen=VR200;tier=Sol,ok,重複格：算式同 L25
+fleet_1gw,Fleet_1GW,O25,fl_free_tok,gen=RubinUltra;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,P25,fl_free_tok,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O25
+fleet_1gw,Fleet_1GW,Q25,fl_free_tok,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O25
+fleet_1gw,Fleet_1GW,C26,fl_tier_serve_gw,gen=H100;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,D26,fl_tier_serve_gw,gen=H100;tier=Sol,ok,重複格：算式同 C26
+fleet_1gw,Fleet_1GW,E26,fl_tier_serve_gw,gen=H100;tier=Sol,ok,重複格：算式同 C26
+fleet_1gw,Fleet_1GW,F26,fl_tier_serve_gw,gen=GB200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,G26,fl_tier_serve_gw,gen=GB200;tier=Sol,ok,重複格：算式同 F26
+fleet_1gw,Fleet_1GW,H26,fl_tier_serve_gw,gen=GB200;tier=Sol,ok,重複格：算式同 F26
+fleet_1gw,Fleet_1GW,I26,fl_tier_serve_gw,gen=GB300;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,J26,fl_tier_serve_gw,gen=GB300;tier=Sol,ok,重複格：算式同 I26
+fleet_1gw,Fleet_1GW,K26,fl_tier_serve_gw,gen=GB300;tier=Sol,ok,重複格：算式同 I26
+fleet_1gw,Fleet_1GW,L26,fl_tier_serve_gw,gen=VR200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,M26,fl_tier_serve_gw,gen=VR200;tier=Sol,ok,重複格：算式同 L26
+fleet_1gw,Fleet_1GW,N26,fl_tier_serve_gw,gen=VR200;tier=Sol,ok,重複格：算式同 L26
+fleet_1gw,Fleet_1GW,O26,fl_tier_serve_gw,gen=RubinUltra;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,P26,fl_tier_serve_gw,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O26
+fleet_1gw,Fleet_1GW,Q26,fl_tier_serve_gw,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O26
+fleet_1gw,Fleet_1GW,C27,fl_paid_tok,gen=H100;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,D27,fl_paid_tok,gen=H100;tier=Astra,ok,重複格：算式同 C27
+fleet_1gw,Fleet_1GW,E27,fl_paid_tok,gen=H100;tier=Astra,ok,重複格：算式同 C27
+fleet_1gw,Fleet_1GW,F27,fl_paid_tok,gen=GB200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,G27,fl_paid_tok,gen=GB200;tier=Astra,ok,重複格：算式同 F27
+fleet_1gw,Fleet_1GW,H27,fl_paid_tok,gen=GB200;tier=Astra,ok,重複格：算式同 F27
+fleet_1gw,Fleet_1GW,I27,fl_paid_tok,gen=GB300;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,J27,fl_paid_tok,gen=GB300;tier=Astra,ok,重複格：算式同 I27
+fleet_1gw,Fleet_1GW,K27,fl_paid_tok,gen=GB300;tier=Astra,ok,重複格：算式同 I27
+fleet_1gw,Fleet_1GW,L27,fl_paid_tok,gen=VR200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,M27,fl_paid_tok,gen=VR200;tier=Astra,ok,重複格：算式同 L27
+fleet_1gw,Fleet_1GW,N27,fl_paid_tok,gen=VR200;tier=Astra,ok,重複格：算式同 L27
+fleet_1gw,Fleet_1GW,O27,fl_paid_tok,gen=RubinUltra;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,P27,fl_paid_tok,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O27
+fleet_1gw,Fleet_1GW,Q27,fl_paid_tok,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O27
+fleet_1gw,Fleet_1GW,C28,fl_free_tok,gen=H100;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,D28,fl_free_tok,gen=H100;tier=Astra,ok,重複格：算式同 C28
+fleet_1gw,Fleet_1GW,E28,fl_free_tok,gen=H100;tier=Astra,ok,重複格：算式同 C28
+fleet_1gw,Fleet_1GW,F28,fl_free_tok,gen=GB200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,G28,fl_free_tok,gen=GB200;tier=Astra,ok,重複格：算式同 F28
+fleet_1gw,Fleet_1GW,H28,fl_free_tok,gen=GB200;tier=Astra,ok,重複格：算式同 F28
+fleet_1gw,Fleet_1GW,I28,fl_free_tok,gen=GB300;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,J28,fl_free_tok,gen=GB300;tier=Astra,ok,重複格：算式同 I28
+fleet_1gw,Fleet_1GW,K28,fl_free_tok,gen=GB300;tier=Astra,ok,重複格：算式同 I28
+fleet_1gw,Fleet_1GW,L28,fl_free_tok,gen=VR200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,M28,fl_free_tok,gen=VR200;tier=Astra,ok,重複格：算式同 L28
+fleet_1gw,Fleet_1GW,N28,fl_free_tok,gen=VR200;tier=Astra,ok,重複格：算式同 L28
+fleet_1gw,Fleet_1GW,O28,fl_free_tok,gen=RubinUltra;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,P28,fl_free_tok,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O28
+fleet_1gw,Fleet_1GW,Q28,fl_free_tok,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O28
+fleet_1gw,Fleet_1GW,C29,fl_tier_serve_gw,gen=H100;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,D29,fl_tier_serve_gw,gen=H100;tier=Astra,ok,重複格：算式同 C29
+fleet_1gw,Fleet_1GW,E29,fl_tier_serve_gw,gen=H100;tier=Astra,ok,重複格：算式同 C29
+fleet_1gw,Fleet_1GW,F29,fl_tier_serve_gw,gen=GB200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,G29,fl_tier_serve_gw,gen=GB200;tier=Astra,ok,重複格：算式同 F29
+fleet_1gw,Fleet_1GW,H29,fl_tier_serve_gw,gen=GB200;tier=Astra,ok,重複格：算式同 F29
+fleet_1gw,Fleet_1GW,I29,fl_tier_serve_gw,gen=GB300;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,J29,fl_tier_serve_gw,gen=GB300;tier=Astra,ok,重複格：算式同 I29
+fleet_1gw,Fleet_1GW,K29,fl_tier_serve_gw,gen=GB300;tier=Astra,ok,重複格：算式同 I29
+fleet_1gw,Fleet_1GW,L29,fl_tier_serve_gw,gen=VR200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,M29,fl_tier_serve_gw,gen=VR200;tier=Astra,ok,重複格：算式同 L29
+fleet_1gw,Fleet_1GW,N29,fl_tier_serve_gw,gen=VR200;tier=Astra,ok,重複格：算式同 L29
+fleet_1gw,Fleet_1GW,O29,fl_tier_serve_gw,gen=RubinUltra;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,P29,fl_tier_serve_gw,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O29
+fleet_1gw,Fleet_1GW,Q29,fl_tier_serve_gw,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O29
+fleet_1gw,Fleet_1GW,C30,fl_serve_gw_check,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D30,fl_serve_gw_check,gen=H100,ok,重複格：算式同 C30
+fleet_1gw,Fleet_1GW,E30,fl_serve_gw_check,gen=H100,ok,重複格：算式同 C30
+fleet_1gw,Fleet_1GW,F30,fl_serve_gw_check,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G30,fl_serve_gw_check,gen=GB200,ok,重複格：算式同 F30
+fleet_1gw,Fleet_1GW,H30,fl_serve_gw_check,gen=GB200,ok,重複格：算式同 F30
+fleet_1gw,Fleet_1GW,I30,fl_serve_gw_check,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J30,fl_serve_gw_check,gen=GB300,ok,重複格：算式同 I30
+fleet_1gw,Fleet_1GW,K30,fl_serve_gw_check,gen=GB300,ok,重複格：算式同 I30
+fleet_1gw,Fleet_1GW,L30,fl_serve_gw_check,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M30,fl_serve_gw_check,gen=VR200,ok,重複格：算式同 L30
+fleet_1gw,Fleet_1GW,N30,fl_serve_gw_check,gen=VR200,ok,重複格：算式同 L30
+fleet_1gw,Fleet_1GW,O30,fl_serve_gw_check,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P30,fl_serve_gw_check,gen=RubinUltra,ok,重複格：算式同 O30
+fleet_1gw,Fleet_1GW,Q30,fl_serve_gw_check,gen=RubinUltra,ok,重複格：算式同 O30
+fleet_1gw,Fleet_1GW,C33,fl_family_rd_share,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D33,fl_family_rd_share,gen=H100,ok,重複格：算式同 C33
+fleet_1gw,Fleet_1GW,E33,fl_family_rd_share,gen=H100,ok,重複格：算式同 C33
+fleet_1gw,Fleet_1GW,F33,fl_family_rd_share,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G33,fl_family_rd_share,gen=GB200,ok,重複格：算式同 F33
+fleet_1gw,Fleet_1GW,H33,fl_family_rd_share,gen=GB200,ok,重複格：算式同 F33
+fleet_1gw,Fleet_1GW,I33,fl_family_rd_share,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J33,fl_family_rd_share,gen=GB300,ok,重複格：算式同 I33
+fleet_1gw,Fleet_1GW,K33,fl_family_rd_share,gen=GB300,ok,重複格：算式同 I33
+fleet_1gw,Fleet_1GW,L33,fl_family_rd_share,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M33,fl_family_rd_share,gen=VR200,ok,重複格：算式同 L33
+fleet_1gw,Fleet_1GW,N33,fl_family_rd_share,gen=VR200,ok,重複格：算式同 L33
+fleet_1gw,Fleet_1GW,O33,fl_family_rd_share,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P33,fl_family_rd_share,gen=RubinUltra,ok,重複格：算式同 O33
+fleet_1gw,Fleet_1GW,Q33,fl_family_rd_share,gen=RubinUltra,ok,重複格：算式同 O33
+fleet_1gw,Fleet_1GW,C34,fl_family_programs_per_gw,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D34,fl_family_programs_per_gw,gen=H100,ok,重複格：算式同 C34
+fleet_1gw,Fleet_1GW,E34,fl_family_programs_per_gw,gen=H100,ok,重複格：算式同 C34
+fleet_1gw,Fleet_1GW,F34,fl_family_programs_per_gw,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G34,fl_family_programs_per_gw,gen=GB200,ok,重複格：算式同 F34
+fleet_1gw,Fleet_1GW,H34,fl_family_programs_per_gw,gen=GB200,ok,重複格：算式同 F34
+fleet_1gw,Fleet_1GW,I34,fl_family_programs_per_gw,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J34,fl_family_programs_per_gw,gen=GB300,ok,重複格：算式同 I34
+fleet_1gw,Fleet_1GW,K34,fl_family_programs_per_gw,gen=GB300,ok,重複格：算式同 I34
+fleet_1gw,Fleet_1GW,L34,fl_family_programs_per_gw,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M34,fl_family_programs_per_gw,gen=VR200,ok,重複格：算式同 L34
+fleet_1gw,Fleet_1GW,N34,fl_family_programs_per_gw,gen=VR200,ok,重複格：算式同 L34
+fleet_1gw,Fleet_1GW,O34,fl_family_programs_per_gw,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P34,fl_family_programs_per_gw,gen=RubinUltra,ok,重複格：算式同 O34
+fleet_1gw,Fleet_1GW,Q34,fl_family_programs_per_gw,gen=RubinUltra,ok,重複格：算式同 O34
+fleet_1gw,Fleet_1GW,C38,fl_reach,gen=H100;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,D38,fl_reach,gen=H100;tier=Luna,ok,重複格：算式同 C38
+fleet_1gw,Fleet_1GW,E38,fl_reach,gen=H100;tier=Luna,ok,重複格：算式同 C38
+fleet_1gw,Fleet_1GW,F38,fl_reach,gen=GB200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,G38,fl_reach,gen=GB200;tier=Luna,ok,重複格：算式同 F38
+fleet_1gw,Fleet_1GW,H38,fl_reach,gen=GB200;tier=Luna,ok,重複格：算式同 F38
+fleet_1gw,Fleet_1GW,I38,fl_reach,gen=GB300;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,J38,fl_reach,gen=GB300;tier=Luna,ok,重複格：算式同 I38
+fleet_1gw,Fleet_1GW,K38,fl_reach,gen=GB300;tier=Luna,ok,重複格：算式同 I38
+fleet_1gw,Fleet_1GW,L38,fl_reach,gen=VR200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,M38,fl_reach,gen=VR200;tier=Luna,ok,重複格：算式同 L38
+fleet_1gw,Fleet_1GW,N38,fl_reach,gen=VR200;tier=Luna,ok,重複格：算式同 L38
+fleet_1gw,Fleet_1GW,O38,fl_reach,gen=RubinUltra;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,P38,fl_reach,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O38
+fleet_1gw,Fleet_1GW,Q38,fl_reach,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O38
+fleet_1gw,Fleet_1GW,C39,fl_reach,gen=H100;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,D39,fl_reach,gen=H100;tier=Sol,ok,重複格：算式同 C39
+fleet_1gw,Fleet_1GW,E39,fl_reach,gen=H100;tier=Sol,ok,重複格：算式同 C39
+fleet_1gw,Fleet_1GW,F39,fl_reach,gen=GB200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,G39,fl_reach,gen=GB200;tier=Sol,ok,重複格：算式同 F39
+fleet_1gw,Fleet_1GW,H39,fl_reach,gen=GB200;tier=Sol,ok,重複格：算式同 F39
+fleet_1gw,Fleet_1GW,I39,fl_reach,gen=GB300;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,J39,fl_reach,gen=GB300;tier=Sol,ok,重複格：算式同 I39
+fleet_1gw,Fleet_1GW,K39,fl_reach,gen=GB300;tier=Sol,ok,重複格：算式同 I39
+fleet_1gw,Fleet_1GW,L39,fl_reach,gen=VR200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,M39,fl_reach,gen=VR200;tier=Sol,ok,重複格：算式同 L39
+fleet_1gw,Fleet_1GW,N39,fl_reach,gen=VR200;tier=Sol,ok,重複格：算式同 L39
+fleet_1gw,Fleet_1GW,O39,fl_reach,gen=RubinUltra;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,P39,fl_reach,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O39
+fleet_1gw,Fleet_1GW,Q39,fl_reach,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O39
+fleet_1gw,Fleet_1GW,C40,fl_reach,gen=H100;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,D40,fl_reach,gen=H100;tier=Astra,ok,重複格：算式同 C40
+fleet_1gw,Fleet_1GW,E40,fl_reach,gen=H100;tier=Astra,ok,重複格：算式同 C40
+fleet_1gw,Fleet_1GW,F40,fl_reach,gen=GB200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,G40,fl_reach,gen=GB200;tier=Astra,ok,重複格：算式同 F40
+fleet_1gw,Fleet_1GW,H40,fl_reach,gen=GB200;tier=Astra,ok,重複格：算式同 F40
+fleet_1gw,Fleet_1GW,I40,fl_reach,gen=GB300;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,J40,fl_reach,gen=GB300;tier=Astra,ok,重複格：算式同 I40
+fleet_1gw,Fleet_1GW,K40,fl_reach,gen=GB300;tier=Astra,ok,重複格：算式同 I40
+fleet_1gw,Fleet_1GW,L40,fl_reach,gen=VR200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,M40,fl_reach,gen=VR200;tier=Astra,ok,重複格：算式同 L40
+fleet_1gw,Fleet_1GW,N40,fl_reach,gen=VR200;tier=Astra,ok,重複格：算式同 L40
+fleet_1gw,Fleet_1GW,O40,fl_reach,gen=RubinUltra;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,P40,fl_reach,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O40
+fleet_1gw,Fleet_1GW,Q40,fl_reach,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O40
+fleet_1gw,Fleet_1GW,C41,fl_paid_w_kept,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D41,fl_paid_w_kept,gen=H100,ok,重複格：算式同 C41
+fleet_1gw,Fleet_1GW,E41,fl_paid_w_kept,gen=H100,ok,重複格：算式同 C41
+fleet_1gw,Fleet_1GW,F41,fl_paid_w_kept,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G41,fl_paid_w_kept,gen=GB200,ok,重複格：算式同 F41
+fleet_1gw,Fleet_1GW,H41,fl_paid_w_kept,gen=GB200,ok,重複格：算式同 F41
+fleet_1gw,Fleet_1GW,I41,fl_paid_w_kept,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J41,fl_paid_w_kept,gen=GB300,ok,重複格：算式同 I41
+fleet_1gw,Fleet_1GW,K41,fl_paid_w_kept,gen=GB300,ok,重複格：算式同 I41
+fleet_1gw,Fleet_1GW,L41,fl_paid_w_kept,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M41,fl_paid_w_kept,gen=VR200,ok,重複格：算式同 L41
+fleet_1gw,Fleet_1GW,N41,fl_paid_w_kept,gen=VR200,ok,重複格：算式同 L41
+fleet_1gw,Fleet_1GW,O41,fl_paid_w_kept,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P41,fl_paid_w_kept,gen=RubinUltra,ok,重複格：算式同 O41
+fleet_1gw,Fleet_1GW,Q41,fl_paid_w_kept,gen=RubinUltra,ok,重複格：算式同 O41
+fleet_1gw,Fleet_1GW,C42,fl_free_w_kept,gen=H100,ok,
+fleet_1gw,Fleet_1GW,D42,fl_free_w_kept,gen=H100,ok,重複格：算式同 C42
+fleet_1gw,Fleet_1GW,E42,fl_free_w_kept,gen=H100,ok,重複格：算式同 C42
+fleet_1gw,Fleet_1GW,F42,fl_free_w_kept,gen=GB200,ok,
+fleet_1gw,Fleet_1GW,G42,fl_free_w_kept,gen=GB200,ok,重複格：算式同 F42
+fleet_1gw,Fleet_1GW,H42,fl_free_w_kept,gen=GB200,ok,重複格：算式同 F42
+fleet_1gw,Fleet_1GW,I42,fl_free_w_kept,gen=GB300,ok,
+fleet_1gw,Fleet_1GW,J42,fl_free_w_kept,gen=GB300,ok,重複格：算式同 I42
+fleet_1gw,Fleet_1GW,K42,fl_free_w_kept,gen=GB300,ok,重複格：算式同 I42
+fleet_1gw,Fleet_1GW,L42,fl_free_w_kept,gen=VR200,ok,
+fleet_1gw,Fleet_1GW,M42,fl_free_w_kept,gen=VR200,ok,重複格：算式同 L42
+fleet_1gw,Fleet_1GW,N42,fl_free_w_kept,gen=VR200,ok,重複格：算式同 L42
+fleet_1gw,Fleet_1GW,O42,fl_free_w_kept,gen=RubinUltra,ok,
+fleet_1gw,Fleet_1GW,P42,fl_free_w_kept,gen=RubinUltra,ok,重複格：算式同 O42
+fleet_1gw,Fleet_1GW,Q42,fl_free_w_kept,gen=RubinUltra,ok,重複格：算式同 O42
+fleet_1gw,Fleet_1GW,C43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()
+fleet_1gw,Fleet_1GW,D43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 C43
+fleet_1gw,Fleet_1GW,E43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 C43
+fleet_1gw,Fleet_1GW,F43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()
+fleet_1gw,Fleet_1GW,G43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 F43
+fleet_1gw,Fleet_1GW,H43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 F43
+fleet_1gw,Fleet_1GW,I43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()
+fleet_1gw,Fleet_1GW,J43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 I43
+fleet_1gw,Fleet_1GW,K43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 I43
+fleet_1gw,Fleet_1GW,L43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()
+fleet_1gw,Fleet_1GW,M43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 L43
+fleet_1gw,Fleet_1GW,N43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 L43
+fleet_1gw,Fleet_1GW,O43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()
+fleet_1gw,Fleet_1GW,P43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 O43
+fleet_1gw,Fleet_1GW,Q43,,,untranslated,文字結果的公式；計算器表達不了：計算器沒有對應的函式 TRIM()｜重複格：算式同 O43
+fleet_1gw,Fleet_1GW,C44,fl_paid_w,gen=H100;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,D44,fl_paid_w,gen=H100;tier=Luna,ok,重複格：算式同 C44
+fleet_1gw,Fleet_1GW,E44,fl_paid_w,gen=H100;tier=Luna,ok,重複格：算式同 C44
+fleet_1gw,Fleet_1GW,F44,fl_paid_w,gen=GB200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,G44,fl_paid_w,gen=GB200;tier=Luna,ok,重複格：算式同 F44
+fleet_1gw,Fleet_1GW,H44,fl_paid_w,gen=GB200;tier=Luna,ok,重複格：算式同 F44
+fleet_1gw,Fleet_1GW,I44,fl_paid_w,gen=GB300;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,J44,fl_paid_w,gen=GB300;tier=Luna,ok,重複格：算式同 I44
+fleet_1gw,Fleet_1GW,K44,fl_paid_w,gen=GB300;tier=Luna,ok,重複格：算式同 I44
+fleet_1gw,Fleet_1GW,L44,fl_paid_w,gen=VR200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,M44,fl_paid_w,gen=VR200;tier=Luna,ok,重複格：算式同 L44
+fleet_1gw,Fleet_1GW,N44,fl_paid_w,gen=VR200;tier=Luna,ok,重複格：算式同 L44
+fleet_1gw,Fleet_1GW,O44,fl_paid_w,gen=RubinUltra;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,P44,fl_paid_w,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O44
+fleet_1gw,Fleet_1GW,Q44,fl_paid_w,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O44
+fleet_1gw,Fleet_1GW,C45,fl_paid_w,gen=H100;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,D45,fl_paid_w,gen=H100;tier=Sol,ok,重複格：算式同 C45
+fleet_1gw,Fleet_1GW,E45,fl_paid_w,gen=H100;tier=Sol,ok,重複格：算式同 C45
+fleet_1gw,Fleet_1GW,F45,fl_paid_w,gen=GB200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,G45,fl_paid_w,gen=GB200;tier=Sol,ok,重複格：算式同 F45
+fleet_1gw,Fleet_1GW,H45,fl_paid_w,gen=GB200;tier=Sol,ok,重複格：算式同 F45
+fleet_1gw,Fleet_1GW,I45,fl_paid_w,gen=GB300;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,J45,fl_paid_w,gen=GB300;tier=Sol,ok,重複格：算式同 I45
+fleet_1gw,Fleet_1GW,K45,fl_paid_w,gen=GB300;tier=Sol,ok,重複格：算式同 I45
+fleet_1gw,Fleet_1GW,L45,fl_paid_w,gen=VR200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,M45,fl_paid_w,gen=VR200;tier=Sol,ok,重複格：算式同 L45
+fleet_1gw,Fleet_1GW,N45,fl_paid_w,gen=VR200;tier=Sol,ok,重複格：算式同 L45
+fleet_1gw,Fleet_1GW,O45,fl_paid_w,gen=RubinUltra;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,P45,fl_paid_w,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O45
+fleet_1gw,Fleet_1GW,Q45,fl_paid_w,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O45
+fleet_1gw,Fleet_1GW,C46,fl_paid_w,gen=H100;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,D46,fl_paid_w,gen=H100;tier=Astra,ok,重複格：算式同 C46
+fleet_1gw,Fleet_1GW,E46,fl_paid_w,gen=H100;tier=Astra,ok,重複格：算式同 C46
+fleet_1gw,Fleet_1GW,F46,fl_paid_w,gen=GB200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,G46,fl_paid_w,gen=GB200;tier=Astra,ok,重複格：算式同 F46
+fleet_1gw,Fleet_1GW,H46,fl_paid_w,gen=GB200;tier=Astra,ok,重複格：算式同 F46
+fleet_1gw,Fleet_1GW,I46,fl_paid_w,gen=GB300;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,J46,fl_paid_w,gen=GB300;tier=Astra,ok,重複格：算式同 I46
+fleet_1gw,Fleet_1GW,K46,fl_paid_w,gen=GB300;tier=Astra,ok,重複格：算式同 I46
+fleet_1gw,Fleet_1GW,L46,fl_paid_w,gen=VR200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,M46,fl_paid_w,gen=VR200;tier=Astra,ok,重複格：算式同 L46
+fleet_1gw,Fleet_1GW,N46,fl_paid_w,gen=VR200;tier=Astra,ok,重複格：算式同 L46
+fleet_1gw,Fleet_1GW,O46,fl_paid_w,gen=RubinUltra;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,P46,fl_paid_w,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O46
+fleet_1gw,Fleet_1GW,Q46,fl_paid_w,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O46
+fleet_1gw,Fleet_1GW,C47,fl_free_w,gen=H100;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,D47,fl_free_w,gen=H100;tier=Luna,ok,重複格：算式同 C47
+fleet_1gw,Fleet_1GW,E47,fl_free_w,gen=H100;tier=Luna,ok,重複格：算式同 C47
+fleet_1gw,Fleet_1GW,F47,fl_free_w,gen=GB200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,G47,fl_free_w,gen=GB200;tier=Luna,ok,重複格：算式同 F47
+fleet_1gw,Fleet_1GW,H47,fl_free_w,gen=GB200;tier=Luna,ok,重複格：算式同 F47
+fleet_1gw,Fleet_1GW,I47,fl_free_w,gen=GB300;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,J47,fl_free_w,gen=GB300;tier=Luna,ok,重複格：算式同 I47
+fleet_1gw,Fleet_1GW,K47,fl_free_w,gen=GB300;tier=Luna,ok,重複格：算式同 I47
+fleet_1gw,Fleet_1GW,L47,fl_free_w,gen=VR200;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,M47,fl_free_w,gen=VR200;tier=Luna,ok,重複格：算式同 L47
+fleet_1gw,Fleet_1GW,N47,fl_free_w,gen=VR200;tier=Luna,ok,重複格：算式同 L47
+fleet_1gw,Fleet_1GW,O47,fl_free_w,gen=RubinUltra;tier=Luna,ok,
+fleet_1gw,Fleet_1GW,P47,fl_free_w,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O47
+fleet_1gw,Fleet_1GW,Q47,fl_free_w,gen=RubinUltra;tier=Luna,ok,重複格：算式同 O47
+fleet_1gw,Fleet_1GW,C48,fl_free_w,gen=H100;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,D48,fl_free_w,gen=H100;tier=Sol,ok,重複格：算式同 C48
+fleet_1gw,Fleet_1GW,E48,fl_free_w,gen=H100;tier=Sol,ok,重複格：算式同 C48
+fleet_1gw,Fleet_1GW,F48,fl_free_w,gen=GB200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,G48,fl_free_w,gen=GB200;tier=Sol,ok,重複格：算式同 F48
+fleet_1gw,Fleet_1GW,H48,fl_free_w,gen=GB200;tier=Sol,ok,重複格：算式同 F48
+fleet_1gw,Fleet_1GW,I48,fl_free_w,gen=GB300;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,J48,fl_free_w,gen=GB300;tier=Sol,ok,重複格：算式同 I48
+fleet_1gw,Fleet_1GW,K48,fl_free_w,gen=GB300;tier=Sol,ok,重複格：算式同 I48
+fleet_1gw,Fleet_1GW,L48,fl_free_w,gen=VR200;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,M48,fl_free_w,gen=VR200;tier=Sol,ok,重複格：算式同 L48
+fleet_1gw,Fleet_1GW,N48,fl_free_w,gen=VR200;tier=Sol,ok,重複格：算式同 L48
+fleet_1gw,Fleet_1GW,O48,fl_free_w,gen=RubinUltra;tier=Sol,ok,
+fleet_1gw,Fleet_1GW,P48,fl_free_w,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O48
+fleet_1gw,Fleet_1GW,Q48,fl_free_w,gen=RubinUltra;tier=Sol,ok,重複格：算式同 O48
+fleet_1gw,Fleet_1GW,C49,fl_free_w,gen=H100;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,D49,fl_free_w,gen=H100;tier=Astra,ok,重複格：算式同 C49
+fleet_1gw,Fleet_1GW,E49,fl_free_w,gen=H100;tier=Astra,ok,重複格：算式同 C49
+fleet_1gw,Fleet_1GW,F49,fl_free_w,gen=GB200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,G49,fl_free_w,gen=GB200;tier=Astra,ok,重複格：算式同 F49
+fleet_1gw,Fleet_1GW,H49,fl_free_w,gen=GB200;tier=Astra,ok,重複格：算式同 F49
+fleet_1gw,Fleet_1GW,I49,fl_free_w,gen=GB300;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,J49,fl_free_w,gen=GB300;tier=Astra,ok,重複格：算式同 I49
+fleet_1gw,Fleet_1GW,K49,fl_free_w,gen=GB300;tier=Astra,ok,重複格：算式同 I49
+fleet_1gw,Fleet_1GW,L49,fl_free_w,gen=VR200;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,M49,fl_free_w,gen=VR200;tier=Astra,ok,重複格：算式同 L49
+fleet_1gw,Fleet_1GW,N49,fl_free_w,gen=VR200;tier=Astra,ok,重複格：算式同 L49
+fleet_1gw,Fleet_1GW,O49,fl_free_w,gen=RubinUltra;tier=Astra,ok,
+fleet_1gw,Fleet_1GW,P49,fl_free_w,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O49
+fleet_1gw,Fleet_1GW,Q49,fl_free_w,gen=RubinUltra;tier=Astra,ok,重複格：算式同 O49
+fleet_1gw,Fleet_1GW,C52,fl_reach,gen=H100;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,D52,fl_reach,gen=H100;tier=Terra,ok,重複格：算式同 C52
+fleet_1gw,Fleet_1GW,E52,fl_reach,gen=H100;tier=Terra,ok,重複格：算式同 C52
+fleet_1gw,Fleet_1GW,F52,fl_reach,gen=GB200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,G52,fl_reach,gen=GB200;tier=Terra,ok,重複格：算式同 F52
+fleet_1gw,Fleet_1GW,H52,fl_reach,gen=GB200;tier=Terra,ok,重複格：算式同 F52
+fleet_1gw,Fleet_1GW,I52,fl_reach,gen=GB300;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,J52,fl_reach,gen=GB300;tier=Terra,ok,重複格：算式同 I52
+fleet_1gw,Fleet_1GW,K52,fl_reach,gen=GB300;tier=Terra,ok,重複格：算式同 I52
+fleet_1gw,Fleet_1GW,L52,fl_reach,gen=VR200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,M52,fl_reach,gen=VR200;tier=Terra,ok,重複格：算式同 L52
+fleet_1gw,Fleet_1GW,N52,fl_reach,gen=VR200;tier=Terra,ok,重複格：算式同 L52
+fleet_1gw,Fleet_1GW,O52,fl_reach,gen=RubinUltra;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,P52,fl_reach,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O52
+fleet_1gw,Fleet_1GW,Q52,fl_reach,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O52
+fleet_1gw,Fleet_1GW,C53,fl_paid_w,gen=H100;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,D53,fl_paid_w,gen=H100;tier=Terra,ok,重複格：算式同 C53
+fleet_1gw,Fleet_1GW,E53,fl_paid_w,gen=H100;tier=Terra,ok,重複格：算式同 C53
+fleet_1gw,Fleet_1GW,F53,fl_paid_w,gen=GB200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,G53,fl_paid_w,gen=GB200;tier=Terra,ok,重複格：算式同 F53
+fleet_1gw,Fleet_1GW,H53,fl_paid_w,gen=GB200;tier=Terra,ok,重複格：算式同 F53
+fleet_1gw,Fleet_1GW,I53,fl_paid_w,gen=GB300;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,J53,fl_paid_w,gen=GB300;tier=Terra,ok,重複格：算式同 I53
+fleet_1gw,Fleet_1GW,K53,fl_paid_w,gen=GB300;tier=Terra,ok,重複格：算式同 I53
+fleet_1gw,Fleet_1GW,L53,fl_paid_w,gen=VR200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,M53,fl_paid_w,gen=VR200;tier=Terra,ok,重複格：算式同 L53
+fleet_1gw,Fleet_1GW,N53,fl_paid_w,gen=VR200;tier=Terra,ok,重複格：算式同 L53
+fleet_1gw,Fleet_1GW,O53,fl_paid_w,gen=RubinUltra;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,P53,fl_paid_w,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O53
+fleet_1gw,Fleet_1GW,Q53,fl_paid_w,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O53
+fleet_1gw,Fleet_1GW,C54,fl_free_w,gen=H100;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,D54,fl_free_w,gen=H100;tier=Terra,ok,重複格：算式同 C54
+fleet_1gw,Fleet_1GW,E54,fl_free_w,gen=H100;tier=Terra,ok,重複格：算式同 C54
+fleet_1gw,Fleet_1GW,F54,fl_free_w,gen=GB200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,G54,fl_free_w,gen=GB200;tier=Terra,ok,重複格：算式同 F54
+fleet_1gw,Fleet_1GW,H54,fl_free_w,gen=GB200;tier=Terra,ok,重複格：算式同 F54
+fleet_1gw,Fleet_1GW,I54,fl_free_w,gen=GB300;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,J54,fl_free_w,gen=GB300;tier=Terra,ok,重複格：算式同 I54
+fleet_1gw,Fleet_1GW,K54,fl_free_w,gen=GB300;tier=Terra,ok,重複格：算式同 I54
+fleet_1gw,Fleet_1GW,L54,fl_free_w,gen=VR200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,M54,fl_free_w,gen=VR200;tier=Terra,ok,重複格：算式同 L54
+fleet_1gw,Fleet_1GW,N54,fl_free_w,gen=VR200;tier=Terra,ok,重複格：算式同 L54
+fleet_1gw,Fleet_1GW,O54,fl_free_w,gen=RubinUltra;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,P54,fl_free_w,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O54
+fleet_1gw,Fleet_1GW,Q54,fl_free_w,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O54
+fleet_1gw,Fleet_1GW,C55,fl_paid_tok,gen=H100;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,D55,fl_paid_tok,gen=H100;tier=Terra,ok,重複格：算式同 C55
+fleet_1gw,Fleet_1GW,E55,fl_paid_tok,gen=H100;tier=Terra,ok,重複格：算式同 C55
+fleet_1gw,Fleet_1GW,F55,fl_paid_tok,gen=GB200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,G55,fl_paid_tok,gen=GB200;tier=Terra,ok,重複格：算式同 F55
+fleet_1gw,Fleet_1GW,H55,fl_paid_tok,gen=GB200;tier=Terra,ok,重複格：算式同 F55
+fleet_1gw,Fleet_1GW,I55,fl_paid_tok,gen=GB300;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,J55,fl_paid_tok,gen=GB300;tier=Terra,ok,重複格：算式同 I55
+fleet_1gw,Fleet_1GW,K55,fl_paid_tok,gen=GB300;tier=Terra,ok,重複格：算式同 I55
+fleet_1gw,Fleet_1GW,L55,fl_paid_tok,gen=VR200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,M55,fl_paid_tok,gen=VR200;tier=Terra,ok,重複格：算式同 L55
+fleet_1gw,Fleet_1GW,N55,fl_paid_tok,gen=VR200;tier=Terra,ok,重複格：算式同 L55
+fleet_1gw,Fleet_1GW,O55,fl_paid_tok,gen=RubinUltra;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,P55,fl_paid_tok,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O55
+fleet_1gw,Fleet_1GW,Q55,fl_paid_tok,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O55
+fleet_1gw,Fleet_1GW,C56,fl_free_tok,gen=H100;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,D56,fl_free_tok,gen=H100;tier=Terra,ok,重複格：算式同 C56
+fleet_1gw,Fleet_1GW,E56,fl_free_tok,gen=H100;tier=Terra,ok,重複格：算式同 C56
+fleet_1gw,Fleet_1GW,F56,fl_free_tok,gen=GB200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,G56,fl_free_tok,gen=GB200;tier=Terra,ok,重複格：算式同 F56
+fleet_1gw,Fleet_1GW,H56,fl_free_tok,gen=GB200;tier=Terra,ok,重複格：算式同 F56
+fleet_1gw,Fleet_1GW,I56,fl_free_tok,gen=GB300;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,J56,fl_free_tok,gen=GB300;tier=Terra,ok,重複格：算式同 I56
+fleet_1gw,Fleet_1GW,K56,fl_free_tok,gen=GB300;tier=Terra,ok,重複格：算式同 I56
+fleet_1gw,Fleet_1GW,L56,fl_free_tok,gen=VR200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,M56,fl_free_tok,gen=VR200;tier=Terra,ok,重複格：算式同 L56
+fleet_1gw,Fleet_1GW,N56,fl_free_tok,gen=VR200;tier=Terra,ok,重複格：算式同 L56
+fleet_1gw,Fleet_1GW,O56,fl_free_tok,gen=RubinUltra;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,P56,fl_free_tok,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O56
+fleet_1gw,Fleet_1GW,Q56,fl_free_tok,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O56
+fleet_1gw,Fleet_1GW,C57,fl_tier_serve_gw,gen=H100;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,D57,fl_tier_serve_gw,gen=H100;tier=Terra,ok,重複格：算式同 C57
+fleet_1gw,Fleet_1GW,E57,fl_tier_serve_gw,gen=H100;tier=Terra,ok,重複格：算式同 C57
+fleet_1gw,Fleet_1GW,F57,fl_tier_serve_gw,gen=GB200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,G57,fl_tier_serve_gw,gen=GB200;tier=Terra,ok,重複格：算式同 F57
+fleet_1gw,Fleet_1GW,H57,fl_tier_serve_gw,gen=GB200;tier=Terra,ok,重複格：算式同 F57
+fleet_1gw,Fleet_1GW,I57,fl_tier_serve_gw,gen=GB300;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,J57,fl_tier_serve_gw,gen=GB300;tier=Terra,ok,重複格：算式同 I57
+fleet_1gw,Fleet_1GW,K57,fl_tier_serve_gw,gen=GB300;tier=Terra,ok,重複格：算式同 I57
+fleet_1gw,Fleet_1GW,L57,fl_tier_serve_gw,gen=VR200;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,M57,fl_tier_serve_gw,gen=VR200;tier=Terra,ok,重複格：算式同 L57
+fleet_1gw,Fleet_1GW,N57,fl_tier_serve_gw,gen=VR200;tier=Terra,ok,重複格：算式同 L57
+fleet_1gw,Fleet_1GW,O57,fl_tier_serve_gw,gen=RubinUltra;tier=Terra,ok,
+fleet_1gw,Fleet_1GW,P57,fl_tier_serve_gw,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O57
+fleet_1gw,Fleet_1GW,Q57,fl_tier_serve_gw,gen=RubinUltra;tier=Terra,ok,重複格：算式同 O57
+fleet_1gw,Perf,C98,fl_tok_gw_year,gen=H100;tier=Luna,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,D98,fl_tok_gw_year,gen=H100;tier=Sol,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,E98,fl_tok_gw_year,gen=H100;tier=Astra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,F98,fl_tok_gw_year,gen=H100;tier=Terra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,G98,fl_tok_gw_year,gen=GB200;tier=Luna,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,H98,fl_tok_gw_year,gen=GB200;tier=Sol,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,I98,fl_tok_gw_year,gen=GB200;tier=Astra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,J98,fl_tok_gw_year,gen=GB200;tier=Terra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,K98,fl_tok_gw_year,gen=GB300;tier=Luna,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,L98,fl_tok_gw_year,gen=GB300;tier=Sol,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,M98,fl_tok_gw_year,gen=GB300;tier=Astra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,N98,fl_tok_gw_year,gen=GB300;tier=Terra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,O98,fl_tok_gw_year,gen=VR200;tier=Luna,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,P98,fl_tok_gw_year,gen=VR200;tier=Sol,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,Q98,fl_tok_gw_year,gen=VR200;tier=Astra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,R98,fl_tok_gw_year,gen=VR200;tier=Terra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,S98,fl_tok_gw_year,gen=RubinUltra;tier=Luna,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,T98,fl_tok_gw_year,gen=RubinUltra;tier=Sol,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,U98,fl_tok_gw_year,gen=RubinUltra;tier=Astra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+fleet_1gw,Perf,V98,fl_tok_gw_year,gen=RubinUltra;tier=Terra,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Cache_Store,C4,,,label,dims:gen:H100
+cache_store,Cache_Store,D4,,,label,dims:gen:H100
+cache_store,Cache_Store,E4,,,label,dims:gen:H100
+cache_store,Cache_Store,F4,,,label,dims:gen:GB200
+cache_store,Cache_Store,G4,,,label,dims:gen:GB200
+cache_store,Cache_Store,H4,,,label,dims:gen:GB200
+cache_store,Cache_Store,I4,,,label,dims:gen:GB300
+cache_store,Cache_Store,J4,,,label,dims:gen:GB300
+cache_store,Cache_Store,K4,,,label,dims:gen:GB300
+cache_store,Cache_Store,L4,,,label,dims:gen:VR200
+cache_store,Cache_Store,M4,,,label,dims:gen:VR200
+cache_store,Cache_Store,N4,,,label,dims:gen:VR200
+cache_store,Cache_Store,O4,,,label,dims:gen:RubinUltra
+cache_store,Cache_Store,P4,,,label,dims:gen:RubinUltra
+cache_store,Cache_Store,Q4,,,label,dims:gen:RubinUltra
+cache_store,Cache_Store,C5,,,label,dims:cost:Low
+cache_store,Cache_Store,D5,,,label,dims:cost:Base
+cache_store,Cache_Store,E5,,,label,dims:cost:High
+cache_store,Cache_Store,F5,,,label,dims:cost:Low
+cache_store,Cache_Store,G5,,,label,dims:cost:Base
+cache_store,Cache_Store,H5,,,label,dims:cost:High
+cache_store,Cache_Store,I5,,,label,dims:cost:Low
+cache_store,Cache_Store,J5,,,label,dims:cost:Base
+cache_store,Cache_Store,K5,,,label,dims:cost:High
+cache_store,Cache_Store,L5,,,label,dims:cost:Low
+cache_store,Cache_Store,M5,,,label,dims:cost:Base
+cache_store,Cache_Store,N5,,,label,dims:cost:High
+cache_store,Cache_Store,O5,,,label,dims:cost:Low
+cache_store,Cache_Store,P5,,,label,dims:cost:Base
+cache_store,Cache_Store,Q5,,,label,dims:cost:High
+cache_store,Cache_Store,C6,,gen=H100;cost=Low,index,gen_order
+cache_store,Cache_Store,D6,,gen=H100;cost=Base,index,gen_order
+cache_store,Cache_Store,E6,,gen=H100;cost=High,index,gen_order
+cache_store,Cache_Store,F6,,gen=GB200;cost=Low,index,gen_order
+cache_store,Cache_Store,G6,,gen=GB200;cost=Base,index,gen_order
+cache_store,Cache_Store,H6,,gen=GB200;cost=High,index,gen_order
+cache_store,Cache_Store,I6,,gen=GB300;cost=Low,index,gen_order
+cache_store,Cache_Store,J6,,gen=GB300;cost=Base,index,gen_order
+cache_store,Cache_Store,K6,,gen=GB300;cost=High,index,gen_order
+cache_store,Cache_Store,L6,,gen=VR200;cost=Low,index,gen_order
+cache_store,Cache_Store,M6,,gen=VR200;cost=Base,index,gen_order
+cache_store,Cache_Store,N6,,gen=VR200;cost=High,index,gen_order
+cache_store,Cache_Store,O6,,gen=RubinUltra;cost=Low,index,gen_order
+cache_store,Cache_Store,P6,,gen=RubinUltra;cost=Base,index,gen_order
+cache_store,Cache_Store,Q6,,gen=RubinUltra;cost=High,index,gen_order
+cache_store,Cache_Store,C7,,gen=H100;cost=Low,index,col_order
+cache_store,Cache_Store,D7,,gen=H100;cost=Base,index,col_order
+cache_store,Cache_Store,E7,,gen=H100;cost=High,index,col_order
+cache_store,Cache_Store,F7,,gen=GB200;cost=Low,index,col_order
+cache_store,Cache_Store,G7,,gen=GB200;cost=Base,index,col_order
+cache_store,Cache_Store,H7,,gen=GB200;cost=High,index,col_order
+cache_store,Cache_Store,I7,,gen=GB300;cost=Low,index,col_order
+cache_store,Cache_Store,J7,,gen=GB300;cost=Base,index,col_order
+cache_store,Cache_Store,K7,,gen=GB300;cost=High,index,col_order
+cache_store,Cache_Store,L7,,gen=VR200;cost=Low,index,col_order
+cache_store,Cache_Store,M7,,gen=VR200;cost=Base,index,col_order
+cache_store,Cache_Store,N7,,gen=VR200;cost=High,index,col_order
+cache_store,Cache_Store,O7,,gen=RubinUltra;cost=Low,index,col_order
+cache_store,Cache_Store,P7,,gen=RubinUltra;cost=Base,index,col_order
+cache_store,Cache_Store,Q7,,gen=RubinUltra;cost=High,index,col_order
+cache_store,Cache_Store,C10,cs_ssd_gb_hr,,ok,
+cache_store,Cache_Store,D10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,E10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,F10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,G10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,H10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,I10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,J10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,K10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,L10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,M10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,N10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,O10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,P10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,Q10,cs_ssd_gb_hr,,ok,重複格：算式同 C10
+cache_store,Cache_Store,C11,cs_dram_gb_hr,,ok,
+cache_store,Cache_Store,D11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,E11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,F11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,G11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,H11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,I11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,J11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,K11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,L11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,M11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,N11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,O11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,P11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,Q11,cs_dram_gb_hr,,ok,重複格：算式同 C11
+cache_store,Cache_Store,C12,cs_hbm_gb_hr,gen=H100;cost=Low,ok,
+cache_store,Cache_Store,D12,cs_hbm_gb_hr,gen=H100;cost=Base,ok,
+cache_store,Cache_Store,E12,cs_hbm_gb_hr,gen=H100;cost=High,ok,
+cache_store,Cache_Store,F12,cs_hbm_gb_hr,gen=GB200;cost=Low,ok,
+cache_store,Cache_Store,G12,cs_hbm_gb_hr,gen=GB200;cost=Base,ok,
+cache_store,Cache_Store,H12,cs_hbm_gb_hr,gen=GB200;cost=High,ok,
+cache_store,Cache_Store,I12,cs_hbm_gb_hr,gen=GB300;cost=Low,ok,
+cache_store,Cache_Store,J12,cs_hbm_gb_hr,gen=GB300;cost=Base,ok,
+cache_store,Cache_Store,K12,cs_hbm_gb_hr,gen=GB300;cost=High,ok,
+cache_store,Cache_Store,L12,cs_hbm_gb_hr,gen=VR200;cost=Low,ok,
+cache_store,Cache_Store,M12,cs_hbm_gb_hr,gen=VR200;cost=Base,ok,
+cache_store,Cache_Store,N12,cs_hbm_gb_hr,gen=VR200;cost=High,ok,
+cache_store,Cache_Store,O12,cs_hbm_gb_hr,gen=RubinUltra;cost=Low,ok,
+cache_store,Cache_Store,P12,cs_hbm_gb_hr,gen=RubinUltra;cost=Base,ok,
+cache_store,Cache_Store,Q12,cs_hbm_gb_hr,gen=RubinUltra;cost=High,ok,
+cache_store,Cache_Store,C13,cs_store_gb_hr,gen=H100;cost=Low,ok,
+cache_store,Cache_Store,D13,cs_store_gb_hr,gen=H100;cost=Base,ok,
+cache_store,Cache_Store,E13,cs_store_gb_hr,gen=H100;cost=High,ok,
+cache_store,Cache_Store,F13,cs_store_gb_hr,gen=GB200;cost=Low,ok,
+cache_store,Cache_Store,G13,cs_store_gb_hr,gen=GB200;cost=Base,ok,
+cache_store,Cache_Store,H13,cs_store_gb_hr,gen=GB200;cost=High,ok,
+cache_store,Cache_Store,I13,cs_store_gb_hr,gen=GB300;cost=Low,ok,
+cache_store,Cache_Store,J13,cs_store_gb_hr,gen=GB300;cost=Base,ok,
+cache_store,Cache_Store,K13,cs_store_gb_hr,gen=GB300;cost=High,ok,
+cache_store,Cache_Store,L13,cs_store_gb_hr,gen=VR200;cost=Low,ok,
+cache_store,Cache_Store,M13,cs_store_gb_hr,gen=VR200;cost=Base,ok,
+cache_store,Cache_Store,N13,cs_store_gb_hr,gen=VR200;cost=High,ok,
+cache_store,Cache_Store,O13,cs_store_gb_hr,gen=RubinUltra;cost=Low,ok,
+cache_store,Cache_Store,P13,cs_store_gb_hr,gen=RubinUltra;cost=Base,ok,
+cache_store,Cache_Store,Q13,cs_store_gb_hr,gen=RubinUltra;cost=High,ok,
+cache_store,Cache_Store,C16,cs_kv_bpt,tier=Luna,ok,
+cache_store,Cache_Store,D16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,E16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,F16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,G16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,H16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,I16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,J16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,K16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,L16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,M16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,N16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,O16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,P16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,Q16,cs_kv_bpt,tier=Luna,ok,重複格：算式同 C16
+cache_store,Cache_Store,C17,cs_store_cost_per_m,gen=H100;cost=Low;tier=Luna,ok,
+cache_store,Cache_Store,D17,cs_store_cost_per_m,gen=H100;cost=Base;tier=Luna,ok,
+cache_store,Cache_Store,E17,cs_store_cost_per_m,gen=H100;cost=High;tier=Luna,ok,
+cache_store,Cache_Store,F17,cs_store_cost_per_m,gen=GB200;cost=Low;tier=Luna,ok,
+cache_store,Cache_Store,G17,cs_store_cost_per_m,gen=GB200;cost=Base;tier=Luna,ok,
+cache_store,Cache_Store,H17,cs_store_cost_per_m,gen=GB200;cost=High;tier=Luna,ok,
+cache_store,Cache_Store,I17,cs_store_cost_per_m,gen=GB300;cost=Low;tier=Luna,ok,
+cache_store,Cache_Store,J17,cs_store_cost_per_m,gen=GB300;cost=Base;tier=Luna,ok,
+cache_store,Cache_Store,K17,cs_store_cost_per_m,gen=GB300;cost=High;tier=Luna,ok,
+cache_store,Cache_Store,L17,cs_store_cost_per_m,gen=VR200;cost=Low;tier=Luna,ok,
+cache_store,Cache_Store,M17,cs_store_cost_per_m,gen=VR200;cost=Base;tier=Luna,ok,
+cache_store,Cache_Store,N17,cs_store_cost_per_m,gen=VR200;cost=High;tier=Luna,ok,
+cache_store,Cache_Store,O17,cs_store_cost_per_m,gen=RubinUltra;cost=Low;tier=Luna,ok,
+cache_store,Cache_Store,P17,cs_store_cost_per_m,gen=RubinUltra;cost=Base;tier=Luna,ok,
+cache_store,Cache_Store,Q17,cs_store_cost_per_m,gen=RubinUltra;cost=High;tier=Luna,ok,
+cache_store,Cache_Store,C22,cs_kv_bpt,tier=Sol,ok,
+cache_store,Cache_Store,D22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,E22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,F22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,G22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,H22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,I22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,J22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,K22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,L22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,M22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,N22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,O22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,P22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,Q22,cs_kv_bpt,tier=Sol,ok,重複格：算式同 C22
+cache_store,Cache_Store,C23,cs_store_cost_per_m,gen=H100;cost=Low;tier=Sol,ok,
+cache_store,Cache_Store,D23,cs_store_cost_per_m,gen=H100;cost=Base;tier=Sol,ok,
+cache_store,Cache_Store,E23,cs_store_cost_per_m,gen=H100;cost=High;tier=Sol,ok,
+cache_store,Cache_Store,F23,cs_store_cost_per_m,gen=GB200;cost=Low;tier=Sol,ok,
+cache_store,Cache_Store,G23,cs_store_cost_per_m,gen=GB200;cost=Base;tier=Sol,ok,
+cache_store,Cache_Store,H23,cs_store_cost_per_m,gen=GB200;cost=High;tier=Sol,ok,
+cache_store,Cache_Store,I23,cs_store_cost_per_m,gen=GB300;cost=Low;tier=Sol,ok,
+cache_store,Cache_Store,J23,cs_store_cost_per_m,gen=GB300;cost=Base;tier=Sol,ok,
+cache_store,Cache_Store,K23,cs_store_cost_per_m,gen=GB300;cost=High;tier=Sol,ok,
+cache_store,Cache_Store,L23,cs_store_cost_per_m,gen=VR200;cost=Low;tier=Sol,ok,
+cache_store,Cache_Store,M23,cs_store_cost_per_m,gen=VR200;cost=Base;tier=Sol,ok,
+cache_store,Cache_Store,N23,cs_store_cost_per_m,gen=VR200;cost=High;tier=Sol,ok,
+cache_store,Cache_Store,O23,cs_store_cost_per_m,gen=RubinUltra;cost=Low;tier=Sol,ok,
+cache_store,Cache_Store,P23,cs_store_cost_per_m,gen=RubinUltra;cost=Base;tier=Sol,ok,
+cache_store,Cache_Store,Q23,cs_store_cost_per_m,gen=RubinUltra;cost=High;tier=Sol,ok,
+cache_store,Cache_Store,C28,cs_kv_bpt,tier=Astra,ok,
+cache_store,Cache_Store,D28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,E28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,F28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,G28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,H28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,I28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,J28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,K28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,L28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,M28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,N28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,O28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,P28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,Q28,cs_kv_bpt,tier=Astra,ok,重複格：算式同 C28
+cache_store,Cache_Store,C29,cs_store_cost_per_m,gen=H100;cost=Low;tier=Astra,ok,
+cache_store,Cache_Store,D29,cs_store_cost_per_m,gen=H100;cost=Base;tier=Astra,ok,
+cache_store,Cache_Store,E29,cs_store_cost_per_m,gen=H100;cost=High;tier=Astra,ok,
+cache_store,Cache_Store,F29,cs_store_cost_per_m,gen=GB200;cost=Low;tier=Astra,ok,
+cache_store,Cache_Store,G29,cs_store_cost_per_m,gen=GB200;cost=Base;tier=Astra,ok,
+cache_store,Cache_Store,H29,cs_store_cost_per_m,gen=GB200;cost=High;tier=Astra,ok,
+cache_store,Cache_Store,I29,cs_store_cost_per_m,gen=GB300;cost=Low;tier=Astra,ok,
+cache_store,Cache_Store,J29,cs_store_cost_per_m,gen=GB300;cost=Base;tier=Astra,ok,
+cache_store,Cache_Store,K29,cs_store_cost_per_m,gen=GB300;cost=High;tier=Astra,ok,
+cache_store,Cache_Store,L29,cs_store_cost_per_m,gen=VR200;cost=Low;tier=Astra,ok,
+cache_store,Cache_Store,M29,cs_store_cost_per_m,gen=VR200;cost=Base;tier=Astra,ok,
+cache_store,Cache_Store,N29,cs_store_cost_per_m,gen=VR200;cost=High;tier=Astra,ok,
+cache_store,Cache_Store,O29,cs_store_cost_per_m,gen=RubinUltra;cost=Low;tier=Astra,ok,
+cache_store,Cache_Store,P29,cs_store_cost_per_m,gen=RubinUltra;cost=Base;tier=Astra,ok,
+cache_store,Cache_Store,Q29,cs_store_cost_per_m,gen=RubinUltra;cost=High;tier=Astra,ok,
+cache_store,Cache_Store,C34,cs_kv_bpt,tier=Terra,ok,
+cache_store,Cache_Store,D34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,E34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,F34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,G34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,H34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,I34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,J34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,K34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,L34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,M34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,N34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,O34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,P34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,Q34,cs_kv_bpt,tier=Terra,ok,重複格：算式同 C34
+cache_store,Cache_Store,C35,cs_store_cost_per_m,gen=H100;cost=Low;tier=Terra,ok,
+cache_store,Cache_Store,D35,cs_store_cost_per_m,gen=H100;cost=Base;tier=Terra,ok,
+cache_store,Cache_Store,E35,cs_store_cost_per_m,gen=H100;cost=High;tier=Terra,ok,
+cache_store,Cache_Store,F35,cs_store_cost_per_m,gen=GB200;cost=Low;tier=Terra,ok,
+cache_store,Cache_Store,G35,cs_store_cost_per_m,gen=GB200;cost=Base;tier=Terra,ok,
+cache_store,Cache_Store,H35,cs_store_cost_per_m,gen=GB200;cost=High;tier=Terra,ok,
+cache_store,Cache_Store,I35,cs_store_cost_per_m,gen=GB300;cost=Low;tier=Terra,ok,
+cache_store,Cache_Store,J35,cs_store_cost_per_m,gen=GB300;cost=Base;tier=Terra,ok,
+cache_store,Cache_Store,K35,cs_store_cost_per_m,gen=GB300;cost=High;tier=Terra,ok,
+cache_store,Cache_Store,L35,cs_store_cost_per_m,gen=VR200;cost=Low;tier=Terra,ok,
+cache_store,Cache_Store,M35,cs_store_cost_per_m,gen=VR200;cost=Base;tier=Terra,ok,
+cache_store,Cache_Store,N35,cs_store_cost_per_m,gen=VR200;cost=High;tier=Terra,ok,
+cache_store,Cache_Store,O35,cs_store_cost_per_m,gen=RubinUltra;cost=Low;tier=Terra,ok,
+cache_store,Cache_Store,P35,cs_store_cost_per_m,gen=RubinUltra;cost=Base;tier=Terra,ok,
+cache_store,Cache_Store,Q35,cs_store_cost_per_m,gen=RubinUltra;cost=High;tier=Terra,ok,
+cache_store,Unit_Cost,C8,cs_uc_gpu_hold_cost_hr,gen=H100;cost=Low,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,D8,cs_uc_gpu_hold_cost_hr,gen=H100;cost=Base,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,E8,cs_uc_gpu_hold_cost_hr,gen=H100;cost=High,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,F8,cs_uc_gpu_hold_cost_hr,gen=GB200;cost=Low,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,G8,cs_uc_gpu_hold_cost_hr,gen=GB200;cost=Base,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,H8,cs_uc_gpu_hold_cost_hr,gen=GB200;cost=High,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,I8,cs_uc_gpu_hold_cost_hr,gen=GB300;cost=Low,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,J8,cs_uc_gpu_hold_cost_hr,gen=GB300;cost=Base,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,K8,cs_uc_gpu_hold_cost_hr,gen=GB300;cost=High,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,L8,cs_uc_gpu_hold_cost_hr,gen=VR200;cost=Low,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,M8,cs_uc_gpu_hold_cost_hr,gen=VR200;cost=Base,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,N8,cs_uc_gpu_hold_cost_hr,gen=VR200;cost=High,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,O8,cs_uc_gpu_hold_cost_hr,gen=RubinUltra;cost=Low,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,P8,cs_uc_gpu_hold_cost_hr,gen=RubinUltra;cost=Base,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格
+cache_store,Unit_Cost,Q8,cs_uc_gpu_hold_cost_hr,gen=RubinUltra;cost=High,upstream,上游格（不屬本頁）：本模組的橋接或彙整名稱須等於此格

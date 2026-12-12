@@ -1,0 +1,16 @@
+name,gen,cost,value,unit,tag,low,high,source,date,note_zh
+cs_uc_gpu_hold_cost_hr,H100,Low,1.07964486018265,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!C8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!C58
+cs_uc_gpu_hold_cost_hr,H100,Base,1.54259654785589,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!D8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!D58
+cs_uc_gpu_hold_cost_hr,H100,High,2.39436290422003,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!E8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!E58
+cs_uc_gpu_hold_cost_hr,GB200,Low,1.50422814430785,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!F8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!F58
+cs_uc_gpu_hold_cost_hr,GB200,Base,2.00846099652078,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!G8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!G58
+cs_uc_gpu_hold_cost_hr,GB200,High,2.9620315435371,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!H8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!H58
+cs_uc_gpu_hold_cost_hr,GB300,Low,1.97574392204647,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!I8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!I58
+cs_uc_gpu_hold_cost_hr,GB300,Base,2.55178761329595,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!J8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!J58
+cs_uc_gpu_hold_cost_hr,GB300,High,3.91195781275103,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!K8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!K58
+cs_uc_gpu_hold_cost_hr,VR200,Low,3.60729070051029,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!L8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!L58
+cs_uc_gpu_hold_cost_hr,VR200,Base,4.78365180724219,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!M8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!M58
+cs_uc_gpu_hold_cost_hr,VR200,High,6.9443510287568,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!N8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!N58
+cs_uc_gpu_hold_cost_hr,RubinUltra,Low,5.92143420546319,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!O8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!O58
+cs_uc_gpu_hold_cost_hr,RubinUltra,Base,8.99976806898525,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!P8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!P58
+cs_uc_gpu_hold_cost_hr,RubinUltra,High,14.6263220907122,$/GPU-hr,Derived,,,v22.6 活頁簿 Unit_Cost!Q8,2026-12-12,過渡期凍結（讀尚未搬家的頁 Unit_Cost（每 GPU 小時持有成本 — 經濟））；待 Unit_Cost 搬家後改成算式（跨模組引用 unit_cost 的對應名稱）；活頁簿算式 =DC_Cost!Q58

@@ -1,0 +1,9 @@
+name,chip,tier,value,unit,tag,low,high,source,date,note_zh
+dc_racks,H100,,22439.0,架,Derived,,,v22.6 活頁簿 DC_Cost!D12,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =FLOOR(D10*1000/D11,1)"
+dc_racks,GB200,,6969.0,架,Derived,,,v22.6 活頁簿 DC_Cost!G12,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =FLOOR(G10*1000/G11,1)"
+dc_racks,GB300,,6764.0,架,Derived,,,v22.6 活頁簿 DC_Cost!J12,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =FLOOR(J10*1000/J11,1)"
+dc_racks,VR200,,4052.0,架,Derived,,,v22.6 活頁簿 DC_Cost!M12,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =FLOOR(M10*1000/M11,1)"
+rack_design_kw,H100,,41.0,kW,Derived,,,v22.6 活頁簿 DC_Cost!D11,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =CHOOSE(Inputs!$E$6,Spec_Rack!C8,Spec_Rack!C9,Spec_Rack!C10)"
+rack_design_kw,GB200,,132.0,kW,Derived,,,v22.6 活頁簿 DC_Cost!G11,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =CHOOSE(Inputs!$E$6,Spec_Rack!D8,Spec_Rack!D9,Spec_Rack!D10)"
+rack_design_kw,GB300,,136.0,kW,Derived,,,v22.6 活頁簿 DC_Cost!J11,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =CHOOSE(Inputs!$E$6,Spec_Rack!E8,Spec_Rack!E9,Spec_Rack!E10)"
+rack_design_kw,VR200,,227.0,kW,Derived,,,v22.6 活頁簿 DC_Cost!M11,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =CHOOSE(Inputs!$E$6,Spec_Rack!F8,Spec_Rack!F9,Spec_Rack!F10)"

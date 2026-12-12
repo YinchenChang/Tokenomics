@@ -12,11 +12,12 @@ def main(argv=None):
     ap.add_argument("command", choices=["build", "check"])
     ap.add_argument("module")
     ap.add_argument("--root", default=None, help="repo 根目錄（預設為 calc/ 的上一層）")
+    ap.add_argument("--inputs", default=None, help="輸入資料夾（預設 data/inputs；規格 v0.3 第 6 節）")
     ap.add_argument("--strict", action="store_true", help="警告也視為錯誤")
     a = ap.parse_args(argv)
     t0 = time.time()
     try:
-        m = load(a.module, a.root)
+        m = load(a.module, a.root, a.inputs)
         m.compute()
     except CalcError as e:
         print(f"錯誤：\n{e}", file=sys.stderr)

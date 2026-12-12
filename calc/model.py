@@ -88,9 +88,11 @@ def _float(text, where):
 
 
 class Model:
-    def __init__(self, root, module, _stack=()):
+    def __init__(self, root, module, _stack=(), inputs_dir=None):
         self.root = root
         self.module = module
+        # v0.3：指定輸入資料夾（預設 data/inputs）；只作用在本模組，被引用的模組仍讀 data/inputs
+        self.inputs_dir = inputs_dir or os.path.join(root, "data", "inputs")
         self._stack = tuple(_stack) + (module,)
         self.ext = {}         # 跨模組引用：模組名 -> Model
         self.dim_map = {}     # (dim, key) -> {另一維度: 鍵}
@@ -123,7 +125,7 @@ class Model:
 
     def _load(self):
         self._load_dims()
-        inp_dir = os.path.join(self.root, "data", "inputs")
+        inp_dir = self.inputs_dir
         files = [os.path.join(inp_dir, f"{self.module}.csv")]
         if not os.path.exists(files[0]):
             raise CalcError(f"找不到輸入表 {self._rel(files[0])}")
@@ -474,5 +476,5 @@ def fmt_value(v):
     return str(v)
 
 
-def load(module, root=None):
-    return Model(root or default_root(), module)
+def load(module, root=None, inputs_dir=None):
+    return Model(root or default_root(), module, inputs_dir=inputs_dir)

@@ -28,3 +28,4 @@ Alloc,alloc,段 A（A–F、I–L、N、Q 節與 O 節 4 個區間端點常數�
 Sens_Perf,sens_perf,段 E（C:AH 共 32 欄＝16 情境 × VR200、GB300；沒有凍結格）
 Cap_In,cap_in_b,段 B（B 段：讀 Alloc 核心的凍結格改成算式；第 268 列整列由 cap_in 移來）
 Alloc_In,alloc_in_b,段 B（κ 推導表中讀 Alloc、Sens_Perf 的格改成算式）
+Sens_Train,sens_train,段 E2（C:AH 共 32 欄＝16 情境 × Sol、Astra，VR200；沒有凍結格）

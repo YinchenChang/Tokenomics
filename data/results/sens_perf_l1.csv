@@ -1,0 +1,11 @@
+name,value,unit
+l1_tok_gen_ratio_vr200,1.5022766723861938,x
+l1_tok_gen_ratio_vr200_lo,0.8233410418602264,x
+l1_tok_gen_ratio_vr200_hi,2.0717347042283603,x
+l1_tok_gen_ratio_vr200_ext,1.542497523891125,x
+l1_gen_px_thr_rev_vr200,-0.291708664310804,%/年（小數）
+l1_gen_px_thr_rev_vr200_lo,-0.4442341955400303,%/年（小數）
+l1_gen_px_thr_rev_vr200_hi,0.1913908657461283,%/年（小數）
+l1_gen_px_thr_pay_vr200,-0.2185385034749584,%/年（小數）
+l1_gen_px_thr_pay_vr200_lo,-0.38973065037205323,%/年（小數）
+l1_gen_px_thr_pay_vr200_hi,0.3226423987498399,%/年（小數）

@@ -7,3 +7,8 @@ tier,Luna,1,Luna（低層）,v22.6 Perf 層級索引 1
 tier,Sol,2,Sol（中層）,v22.6 Perf 層級索引 2
 tier,Terra,3,Terra（中低層）,v22.6 Perf 層級索引 4
 tier,Astra,4,Astra（頂層）,v22.6 Perf 層級索引 3
+gen,H100,1,Hopper H100,v22.6 Training 世代索引 1（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）
+gen,GB200,2,GB200 NVL72,v22.6 Training 世代索引 2（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）
+gen,GB300,3,GB300 NVL72,v22.6 Training 世代索引 3（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）
+gen,VR200,4,VR200 NVL72,v22.6 Training 世代索引 4（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）
+gen,RubinUltra,5,Rubin Ultra（MGX NVL 單架，72 GPU）,v22.6 Training 世代索引 5（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）

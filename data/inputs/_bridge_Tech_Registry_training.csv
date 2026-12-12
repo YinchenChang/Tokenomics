@@ -1,0 +1,5 @@
+name,chip,tier,gen,value,unit,tag,low,high,source,date,note_zh
+h_tpk,,,,1.0,x,Derived,,,v22.6 活頁簿 Tech_Registry!E25,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =EXP(SUMPRODUCT(($C$5:$C$16=""H_TPK"")*LN($P$5:$P$16)))"
+h_mfu,,,,1.0,x,Derived,,,v22.6 活頁簿 Tech_Registry!E26,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =EXP(SUMPRODUCT(($C$5:$C$16=""H_MFU"")*LN($P$5:$P$16)))"
+h_tok,,,,1.0,x,Derived,,,v22.6 活頁簿 Tech_Registry!E27,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =EXP(SUMPRODUCT(($C$5:$C$16=""H_TOK"")*LN($P$5:$P$16)))"
+h_roll,,,,1.0,x,Derived,,,v22.6 活頁簿 Tech_Registry!E28,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =EXP(SUMPRODUCT(($C$5:$C$16=""H_ROLL"")*LN($P$5:$P$16)))"

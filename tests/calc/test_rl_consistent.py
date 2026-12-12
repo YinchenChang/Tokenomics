@@ -51,13 +51,15 @@ def test_wait_input_equals_derivation():
     d = {r["name"]: float(r["value"]) for r in read("rl_consistent_cases.csv") if r["scenario"] == "derive"}
     for e in ("center", "low", "high"):
         assert d[f"wait_roll_total_{e}_absdiff"] <= 1e-12, e
+        for t in ("Sol", "Terra", "Luna"):   # r2：不開上限的等級用不加上限的五列推
+            assert d[f"wait_roll_total_uncapped_{e}_absdiff[{t}]"] <= 1e-12, (e, t)
 
 
 def test_inputs_ranges(rc):
     ri = rc.ext["rl_inputs"].inputs
     cap = ri["rl_conc_cap"]["cells"][("Astra",)]
     assert cap["_value"] == 8 and float(cap["low"]) <= 6.4 and float(cap["high"]) >= 12.8
-    assert "Analogy" in cap["_tags"]
+    assert cap["tag"] == "Analogy"
     # chat 端 2026-12-12 裁定：只有一級開上限；二到四級不開、說明欄寫明待判斷與比照一級時的值
     on = ri["rl_conc_cap_on"]["cells"]
     assert on[("Astra",)]["_value"] == 1
@@ -67,7 +69,7 @@ def test_inputs_ranges(rc):
     st = ri["rl_step_s"]["cells"][()]
     assert (float(st["low"]), float(st["high"])) == (430, 12000)
     assert close(st["_value"], (430 * 12000) ** 0.5, 1e-12)
-    for n, c in (("rl_step_s", ()), ("rl_wait_roll_total", ()), ("rl_conc_cap", ("Astra",)), ("rl_conc_cap_on", ("Astra",))):
+    for n, c in (("rl_step_s", ()), ("rl_wait_roll_total", ("Astra",)), ("rl_conc_cap", ("Astra",)), ("rl_conc_cap_on", ("Astra",))):
         assert "改值前" in ri[n]["cells"][c]["note_zh"], n
     assert "2095.7099035887577" in st["note_zh"] and "366.0" in st["note_zh"]
 
@@ -120,3 +122,12 @@ def test_cap_all_tiers_scenario():
     for t in ("Sol", "Terra", "Luna"):
         assert R[("cap_all_tiers", "VR200", t, "ratio_occ")] > R[("master", "VR200", t, "ratio_occ")], t
     assert R[("cap_all_tiers", "VR200", "Astra", "ratio_occ")] == R[("master", "VR200", "Astra", "ratio_occ")]
+
+
+def test_r2_lowtier_wait_and_scenarios():
+    """r2：二到四級的等待合計＝不加上限推得（含併發不足），比 r1 做法高；r1 做法、比照套 8 條、上限 32.9 條留成情境。"""
+    R = {(r["scenario"], r["gen"], r["tier"], r["name"]): r["value"] for r in read("rl_consistent_cases.csv")}
+    for t in ("Sol", "Terra", "Luna"):
+        m_ = float(R[("master", "VR200", t, "ratio_occ")])
+        assert float(R[("r1_lowtier_capwait_nocap", "VR200", t, "ratio_occ")]) < m_ < float(R[("cap_all_tiers", "VR200", t, "ratio_occ")]), t
+        assert ("cap_all_tiers_high", "VR200", t, "ratio_occ") in R

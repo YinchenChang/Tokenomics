@@ -63,16 +63,18 @@ def test_rl_inputs_tags_ranges_sources():
 
 def test_occupancy_conversion(rc):
     v = rc.values
-    w_r = v["roll_wait"][()]
-    # 改值 2026-12-12（一致做法）：合計改由輸入 rl_wait_roll_total；三個分項只供對照（roll_wait_parts），差額另列
-    assert close(w_r, v["wait_roll_total"][()])
+    # 改值 2026-12-12（一致做法）：合計改由輸入 rl_wait_roll_total（r2 起帶等級）；三個分項只供對照（roll_wait_parts），差額另列
     assert close(v["roll_wait_parts"][()], v["wait_env"][()] + v["wait_sched"][()] + v["wait_sync"][()])
-    assert close(v["roll_wait_gap"][()], w_r - v["roll_wait_parts"][()])
+    for (t,), w_r in v["roll_wait"].items():
+        assert close(w_r, v["wait_roll_total"][(t,)])
+        assert close(v["roll_wait_gap"][(t,)], w_r - v["roll_wait_parts"][()])
+    dims = rc.dims_of("roll_eff_s")
     for c, eff in v["roll_eff_s"].items():
-        assert close(v["roll_occ_s"][c], eff / (1 - w_r)), c
+        t = dict(zip(dims, c))["tier"]
+        assert close(v["roll_occ_s"][c], eff / (1 - v["roll_wait"][(t,)])), c
         assert close(v["trainer_occ_s"][c], v["trainer_side_eff_s"][c] / (1 - v["wait_trainer"][()])), c
         assert close(v["ratio_occ_check"][c], v["ratio_occ"][c]), c
-    zero = {n: {(): 0.0} for n in ("wait_roll_total", "wait_trainer")}
+    zero = {"wait_roll_total": {k: 0.0 for k in v["wait_roll_total"]}, "wait_trainer": {(): 0.0}}
     v0 = rc.compute(zero)
     for c, eff in v0["roll_eff_s"].items():
         assert close(v0["roll_occ_s"][c], eff) and close(v0["trainer_occ_s"][c], v0["trainer_side_eff_s"][c])
@@ -290,3 +292,26 @@ def test_ixcal_uses_same_precision_only(rc):
     # 不乘批次口徑倍數：VR200 rollout 時間×倍數（批次比例另隨效率變，只檢方向與量級）
     assert float(got[("vr200_nomult", "VR200")]) < float(got[("base", "VR200")])
     assert float(got[("vr200_nomult", "GB300")]) == float(got[("base", "GB300")])
+
+
+def test_eta_pair_moves_latency():
+    """核對 P13-V N2：解碼效率與每層延遲成對——延遲端點要真的改到 rl_compute 的 t_fixed_ms（舊寫法被靜靜略過）。"""
+    import tools.rl_cases as t
+    rc_ = t.RC()
+    base = rc_.base["t_fixed_ms"]
+    lo, hi = rc_.eta("low")["t_fixed_ms"], rc_.eta("high")["t_fixed_ms"]
+    assert set(lo) == set(base)
+    assert any(abs(lo[c] - base[c]) > 1e-9 * base[c] for c in base)
+    assert any(abs(hi[c] - base[c]) > 1e-9 * base[c] for c in base)
+    # 算完要把 perf_batch 還原：再算一次 base 不變
+    again = rc_.m.compute()
+    for c, x in rc_.base["ratio_occ"].items():
+        assert again["ratio_occ"][c] == x, c
+
+
+def test_override_unknown_name_raises():
+    """覆寫不存在的名稱要報錯，不能靜靜略過（只在工具層檢查，不改 calc/）。"""
+    import tools.rl_cases as t
+    rc_ = t.RC()
+    with pytest.raises(KeyError):
+        rc_.run({"layer_lat_us": {("VR200",): 1.0}})

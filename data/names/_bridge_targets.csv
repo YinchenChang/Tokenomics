@@ -1,0 +1,176 @@
+sheet,cell,textdb
+Arch,C28,arch.ar_nonexp_params[tier=Luna]
+Arch,D28,arch.ar_nonexp_params[tier=Sol]
+Arch,F28,arch.ar_nonexp_params[tier=Terra]
+Arch,E28,arch.ar_nonexp_params[tier=Astra]
+Arch,C29,arch.ar_exp_params[tier=Luna]
+Arch,D29,arch.ar_exp_params[tier=Sol]
+Arch,F29,arch.ar_exp_params[tier=Terra]
+Arch,E29,arch.ar_exp_params[tier=Astra]
+Arch,C25,arch.ar_kv_bpt[tier=Luna]
+Arch,D25,arch.ar_kv_bpt[tier=Sol]
+Arch,F25,arch.ar_kv_bpt[tier=Terra]
+Arch,E25,arch.ar_kv_bpt[tier=Astra]
+Arch,C30,arch.ar_attn_flops_per_tok[tier=Luna]
+Arch,D30,arch.ar_attn_flops_per_tok[tier=Sol]
+Arch,F30,arch.ar_attn_flops_per_tok[tier=Terra]
+Arch,E30,arch.ar_attn_flops_per_tok[tier=Astra]
+Arch,C17,arch.ar_full_attn_span[tier=Luna]
+Arch,D17,arch.ar_full_attn_span[tier=Sol]
+Calib,C72,calib_v22.ce_eta_p[gen=H100]
+Calib,D72,calib_v22.ce_eta_p[gen=GB200]
+Calib,E72,calib_v22.ce_eta_p[gen=GB300]
+Calib,F72,calib_v22.ce_eta_p[gen=VR200]
+Calib,C70,calib_v22.ce_eta_d[gen=H100]
+Calib,D70,calib_v22.ce_eta_d[gen=GB200]
+Calib,E70,calib_v22.ce_eta_d[gen=GB300]
+Calib,F70,calib_v22.ce_eta_d[gen=VR200]
+Calib,G70,calib_v22.ce_eta_d[gen=RubinUltra]
+Calib,C71,calib_v22.ce_tl_us[gen=H100]
+Calib,D71,calib_v22.ce_tl_us[gen=GB200]
+Calib,E71,calib_v22.ce_tl_us[gen=GB300]
+Calib,F71,calib_v22.ce_tl_us[gen=VR200]
+Calib,G71,calib_v22.ce_tl_us[gen=RubinUltra]
+Calib,G72,calib_v22.ce_eta_p[gen=RubinUltra]
+Calib,C156,calib_v22.ci_batch_eta_mult[gen=H100]
+Calib,D156,calib_v22.ci_batch_eta_mult[gen=GB200]
+Calib,E156,calib_v22.ci_batch_eta_mult[gen=GB300]
+Calib,F156,calib_v22.ci_batch_eta_mult[gen=VR200]
+Calib,G156,calib_v22.ci_batch_eta_mult[gen=RubinUltra]
+DC_Cost,D12,"dc_cost.dcc_racks[gen=H100, cost=Base]"
+DC_Cost,G12,"dc_cost.dcc_racks[gen=GB200, cost=Base]"
+DC_Cost,J12,"dc_cost.dcc_racks[gen=GB300, cost=Base]"
+DC_Cost,M12,"dc_cost.dcc_racks[gen=VR200, cost=Base]"
+DC_Cost,D11,"dc_cost.dcc_rack_design_kw[gen=H100, cost=Base]"
+DC_Cost,G11,"dc_cost.dcc_rack_design_kw[gen=GB200, cost=Base]"
+DC_Cost,J11,"dc_cost.dcc_rack_design_kw[gen=GB300, cost=Base]"
+DC_Cost,M11,"dc_cost.dcc_rack_design_kw[gen=VR200, cost=Base]"
+DC_Cost,D14,"dc_cost.dcc_gpus[gen=H100, cost=Base]"
+DC_Cost,G14,"dc_cost.dcc_gpus[gen=GB200, cost=Base]"
+DC_Cost,J14,"dc_cost.dcc_gpus[gen=GB300, cost=Base]"
+DC_Cost,M14,"dc_cost.dcc_gpus[gen=VR200, cost=Base]"
+DC_Cost,P14,"dc_cost.dcc_gpus[gen=RubinUltra, cost=Base]"
+DC_Cost,D57,"dc_cost.dcc_gpu_hr_acct[gen=H100, cost=Base]"
+DC_Cost,G57,"dc_cost.dcc_gpu_hr_acct[gen=GB200, cost=Base]"
+DC_Cost,J57,"dc_cost.dcc_gpu_hr_acct[gen=GB300, cost=Base]"
+DC_Cost,M57,"dc_cost.dcc_gpu_hr_acct[gen=VR200, cost=Base]"
+DC_Cost,P57,"dc_cost.dcc_gpu_hr_acct[gen=RubinUltra, cost=Base]"
+DC_Cost,D58,"dc_cost.dcc_gpu_hr_econ[gen=H100, cost=Base]"
+DC_Cost,G58,"dc_cost.dcc_gpu_hr_econ[gen=GB200, cost=Base]"
+DC_Cost,J58,"dc_cost.dcc_gpu_hr_econ[gen=GB300, cost=Base]"
+DC_Cost,M58,"dc_cost.dcc_gpu_hr_econ[gen=VR200, cost=Base]"
+DC_Cost,P58,"dc_cost.dcc_gpu_hr_econ[gen=RubinUltra, cost=Base]"
+Inputs,D24,inputs_global.ig_building_life_yr
+Inputs,E24,inputs_global.ig_building_life_yr
+Inputs,F24,inputs_global.ig_building_life_yr
+Inputs,D25,inputs_global.ig_power_fac_life_yr
+Inputs,E25,inputs_global.ig_power_fac_life_yr
+Inputs,F25,inputs_global.ig_power_fac_life_yr
+Inputs,D26,inputs_global.ig_mech_life_yr
+Inputs,E26,inputs_global.ig_mech_life_yr
+Inputs,F26,inputs_global.ig_mech_life_yr
+Inputs,D27,inputs_global.ig_fiber_life_yr
+Inputs,E27,inputs_global.ig_fiber_life_yr
+Inputs,F27,inputs_global.ig_fiber_life_yr
+Inputs,D30,inputs_global.ig_it_maint_rate[cost=Low]
+Inputs,E30,inputs_global.ig_it_maint_rate[cost=Base]
+Inputs,F30,inputs_global.ig_it_maint_rate[cost=High]
+Perf_Batch,C101,"perf_batch.gpu_s_per_m_prefill[gen=H100, tier=Luna]"
+Perf_Batch,D101,"perf_batch.gpu_s_per_m_prefill[gen=H100, tier=Sol]"
+Perf_Batch,F101,"perf_batch.gpu_s_per_m_prefill[gen=H100, tier=Terra]"
+Perf_Batch,E101,"perf_batch.gpu_s_per_m_prefill[gen=H100, tier=Astra]"
+Perf_Batch,G101,"perf_batch.gpu_s_per_m_prefill[gen=GB200, tier=Luna]"
+Perf_Batch,H101,"perf_batch.gpu_s_per_m_prefill[gen=GB200, tier=Sol]"
+Perf_Batch,J101,"perf_batch.gpu_s_per_m_prefill[gen=GB200, tier=Terra]"
+Perf_Batch,I101,"perf_batch.gpu_s_per_m_prefill[gen=GB200, tier=Astra]"
+Perf_Batch,K101,"perf_batch.gpu_s_per_m_prefill[gen=GB300, tier=Luna]"
+Perf_Batch,L101,"perf_batch.gpu_s_per_m_prefill[gen=GB300, tier=Sol]"
+Perf_Batch,N101,"perf_batch.gpu_s_per_m_prefill[gen=GB300, tier=Terra]"
+Perf_Batch,M101,"perf_batch.gpu_s_per_m_prefill[gen=GB300, tier=Astra]"
+Perf_Batch,O101,"perf_batch.gpu_s_per_m_prefill[gen=VR200, tier=Luna]"
+Perf_Batch,P101,"perf_batch.gpu_s_per_m_prefill[gen=VR200, tier=Sol]"
+Perf_Batch,R101,"perf_batch.gpu_s_per_m_prefill[gen=VR200, tier=Terra]"
+Perf_Batch,Q101,"perf_batch.gpu_s_per_m_prefill[gen=VR200, tier=Astra]"
+Perf_Batch,S101,"perf_batch.gpu_s_per_m_prefill[gen=RubinUltra, tier=Luna]"
+Perf_Batch,T101,"perf_batch.gpu_s_per_m_prefill[gen=RubinUltra, tier=Sol]"
+Perf_Batch,V101,"perf_batch.gpu_s_per_m_prefill[gen=RubinUltra, tier=Terra]"
+Perf_Batch,U101,"perf_batch.gpu_s_per_m_prefill[gen=RubinUltra, tier=Astra]"
+Perf_Batch,C103,"perf_batch.gpu_s_per_m_decode[gen=H100, tier=Luna]"
+Perf_Batch,D103,"perf_batch.gpu_s_per_m_decode[gen=H100, tier=Sol]"
+Perf_Batch,F103,"perf_batch.gpu_s_per_m_decode[gen=H100, tier=Terra]"
+Perf_Batch,E103,"perf_batch.gpu_s_per_m_decode[gen=H100, tier=Astra]"
+Perf_Batch,G103,"perf_batch.gpu_s_per_m_decode[gen=GB200, tier=Luna]"
+Perf_Batch,H103,"perf_batch.gpu_s_per_m_decode[gen=GB200, tier=Sol]"
+Perf_Batch,J103,"perf_batch.gpu_s_per_m_decode[gen=GB200, tier=Terra]"
+Perf_Batch,I103,"perf_batch.gpu_s_per_m_decode[gen=GB200, tier=Astra]"
+Perf_Batch,K103,"perf_batch.gpu_s_per_m_decode[gen=GB300, tier=Luna]"
+Perf_Batch,L103,"perf_batch.gpu_s_per_m_decode[gen=GB300, tier=Sol]"
+Perf_Batch,N103,"perf_batch.gpu_s_per_m_decode[gen=GB300, tier=Terra]"
+Perf_Batch,M103,"perf_batch.gpu_s_per_m_decode[gen=GB300, tier=Astra]"
+Perf_Batch,O103,"perf_batch.gpu_s_per_m_decode[gen=VR200, tier=Luna]"
+Perf_Batch,P103,"perf_batch.gpu_s_per_m_decode[gen=VR200, tier=Sol]"
+Perf_Batch,R103,"perf_batch.gpu_s_per_m_decode[gen=VR200, tier=Terra]"
+Perf_Batch,Q103,"perf_batch.gpu_s_per_m_decode[gen=VR200, tier=Astra]"
+Perf_Batch,S103,"perf_batch.gpu_s_per_m_decode[gen=RubinUltra, tier=Luna]"
+Perf_Batch,T103,"perf_batch.gpu_s_per_m_decode[gen=RubinUltra, tier=Sol]"
+Perf_Batch,V103,"perf_batch.gpu_s_per_m_decode[gen=RubinUltra, tier=Terra]"
+Perf_Batch,U103,"perf_batch.gpu_s_per_m_decode[gen=RubinUltra, tier=Astra]"
+Perf_Batch,C65,"perf_batch.flops_decode_g[gen=H100, tier=Luna]"
+Perf_Batch,D65,"perf_batch.flops_decode_g[gen=H100, tier=Sol]"
+Perf_Batch,F65,"perf_batch.flops_decode_g[gen=H100, tier=Terra]"
+Perf_Batch,E65,"perf_batch.flops_decode_g[gen=H100, tier=Astra]"
+Perf_Batch,G65,"perf_batch.flops_decode_g[gen=GB200, tier=Luna]"
+Perf_Batch,H65,"perf_batch.flops_decode_g[gen=GB200, tier=Sol]"
+Perf_Batch,J65,"perf_batch.flops_decode_g[gen=GB200, tier=Terra]"
+Perf_Batch,I65,"perf_batch.flops_decode_g[gen=GB200, tier=Astra]"
+Perf_Batch,K65,"perf_batch.flops_decode_g[gen=GB300, tier=Luna]"
+Perf_Batch,L65,"perf_batch.flops_decode_g[gen=GB300, tier=Sol]"
+Perf_Batch,N65,"perf_batch.flops_decode_g[gen=GB300, tier=Terra]"
+Perf_Batch,M65,"perf_batch.flops_decode_g[gen=GB300, tier=Astra]"
+Perf_Batch,O65,"perf_batch.flops_decode_g[gen=VR200, tier=Luna]"
+Perf_Batch,P65,"perf_batch.flops_decode_g[gen=VR200, tier=Sol]"
+Perf_Batch,R65,"perf_batch.flops_decode_g[gen=VR200, tier=Terra]"
+Perf_Batch,Q65,"perf_batch.flops_decode_g[gen=VR200, tier=Astra]"
+Perf_Batch,S65,"perf_batch.flops_decode_g[gen=RubinUltra, tier=Luna]"
+Perf_Batch,T65,"perf_batch.flops_decode_g[gen=RubinUltra, tier=Sol]"
+Perf_Batch,V65,"perf_batch.flops_decode_g[gen=RubinUltra, tier=Terra]"
+Perf_Batch,U65,"perf_batch.flops_decode_g[gen=RubinUltra, tier=Astra]"
+Perf_Batch,C67,"perf_batch.flops_prefill_g[gen=H100, tier=Luna]"
+Perf_Batch,D67,"perf_batch.flops_prefill_g[gen=H100, tier=Sol]"
+Perf_Batch,F67,"perf_batch.flops_prefill_g[gen=H100, tier=Terra]"
+Perf_Batch,E67,"perf_batch.flops_prefill_g[gen=H100, tier=Astra]"
+Perf_Batch,G67,"perf_batch.flops_prefill_g[gen=GB200, tier=Luna]"
+Perf_Batch,H67,"perf_batch.flops_prefill_g[gen=GB200, tier=Sol]"
+Perf_Batch,J67,"perf_batch.flops_prefill_g[gen=GB200, tier=Terra]"
+Perf_Batch,I67,"perf_batch.flops_prefill_g[gen=GB200, tier=Astra]"
+Perf_Batch,K67,"perf_batch.flops_prefill_g[gen=GB300, tier=Luna]"
+Perf_Batch,L67,"perf_batch.flops_prefill_g[gen=GB300, tier=Sol]"
+Perf_Batch,N67,"perf_batch.flops_prefill_g[gen=GB300, tier=Terra]"
+Perf_Batch,M67,"perf_batch.flops_prefill_g[gen=GB300, tier=Astra]"
+Perf_Batch,O67,"perf_batch.flops_prefill_g[gen=VR200, tier=Luna]"
+Perf_Batch,P67,"perf_batch.flops_prefill_g[gen=VR200, tier=Sol]"
+Perf_Batch,R67,"perf_batch.flops_prefill_g[gen=VR200, tier=Terra]"
+Perf_Batch,Q67,"perf_batch.flops_prefill_g[gen=VR200, tier=Astra]"
+Perf_Batch,S67,"perf_batch.flops_prefill_g[gen=RubinUltra, tier=Luna]"
+Perf_Batch,T67,"perf_batch.flops_prefill_g[gen=RubinUltra, tier=Sol]"
+Perf_Batch,V67,"perf_batch.flops_prefill_g[gen=RubinUltra, tier=Terra]"
+Perf_Batch,U67,"perf_batch.flops_prefill_g[gen=RubinUltra, tier=Astra]"
+Serving,C21,serving.sv_slo_tps[tier=Luna]
+Serving,D21,serving.sv_slo_tps[tier=Sol]
+Serving,E21,serving.sv_slo_tps[tier=Astra]
+Spec_Rack,C35,spec_rack.sr_peak_pf[gen=H100]
+Spec_Rack,D35,spec_rack.sr_peak_pf[gen=GB200]
+Spec_Rack,E35,spec_rack.sr_peak_pf[gen=GB300]
+Spec_Rack,F35,spec_rack.sr_peak_pf[gen=VR200]
+Spec_Rack,C27,spec_rack.sr_ep_bw_tbs[gen=H100]
+Spec_Rack,F33,spec_rack.sr_gpu_power_w[gen=VR200]
+Spec_Rack,F34,spec_rack.sr_hbm_pj_per_b[gen=VR200]
+Tech_Registry,E22,tech_registry.tr_hook_mult[hook=H_FLOP]
+Tech_Registry,E23,tech_registry.tr_hook_mult[hook=H_KV]
+Tech_Registry,E24,tech_registry.tr_hook_mult[hook=H_WB]
+Tech_Registry,E20,tech_registry.tr_hook_mult[hook=H_ETAD]
+Tech_Registry,E21,tech_registry.tr_hook_mult[hook=H_TL]
+Tech_Registry,E25,tech_registry.tr_hook_mult[hook=H_TPK]
+Tech_Registry,E26,tech_registry.tr_hook_mult[hook=H_MFU]
+Tech_Registry,E27,tech_registry.tr_hook_mult[hook=H_TOK]
+Tech_Registry,E28,tech_registry.tr_hook_mult[hook=H_ROLL]

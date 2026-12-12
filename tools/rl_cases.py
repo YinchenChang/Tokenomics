@@ -92,6 +92,7 @@ class RC:
         self.pb = self.m.ext["perf_batch"].values
         self.pi = perf_inputs(self.m)
         self.mfu_base = dict(self.base["mfu_pre"])
+        self._tfix = {}
 
     def alias(self, specs, end):
         ov = {}
@@ -110,7 +111,22 @@ class RC:
             la = end_value(self.pi["calib_layer_lat_us"]["cells"][(chip,)], end)
             eta[(g,)] = e * self.pb["h_etad"][()] * self.pb["prod_derate"][()] * self.pb["pbc_cal_batch_eta_d"][(g,)]
             lat[(g,)] = la * self.pb["h_tl"][()] / self.pb["prod_derate"][()]
-        return {"eta_d": eta, "layer_lat_us": lat}
+        # 每層延遲成對（核對 P13-V N2 修正）：rl_compute 沒有 layer_lat_us 這個名稱（它讀 perf_batch.t_fixed_ms），
+        # 舊寫法回傳 {"layer_lat_us": …} 會被計算器靜靜略過。改為：以延遲端點重算 perf_batch，取它的 t_fixed_ms
+        # （權重讀取＋逐層延遲，與長度無關）覆寫 rl_compute 的 t_fixed_ms；算完把 perf_batch 還原成中心。
+        if end not in self._tfix:
+            pbm = self.m.ext["perf_batch"]
+            pv = pbm.compute({"layer_lat_us": lat})
+            pdims = pbm.dims_of("t_fixed_ms")
+            rdims = self.m.dims_of("t_fixed_ms")
+            tf = {}
+            for c, x in pv["t_fixed_ms"].items():
+                d = dict(zip(pdims, c))
+                tf[tuple(d[k] for k in rdims)] = x
+            pbm.compute()
+            self.pb = pbm.values
+            self._tfix[end] = tf
+        return {"eta_d": eta, "t_fixed_ms": dict(self._tfix[end])}
 
     def mfu(self, end):
         row = self.m.ext["training"].inputs["mfu_pre_base"]["cells"][()]
@@ -126,7 +142,20 @@ class RC:
         return self.alias([spec], end)
 
     def run(self, ov):
+        check_names(self.m, ov)
         return self.m.compute(ov)
+
+
+def checked(m, ov):
+    check_names(m, ov)
+    return m.compute(ov)
+
+
+def check_names(m, ov):
+    """覆寫的名稱必須是模組裡有的名稱（核對 P13-V N2：計算器對不存在的名稱會靜靜略過；只在工具層檢查，不改 calc/）。"""
+    bad = [n for n in ov if n not in m.formulas and n not in m.inputs]
+    if bad:
+        raise KeyError(f"{m.module} 沒有這些名稱，覆寫不會生效：{bad}")
 
 
 def rows_for(m, vals, case, metrics):
@@ -301,12 +330,12 @@ def main():
             if float(row["low"]) == float(row["high"]) == row["_value"]:
                 continue
             for end in ("low", "high"):
-                vrecord(n, ";".join(c), end, mv.compute({n: {c: float(row[end])}}))
+                vrecord(n, ";".join(c), end, checked(mv, {n: {c: float(row[end])}}))
     pi = perf_inputs(mv)
     for end in ("low", "high"):
         e = end_value(pi["calib_eta_d"]["cells"][("H100",)], end)
         la = end_value(pi["calib_layer_lat_us"]["cells"][("H100",)], end)
-        vrecord(ETA, "", end, mv.compute({"calib_eta_d": {c: e for c in vb["calib_eta_d"]},
+        vrecord(ETA, "", end, checked(mv, {"calib_eta_d": {c: e for c in vb["calib_eta_d"]},
                                           "calib_layer_lat_us": {c: la for c in vb["calib_layer_lat_us"]}}))
     mv.compute()
     write("rl_validate_sens.csv", vrows, ["input", "cell", "end", "rlv", "name", "value", "base"])
@@ -314,7 +343,7 @@ def main():
     # ---- 驗證點的另一種讀法（段 3A 修正 建議改 1）：把 H100 解碼效率當絕對算力（η × FP8 峰值），BF16 rollout 照樣保有 FP8 口徑的算力 ----
     vcrows = []
     alt = {"peak_pf": {c: vb["train_peak_pf"][c] for c in vb["peak_pf"]}}
-    for case, v in (("base", vb), ("eta_abs_fp8", mv.compute(alt))):
+    for case, v in (("base", vb), ("eta_abs_fp8", checked(mv, alt))):
         for n in VAL_CASE_METRICS:
             for (k,), x in v[n].items():
                 vcrows.append({"case": case, "rlv": k, "name": n, "value": fmt(x)})
@@ -332,7 +361,7 @@ def main():
                 chip = me.dim_map[("rxp", p)]["chip"]
                 ov["calib_eta_d"][(p,)] = end_value(pie["calib_eta_d"]["cells"][(chip,)], case)
                 ov["calib_layer_lat_us"][(p,)] = end_value(pie["calib_layer_lat_us"]["cells"][(chip,)], case)
-        v = me.compute(ov)
+        v = checked(me, ov)
         for n in ("ratio", "pred_tps", "meas_tps", "batch", "user_tps", "seq_bind", "eta_d", "layer_lat_us"):
             for (p,), x in v[n].items():
                 erows.append({"case": case, "rxp": p, "name": n, "value": fmt(x)})
@@ -348,7 +377,7 @@ def main():
         if case != "base":
             for nm in ("calib_eta_d", "calib_layer_lat_us"):
                 ov[nm] = {c: end_value(row, case) for c, row in mn.inputs[nm]["cells"].items()}
-        v0 = mn.compute(ov)
+        v0 = checked(mn, ov)
         ov["ttft_ok"] = {c: "是" for c in v0["ttft_ok"]}   # 強化學習 rollout 沒有首 token 時間上限
         # 改值 2026-12-12：與 rl_compute 相同，開關開的等級（只有一級）批次加每顆同時軌跡上限
         bd = mn.dims_of("batch")
@@ -356,7 +385,7 @@ def main():
         for c_, x_ in v0["batch"].items():
             t_ = dict(zip(bd, c_))["tier"]
             ov["batch"][c_] = min(x_, b["conc_cap"][(t_,)]) if b["conc_cap_on"][(t_,)] == 1 else x_
-        v = mn.compute(ov)
+        v = checked(mn, ov)
         ndims = mn.dims_of("gpu_s_per_m_decode")
         for c, dec in v["gpu_s_per_m_decode"].items():
             d = dict(zip(ndims, c))
@@ -366,7 +395,7 @@ def main():
             else:
                 eff = (b["in_fresh"][(t,)] * v["gpu_s_per_m_prefill"][c] + b["in_cached"][(t,)] * v["gpu_s_per_m_cached"][(t,)]
                        + b["osl"][(t,)] * dec) / 10 ** 6
-            occ = eff / (1 - b["roll_wait"][()]) if num(eff) else eff
+            occ = eff / (1 - b["roll_wait"][(t,)]) if num(eff) else eff
             gpuh = occ * b["samples_total"][(t,)] / 3600 if num(occ) else occ
             gw = gpuh / (v["chips_per_gw"][(x,)] * 8760) if num(gpuh) else gpuh
             for n, val in (("roll_eff_s", eff), ("roll_occ_s", occ), ("roll_occ_gpuh", gpuh), ("roll_occ_gw_yr", gw),

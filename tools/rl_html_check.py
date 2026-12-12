@@ -160,7 +160,7 @@ def key_numbers():
     _, miss = evidence_numbers()
     print(f"證據摘錄的數字對證據筆記：對不到 {len(miss)} 個 {miss}")
     banned = [w_ for w_ in ("全範圍", "P5-V", "P1-V", "PR #", "換算係數", "反推係數", "京", "一致指向", "低於公開顆數比的下緣", "受頻寬限制」的方向", "驗證點中間值", "傾向偏高", "可能範圍大致",
-                            "尚未採用", "現行中心", "同量級或偏低", "涵蓋 1 到 3.7") if w_ in text]
+                            "尚未採用", "現行中心", "同量級或偏低", "涵蓋 1 到 3.7", "並列最敏感", "wait_roll_total（", "原本算出", "並不完全一致") if w_ in text]
     print(f"不該出現的詞：{banned}")
     return bad + len(miss) + len(banned)
 
@@ -223,7 +223,7 @@ def v2_checks(f):
         ("v2 S3 RollArt FP8", f"改 FP8（Assumed，BF16 或 FP8）時 {SS[('rollart8b', 'rs_infer_bpp', 'low')]:.3f}"),
         ("v2 舉例不是外框 16.3", f"tok 為 {f(float(X[('effstep_isl_max', 'VR200', 'Astra', 'ratio_occ')]))}。"),
         ("v2 舉例不是外框", "舉例，不是外框"),
-        ("v2 並列最敏感", "並列最敏感"),
+        ("v3 最敏感", "最敏感（高低端相差"),
         ("v2 記帳規則", "全算 rollout 占用"),
     ]
     for k in ("intellect3", "llamarl405", "rollart8b"):
@@ -282,11 +282,20 @@ def v3_checks(f):
         ("v3 對照 採用", f"{d2(cs('master'))}{d2(cs('master', 'H100'))}"),
         ("v3 對照 不開上限", f"{d2(cs('nocap'))}{d2(cs('nocap', 'H100'))}"),
         ("v3 對照 上緣", f"{d2(cs('before_cap_wait_upper'))}{d2(cs('before_cap_wait_upper', 'H100'))}"),
-        ("v3 等待合計", f"＝{f(vv['roll_wait'][()])}（區間"),
+        ("v3 等待合計", f"＝{f(vv['roll_wait'][('Astra',)])}（區間"),
+        ("v3 二到四級等待", f"不加上限的幾何平均推得的 {f(vv['roll_wait'][('Sol',)])}"),
+        ("v3 不是直接證據", "不是直接證據"),
+        ("v3 r1 做法偏低", f"二級 {d2(cs('r1_lowtier_capwait_nocap', t='Sol'))}、三級 {d2(cs('r1_lowtier_capwait_nocap', t='Terra'))}、四級 {d2(cs('r1_lowtier_capwait_nocap', t='Luna'))}，偏低"),
+        ("v3 上限 32.9", f"{d2(cs('cap_all_tiers_high', t='Sol'))}／{d2(cs('cap_all_tiers_high', t='Terra'))}／{d2(cs('cap_all_tiers_high', t='Luna'))}"),
+        ("v3 N4 表頭", "VR200（除末列外為一級）"),
+        ("v3 N4 H100 標等級", f"二級 {d2(cs('cap_all_tiers', 'H100', 'Sol'))}、三級 {d2(cs('cap_all_tiers', 'H100', 'Terra'))}、四級 {d2(cs('cap_all_tiers', 'H100', 'Luna'))}"),
+        ("v3 N1 E6", f"算出每顆 {f(vv['batch_engine'][('Astra', 'VR200')])} 條（改值前 {f(float(CS[('before', 'VR200', 'Astra', 'batch')]))}）"),
+        ("v3 N1 E3", f"rollout 有效時間比約 {f(vv['roll_eff_s'][('Astra', 'H100')] / vv['roll_eff_s'][('Astra', 'GB200')], 2)} 倍"),
+        ("v3 S3 門檻", f"一級 VR200 降到約 {d2(cs('cap_high'))}；若只有"),
+        ("v3 S5 方向佐證", "方向佐證（不是驗證）"),
         ("v3 再調", "什麼觀察會讓我們改回去或再調"),
-        ("v3 只對一級開", "併發上限只對一級開。"),
-        ("v3 二到四級情境", f"若比照一級也套 8 條，VR200 上二級 {d2(cs('cap_all_tiers', t='Sol'))}、三級 {d2(cs('cap_all_tiers', t='Terra'))}、四級 {d2(cs('cap_all_tiers', t='Luna'))}（情境，不採用）"),
-        ("v3 搭配限制", "不開上限時這個值與上限的搭配並不完全一致"),
+        ("v3 只對一級開", "併發上限只對一級開；二到四級沒有直接證據。"),
+        ("v3 二到四級情境", f"比照一級套 8 條時 {d2(cs('cap_all_tiers', t='Sol'))}／{d2(cs('cap_all_tiers', t='Terra'))}／{d2(cs('cap_all_tiers', t='Luna'))}"),
     ] + [
         (f"v3 四等級 {t} {g}", f"{d2(cs('before', g, t))} → {d2(cs('master', g, t))}")
         for t in ("Astra", "Sol", "Terra", "Luna") for g in ("VR200", "GB300", "H100")

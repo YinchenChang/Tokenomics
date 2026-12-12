@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-12 強化學習算力頁 v3（**工程類呈現；不改任何數值與算式**）
+
+- 分支 `claude/rl-page-v3`（疊在 `claude/value-rl-consistent`）；報告 `docs/reports/20261212_強化學習算力頁_v3.md`。頁面 `docs/reports/20261212_強化學習算力_rollout對trainer_v3.html`（v2 移到 `_舊版/`）：結論區改為採用值 2.31、改前 0.78、H100 1.82、限制、對照表與再調條件；`tools/rl_report_html.py` 改產 v3、`tools/rl_html_check.py` 改核 v3（重點數字 61 項）。`tests/calc` 661 通過。
+
 ## 2026-12-12 文字資料庫改值：強化學習占用比採用一致做法（**判斷類；只動 `rl_inputs`、`rl_compute`；`rl_*` 以外的結果檔 0 變動；沒有 Excel 新版本**）
 
 - 分支 `claude/value-rl-consistent`；工作單 `docs/workorders/20261212_改值_強化學習占用比一致做法.md`；報告 `docs/reports/20261212_改值_強化學習占用比一致做法.md`。決定：Andy 2026-12-12 21:49 照 chat 端建議（Decisions 表尚未搬家，紀錄在此與工作單）。

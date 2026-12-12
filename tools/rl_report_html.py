@@ -1,4 +1,6 @@
-"""給 Andy 的頁面：docs/reports/20261212_強化學習算力_rollout對trainer_v2.html（v1 移到 docs/reports/_舊版/）。
+"""給 Andy 的頁面：docs/reports/20261212_強化學習算力_rollout對trainer_v3.html（v1、v2 移到 docs/reports/_舊版/；v2 是改值前的快照，不再重產）。
+
+v3（2026-12-12 改值後）：結論區改為採用值（一致做法）、改值前與其他取法的對照、限制與「什麼觀察會讓我們再調」；對照數字讀 tools/rl_consistent_cases.py 的結果。
 
 只讀結果表與計算器（rl_compute、rl_validate、rl_engine_check、rl_inputs 與 tools/rl_cases.py 產生的 CSV），不寫任何數值參數。
 用法：python3 tools/rl_report_html.py
@@ -6,6 +8,7 @@
 import csv
 import html
 import os
+import re
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +16,7 @@ sys.path.insert(0, REPO)
 
 from calc import load  # noqa: E402
 
-OUT = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v2.html")
+OUT = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v3.html")
 RES = os.path.join(REPO, "data", "results")
 TIERS = [("Astra", "一級"), ("Sol", "二級"), ("Terra", "三級"), ("Luna", "四級")]
 GENS = ["H100", "GB200", "GB300", "VR200", "RubinUltra"]
@@ -53,6 +56,11 @@ def rng_of(row):
 
 def esc(s):
     return html.escape(str(s))
+
+
+def esc_path(s):
+    """跳脫後，把 repo 內的檔案路徑包進 code（路徑裡的日期不是頁面上的數字）。"""
+    return re.sub(r"((?:docs|data|tools)/[^\s；，、。）)」]+)", r"<code>\1</code>", esc(s))
 
 
 def read(name):
@@ -114,20 +122,19 @@ def main():
 
     P = []
     a = P.append
-    a("<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>強化學習算力：rollout 對 trainer v2</title>"
+    a("<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>強化學習算力：rollout 對 trainer v3</title>"
       "<style>body{font-family:sans-serif;max-width:1150px;margin:2em auto;line-height:1.55;padding:0 1em}"
       "table{border-collapse:collapse;margin:.6em 0 1.2em}td,th{border:1px solid #bbb;padding:3px 7px;font-size:13px;vertical-align:top}"
       "th{background:#f0f0f0}code{font-size:12px;background:#f6f6f6}.n{text-align:right}.box{background:#fff8e6;border:1px solid #e0c070;padding:.6em 1em}"
       ".fix{background:#eef6ff;border:1px solid #9bc;padding:.5em 1em}.big{font-size:17px}small{color:#555}</style></head><body>")
-    a("<h1>強化學習算力：rollout 對 trainer（v2）</h1>")
-    a("<p><small>2026-12-12。v2 在 v1（已通過獨立複核）之上加入三個新的公開系統驗證與新證據；<b>現行模型的輸入與算式都沒有改</b>，"
-      "補證建議值只以情境列出，尚未採用。計算模組：rl_inputs、rl_compute、rl_validate、rl_validate_step、rl_engine_check；建議值情境：data/results/rl_3b_proposal.csv；建議值的其他取法（中位數、幾何平均、一致做法、H100 引擎偏差示意、RollArt 環境時間）：tools/rl_page_v2_fix.py → data/results/rl_page_v2_fix.csv。"
+    a("<h1>強化學習算力：rollout 對 trainer（v3：2026-12-12 改值後）</h1>")
+    a("<p><small>2026-12-12。v3：Andy 2026-12-12 決定採用 v2 頁列出的「一致做法」，已寫進 rl_inputs、rl_compute（改值工作單 <code>docs/workorders/20261212_改值_強化學習占用比一致做法.md</code>）。v2 頁（改值前）移到 docs/reports/_舊版/。計算模組：rl_inputs、rl_compute、rl_validate、rl_validate_step、rl_engine_check；採用值與對照情境：tools/rl_consistent_cases.py → data/results/rl_consistent_cases.csv；區間：tools/rl_cases.py → data/results/rl_compute_cases.csv。"
       "等級：一級＝Astra、二級＝Sol、三級＝Terra、四級＝Luna。適用「高不確定性預估工作原則」：證據到哪裡判斷到哪裡；追求真理也要追求 CP 值。"
       "<b>效率的分母規則</b>：每個效率都寫明相對哪個精度的峰值、哪顆晶片；比較兩個效率前先換成同一個峰值（或比實體 FLOP/秒）。"
       "trainer 利用率一律是 FP8 口徑（分母＝該晶片 FP8 訓練峰值）；rollout 解碼效率是占「該次 rollout 實際精度的峰值」（Blackwell 起為 NVFP4，H100 為 FP8，BF16 rollout 用 BF16 峰值）。"
       "來源與說明欄裡的 P0-x、P5-x 是本研究在研究端的證據筆記編號（repo 未收錄原檔）；「段 3A」「段 3B」是本研究的工作段落（3A＝v1 頁的建置、3B＝補驗證與補證據）；V1–V8 是驗證點編號（V4、V7 沒有做）。</small></p>")
 
-    # ---- 0. 結論（v2） ----
+    # ---- 0. 結論（v3：採用一致做法） ----
     A = ("VR200", "Astra")
     prop = {(r_["scenario"], r_["tier"], r_["gen"], r_["name"]): num(r_["value"]) for r_ in read("rl_3b_proposal.csv")}
     with open(os.path.join(REPO, "data", "cases", "rl_3b_proposal.csv"), encoding="utf-8") as fh:
@@ -143,55 +150,92 @@ def main():
     sneed = {(r_["rls"], r_["target"]): r_ for r_ in read("rl_validate_step_need.csv")}
     ssens = {(r_["rls"], r_["metric"], r_["input"], r_["end"]): (r_["input_value"], num(r_["value"])) for r_ in read("rl_validate_step_sens.csv")}
     xtra = {(r_["case"], r_["gen"], r_["tier"], r_["name"]): num(r_["value"]) for r_ in read("rl_page_v2_extra.csv")}
-    base_c = pr("base")
-    assert abs(base_c - c("base", *A, "ratio_occ")) <= abs(base_c) * 10 ** -12
-    # 驗證總表的 rollout 預測÷實際（有單獨 rollout 數字的列）
+    CS = {(r_["scenario"], r_["gen"], r_["tier"], r_["name"]): num(r_["value"]) for r_ in read("rl_consistent_cases.csv")}
+
+    def cs(sc, n="ratio_occ", g="VR200", t="Astra"):
+        return CS[(sc, g, t, n)]
+    base_c = c("base", *A, "ratio_occ")
+    assert abs(base_c - cs("master")) <= abs(base_c) * 10 ** -12
+    before_c = cs("before")
+    assert abs(before_c - pr("base")) <= abs(before_c) * 10 ** -12
     roll_rs = {"olmo3_32b": w["r_roll"][("olmo3_32b",)], "olmo31_32b": w["r_roll"][("olmo31_32b",)]}
     for k_ in ("intellect3", "llamarl405", "rollart8b"):
         roll_rs[k_] = st["r_roll_step"][(k_,)]
     low4 = sorted(roll_rs.values())[:-1]
     r1z = w["r_total"][("r1zero",)]
     wait_now = v["roll_wait"][()]
+    wait_before = cs("before", "roll_wait", "", "")
     wait_mid = float(pcase["roll_r_mid"]["value"])
     with open(os.path.join(REPO, "data", "cases", "rl_page_v2_fix.csv"), encoding="utf-8") as fh:
         fxc = {r_["name"]: r_ for r_ in csv.DictReader(fh)}
     fx = {(r_["scenario"], r_["gen"], r_["tier"], r_["name"]): num(r_["value"]) for r_ in read("rl_page_v2_fix.csv")}
-
-    def fv(sc, n="ratio_occ", g="VR200", t="Astra"):
-        return fx[(sc, g, t, n)]
-    conc_all = [fv(f"conc_wait_{m_}_{e_}") for m_ in ("geomean", "median") for e_ in ("low", "base", "high")]
-    cons_c, cons_lo, cons_hi = fv("conc_wait_geomean_base"), min(conc_all), max(conc_all)
-    adj = fv("wait_olmo3_h100adj")
     h100s = fx[("val", "", "", "h100_time_scale")]
     gbs0 = [x for (p_,), x in e["roll_time_scale"].items() if re_.dim_map[("rxp", p_)]["chip"] == "GB300" and e["peak_pf"][(p_,)] == v["peak_pf"][("GB300",)]][0]
     gm_r, md_r = fx[("wait_geomean", "", "", "r_used")], fx[("wait_median", "", "", "r_used")]
-    alts = sorted([adj, pr("roll_r_mid"), fv("wait_geomean"), fv("wait_median"), cons_lo, cons_hi])
+    inf_all = [cs(f"inflight_{m_}_{e_}") for m_ in ("geomean", "median") for e_ in ("low", "base", "high")]
+    inf_lo, inf_hi = min(inf_all), max(inf_all)
+    capr = ri.inputs["rl_conc_cap"]["cells"][()]
+    with open(os.path.join(REPO, "data", "cases", "rl_before_consistent.csv"), encoding="utf-8") as fh:
+        bstep = float([r_ for r_ in csv.DictReader(fh) if r_["name"] == "step_s"][0]["value"])
+    wr = ri.inputs["rl_wait_roll_total"]["cells"][()]
+    stp = ri.inputs["rl_step_s"]["cells"][()]
+    olf = fxc["olmo_inflight"]
+    capd = {k_: CS[("derive", "", "", f"r_roll_capped_base[{k_}]")] for k_ in roll_rs}
+    olmo_cap_lo = min(CS[("derive", "", "", f"r_roll_capped_{e_}[{k_}]")] for e_ in ("low", "high") for k_ in ("olmo3_32b", "olmo31_32b"))
+    olmo_cap_hi = max(CS[("derive", "", "", f"r_roll_capped_{e_}[{k_}]")] for e_ in ("low", "high") for k_ in ("olmo3_32b", "olmo31_32b"))
+    gm_cap = CS[("derive", "", "", "r_geomean_base")]
+    h_now, h_before = cs("master", g="H100"), cs("before", g="H100")
+    L = {lay: (c(f"{lay}_min", *A, "ratio_occ"), c(f"{lay}_max", *A, "ratio_occ")) for lay in ("eff", "effwait", "effwaitstep", "effwaitstepcap")}
+    LH = {lay: (c(f"{lay}_min", "H100", "Astra", "ratio_occ"), c(f"{lay}_max", "H100", "Astra", "ratio_occ")) for lay in ("eff", "effwait", "effwaitstepcap")}
     a("<h2>0. 結論先講（一級模型、VR200；rollout ÷ trainer 的占用 GPU 小時比）</h2><div class='box'>")
-    a(f"<p class='big'><b>現行中心 {d2(base_c)}，可能偏低</b>　｜　<b>補證後各種取法的中心值都高於現行中心，落在 {d2(alts[0])}–{d2(alts[-1])}</b>"
-      f"（這是幾種取法並列，不是統計區間或外框；補證建議本身的區間是 {d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}；未扣重複的上緣 {d2(pr('conc_8_r_mid'))}）"
-      f"　｜　公開案例的顆數比：1 到 5　｜　<b>補證建議尚未採用，等判斷</b></p>")
-    a("<table><tr><th>取法</th><th>假設</th><th>一級 VR200 占用比</th></tr>"
-      f"<tr><td>現行中心</td><td>rollout 等待合計 {d2(wait_now)}（rl_inputs 現值）</td><td class='n'><b>{d2(base_c)}</b></td></tr>"
-      f"<tr><td>扣掉 H100 引擎偏差（示意，不能整個套用）</td><td>Olmo 3 的值 {d2(roll_rs['olmo3_32b'])} × H100 FP8 低互動度實測點「實測時間 ÷ 模型時間」{f(h100s)} → 等待 {d2(fx[('wait_olmo3_h100adj', '', '', 'roll_wait')])}。只是示意：那一點是 FP8，驗證點多數是 BF16；整個套到 LlamaRL 會超過 1（不可能）</td><td class='n'>{d2(adj)}</td></tr>"
-      f"<tr><td>補證建議（3B）</td><td>等待 {d2(wait_mid)}＝1 − 0.31；0.31 是 Olmo 3 的值（{f(roll_rs['olmo3_32b'])}；不四捨五入、等待 {f(fx[('wait_olmo3', '', '', 'roll_wait')])} 時占用比 {d2(fv('wait_olmo3'))}），接近五列幾何平均 {d2(gm_r)}</td><td class='n'><b>{d2(pr('roll_r_mid'))}</b>（{d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}）</td></tr>"
-      f"<tr><td>五列幾何平均</td><td>等待 1 − {f(gm_r)}</td><td class='n'>{d2(fv('wait_geomean'))}</td></tr>"
-      f"<tr><td>五列中位數</td><td>等待 1 − {f(md_r)}（RollArt 的值）</td><td class='n'>{d2(fv('wait_median'))}</td></tr>"
-      f"<tr><td>一致做法：併發上限＋等待修正</td><td>五列都先加併發上限（每顆軌跡數；Olmo 3 每步同時在飛 1–2 步，Assumed），再由加上限後的五列推等待（幾何平均或中位數），同時對一級模型加每顆 {f(float(pcase['conc_8']['value']))} 條的上限。<b>要開啟併發上限才成立</b>（第 3 節第 4 項的預設建議是不開）。"
-      f"區間 {d2(cons_lo)}–{d2(cons_hi)} 只動 Olmo 同時在飛的步數與統計量；新三列的併發數固定在中心值（例如 INTELLECT-3 的同時在飛步數 {f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['low']))}–{f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['high']))} 沒有取端點）；"
-      f"差額中 H100 引擎偏差的部分沒有扣，所以和 {d2(pr('roll_r_mid'))} 一樣可能偏高</td>"
-      f"<td class='n'><b>{d2(cons_c)}</b>（{d2(cons_lo)}–{d2(cons_hi)}）</td></tr>"
-      f"<tr><td>未扣重複的上緣</td><td>併發上限 ＋ 由「沒加上限」的驗證值推的等待 {d2(wait_mid)}：併發不足的部分算了兩次</td><td class='n'>{d2(pr('conc_8_r_mid'))}</td></tr></table>")
-    a(f"<p><b>現有驗證點傾向顯示現行中心 {d2(base_c)} 可能偏低，但還不能確定，也不能確定低多少。</b>有單獨 rollout 數字的五列，有四列落在 {d2(low4[0])}–{d2(low4[-1])}，LlamaRL 是 {d2(max(roll_rs.values()))}"
-      f"（R1-Zero 只有 rollout＋trainer 合計，{d2(r1z)}）。意思是：在這些 Hopper 系統上，實際占住的 rollout GPU 時間約是模型算出「真的在算」時間的 {f(1 / low4[-1], 2)}–{f(1 / low4[0], 2)} 倍。"
-      f"差額可能來自等待、模型高估 rollout 效率，或驗證點的回應長度假設偏短（新三列的長度都沒有揭露；長度取區間端點時，RollArt 是 {f(ssens[('rollart8b', 'r_roll_step', 'rs_osl', 'low')][1])}–{f(ssens[('rollart8b', 'r_roll_step', 'rs_osl', 'high')][1])}，"
-      f"INTELLECT-3 是 {f(ssens[('intellect3', 'r_roll_step', 'rs_osl', 'low')][1])}–{f(ssens[('intellect3', 'r_roll_step', 'rs_osl', 'high')][1])}），現有資料分不開；只有前兩種會帶到一級模型的 VR200 上。</p>")
-    a(f"<p><b>和公開案例怎麼比</b>：公開顆數比 1 到 5 多數是 Hopper 世代的系統。同在 H100 上，模型的現行中心是 {d2(pr('base', g='H100'))}，若採用補證建議則是 {d2(pr('roll_r_mid', g='H100'))}，都在 1 到 5 之內。"
-      f"VR200 的 {d2(base_c)} 與 {d2(pr('roll_r_mid'))} 不能直接拿來和 Hopper 的顆數比比較（模型認為新晶片上 rollout 相對變快，比值會比 Hopper 低）。</p>")
-    a(f"<p><b>限制</b>：驗證點都是 Hopper（H100、H200、H800）上的開放模型（8B–405B），回應長度多數是假設，而一級模型在 VR200 上的 rollout 沒有任何實測。"
-      f"差額中可能有一部分是 H100 批次引擎本身估得太快（第 7 節 H100 FP8 低互動度點，模型快 {f(h100s)} 倍；GB300 FP4 點反而慢，{f(gbs0)}）。"
-      f"把差額全當等待帶到 VR200，會把這部分也帶過去，使 {d2(pr('roll_r_mid'))} 偏高；扣掉時約 {d2(adj)}（示意，FP8 點不能直接套到 BF16 rollout）。</p></div>")
+    a(f"<p class='big'><b>採用值 {d2(base_c)}</b>（rollout 以 VR200 NVFP4 峰值口徑算、trainer 以 VR200 FP8 峰值口徑算）　｜　"
+      f"<b>2026-12-12 改值</b>：Andy 決定照 chat 端建議採用「一致做法」；<b>改值前 {d2(before_c)}</b>　｜　"
+      f"<b>同在 H100 上 {d2(h_now)}</b>（改值前 {d2(h_before)}；rollout 與 trainer 都是 H100 FP8 峰值口徑）　｜　公開案例的顆數比：1 到 5（多數是 Hopper 世代）</p>")
+    a(f"<p><b>區間：完整區間有多寬目前不知道，只能分項列出。</b>一次只動一項（其他維持採用值）："
+      f"rollout 等待合計取 {f(float(wr['low']))}／{f(float(wr['high']))} 時 {d2(cs('wait_low'))}–{d2(cs('wait_high'))}；"
+      f"每顆同時軌跡上限取 {f(float(capr['high']))}／{f(float(capr['low']))} 條時 {d2(cs('cap_high'))}–{d2(cs('cap_low'))}；"
+      f"允許步長取 {f(float(stp['high']))}／{f(float(stp['low']))} 秒時 {d2(cs('step_high'))}–{d2(cs('step_low'))}；"
+      f"Olmo 每步同時在跑 {f(float(olf['low']))}–{f(float(olf['high']))} 步與統計量（幾何平均或中位數）{d2(inf_lo)}–{d2(inf_hi)}。"
+      f"多項一起取端點（每項各取讓比值最小／最大的一端；<b>舉例，不是外框</b>）：只動效率 {f(L['eff'][0])}–{f(L['eff'][1])}；效率加等待 {f(L['effwait'][0])}–{f(L['effwait'][1])}；"
+      f"再加步長 {f(L['effwaitstep'][0])}–{f(L['effwaitstep'][1])}；再加併發上限 {f(L['effwaitstepcap'][0])}–{f(L['effwaitstepcap'][1])}。</p>")
+    a("<p class='big'><b>限制（請先讀）</b></p><ul>"
+      f"<li><b>{d2(base_c)} 是幾種取法裡邏輯最一致的，不代表最準。</b>它是唯一同時處理等待與併發、且扣掉重複計算的取法，但它依賴的假設最多。</li>"
+      f"<li><b>沒有扣掉 H100 批次引擎本身的偏差，可能偏高。</b>第 7 節 H100 FP8 低互動度實測點，模型比實測快 {f(h100s)} 倍（GB300 FP4 點反而慢，{f(gbs0)}）；驗證點的差額裡可能有一部分是這個 H100 特有的誤差，這次整段都當成等待帶到 VR200。</li>"
+      "<li><b>驗證點都是 Hopper（H100、H200、H800）上的開放模型（8B–405B），回應長度多數是假設；一級模型在 VR200 上沒有任何 rollout 實測。</b></li>"
+      f"<li><b>另一種可能：驗證點的回應長度假設偏短。</b>那樣差額主要是長度造成的，不會帶到 VR200（VR200 用自己的長度輸入），改值前的 {d2(before_c)} 反而接近。現有資料分不開這幾種成因。</li>"
+      f"<li>五個驗證點中，INTELLECT-3、LlamaRL、RollArt 的併發數固定在中心值（例如 INTELLECT-3 每步同時在跑 {f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['low']))}–{f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['high']))} 步沒有取端點），所以上面「Olmo 步數與統計量」的 {d2(inf_lo)}–{d2(inf_hi)} 只是一部分的不確定。</li>"
+      f"<li>併發上限 {f(capr['_value'])} 條對四個等級一體適用。來源是前緣尺寸的 Kimi K3；較小的等級（批次引擎本來算出更多條）受上限影響更大：VR200 上二級 {d2(cs('before', t='Sol'))} → {d2(cs('master', t='Sol'))}、三級 {d2(cs('before', t='Terra'))} → {d2(cs('master', t='Terra'))}、四級 {d2(cs('before', t='Luna'))} → {d2(cs('master', t='Luna'))}。是否依等級調整，待判斷。</li></ul>")
+    a(f"<p><b>和公開案例怎麼比</b>：公開顆數比 1 到 5 多數是 Hopper 世代的系統。同在 H100 上，採用值是 {d2(h_now)}（改值前 {d2(h_before)}），在 1 到 5 之內。"
+      f"VR200 的 {d2(base_c)} 不能直接拿來和 Hopper 的顆數比比較（模型認為新晶片上 rollout 相對變快）。</p>")
+    a("<h3>採用值怎麼來的</h3>"
+      f"<p>(1) 五個有單獨 rollout 數字的公開驗證點，模型算出的 rollout「真的在算」時間只占實際占用的 {d2(low4[0])}–{d2(max(roll_rs.values()))}（R1-Zero 只有 rollout＋trainer 合計 {d2(r1z)}，不列入）。"
+      f"(2) 先對每個驗證點各自加併發上限（每顆同時在生成的軌跡＝每步樣本 × 同時在跑的步數 ÷ rollout 顆數；Olmo 3 每步 {f(rv.inputs['rv_prompts']['cells'][('olmo3_32b',)]['_value'] * rv.inputs['rv_group']['cells'][('olmo3_32b',)]['_value'])} 條、{f(rv.inputs['rv_gpus_rollout']['cells'][('olmo3_32b',)]['_value'])} 顆 actor、同時在跑 {f(float(olf['value']))} 步，Assumed），"
+      f"加上限後依序 Olmo 3 {f(capd['olmo3_32b'])}、Olmo 3.1 {f(capd['olmo31_32b'])}、INTELLECT-3 {f(capd['intellect3'])}、LlamaRL {f(capd['llamarl405'])}、RollArt {f(capd['rollart8b'])}，幾何平均 {f(gm_cap)}。"
+      f"(3) rollout 等待合計＝1 − {f(gm_cap)}＝<b>{f(wait_now)}</b>（區間 {f(float(wr['low']))}–{f(float(wr['high']))}：兩端是加上限後最好與最差的點 LlamaRL、INTELLECT-3；Olmo 步數 {f(float(olf['low']))}–{f(float(olf['high']))} 時 Olmo 兩列 {f(olmo_cap_lo)}–{f(olmo_cap_hi)}，在兩端之間）。"
+      f"決定：差額先全算成等待，不另立 rollout 實際效率。已知的三個分項（等環境 {pct(v['wait_env'][()])}、排程空檔 {pct(v['wait_sched'][()])}、權重同步 {pct(v['wait_sync'][()])}）合計 {f(v['roll_wait_parts'][()])}，與合計的差 {f(v['roll_wait_gap'][()])} 是現有資料分不開的部分。"
+      f"(4) 一級模型也加每顆 {f(capr['_value'])} 條的上限（Fireworks 16 顆 GB300 跑 128 條軌跡；利害關係方的示範，屬部署選擇，類比；區間 {f(float(capr['low']))}–{f(float(capr['high']))} 條）。"
+      f"VR200 一級的批次引擎原本算出每顆 {f(v['batch_engine'][('Astra', 'VR200')])} 條，加上限後是 {f(v['batch'][('Astra', 'VR200')])} 條，所以 rollout 的有效 GPU 小時變多：有效比 {f(cs('before', 'ratio_eff'))} → {f(cs('master', 'ratio_eff'))}。"
+      f"(5) 允許步長改為 {f(stp['_value'])} 秒（{f(float(stp['low']))} 與 {f(float(stp['high']))} 的幾何平均；{f(float(stp['low']))} 秒是 NeMo RL 約 3B 啟用參數小模型在 H100 上的每步時間，當一級模型的下緣屬於類比）。"
+      f"一級 VR200 的批次由上限決定，步長不影響採用值（步長用原值時 {f(cs('oldstep'))}）。</p>")
+    a("<h3>其他取法與改值前（對照；全部用計算器算出，data/results/rl_consistent_cases.csv）</h3>"
+      "<table><tr><th>取法</th><th>假設</th><th>一級 VR200</th><th>一級 H100</th></tr>"
+      f"<tr><td>改值前</td><td>rollout 等待合計 {f(wait_before)}（三個分項相加）、不設併發上限、步長 {f(bstep)} 秒</td><td class='n'>{d2(before_c)}</td><td class='n'>{d2(h_before)}</td></tr>"
+      f"<tr><td>扣掉 H100 引擎偏差（示意，不能整個套用）</td><td>改值前的基準，等待＝1 − Olmo 3 的值 {f(roll_rs['olmo3_32b'])} × {f(h100s)}＝{f(fx[('wait_olmo3_h100adj', '', '', 'roll_wait')])}。那一點是 FP8，驗證點多數是 BF16；整個套到 LlamaRL 會超過 1（不可能）</td><td class='n'>{d2(cs('before_h100adj'))}</td><td class='n'>{d2(cs('before_h100adj', g='H100'))}</td></tr>"
+      f"<tr><td>取 Olmo 3 的值（v2 的補證建議）</td><td>改值前的基準，等待＝1 − {f(roll_rs['olmo3_32b'])}＝{f(fx[('wait_olmo3', '', '', 'roll_wait')])}（v2 頁四捨五入成 {d2(wait_mid)} 時 {d2(pr('roll_r_mid'))}，區間 {d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}）；不加併發上限</td><td class='n'>{d2(cs('before_wait_olmo3'))}</td><td class='n'>{d2(cs('before_wait_olmo3', g='H100'))}</td></tr>"
+      f"<tr><td>五列幾何平均</td><td>同上，等待＝1 − {f(gm_r)}；不加併發上限</td><td class='n'>{d2(cs('before_wait_geomean'))}</td><td class='n'>{d2(cs('before_wait_geomean', g='H100'))}</td></tr>"
+      f"<tr><td>五列中位數</td><td>同上，等待＝1 − {f(md_r)}（RollArt 的值）；不加併發上限</td><td class='n'>{d2(cs('before_wait_median'))}</td><td class='n'>{d2(cs('before_wait_median', g='H100'))}</td></tr>"
+      f"<tr><td><b>一致做法（採用）</b></td><td>驗證點先加併發上限再推等待 {f(wait_now)}；一級模型加每顆 {f(capr['_value'])} 條上限；步長 {f(stp['_value'])} 秒</td><td class='n'><b>{d2(base_c)}</b></td><td class='n'><b>{d2(h_now)}</b></td></tr>"
+      f"<tr><td>採用，但不開併發上限</td><td>等待 {f(wait_now)} 照用、批次不設上限（等待是在加上限的前提下推的，兩者不一致，只供對照）</td><td class='n'>{d2(cs('nocap'))}</td><td class='n'>{d2(cs('nocap', g='H100'))}</td></tr>"
+      f"<tr><td>未扣重複的上緣</td><td>改值前的基準加每顆 {f(capr['_value'])} 條上限，等待用「沒加上限」的驗證值推的 {d2(wait_mid)}：併發不足的部分算了兩次</td><td class='n'>{d2(cs('before_cap_wait_upper'))}</td><td class='n'>{d2(cs('before_cap_wait_upper', g='H100'))}</td></tr></table>")
+    a("<p><b>什麼觀察會讓我們改回去或再調</b></p><ul>"
+      "<li>新晶片（Blackwell、Rubin）上 rollout 的實測（每顆吞吐、或 rollout 占用 GPU 小時）：可以直接取代 VR200 的推估，也能檢查 H100 引擎偏差有沒有帶過去。</li>"
+      "<li>前緣實驗室公布 actor 對 learner 的顆數比，或 rollout 占訓練 GPU 小時的比例：直接對到本頁的占用比。</li>"
+      f"<li>驗證點公布實際回應長度：若比假設長，差額有一部分是長度造成的，採用值應往改值前的 {d2(before_c)} 調。</li>"
+      "<li>能把 H100 引擎偏差與等待拆開的資料（同一系統的 rollout 實測吞吐與占用同時公布）：扣掉偏差後採用值會往下調。</li>"
+      "<li>前緣規模每顆同時跑幾條軌跡（例如 Kimi K2.5 說最多 10 萬條並行任務，但顆數未揭露）：調整併發上限，或改成依等級不同。</li></ul></div>")
     a("<div class='fix'><b>記帳規則（Andy 定）</b>：rollout 占住的 GPU，即使閒置在等（等環境、等排程、等權重同步），只要別人不能用，那段時間<b>全算 rollout 占用</b>；trainer 等資料也一樣算 trainer 占用。"
-      "每項同時給兩個數：「有效 GPU 小時」（真的在算）與「占用 GPU 小時」＝有效 ÷（1 − 等待比例）。<b>對外講占用</b>；有效只用來拆解原因。本頁的「占用比」都是占用 GPU 小時之比。</div>")
+      "每項同時給兩個數：「有效 GPU 小時」（真的在算）與「占用 GPU 小時」＝有效 ÷（1 − 等待比例）。<b>對外講占用</b>；有效只用來拆解原因。本頁的「占用比」都是占用 GPU 小時之比。"
+      f"一級 VR200：rollout 有效 {f(c('base', *A, 'roll_eff_gpuh'))}、占用 {f(c('base', *A, 'roll_occ_gpuh'))} GPU 小時；trainer 側有效 {f(c('base', *A, 'trainer_eff_gpuh'))}、占用 {f(c('base', *A, 'trainer_occ_gpuh'))} GPU 小時。</div>")
 
     # ---- 1. 驗證總表 ----
     a("<h2>1. 驗證總表：六列公開驗證（同一組算式代入公開系統）</h2>")
@@ -257,44 +301,35 @@ def main():
     # ---- 2. 新證據 ----
     with open(os.path.join(REPO, "docs", "evidence", "20261212_RL算力補證", "v2頁_證據摘錄.csv"), encoding="utf-8") as fh:
         evid = list(csv.DictReader(fh))
-    a("<h2>2. 新證據（最重要的五筆；全部見 docs/evidence/20261212_RL算力補證/）</h2>")
+    a("<h2>2. 新證據（最重要的五筆；全部見 <code>docs/evidence/20261212_RL算力補證/</code>）</h2>")
     a("<table><tr><th>出處</th><th>數字</th><th>兩邊的基準</th><th>來源標記</th><th>利害關係</th><th>對應模型的量</th></tr>")
     for e_ in evid:
         if e_["status"] == "採用":
             a(f"<tr><td>{esc(e_['source'])}</td><td>{esc(e_['number'])}</td><td><small>{esc(e_['basis'])}</small></td><td>{esc(e_['tag'])}</td><td><small>{esc(e_['interest'])}</small></td><td><small>{esc(e_['model_qty'])}</small></td></tr>")
     a("</table><p><b>讀法</b>：新晶片對 Hopper 的強化學習端到端每顆加速，實測只有 1.1–1.7 倍（生成加訓練合計、開放模型、BF16）。NeMo 兩點比頻寬比與峰值比都低很多，分不出是哪一個在限制；"
       "只有 vime 一點貼近頻寬比，而且精度沒有寫。模型的 rollout 是每序列算力綁定（第 5 節的「綁定」列），不是頻寬綁定。這些證據拆不出 rollout 與 trainer，"
-      "<b>還不能縮小 VR200 rollout 效率的區間</b>。代理型 rollout 每顆只有約 8 條軌跡，是併發上限這個選項的依據（Fireworks 的 8 條是部署選擇，不是硬體上限）。</p>")
+      "<b>還不能縮小 VR200 rollout 效率的區間</b>。代理型 rollout 每顆只有約 8 條軌跡，是採用的併發上限的依據（Fireworks 的 8 條是部署選擇，不是硬體上限）。</p>")
     a("<p><b>未採用</b>：" + "；".join(f"{esc(e_['source'])}（{esc(e_['model_qty'])}）" for e_ in evid if e_["status"] == "未採用") + "。</p>")
 
-    # ---- 3. 待判斷 ----
-    stp = ri.inputs["rl_step_s"]["cells"][()]
-    a("<h2>3. 待判斷四項（建議值都還沒寫進 rl_inputs）</h2>")
-    a("<table><tr><th>#</th><th>項目</th><th>選項</th><th>預設建議（尚未採用）</th><th>採用後一級 VR200 占用比</th></tr>")
-    a(f"<tr><td>1</td><td>rollout 等待合計（含效率差額）</td><td>甲：維持 {d2(wait_now)}（環境 {pct(v['wait_env'][()])}＋排程 {pct(v['wait_sched'][()])}＋同步 {pct(v['wait_sync'][()])}）<br>"
-      f"乙：改成 {d2(wait_mid)}，區間 {d2(float(pcase['roll_r_high']['value']))}–{d2(float(pcase['roll_r_low']['value']))}，標 Analogy</td>"
-      f"<td>乙：0.31 是 Olmo 3 的值，接近五列的幾何平均 {d2(gm_r)}（取五列中位數 {d2(md_r)} 時占用比 {d2(fv('wait_median'))}）。五列有四列在 {d2(low4[0])}–{d2(low4[-1])}；但都是 Hopper、開放模型、長度多為假設，所以區間要寬"
-      f"（上端 {d2(float(pcase['roll_r_low']['value']))} 來自 Olmo 3.1 與 INTELLECT-3，兩者的長度都是假設）</td>"
-      f"<td>甲 {d2(base_c)}；乙 <b>{d2(pr('roll_r_mid'))}</b>（{d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}）；H100 {d2(pr('base', g='H100'))} → {d2(pr('roll_r_mid', g='H100'))}、GB300 {d2(pr('base', g='GB300'))} → {d2(pr('roll_r_mid', g='GB300'))}</td></tr>")
-    a(f"<tr><td>2</td><td>第 1 項的差額怎麼記</td><td>甲：全算成等待（只改一個輸入）<br>乙：另立一個「rollout 實效」係數，與等待分開（多一個輸入與算式）</td>"
-      f"<td>甲：現有資料分不開兩者，甲的實作成本最低；乙列為第二選擇，等有能拆開等待與效率的資料再做</td>"
-      f"<td>兩者占用比相同（{d2(pr('roll_r_mid'))}）。差別：甲的有效比維持 {d2(pr('roll_r_mid', 'ratio_eff'))}；乙的有效比會跟著上升，而且晶片之間的比較會不同（效率差額會隨晶片變，等待不會）。做法甲會連 H100 特有的引擎誤差一起帶到 VR200（扣掉時約 {d2(adj)}，示意）</td></tr>")
-    a(f"<tr><td>3</td><td>允許步長</td><td>甲：維持中心 {f(v['step_s'][()])} 秒（{f(float(stp['low']))}–{f(float(stp['high']))}）<br>乙：中心 {f(float(pcase['step_2272']['value']))} 秒（{f(float(pcase['step_430']['value']))} 與 {f(float(pcase['step_12000']['value']))} 的幾何平均），區間 {f(float(pcase['step_430']['value']))}–{f(float(pcase['step_12000']['value']))}</td>"
-      f"<td>乙：下緣改用 NeMo RL 長序列代理任務的實測每步秒；但證據幾乎沒有縮小區間</td>"
-      f"<td>甲 {d2(base_c)}；乙中心 {d2(pr('step_2272'))}；步長 {f(float(pcase['step_430']['value']))} 秒時 {d2(pr('step_430'))}、{f(float(pcase['step_12000']['value']))} 秒時 {d2(pr('step_12000'))}</td></tr>")
-    a(f"<tr><td>4</td><td>是否加併發上限（批次 ≤ 每顆同時在跑的軌跡數）</td><td>甲：不加<br>乙：加，每顆 {f(float(pcase['conc_8']['value']))} 條<br>丙：乙＋第 1 項乙</td>"
-      f"<td>先加成可開關的選項、預設不開；前緣規模每顆能並行多少條軌跡另查（Kimi K2.5 說最多 10 萬條並發任務，但顆數未揭露）</td>"
-      f"<td>甲 {d2(base_c)}；乙 <b>{d2(pr('conc_8'))}</b>；丙 {d2(pr('conc_8_r_mid'))}，但這有部分重複計算：驗證點的差額裡有一部分本來就是併發不足（RollArt 加上限後由 {d2(st['r_roll_step'][('rollart8b',)])} 升到 {d2(st['r_roll_capped'][('rollart8b',)])}）。"
-      f"一致做法（等待改用加上限後的驗證值）是 <b>{d2(cons_c)}</b>（{d2(cons_lo)}–{d2(cons_hi)}；Olmo 3 的併發數沒有揭露），{d2(pr('conc_8_r_mid'))} 是上緣</td></tr></table>")
-    a("<p><small>建議值情境：data/cases/rl_3b_proposal.csv（要覆寫的名稱與值）→ tools/rl_3b_proposal.py → data/results/rl_3b_proposal.csv。只覆寫計算，不寫任何輸入檔。</small></p>")
+    # ---- 3. 2026-12-12 的決定（v2 頁第 3 節的四項） ----
+    a("<h2>3. 2026-12-12 的決定（v2 頁第 3 節的四項待判斷，已寫進 rl_inputs）</h2>")
+    a("<p>Andy 2026-12-12 21:49 決定照 chat 端建議。chat 端建議原文：「我的建議是 2.31（一致做法）：它是唯一同時處理等待與併發、且扣掉重複計算的取法。但它依賴最多假設，所以區間要配寬」；"
+      "補充：「它並沒有扣掉引擎偏差，完整區間有多寬目前不知道。所以 2.31 是幾種取法裡邏輯最一致的，不代表最準。」trainer 效率、VR200 批次口徑倍數不改。</p>")
+    a("<table><tr><th>#</th><th>項目</th><th>改值前</th><th>決定（已採用）</th><th>寫在哪裡</th></tr>")
+    a(f"<tr><td>1</td><td>rollout 等待合計（含效率差額）</td><td>{f(wait_before)}（等環境＋排程空檔＋權重同步）</td>"
+      f"<td>一致做法：{f(wait_now)}，區間 {f(float(wr['low']))}–{f(float(wr['high']))}，Analogy（推導見第 0 節）</td><td><code>rl_inputs.rl_wait_roll_total</code>；<code>rl_compute.roll_wait</code></td></tr>")
+    a("<tr><td>2</td><td>第 1 項的差額怎麼記</td><td>—</td><td>全算成等待（不另立 rollout 實際效率）；已知三個分項保留為對照（<code>roll_wait_parts</code>），差額另列（<code>roll_wait_gap</code>）</td><td><code>rl_compute</code></td></tr>")
+    a(f"<tr><td>3</td><td>允許步長</td><td>{f(bstep)} 秒</td><td>中心 {f(stp['_value'])} 秒，區間 {f(float(stp['low']))}–{f(float(stp['high']))} 秒（Assumed；下緣屬類比）</td><td><code>rl_inputs.rl_step_s</code></td></tr>")
+    a(f"<tr><td>4</td><td>併發上限</td><td>不設</td><td>做成輸入並開啟：每顆 {f(capr['_value'])} 條（{f(float(capr['low']))}–{f(float(capr['high']))}；{esc(capr['tag'])}），開關 <code>rl_conc_cap_on</code>＝{f(v['conc_cap_on'][()])}</td><td><code>rl_inputs.rl_conc_cap</code>；<code>rl_compute.batch</code>＝{expr(rc, 'batch')}</td></tr></table>")
+    a("<p><small>原值逐字保留在各輸入列的說明欄。工作單 <code>docs/workorders/20261212_改值_強化學習占用比一致做法.md</code>；報告 <code>docs/reports/20261212_改值_強化學習占用比一致做法.md</code>。"
+      "v2 的補證情境仍可重算：data/cases/rl_3b_proposal.csv、tools/rl_3b_proposal.py、tools/rl_page_v2_fix.py 都先套改值前狀態（data/cases/rl_before_consistent.csv、tools/rl_before.py）。</small></p>")
     a("<div class='fix'><b>v1 的更正紀錄（上一輪獨立核對判不通過後已改，保留供追溯）</b>：(1) 原把 FP8 口徑的 trainer 利用率乘上 BF16 峰值，trainer 預測÷實際寫成 2.78，分母錯了一倍；改正後約 1.4。"
       "(2) 原用的一組解碼效率校準值（H100 1.01%、VR200 9.54%）經獨立核對判不通過，整組移除；解碼效率改用 master 的中心（v22.6）與區間。"
       "(3) Olmo 3 架構與精度改用官方 config 與訓練程式原始碼；滑窗層另寫正確算式。(4) rollout 速度下限改為「每條軌跡輸出 ÷ 允許的步長」。"
       "(5)「trainer 約 30% 利用率」不是 Olmo 作者原話，是由顆數與等待比例推得的 BF16 口徑數字（Derived）。</div>")
 
-    # ---- 1. 結論 ----
-    A = ("VR200", "Astra")
-    a("<h2>4. 現行中心（尚未採用補證）的區間與情境（一級模型、VR200）</h2><div class='box'>")
+    # ---- 4. 採用值的區間與情境 ----
+    a("<h2>4. 採用值的區間與情境（一級模型、VR200）</h2><div class='box'>")
     pbm = rc.ext["perf_batch"].values["pbc_cal_batch_eta_d"]
     vr_mult = pbm[("VR200",)]
     with open(os.path.join(REPO, "data", "inputs", "calib_v22.csv"), encoding="utf-8") as fh:
@@ -313,16 +348,16 @@ def main():
     gb_other = [x for (p,), x in e["roll_time_scale"].items() if re_.dim_map[("rxp", p)]["chip"] == "GB300" and e["peak_pf"][(p,)] != v["peak_pf"][("GB300",)]][0]
     full_lo = min(c("effstep_min", *A, "ratio_occ"), c("effosl_isl_min", *A, "ratio_occ"))
     full_hi = max(c("effstep_max", *A, "ratio_occ"), c("effosl_isl_max", *A, "ratio_occ"))
-    a(f"<p>本節全部用<b>現行輸入</b>（補證建議尚未採用；補證後各種取法的中心值都高於現行中心，落在 {d2(alts[0])}–{d2(alts[-1])}，這是幾種取法並列，不是統計區間或外框；補證建議本身的區間是 {d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}；見第 0、3 節）。"
-      f"<b>現行中心 {f(c('base', *A, 'ratio_occ'))}</b>；有效比 {f(c('base', *A, 'ratio_eff'))}。"
-      f"與公開案例的顆數比（1 到 5）<b>同量級或偏低，不能說低於</b>：只動效率時 {f(c('eff_min', *A, 'ratio_occ'))}–{f(c('eff_max', *A, 'ratio_occ'))}"
-      f"（涵蓋 1 到 3.7）；效率端點再加上步長、輸出與輸入長度的端點時 {f(full_lo)}–{f(full_hi)}（涵蓋整個 1 到 5；這是舉例，不是外框）。</p><ul>"
+    a(f"<p>本節全部用<b>採用後的輸入</b>（2026-12-12 改值後）。<b>採用值 {f(c('base', *A, 'ratio_occ'))}</b>；有效比 {f(c('base', *A, 'ratio_eff'))}。"
+      f"以下區間都是每項各取讓比值最小／最大的一端的組合（舉例，不是外框）：只動效率時 {f(c('eff_min', *A, 'ratio_occ'))}–{f(c('eff_max', *A, 'ratio_occ'))}。效率端點再加上步長、輸出與輸入長度的端點時 {f(full_lo)}–{esc(full_hi) if isinstance(full_hi, str) else f(full_hi)}。</p><ul>"
       f"<li>只動效率（解碼效率與延遲成對取 master 區間、trainer 的預訓練 MFU、RL 係數、有效時間比例；每項各取使比值最小／最大的一端）：占用比 {f(c('eff_min', *A, 'ratio_occ'))}–{f(c('eff_max', *A, 'ratio_occ'))}；有效比 {f(c('eff_min', *A, 'ratio_eff'))}–{f(c('eff_max', *A, 'ratio_eff'))}。<b>這個區間不含形狀輸入</b>（步長、輸出與輸入長度等），也沒有動 VR200 的批次口徑倍數。</li>"
-      f"<li>效率加等待（再加四項等待的端點）：占用比 {f(c('effwait_min', *A, 'ratio_occ'))}–{f(c('effwait_max', *A, 'ratio_occ'))}。</li>"
+      f"<li>效率加等待（再加 trainer 等資料與 rollout 等待合計兩項的端點）：占用比 {f(c('effwait_min', *A, 'ratio_occ'))}–{f(c('effwait_max', *A, 'ratio_occ'))}；"
+      f"再加允許步長：{f(c('effwaitstep_min', *A, 'ratio_occ'))}–{f(c('effwaitstep_max', *A, 'ratio_occ'))}；再加併發上限：{f(c('effwaitstepcap_min', *A, 'ratio_occ'))}–{f(c('effwaitstepcap_max', *A, 'ratio_occ'))}。"
+      f"同在 H100 上：只動效率 {f(LH['eff'][0])}–{f(LH['eff'][1])}、效率加等待 {f(LH['effwait'][0])}–{f(LH['effwait'][1])}、全部加上 {f(LH['effwaitstepcap'][0])}–{f(LH['effwaitstepcap'][1])}。</li>"
       f"<li>效率端點再加形狀端點（<b>舉例，不是外框</b>）：低端＝效率低端 ＋ 輸出 {f(float(rc.ext['training'].inputs['rollout_ref_osl']['cells'][('Astra',)]['low']))}、輸入 {f(float(rc.ext['training'].inputs['rollout_ref_isl']['cells'][('Astra',)]['high']))} tok → {f(c('effosl_isl_min', *A, 'ratio_occ'))}；"
       f"高端＝效率高端 ＋ 步長 {f(float(ri.inputs['rl_step_s']['cells'][()]['low']))} 秒 → {f(c('effstep_max', *A, 'ratio_occ'))}。步長、輸出、輸入三項同時取使比值變大的一端時，{esc(c('effstep_osl_isl_max', *A, 'ratio_occ'))}（rollout 達不到速度下限）。"
       f"另有組合更極端：效率加等待的低端 {f(c('effwait_min', *A, 'ratio_occ'))}；效率高端＋步長 {f(float(ri.inputs['rl_step_s']['cells'][()]['low']))} 秒＋輸入 {f(float(rc.ext['training'].inputs['rollout_ref_isl']['cells'][('Astra',)]['low']))} tok 為 {f(xtra[('effstep_isl_max', 'VR200', 'Astra', 'ratio_occ')])}。接近速度下限時比值急升，上端實際上沒有固定上限。</li>"
-      f"<li>形狀與等待同向取端點（題數、樣本、長度、輪數、回合、步長、四項等待一起取低端或一起取高端）：{f(c('low', *A, 'ratio_occ'))}–{f(c('high', *A, 'ratio_occ'))}。同向一起動時，增加 rollout 與 trainer 工作量的輸入互相抵消；但步長與輸出長度只作用在 rollout 的速度下限，單獨動時變化大（見下方敏感度）。</li>"
+      f"<li>形狀與等待同向取端點（題數、樣本、長度、輪數、回合、步長、兩項等待一起取低端或一起取高端）：{f(c('low', *A, 'ratio_occ'))}–{f(c('high', *A, 'ratio_occ'))}。同向一起動時，增加 rollout 與 trainer 工作量的輸入互相抵消；但步長與輸出長度只作用在 rollout 的速度下限，單獨動時變化大（見下方敏感度）。</li>"
       f"<li>情境：trainer 的「訓練利用率 × 有效時間」取 Olmo 3（H100）的隱含值 {pct(need)}（分母：H100 FP8 峰值 {f(tpk_h, 4)} PF）；模型在 VR200 的同口徑值為 {tu_vr * gp * 100:.4g}%"
       f"（＝利用率 {pct(tu_vr)} × 有效時間 {f(gp)}；分母：VR200 FP8 峰值 {f(tpk_vr)} PF；利用率已含世代倍數 {f(genm)}）→ 占用比 {f(c('olmo3_trainer_eff', *A, 'ratio_occ'))}。"
       f"若保留世代倍數 {f(genm)}（VR200 取 {pct(need * genm)}）→ {c('olmo3_trainer_eff_genmult', *A, 'ratio_occ'):#.3g}。</li>"
@@ -332,7 +367,8 @@ def main():
       f"<li>僅供參考、精度不同：GB300 FP8 點（模型÷實測 {f(gb_other)}）檢驗的是「把 4 位元效率比例套到 8 位元峰值」，與 4 位元 rollout 精度不同，不用於上面的情境；若硬用，占用比為 {f(c('ixcal_otherprec_ref', *A, 'ratio_occ'))}。</li>"
       f"<li>情境：若新晶片上 rollout 的相對效率與 Olmo 3 在 H100 上一樣差（只有一條類比路徑）→ 占用比 {f(c('olmo3_rel_eff_min', *A, 'ratio_occ'))}–{f(c('olmo3_rel_eff_max', *A, 'ratio_occ'))}；有效比 {f(c('olmo3_rel_eff_min', *A, 'ratio_eff'))}–{f(c('olmo3_rel_eff_max', *A, 'ratio_eff'))}。</li></ul>")
     a("<p><b>與公開案例怎麼比</b>：公開的顆數比（LlamaRL 405B 1：1、SemiAnalysis GLM-5 1：1、Olmo 3 32B 2.5：1、INTELLECT-3 2.75：1、SemiAnalysis Qwen3-235B 3：1、Olmo 3 7B 3.5：1、阿里巴巴 RollArt 生產 5：1；各為單一來源）"
-      "是<b>分配量</b>，等待已含在內，對應模型的<b>占用比</b>。模型中心落在 1：1 附近；只動效率的區間涵蓋 1：1 到約 3.7：1，再加上形狀端點涵蓋整個 1：1 到 5：1，所以<b>與公開案例同量級或偏低，不能說低於</b>。注意這些顆數比多數來自 Hopper 世代；同在 H100 上的比較見第 0 節。</p>")
+      f"是<b>分配量</b>，等待已含在內，對應模型的<b>占用比</b>。採用值在 VR200 上是 {f(c('base', *A, 'ratio_occ'))}、同在 H100 上是 {f(c('base', 'H100', 'Astra', 'ratio_occ'))}；"
+      "這些顆數比多數來自 Hopper 世代，所以拿 H100 的值比較；VR200 的值不能直接比（模型認為新晶片上 rollout 相對變快）。</p>")
     a(f"<p><b>有效比並列</b>：Olmo 3（H100、BF16、32B 稠密）實際的有效比是 {f(w['act_ratio_eff_min'][('olmo3_32b',)])}–{f(w['act_ratio_eff_max'][('olmo3_32b',)])}"
       f"（actor 忙碌比例未揭露：下緣取模型預測的忙碌、上緣取 100%）；模型對 Olmo 3 本身算出 {f(w['pred_ratio_eff'][('olmo3_32b',)])}；模型對一級模型在 VR200 上算出 {f(c('base', *A, 'ratio_eff'))}。"
       f"差距來自 rollout 的相對效率：真的在算時 trainer 每顆算力 ÷ rollout 每顆算力（兩邊都換成實體 FLOP/秒），Olmo 實況 {f(w['f_speed_act_min'][('olmo3_32b',)])}–{f(w['f_speed_act_max'][('olmo3_32b',)])}、模型對 Olmo {f(w['f_speed_model'][('olmo3_32b',)])}、"
@@ -358,14 +394,15 @@ def main():
     rows = [("每個樣本輸入 tok", "isl", "tier", None), ("　真正 prefill 的新輸入 tok", "in_fresh", "tier", None),
             ("　快取輸入 tok（共用開頭＋多回合重讀）", "in_cached", "tier", None), ("每個樣本輸出 tok", "osl", "tier", None),
             ("允許步長 秒", "step_s", "s", None), ("每用戶速度下限 tok/s", "slo_tps", "tier", None),
-            ("批次（序列/GPU）", "batch", "gt", None), ("綁定", "binding", "gt", None),
+            ("批次引擎算出的批次（未加上限；序列/GPU）", "batch_engine", "gt", None), ("採用的批次（加每顆同時軌跡上限後；序列/GPU）", "batch", "gt", None),
+            ("併發上限是否壓低了批次", "cap_binds", "gt", None), ("綁定", "binding", "gt", None),
             (f"解碼效率（占 NVFP4 {f(v['peak_pf'][('VR200',)])} PF；＝GB300 的值 {pct(gb_eta)} × 批次口徑倍數 {f(vr_mult)}）", "eta_d", "g", "p"),
             ("decode GPU 秒／百萬輸出 token", "gpu_s_per_m_decode", "gt", None),
             ("rollout 有效 GPU 秒", "roll_eff_s", "gt", None), ("trainer 側有效 GPU 秒", "trainer_side_eff_s", "gt", None),
             (f"trainer 利用率（占 FP8 {f(tpk_vr)} PF；不含有效時間 {f(gp)}）", "trainer_util", "g", "p"),
             (f"trainer 利用率 × 有效時間（占 FP8 {f(tpk_vr)} PF；與 Olmo 3 隱含的 {pct(need)} 同口徑，後者分母為 H100 FP8 {f(tpk_h, 4)} PF）", "trainer_util*goodput", "tug", "p4"),
             ("拆解一：運算量比 rollout÷trainer", "f_flops", "gt", None), ("拆解二：真的在算時 trainer 每顆算力 ÷ rollout 每顆算力（實體 FLOP/秒）", "f_speed", "gt", None),
-            ("拆解三：（1−trainer 等資料）÷（1−rollout 等待）", "f_wait", "s", None), ("＝ rollout÷trainer（占用）", "ratio_occ", "gt", None),
+            ("rollout 等待合計", "roll_wait", "s", "p"), ("拆解三：（1−trainer 等資料）÷（1−rollout 等待）", "f_wait", "s", None), ("＝ rollout÷trainer（占用）", "ratio_occ", "gt", None),
             ("rollout 等效利用率（占用；對 FP8 峰值）", "roll_util_occ_fp8", "gt", "p"), ("trainer 等效利用率（占用；對 FP8 峰值）", "trainer_util_occ", "gt", "p")]
     for lab, n, kind, fm in rows:
         cells = []
@@ -383,8 +420,8 @@ def main():
             cells.append(f"<td class='n'>{pct(x, 4) if fm == 'p4' else (pct(x) if fm == 'p' else f(x))}</td>")
         fx = f"<code>{esc(n)}</code>（兩個名稱相乘）" if kind == "tug" else f"{esc(n)}＝{expr(rc, n)}"
         a(f"<tr><td>{esc(lab)}</td>{''.join(cells)}<td>{fx}</td></tr>")
-    a("</table><p><small>等待（rl_inputs，Analogy／Assumed）：trainer 等資料 " + pct(v["wait_trainer"][()]) + "（30–75%）；rollout 等環境 "
-      + pct(v["wait_env"][()]) + "（0–15%）、排程空檔 " + pct(v["wait_sched"][()]) + "（0–54%）、權重同步 " + pct(v["wait_sync"][()]) + "（0–3.4%）。"
+    a("</table><p><small>等待（rl_inputs，Analogy／Assumed）：trainer 等資料 " + pct(v["wait_trainer"][()]) + "（30–75%）；rollout 等待合計 " + pct(v["roll_wait"][()]) + "（" + pct(float(wr["low"])) + "–" + pct(float(wr["high"])) + "；一致做法推得，見第 0 節），"
+      "其中已知分項：等環境 " + pct(v["wait_env"][()]) + "（0–15%）、排程空檔 " + pct(v["wait_sched"][()]) + "（0–54%）、權重同步 " + pct(v["wait_sync"][()]) + "（0–3.4%），合計 " + pct(v["roll_wait_parts"][()]) + "，只供對照。"
       "rollout 用 perf_batch 的批次推論引擎由下而上算（權重與 KV 讀取、批次、速度下限、MTP 3 草稿），trainer 是 token × 每 token 訓練 FLOPs ÷（FP8 峰值 × 訓練利用率 × 有效時間比例）。</small></p>")
 
     # ---- 3. 驗證 ----
@@ -439,7 +476,7 @@ def main():
     a(f"<p><b>必須成立什麼</b>：(1) trainer：Olmo 3 要對上，FP8 口徑的「訓練利用率 × 有效時間」須 {pct(w['need_trainer_util'][('olmo3_32b',)])}（模型在 H100 為 {pct(w['trainer_util'][('olmo3_32b',)] * w['goodput'][()])}；兩者分母都是 H100 FP8 {f(w['train_peak_pf'][('olmo3_32b',)], 4)} PF，差 {f(w['r_trainer'][('olmo3_32b',)])} 倍，在判讀帶內）；"
       f"trainer 忙碌比例取 12.5% 或 25% 時為 {sens_of('olmo3_32b', 'r_trainer', 'rv_trainer_busy')}；扣掉損失 1 天時為 {lo}。"
       f"(2) rollout（V1）：master 中心下預測是 actor 占用的 {f(w['r_roll'][('olmo3_32b',)])}，要成立須有 {pct(w['implied_roll_wait'][('olmo3_32b',)])} 的等待（rl_inputs base 合計 "
-      f"{pct(v['roll_wait'][()])}、高端 72%）；解碼效率取 low（0.55%）時預測超過占用（不可能），取 high 時須 89% 等待。"
+      f"{pct(v['roll_wait'][()])}、高端 {pct(float(wr['high']))}）；解碼效率取 low（0.55%）時預測超過占用（不可能），取 high 時須 89% 等待。"
       f"(3) R1-Zero：須有 {pct(w['implied_idle_total'][('r1zero',)])} 的閒置（共用分時的切換、卸載與載入）；照工作單字面（× 16）預測 {f(w['r_total_literal'][('r1zero',)])} 倍，不可能。</p>")
     a("<p><small>缺的格：Olmo 3 750 步那次的牆鐘（改用 750 步 × 576–1,000 秒）、平均輸出長度（只有 14,628 一個例子）、actor 的忙碌比例、75% 等待與「每步 1,000 秒中 125 秒訓練」兩個口徑如何調和；"
       "R1-Zero 的平均長度（第三方讀圖）、MTP 草稿數、H800 互連（沿用 H100）、rollout 與 trainer 是否共用同一批 GPU（原文只說模組用完卸載）。H100 解碼效率是在 FP8 資料上擬合，套到 BF16 rollout 時假設「效率比例不隨精度變」。</small></p>")
@@ -490,7 +527,7 @@ def main():
                     continue
                 rng = rng_of(row)
                 a(f"<tr><td>{mod}</td><td>{esc(n)}{esc('[' + ','.join(cc) + ']') if cc else ''}</td><td class='n'>{f(row['_value'])}</td>"
-                  f"<td>{rng}（{esc(row['tag'])}）</td><td><small>{esc(row['note_zh'][:180])}</small></td></tr>")
+                  f"<td>{rng}（{esc(row['tag'])}）</td><td><small>{esc_path(row['note_zh'][:180])}</small></td></tr>")
     a("</table>")
 
     # ---- 7. 離峰 ----
@@ -504,7 +541,7 @@ def main():
     for n, ent in ri.inputs.items():
         row = ent["cells"][()]
         a(f"<tr><td>{esc(n)}<br><small>{esc(row.get('label_zh', ''))}</small></td><td class='n'>{f(row['_value'])}</td><td>{rng_of(row)}</td>"
-          f"<td>{esc(row['tag'])}</td><td><small>{esc(row['source'])}</small></td></tr>")
+          f"<td>{esc(row['tag'])}</td><td><small>{esc_path(row['source'])}</small></td></tr>")
     for n, fm in ri.formulas.items():
         a(f"<tr><td>{esc(n)}</td><td class='n'>{f(next(iter(ri.values[n].values())))}</td><td>見 training</td><td>跨模組引用</td><td><small>{expr(ri, n)}：{esc(fm['note'])}</small></td></tr>")
     a("</table><p><small>完整算式與輸入追溯：data/formulas/rl_compute.csv、rl_validate.csv、rl_engine_check.csv；結果：data/results/rl_*.csv。產生：python3 tools/rl_cases.py；python3 tools/rl_report_html.py。</small></p>")

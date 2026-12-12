@@ -1,18 +1,11 @@
-"""強化學習算力頁 v2：tools/rl_page_v2_extra.py、tools/rl_report_html.py（v2）、tools/rl_html_check.py。"""
+"""強化學習算力頁：tools/rl_page_v2_extra.py、tools/rl_report_html.py（2026-12-12 改值後產生 v3；v1、v2 在 _舊版/）、tools/rl_html_check.py。"""
 import ast
 import os
 import subprocess
 import sys
 
-import pytest
-
-# 改值 2026-12-12（強化學習占用比一致做法）：v2 頁是改值前的頁面，數字以改值前的 master 為準；
-# 改值後重產或對數必然不同，所以這兩項暫停，待工作二的 v3 頁取代（v2 移到 _舊版/ 凍結）。
-V2_FROZEN = "v2 頁是改值前的快照（改值 2026-12-12）；由 v3 頁取代"
-
-
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAGE = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v2.html")
+PAGE = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v3.html")
 
 
 def test_extra_results_up_to_date(tmp_path, monkeypatch):
@@ -31,7 +24,6 @@ def test_extra_tool_has_no_numbers():
         assert not (isinstance(node, ast.Constant) and isinstance(node.value, float)), node.lineno
 
 
-@pytest.mark.skip(reason=V2_FROZEN)
 def test_page_reproducible(tmp_path):
     before = open(PAGE, encoding="utf-8").read()
     try:
@@ -42,16 +34,16 @@ def test_page_reproducible(tmp_path):
             fh.write(before)
 
 
-@pytest.mark.skip(reason=V2_FROZEN)
 def test_page_numbers_check():
     r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "rl_html_check.py")], cwd=REPO, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout[-3000:]
     assert "找不到 0" in r.stdout
 
 
-def test_v1_archived():
-    assert os.path.exists(os.path.join(REPO, "docs", "reports", "_舊版", "20261212_強化學習算力_rollout對trainer_v1.html"))
-    assert not os.path.exists(os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v1.html"))
+def test_v1_v2_archived():
+    for ver in ("v1", "v2"):
+        assert os.path.exists(os.path.join(REPO, "docs", "reports", "_舊版", f"20261212_強化學習算力_rollout對trainer_{ver}.html")), ver
+        assert not os.path.exists(os.path.join(REPO, "docs", "reports", f"20261212_強化學習算力_rollout對trainer_{ver}.html")), ver
 
 
 def test_fix_results_up_to_date(tmp_path, monkeypatch):

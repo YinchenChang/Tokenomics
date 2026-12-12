@@ -1,0 +1,314 @@
+module,sheet,cell,name,coords,status,note_zh
+dc_cost,Interface,C6,dcc_racks_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,D6,dcc_racks_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,E6,dcc_racks_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,F6,dcc_racks_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,G6,dcc_racks_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,H6,dcc_racks_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,I6,dcc_racks_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,J6,dcc_racks_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,K6,dcc_racks_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,L6,dcc_racks_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,M6,dcc_racks_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,N6,dcc_racks_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,O6,dcc_racks_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,P6,dcc_racks_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,Q6,dcc_racks_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_RacksPerGW）：公式已就地翻成 dc_cost.dcc_racks_per_gw，算出的值須等於此格
+dc_cost,Interface,C7,dcc_gpus_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,D7,dcc_gpus_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,E7,dcc_gpus_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,F7,dcc_gpus_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,G7,dcc_gpus_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,H7,dcc_gpus_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,I7,dcc_gpus_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,J7,dcc_gpus_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,K7,dcc_gpus_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,L7,dcc_gpus_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,M7,dcc_gpus_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,N7,dcc_gpus_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,O7,dcc_gpus_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,P7,dcc_gpus_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,Q7,dcc_gpus_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_GPUsPerGW）：公式已就地翻成 dc_cost.dcc_gpus_per_gw，算出的值須等於此格
+dc_cost,Interface,C8,dcc_facility_gw_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,D8,dcc_facility_gw_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,E8,dcc_facility_gw_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,F8,dcc_facility_gw_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,G8,dcc_facility_gw_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,H8,dcc_facility_gw_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,I8,dcc_facility_gw_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,J8,dcc_facility_gw_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,K8,dcc_facility_gw_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,L8,dcc_facility_gw_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,M8,dcc_facility_gw_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,N8,dcc_facility_gw_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,O8,dcc_facility_gw_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,P8,dcc_facility_gw_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,Q8,dcc_facility_gw_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_FacilityGW）：公式已就地翻成 dc_cost.dcc_facility_gw_per_gw，算出的值須等於此格
+dc_cost,Interface,C9,dcc_capex_it_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,D9,dcc_capex_it_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,E9,dcc_capex_it_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,F9,dcc_capex_it_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,G9,dcc_capex_it_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,H9,dcc_capex_it_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,I9,dcc_capex_it_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,J9,dcc_capex_it_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,K9,dcc_capex_it_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,L9,dcc_capex_it_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,M9,dcc_capex_it_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,N9,dcc_capex_it_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,O9,dcc_capex_it_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,P9,dcc_capex_it_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,Q9,dcc_capex_it_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_CapexIT）：公式已就地翻成 dc_cost.dcc_capex_it_per_gw，算出的值須等於此格
+dc_cost,Interface,C10,dcc_capex_facility_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,D10,dcc_capex_facility_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,E10,dcc_capex_facility_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,F10,dcc_capex_facility_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,G10,dcc_capex_facility_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,H10,dcc_capex_facility_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,I10,dcc_capex_facility_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,J10,dcc_capex_facility_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,K10,dcc_capex_facility_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,L10,dcc_capex_facility_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,M10,dcc_capex_facility_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,N10,dcc_capex_facility_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,O10,dcc_capex_facility_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,P10,dcc_capex_facility_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,Q10,dcc_capex_facility_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_CapexFacility）：公式已就地翻成 dc_cost.dcc_capex_facility_per_gw，算出的值須等於此格
+dc_cost,Interface,C11,dcc_capex_total_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,D11,dcc_capex_total_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,E11,dcc_capex_total_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,F11,dcc_capex_total_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,G11,dcc_capex_total_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,H11,dcc_capex_total_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,I11,dcc_capex_total_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,J11,dcc_capex_total_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,K11,dcc_capex_total_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,L11,dcc_capex_total_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,M11,dcc_capex_total_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,N11,dcc_capex_total_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,O11,dcc_capex_total_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,P11,dcc_capex_total_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,Q11,dcc_capex_total_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_CapexTotal）：公式已就地翻成 dc_cost.dcc_capex_total_per_gw，算出的值須等於此格
+dc_cost,Interface,C12,dcc_hold_acct_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,D12,dcc_hold_acct_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,E12,dcc_hold_acct_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,F12,dcc_hold_acct_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,G12,dcc_hold_acct_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,H12,dcc_hold_acct_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,I12,dcc_hold_acct_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,J12,dcc_hold_acct_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,K12,dcc_hold_acct_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,L12,dcc_hold_acct_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,M12,dcc_hold_acct_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,N12,dcc_hold_acct_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,O12,dcc_hold_acct_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,P12,dcc_hold_acct_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,Q12,dcc_hold_acct_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_HoldAcct）：公式已就地翻成 dc_cost.dcc_hold_acct_per_gw，算出的值須等於此格
+dc_cost,Interface,C13,dcc_hold_econ_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,D13,dcc_hold_econ_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,E13,dcc_hold_econ_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,F13,dcc_hold_econ_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,G13,dcc_hold_econ_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,H13,dcc_hold_econ_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,I13,dcc_hold_econ_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,J13,dcc_hold_econ_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,K13,dcc_hold_econ_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,L13,dcc_hold_econ_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,M13,dcc_hold_econ_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,N13,dcc_hold_econ_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,O13,dcc_hold_econ_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,P13,dcc_hold_econ_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,Q13,dcc_hold_econ_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_HoldEcon）：公式已就地翻成 dc_cost.dcc_hold_econ_per_gw，算出的值須等於此格
+dc_cost,Interface,C15,dcc_power_cost_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,D15,dcc_power_cost_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,E15,dcc_power_cost_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,F15,dcc_power_cost_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,G15,dcc_power_cost_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,H15,dcc_power_cost_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,I15,dcc_power_cost_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,J15,dcc_power_cost_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,K15,dcc_power_cost_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,L15,dcc_power_cost_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,M15,dcc_power_cost_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,N15,dcc_power_cost_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,O15,dcc_power_cost_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,P15,dcc_power_cost_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,Q15,dcc_power_cost_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_PowerCost）：公式已就地翻成 dc_cost.dcc_power_cost_per_gw，算出的值須等於此格
+dc_cost,Interface,C220,dcc_depr_it_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,D220,dcc_depr_it_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,E220,dcc_depr_it_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,F220,dcc_depr_it_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,G220,dcc_depr_it_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,H220,dcc_depr_it_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,I220,dcc_depr_it_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,J220,dcc_depr_it_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,K220,dcc_depr_it_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,L220,dcc_depr_it_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,M220,dcc_depr_it_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,N220,dcc_depr_it_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,O220,dcc_depr_it_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,P220,dcc_depr_it_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,Q220,dcc_depr_it_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_DeprIT）：公式已就地翻成 dc_cost.dcc_depr_it_per_gw，算出的值須等於此格
+dc_cost,Interface,C221,dcc_depr_fac_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,D221,dcc_depr_fac_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,E221,dcc_depr_fac_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,F221,dcc_depr_fac_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,G221,dcc_depr_fac_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,H221,dcc_depr_fac_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,I221,dcc_depr_fac_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,J221,dcc_depr_fac_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,K221,dcc_depr_fac_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,L221,dcc_depr_fac_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,M221,dcc_depr_fac_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,N221,dcc_depr_fac_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,O221,dcc_depr_fac_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,P221,dcc_depr_fac_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,Q221,dcc_depr_fac_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_DeprFac）：公式已就地翻成 dc_cost.dcc_depr_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,C224,dcc_maint_it_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,D224,dcc_maint_it_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,E224,dcc_maint_it_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,F224,dcc_maint_it_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,G224,dcc_maint_it_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,H224,dcc_maint_it_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,I224,dcc_maint_it_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,J224,dcc_maint_it_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,K224,dcc_maint_it_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,L224,dcc_maint_it_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,M224,dcc_maint_it_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,N224,dcc_maint_it_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,O224,dcc_maint_it_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,P224,dcc_maint_it_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,Q224,dcc_maint_it_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_MaintIT）：公式已就地翻成 dc_cost.dcc_maint_it_per_gw，算出的值須等於此格
+dc_cost,Interface,C225,dcc_maint_fac_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,D225,dcc_maint_fac_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,E225,dcc_maint_fac_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,F225,dcc_maint_fac_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,G225,dcc_maint_fac_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,H225,dcc_maint_fac_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,I225,dcc_maint_fac_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,J225,dcc_maint_fac_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,K225,dcc_maint_fac_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,L225,dcc_maint_fac_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,M225,dcc_maint_fac_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,N225,dcc_maint_fac_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,O225,dcc_maint_fac_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,P225,dcc_maint_fac_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,Q225,dcc_maint_fac_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_MaintFac）：公式已就地翻成 dc_cost.dcc_maint_fac_per_gw，算出的值須等於此格
+dc_cost,Interface,C226,dcc_staff_sw_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,D226,dcc_staff_sw_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,E226,dcc_staff_sw_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,F226,dcc_staff_sw_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,G226,dcc_staff_sw_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,H226,dcc_staff_sw_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,I226,dcc_staff_sw_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,J226,dcc_staff_sw_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,K226,dcc_staff_sw_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,L226,dcc_staff_sw_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,M226,dcc_staff_sw_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,N226,dcc_staff_sw_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,O226,dcc_staff_sw_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,P226,dcc_staff_sw_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,Q226,dcc_staff_sw_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_StaffSW）：公式已就地翻成 dc_cost.dcc_staff_sw_per_gw，算出的值須等於此格
+dc_cost,Interface,C227,dcc_tax_ins_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,D227,dcc_tax_ins_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,E227,dcc_tax_ins_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,F227,dcc_tax_ins_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,G227,dcc_tax_ins_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,H227,dcc_tax_ins_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,I227,dcc_tax_ins_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,J227,dcc_tax_ins_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,K227,dcc_tax_ins_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,L227,dcc_tax_ins_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,M227,dcc_tax_ins_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,N227,dcc_tax_ins_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,O227,dcc_tax_ins_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,P227,dcc_tax_ins_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,Q227,dcc_tax_ins_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_TaxIns）：公式已就地翻成 dc_cost.dcc_tax_ins_per_gw，算出的值須等於此格
+dc_cost,Interface,C228,dcc_opex_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,D228,dcc_opex_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,E228,dcc_opex_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,F228,dcc_opex_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,G228,dcc_opex_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,H228,dcc_opex_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,I228,dcc_opex_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,J228,dcc_opex_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,K228,dcc_opex_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,L228,dcc_opex_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,M228,dcc_opex_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,N228,dcc_opex_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,O228,dcc_opex_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,P228,dcc_opex_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,Q228,dcc_opex_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_OpexGW）：公式已就地翻成 dc_cost.dcc_opex_per_gw，算出的值須等於此格
+dc_cost,Interface,C313,dcc_maint_it_warr_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,D313,dcc_maint_it_warr_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,E313,dcc_maint_it_warr_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,F313,dcc_maint_it_warr_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,G313,dcc_maint_it_warr_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,H313,dcc_maint_it_warr_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,I313,dcc_maint_it_warr_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,J313,dcc_maint_it_warr_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,K313,dcc_maint_it_warr_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,L313,dcc_maint_it_warr_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,M313,dcc_maint_it_warr_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,N313,dcc_maint_it_warr_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,O313,dcc_maint_it_warr_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,P313,dcc_maint_it_warr_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,Q313,dcc_maint_it_warr_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_MaintITWarr）：公式已就地翻成 dc_cost.dcc_maint_it_warr_per_gw，算出的值須等於此格
+dc_cost,Interface,C314,dcc_maint_it_post_per_gw,gen=H100;cost=Low,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,D314,dcc_maint_it_post_per_gw,gen=H100;cost=Base,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,E314,dcc_maint_it_post_per_gw,gen=H100;cost=High,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,F314,dcc_maint_it_post_per_gw,gen=GB200;cost=Low,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,G314,dcc_maint_it_post_per_gw,gen=GB200;cost=Base,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,H314,dcc_maint_it_post_per_gw,gen=GB200;cost=High,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,I314,dcc_maint_it_post_per_gw,gen=GB300;cost=Low,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,J314,dcc_maint_it_post_per_gw,gen=GB300;cost=Base,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,K314,dcc_maint_it_post_per_gw,gen=GB300;cost=High,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,L314,dcc_maint_it_post_per_gw,gen=VR200;cost=Low,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,M314,dcc_maint_it_post_per_gw,gen=VR200;cost=Base,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,N314,dcc_maint_it_post_per_gw,gen=VR200;cost=High,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,O314,dcc_maint_it_post_per_gw,gen=RubinUltra;cost=Low,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,P314,dcc_maint_it_post_per_gw,gen=RubinUltra;cost=Base,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,Interface,Q314,dcc_maint_it_post_per_gw,gen=RubinUltra;cost=High,face,Interface 上另有運算的格（IF_MaintITPost）：公式已就地翻成 dc_cost.dcc_maint_it_post_per_gw，算出的值須等於此格
+dc_cost,L1,D9,dcc_nv_content_per_gw_vr200,,face,L1 上另有運算的格（L1_NvContentGW_VR200 所在列）：公式已就地翻成 dc_cost.dcc_nv_content_per_gw_vr200，算出的值須等於此格
+dc_cost,L1,E9,dcc_nv_content_per_gw_vr200_lo,,face,L1 上另有運算的格（L1_NvContentGW_VR200 所在列）：公式已就地翻成 dc_cost.dcc_nv_content_per_gw_vr200_lo，算出的值須等於此格
+dc_cost,L1,F9,dcc_nv_content_per_gw_vr200_hi,,face,L1 上另有運算的格（L1_NvContentGW_VR200 所在列）：公式已就地翻成 dc_cost.dcc_nv_content_per_gw_vr200_hi，算出的值須等於此格
+dc_cost,L1,M10,dcc_fac_capex_mw_ext_lo,,face,L1 上另有運算的格（L1_FacCapexMW 所在列）：公式已就地翻成 dc_cost.dcc_fac_capex_mw_ext_lo，算出的值須等於此格
+dc_cost,L1,N10,dcc_fac_capex_mw_ext_hi,,face,L1 上另有運算的格（L1_FacCapexMW 所在列）：公式已就地翻成 dc_cost.dcc_fac_capex_mw_ext_hi，算出的值須等於此格
+dc_cost,L1,M30,dcc_gpu_hr_gb200_vs_cw_ext,,face,L1 上另有運算的格（L1_GPUhr_GB200_vsCW 所在列）：公式已就地翻成 dc_cost.dcc_gpu_hr_gb200_vs_cw_ext，算出的值須等於此格
+dc_cost,L1,N30,dcc_gpu_hr_gb200_vs_cw_ext,,face,L1 上另有運算的格（L1_GPUhr_GB200_vsCW 所在列）：公式已就地翻成 dc_cost.dcc_gpu_hr_gb200_vs_cw_ext，算出的值須等於此格
+dc_cost,L1,M31,dcc_gpu_hr_gb300_vs_be_ext,,face,L1 上另有運算的格（L1_GPUhr_GB300_vsBE 所在列）：公式已就地翻成 dc_cost.dcc_gpu_hr_gb300_vs_be_ext，算出的值須等於此格
+dc_cost,L1,N31,dcc_gpu_hr_gb300_vs_be_ext,,face,L1 上另有運算的格（L1_GPUhr_GB300_vsBE 所在列）：公式已就地翻成 dc_cost.dcc_gpu_hr_gb300_vs_be_ext，算出的值須等於此格
+alloc_in,L1,D72,al_gap_isl,,face,L1 上另有運算的格（L1_GapISL 所在列）：公式已就地翻成 alloc_in.al_gap_isl，算出的值須等於此格
+alloc_in,L1,E72,al_gap_isl_lo,,face,L1 上另有運算的格（L1_GapISL 所在列）：公式已就地翻成 alloc_in.al_gap_isl_lo，算出的值須等於此格
+alloc_in,L1,F72,al_gap_isl_hi,,face,L1 上另有運算的格（L1_GapISL 所在列）：公式已就地翻成 alloc_in.al_gap_isl_hi，算出的值須等於此格
+alloc_in,L1,D73,al_gap_util,,face,L1 上另有運算的格（L1_GapUtil 所在列）：公式已就地翻成 alloc_in.al_gap_util，算出的值須等於此格
+alloc_in,L1,E73,al_gap_util_lo,,face,L1 上另有運算的格（L1_GapUtil 所在列）：公式已就地翻成 alloc_in.al_gap_util_lo，算出的值須等於此格
+alloc_in,L1,F73,al_gap_util_hi,,face,L1 上另有運算的格（L1_GapUtil 所在列）：公式已就地翻成 alloc_in.al_gap_util_hi，算出的值須等於此格
+fleet_1gw,L1,D127,fl_tok_gw_paid_cap_vr200,,face,L1 上另有運算的格（L1_TokGW_PaidCap_VR200 所在列）：公式已就地翻成 fleet_1gw.fl_tok_gw_paid_cap_vr200，算出的值須等於此格
+fleet_1gw,L1,E127,fl_tok_gw_paid_cap_vr200_range,,face,L1 上另有運算的格（L1_TokGW_PaidCap_VR200 所在列）：公式已就地翻成 fleet_1gw.fl_tok_gw_paid_cap_vr200_range，算出的值須等於此格
+fleet_1gw,L1,F127,fl_tok_gw_paid_cap_vr200_range,,face,L1 上另有運算的格（L1_TokGW_PaidCap_VR200 所在列）：公式已就地翻成 fleet_1gw.fl_tok_gw_paid_cap_vr200_range，算出的值須等於此格
+spec_rack,Spec_Rack,C4,,gen=H100,label,dims:gen:H100
+spec_rack,Spec_Rack,D4,,gen=GB200,label,dims:gen:GB200
+spec_rack,Spec_Rack,E4,,gen=GB300,label,dims:gen:GB300
+spec_rack,Spec_Rack,F4,,gen=VR200,label,dims:gen:VR200
+spec_rack,Spec_Rack,G4,,gen=RubinUltra,label,dims:gen:RubinUltra
+,Interface,C5,,cost=Low,label,dims:cost:Low
+,Interface,D5,,cost=Base,label,dims:cost:Base
+,Interface,E5,,cost=High,label,dims:cost:High
+,Interface,F5,,cost=Low,label,dims:cost:Low
+,Interface,G5,,cost=Base,label,dims:cost:Base
+,Interface,H5,,cost=High,label,dims:cost:High
+,Interface,I5,,cost=Low,label,dims:cost:Low
+,Interface,J5,,cost=Base,label,dims:cost:Base
+,Interface,K5,,cost=High,label,dims:cost:High
+,Interface,L5,,cost=Low,label,dims:cost:Low
+,Interface,M5,,cost=Base,label,dims:cost:Base
+,Interface,N5,,cost=High,label,dims:cost:High
+,Interface,O5,,cost=Low,label,dims:cost:Low
+,Interface,P5,,cost=Base,label,dims:cost:Base
+,Interface,Q5,,cost=High,label,dims:cost:High
+workload,Workload,C4,,task=chat,label,dims:task:chat
+workload,Workload,D4,,task=rchat,label,dims:task:rchat
+workload,Workload,E4,,task=agent1,label,dims:task:agent1
+workload,Workload,F4,,task=multiagent,label,dims:task:multiagent
+workload,Workload,G4,,task=coding,label,dims:task:coding

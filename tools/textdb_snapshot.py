@@ -135,6 +135,10 @@ class TextDB:
         m = re.fullmatch(r"([a-z0-9_]+)\.([A-Za-z0-9_.]+?)(?:\[(.*)\])?", target)
         mod, name, sel = m.group(1), m.group(2), m.group(3) or ""
         coords = dict(x.split("=", 1) for x in sel.split(",") if x)
+        if mod == "dims":   # 介面層段：文字表頭 → dims.csv 該鍵的標籤
+            if not hasattr(self, "_labels"):
+                self._labels = {(r["dim"], r["key"]): r["label_zh"] for r in read_csv(rel("data/dims.csv"))}
+            return self._labels[(name, coords["key"])]
         if mod == "src":
             sh, sid = name.split(".", 1)
             rec = next(r for (s, _), r in self.src.items() if s == sh and r["src_id"] == sid)

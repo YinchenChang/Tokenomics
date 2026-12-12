@@ -1,1 +1,30 @@
 ext_name,name,select,note_zh
+IF_CapexFacility,dcc_capex_facility_per_gw,,Interface!C10:Q10（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_CapexIT,dcc_capex_it_per_gw,,Interface!C9:Q9（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_CapexTotal,dcc_capex_total_per_gw,,Interface!C11:Q11（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_DeprFac,dcc_depr_fac_per_gw,,Interface!C221:Q221（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_DeprIT,dcc_depr_it_per_gw,,Interface!C220:Q220（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_FacilityGW,dcc_facility_gw_per_gw,,Interface!C8:Q8（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_GPUsPerGW,dcc_gpus_per_gw,,Interface!C7:Q7（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_HoldAcct,dcc_hold_acct_per_gw,,Interface!C12:Q12（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_HoldEcon,dcc_hold_econ_per_gw,,Interface!C13:Q13（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_MaintFac,dcc_maint_fac_per_gw,,Interface!C225:Q225（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_MaintIT,dcc_maint_it_per_gw,,Interface!C224:Q224（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_MaintITPost,dcc_maint_it_post_per_gw,,Interface!C314:Q314（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_MaintITWarr,dcc_maint_it_warr_per_gw,,Interface!C313:Q313（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_OpexGW,dcc_opex_per_gw,,Interface!C228:Q228（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_PowerCost,dcc_power_cost_per_gw,,Interface!C15:Q15（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_RacksPerGW,dcc_racks_per_gw,,Interface!C6:Q6（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_StaffSW,dcc_staff_sw_per_gw,,Interface!C226:Q226（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+IF_TaxIns,dcc_tax_ins_per_gw,,Interface!C227:Q227（15 格）在 Interface 頁上另有運算，公式已就地翻成算式（介面層段）
+L1_HoldEconGW_GB200,dcc_hold_econ_per_gw,"gen=GB200,cost=Base",L1!D12 轉接到 Interface!G13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconGW_GB300,dcc_hold_econ_per_gw,"gen=GB300,cost=Base",L1!D13 轉接到 Interface!J13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconGW_Hopper,dcc_hold_econ_per_gw,"gen=H100,cost=Base",L1!D11 轉接到 Interface!D13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconGW_VR200,dcc_hold_econ_per_gw,"gen=VR200,cost=Base",L1!D14 轉接到 Interface!M13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconGW_VR200_Hi,dcc_hold_econ_per_gw,"gen=VR200,cost=High",L1!F14 轉接到 Interface!N13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconGW_VR200_Lo,dcc_hold_econ_per_gw,"gen=VR200,cost=Low",L1!E14 轉接到 Interface!L13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconMW_GB200,dcc_hold_econ_per_gw,"gen=GB200,cost=Base",L1!D55 轉接到 Interface!G13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconMW_GB300,dcc_hold_econ_per_gw,"gen=GB300,cost=Base",L1!D56 轉接到 Interface!J13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconMW_Hopper,dcc_hold_econ_per_gw,"gen=H100,cost=Base",L1!D54 轉接到 Interface!D13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_HoldEconMW_VR200,dcc_hold_econ_per_gw,"gen=VR200,cost=Base",L1!D57 轉接到 Interface!M13（該格在 Interface 頁上另有運算，公式已就地翻成算式，介面層段）
+L1_NvContentGW_VR200,dcc_nv_content_per_gw_vr200,,L1!D9 在 L1 頁上另有運算，公式已就地翻成算式（介面層段）

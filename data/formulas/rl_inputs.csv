@@ -1,0 +1,7 @@
+name,dims,expr,unit,note_zh
+rl_tasks,tier,training.rl_tasks,題,"題數（每輪）。跨模組引用 training（段 1E：Analogy 85,000–1,000,000，base 291,548）；值與區間只存在 training"
+rl_group,,training.grpo_group,個,每題樣本數。跨模組引用 training（Analogy 16–64，base 32）
+rl_isl,tier,training.rollout_ref_isl,tok,"每個樣本的輸入 token（整條軌跡所有回合的新輸入合計）。跨模組引用 training（Assumed 5,000–50,000，base 15,811）"
+rl_osl,tier,training.rollout_ref_osl,tok,"每個樣本的輸出 token（整條軌跡所有回合的輸出合計，含思考）。跨模組引用 training（Assumed 10,000–100,000，base 31,623）"
+rl_epochs,tier,training.rl_epochs,輪,每題輪數。跨模組引用 training（Assumed 1–20，base 4.47）
+rl_ref_fwd,,training.ref_model_fwd,選擇,是否有參考模型前向（0／1）。跨模組引用 training（Assumed 0–1，base 0：Olmo 3 移除 KL；R1-Zero 有，KL 0.001）

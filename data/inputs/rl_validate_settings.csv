@@ -1,0 +1,3 @@
+name,value,unit,tag,low,high,source,date,note_zh
+judge_low,0.5,x,Decision,,,工作單 段3A 步驟 3（事先寫定的判讀標準）,2026-12-12,預測÷實際 ≥ 本值且 ≤ judge_high 視為量級相符（工具設定，不是模組輸入；tools/rl_report_html.py 讀）
+judge_high,2.0,x,Decision,,,工作單 段3A 步驟 3（事先寫定的判讀標準）,2026-12-12,預測÷實際 ≤ 本值視為量級相符

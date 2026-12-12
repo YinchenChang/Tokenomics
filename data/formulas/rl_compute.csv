@@ -1,0 +1,140 @@
+name,dims,expr,unit,note_zh
+tasks,tier,rl_inputs.rl_tasks,題,題數（每輪）＝rl_inputs.rl_tasks（再往上是 training.rl_tasks）
+group,,rl_inputs.rl_group,個,每題樣本數＝rl_inputs.rl_group
+isl,tier,rl_inputs.rl_isl,tok,每個樣本的輸入 token（整條軌跡所有回合的新輸入合計）＝rl_inputs.rl_isl。批次引擎沿用算式用這個名稱
+osl,tier,rl_inputs.rl_osl,tok,每個樣本的輸出 token（整條軌跡所有回合合計，含思考）＝rl_inputs.rl_osl
+epochs,tier,rl_inputs.rl_epochs,輪,每題輪數＝rl_inputs.rl_epochs
+turns,,rl_inputs.rl_turns,回合,每條軌跡回合數＝rl_inputs.rl_turns
+prefix_shared,,rl_inputs.rl_prefix_shared,%,同題樣本共用開頭比例＝rl_inputs.rl_prefix_shared
+sample_passes,,rl_inputs.rl_sample_passes,次,每個樣本被訓練次數＝rl_inputs.rl_sample_passes
+grad_passes,,rl_inputs.rl_grad_passes,次,每次 rollout 的權重更新次數＝rl_inputs.rl_grad_passes（只用在照工作單字面的對照列）
+ref_fwd,,rl_inputs.rl_ref_fwd,選擇,參考模型前向（0／1）＝rl_inputs.rl_ref_fwd
+value_fwd,,rl_inputs.rl_value_fwd,選擇,價值模型前向（0／1）＝rl_inputs.rl_value_fwd
+wait_trainer,,rl_inputs.rl_wait_trainer_data,%,trainer 等資料比例＝rl_inputs.rl_wait_trainer_data
+wait_env,,rl_inputs.rl_wait_env,%,rollout 等環境比例＝rl_inputs.rl_wait_env
+wait_sched,,rl_inputs.rl_wait_sched,%,rollout 排程空檔比例＝rl_inputs.rl_wait_sched
+wait_sync,,rl_inputs.rl_wait_sync,%,rollout 權重同步比例＝rl_inputs.rl_wait_sync
+borrow_frac,,rl_inputs.rl_borrow_frac,%,rollout 可借用離峰比例＝rl_inputs.rl_borrow_frac（只作顯示）
+in_turn,tier,isl / turns,tok,每回合新輸入（假設各回合平均分配）
+out_turn,tier,osl / turns,tok,每回合輸出（假設各回合平均分配）
+in_fresh,tier,prefix_shared * in_turn / group + (1 - prefix_shared) * in_turn + (isl - in_turn),tok,每個樣本要真正 prefill 的新輸入：第一回合輸入中共用的部分由同題 group 個樣本分攤（只算一次），不共用的部分與後續回合的新輸入各自算
+in_cached_shared,tier,prefix_shared * in_turn * (group - 1) / group,tok,每個樣本以快取載入的共用開頭（同題其他樣本已算過的部分）
+in_cached_reread,tier,(in_turn + out_turn) * turns * (turns - 1) / 2,tok,多回合重讀：第 k 回合要重讀前 k−1 回合的全部輸入與輸出，以快取載入計；合計＝每回合（輸入＋輸出）× T(T−1)/2
+in_cached,tier,in_cached_shared + in_cached_reread,tok,每個樣本的快取輸入合計
+ctx_decode,tier,isl * (turns + 1) / (2 * turns) + osl / 2,tok,decode 平均上下文（多回合軌跡）：第 k 回合輸出位於 k 份輸入與 k−1 份輸出之後，對 k 平均＝isl(T+1)/(2T)＋osl/2；T＝1 時等於 perf_batch 的 isl＋osl/2
+ctx_prefill,tier,(turns - 1) / 2 * (in_turn + out_turn) + in_turn / 2,tok,prefill 平均位置（多回合）；T＝1 時等於 perf_batch 的 isl/2
+peak_pf,gen,perf_batch.peak_pf,PF/GPU,推論計算用峰值＝perf_batch.peak_pf（H100 FP8 1.979；GB200 10、GB300 15、VR200 35、Rubin Ultra 70 為 NVFP4）；解碼與 prefill 效率的分母
+hbm_gb,gen,perf_batch.hbm_gb,GB/GPU,批次引擎輸入，與長度無關：讀 perf_batch.hbm_gb
+hbm_bw_tbs,gen,perf_batch.hbm_bw_tbs,TB/s/GPU,批次引擎輸入，與長度無關：讀 perf_batch.hbm_bw_tbs
+ep_bw_tbs,gen,perf_batch.ep_bw_tbs,TB/s/GPU,批次引擎輸入，與長度無關：讀 perf_batch.ep_bw_tbs
+ep_width_base,gen,perf_batch.ep_width_base,GPU,批次引擎輸入，與長度無關：讀 perf_batch.ep_width_base
+prefill_gpus,gen,perf_batch.prefill_gpus,GPU,批次引擎輸入，與長度無關：讀 perf_batch.prefill_gpus
+active_params,"gen,tier",perf_batch.active_params,B,批次引擎輸入，與長度無關：讀 perf_batch.active_params
+layers,tier,perf_batch.layers,層,批次引擎輸入，與長度無關：讀 perf_batch.layers
+d_model,tier,perf_batch.d_model,,批次引擎輸入，與長度無關：讀 perf_batch.d_model
+routed_experts,tier,perf_batch.routed_experts,,批次引擎輸入，與長度無關：讀 perf_batch.routed_experts
+kv_bpt,tier,perf_batch.kv_bpt,B,批次引擎輸入，與長度無關：讀 perf_batch.kv_bpt
+attn_flops_per_tok,tier,perf_batch.attn_flops_per_tok,FLOP,批次引擎輸入，與長度無關：讀 perf_batch.attn_flops_per_tok
+full_attn_frac,tier,perf_batch.full_attn_frac,%,批次引擎輸入，與長度無關：讀 perf_batch.full_attn_frac
+full_attn_span,tier,perf_batch.full_attn_span,tok,批次引擎輸入，與長度無關：讀 perf_batch.full_attn_span
+other_compress,tier,perf_batch.other_compress,x,批次引擎輸入，與長度無關：讀 perf_batch.other_compress
+other_window,tier,perf_batch.other_window,tok,批次引擎輸入，與長度無關：讀 perf_batch.other_window
+step_s,,rl_inputs.rl_step_s,秒,允許的步長時間＝rl_inputs.rl_step_s
+slo_tps,tier,osl / step_s,tok/s,rollout 的每用戶速度下限＝每條軌跡輸出 token ÷ 允許的步長時間（段 3A 第二輪：取代 perf_batch 的 Train_In 20 tok/s）。注意：用平均長度，長尾軌跡要更快
+ttft_max_s,tier,perf_batch.ttft_max_s,s,批次引擎輸入，與長度無關：讀 perf_batch.ttft_max_s
+mtp_drafts,,perf_batch.mtp_drafts,tok,批次引擎輸入，與長度無關：讀 perf_batch.mtp_drafts
+accepted_per_step,,perf_batch.accepted_per_step,tok,批次引擎輸入，與長度無關：讀 perf_batch.accepted_per_step
+eta_p,gen,perf_batch.eta_p,%,prefill 效率（占 peak_pf，同上口徑）：讀 perf_batch.eta_p
+eta_d,gen,perf_batch.eta_d,%,解碼效率（占 peak_pf＝perf_batch 的推論計算用峰值：H100 為 FP8 1.979 PF，Blackwell 起為 NVFP4）：讀 perf_batch.eta_d（中心＝v22.6；low／high 見 data/inputs/perf.csv calib_eta_d 的區間，由 tools/rl_cases.py 覆寫）
+kv_read_eff,,perf_batch.kv_read_eff,%,批次引擎輸入，與長度無關：讀 perf_batch.kv_read_eff
+ep_link_eff,,perf_batch.ep_link_eff,%,批次引擎輸入，與長度無關：讀 perf_batch.ep_link_eff
+ep_bytes_per_elem,,perf_batch.ep_bytes_per_elem,B,批次引擎輸入，與長度無關：讀 perf_batch.ep_bytes_per_elem
+cache_load_tbs,,perf_batch.cache_load_tbs,TB/s,批次引擎輸入，與長度無關：讀 perf_batch.cache_load_tbs
+h_flop,,perf_batch.h_flop,x,批次引擎輸入，與長度無關：讀 perf_batch.h_flop
+hbm_avail_gb,gen,perf_batch.hbm_avail_gb,GB,批次引擎輸入，與長度無關：讀 perf_batch.hbm_avail_gb
+attn_tp,"gen,tier",perf_batch.attn_tp,,批次引擎輸入，與長度無關：讀 perf_batch.attn_tp
+ep_width,"gen,tier",perf_batch.ep_width,GPU,批次引擎輸入，與長度無關：讀 perf_batch.ep_width
+weight_gb,"gen,tier",perf_batch.weight_gb,GB,批次引擎輸入，與長度無關：讀 perf_batch.weight_gb
+t_fixed_ms,"gen,tier",perf_batch.t_fixed_ms,ms,批次引擎輸入，與長度無關：讀 perf_batch.t_fixed_ms
+attended_decode,tier,@perf_batch.attended_decode,tok,沿用 perf_batch.attended_decode 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+flops_decode_g,"gen,tier",@perf_batch.flops_decode_g,GFLOP,沿用 perf_batch.flops_decode_g 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+attended_prefill,tier,@perf_batch.attended_prefill,tok,沿用 perf_batch.attended_prefill 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+flops_prefill_g,"gen,tier",@perf_batch.flops_prefill_g,GFLOP,沿用 perf_batch.flops_prefill_g 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+prefill_tps_gpu,"gen,tier",@perf_batch.prefill_tps_gpu,tok/s,沿用 perf_batch.prefill_tps_gpu 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+ttft_s,"gen,tier",@perf_batch.ttft_s,s,沿用 perf_batch.ttft_s 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+ttft_ok,"gen,tier",@perf_batch.ttft_ok,,沿用 perf_batch.ttft_ok 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+t_seq_compute_ms,"gen,tier",@perf_batch.t_seq_compute_ms,ms,沿用 perf_batch.t_seq_compute_ms 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+t_seq_kv_ms,"gen,tier",@perf_batch.t_seq_kv_ms,ms,沿用 perf_batch.t_seq_kv_ms 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+t_seq_ep_ms,"gen,tier",@perf_batch.t_seq_ep_ms,ms,沿用 perf_batch.t_seq_ep_ms 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+t_seq_ms,"gen,tier",@perf_batch.t_seq_ms,ms,沿用 perf_batch.t_seq_ms 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+seq_bind,"gen,tier",@perf_batch.seq_bind,,沿用 perf_batch.seq_bind 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+batch_slo,"gen,tier",@perf_batch.batch_slo,序列/GPU,沿用 perf_batch.batch_slo 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+batch_hbm,"gen,tier",@perf_batch.batch_hbm,序列/GPU,沿用 perf_batch.batch_hbm 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+batch,"gen,tier",@perf_batch.batch,序列/GPU,沿用 perf_batch.batch 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+decode_tps_gpu,"gen,tier",@perf_batch.decode_tps_gpu,tok/s,沿用 perf_batch.decode_tps_gpu 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+user_tps,"gen,tier",@perf_batch.user_tps,tok/s,沿用 perf_batch.user_tps 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+binding,"gen,tier",@perf_batch.binding,,沿用 perf_batch.binding 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+kv_frac_hbm,"gen,tier",@perf_batch.kv_frac_hbm,%,沿用 perf_batch.kv_frac_hbm 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+gpu_s_per_m_prefill,"gen,tier",@perf_batch.gpu_s_per_m_prefill,GPU-s/M,沿用 perf_batch.gpu_s_per_m_prefill 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+gpu_s_per_m_cached,tier,@perf_batch.gpu_s_per_m_cached,GPU-s/M,沿用 perf_batch.gpu_s_per_m_cached 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+gpu_s_per_m_decode,"gen,tier",@perf_batch.gpu_s_per_m_decode,GPU-s/M,沿用 perf_batch.gpu_s_per_m_decode 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+decode_gflop_per_tok,"gen,tier",@perf_batch.decode_gflop_per_tok,GFLOP,沿用 perf_batch.decode_gflop_per_tok 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+mfu_decode,"gen,tier",@perf_batch.mfu_decode,%,沿用 perf_batch.mfu_decode 的算式，名稱在本模組解析（上下文 ctx_decode／ctx_prefill 與 isl、osl 換成強化學習長度）
+roll_prefill_s,"gen,tier",in_fresh * gpu_s_per_m_prefill / 1e6,GPU-s,rollout 每個樣本：新輸入 prefill 有效 GPU 秒
+roll_cached_s,"gen,tier",in_cached * gpu_s_per_m_cached / 1e6,GPU-s,rollout 每個樣本：快取輸入載入有效 GPU 秒（共用開頭＋多回合重讀）
+roll_decode_s,"gen,tier","where(isnum(gpu_s_per_m_decode), osl * gpu_s_per_m_decode / 1e6, gpu_s_per_m_decode)",GPU-s,rollout 每個樣本：輸出 decode 有效 GPU 秒（文字＝批次引擎不可達）
+roll_eff_s,"gen,tier","where(isnum(roll_decode_s), roll_prefill_s + roll_cached_s + roll_decode_s, roll_decode_s)",GPU-s,rollout 每個樣本有效 GPU 秒（真的在算）
+roll_wait,,wait_env + wait_sched + wait_sync,%,rollout 等待比例合計（等環境＋排程空檔＋權重同步）
+roll_occ_s,"gen,tier","where(isnum(roll_eff_s), roll_eff_s / (1 - roll_wait), roll_eff_s)",GPU-s,rollout 每個樣本占用 GPU 秒＝有效 ÷（1 − 等待合計）
+rl_sample_isl,tier,isl,tok,供沿用 training 算式的名稱（＝isl）
+rl_sample_osl,tier,osl,tok,供沿用 training 算式的名稱（＝osl）
+rl_trainer_attended,tier,@training.rl_trainer_attended,tok,沿用 training.rl_trainer_attended：trainer 平均被注意 token（整條軌跡一次）
+rl_trainer_flops_per_tok_g,"gen,tier",@training.rl_trainer_flops_per_tok_g,GFLOP,沿用 training.rl_trainer_flops_per_tok_g：每 token 訓練 FLOPs（前向 1＋反向 2）
+train_peak_pf,gen,training.train_peak_pf,PF/GPU,訓練用峰值＝training.train_peak_pf（各世代 FP8 dense；trainer 利用率的分母）
+mfu_pre,gen,training.mfu_pre,%,預訓練 MFU＝training.mfu_pre
+rl_trainer_mfu_coef,,training.rl_trainer_mfu_coef,x,RL trainer 相對預訓練 MFU 係數＝training.rl_trainer_mfu_coef
+goodput,,training.goodput,%,有效訓練時間比例＝training.goodput
+trainer_util,gen,mfu_pre * rl_trainer_mfu_coef,%,trainer 訓練利用率＝預訓練 MFU × RL 係數（training 第 72 列同法）。口徑：占 FP8 訓練峰值（train_peak_pf）；mfu_pre_base 0.25 的來源是 Llama 3 405B BF16 38–43% 折半成 FP8 口徑
+trainer_tok,tier,isl + osl,tok,trainer 每個樣本處理的 token（整條軌跡的輸入＋輸出，各一次）
+trainer_eff_s,"gen,tier",trainer_tok * rl_trainer_flops_per_tok_g * 1e9 * sample_passes / (train_peak_pf * 1e15 * trainer_util * goodput),GPU-s,trainer 每個樣本有效 GPU 秒＝token × 每 token 訓練 FLOPs × 每個樣本訓練次數 ÷（峰值 × 訓練利用率 × 有效訓練時間比例）
+trainer_eff_s_literal,"gen,tier",trainer_eff_s * grad_passes / sample_passes,GPU-s,對照列：照工作單字面「× 權重更新次數」（rl_grad_passes）算的 trainer 有效 GPU 秒；不進任何合計（見報告待 Project 判斷第 1 項）
+ref_eff_s,"gen,tier",(ref_fwd + value_fwd) * trainer_tok * rl_trainer_flops_per_tok_g * 1e9 / 3 / (train_peak_pf * 1e15 * trainer_util * goodput),GPU-s,參考模型與價值模型前向每個樣本有效 GPU 秒（÷3＝訓練 FLOPs 折回前向；與 training 第 74 列同法，但用有效時間，不含等待）
+trainer_side_eff_s,"gen,tier",trainer_eff_s + ref_eff_s,GPU-s,trainer 側每個樣本有效 GPU 秒（訓練＋參考／價值前向）
+trainer_occ_s,"gen,tier",trainer_side_eff_s / (1 - wait_trainer),GPU-s,trainer 側每個樣本占用 GPU 秒＝有效 ÷（1 − 等資料比例）
+ratio_eff,"gen,tier","where(isnum(roll_eff_s), roll_eff_s / trainer_side_eff_s, roll_eff_s)",x,rollout ÷ trainer（有效 GPU 小時）
+ratio_occ,"gen,tier","where(isnum(roll_occ_s), roll_occ_s / trainer_occ_s, roll_occ_s)",x,rollout ÷ trainer（占用 GPU 小時；對外講這個）
+roll_flops,"gen,tier",in_fresh * flops_prefill_g * 1e9 + osl * flops_decode_g * 1e9,FLOP,rollout 每個樣本運算量（模型 FLOPs：新輸入 prefill＋輸出；快取載入不計運算；MTP 草稿驗證不計）
+trainer_flops,"gen,tier",trainer_tok * rl_trainer_flops_per_tok_g * 1e9 * sample_passes,FLOP,trainer 每個樣本運算量（訓練）
+ref_flops,"gen,tier",(ref_fwd + value_fwd) * trainer_tok * rl_trainer_flops_per_tok_g * 1e9 / 3,FLOP,參考／價值模型前向每個樣本運算量
+trainer_side_flops,"gen,tier",trainer_flops + ref_flops,FLOP,trainer 側每個樣本運算量
+ratio_flops,"gen,tier",roll_flops / trainer_side_flops,x,rollout ÷ trainer（運算量）
+roll_util_occ,"gen,tier","where(isnum(roll_occ_s), roll_flops / (roll_occ_s * peak_pf * 1e15), roll_occ_s)",%,rollout 等效利用率＝運算量 ÷ 占用時間 ÷ 推論計算用峰值（perf_batch.peak_pf；Blackwell 起為 NVFP4）
+roll_util_occ_fp8,"gen,tier","where(isnum(roll_occ_s), roll_flops / (roll_occ_s * train_peak_pf * 1e15), roll_occ_s)",%,rollout 等效利用率（對 FP8 訓練峰值，與 trainer 同分母）
+trainer_util_occ,"gen,tier",trainer_side_flops / (trainer_occ_s * train_peak_pf * 1e15),%,trainer 等效利用率＝運算量 ÷ 占用時間 ÷ FP8 訓練峰值
+f_flops,"gen,tier",ratio_flops,x,拆解一：每個樣本的運算量比（rollout ÷ trainer）
+f_speed,"gen,tier","where(isnum(roll_eff_s), (trainer_side_flops / trainer_side_eff_s) / (roll_flops / roll_eff_s), roll_eff_s)",x,拆解二：真的在算時，trainer 每 GPU 秒做的運算量 ÷ rollout 每 GPU 秒做的運算量（批次推論受記憶體頻寬限制）
+f_wait,,(1 - wait_trainer) / (1 - roll_wait),x,拆解三：等待（（1 − trainer 等資料）÷（1 − rollout 等待合計））
+ratio_occ_check,"gen,tier","where(isnum(f_speed), f_flops * f_speed * f_wait, f_speed)",x,檢查：三項相乘＝ratio_occ
+samples_epoch,tier,tasks * group,個,每輪樣本數
+samples_total,tier,samples_epoch * epochs,個,整個強化學習樣本數
+roll_eff_gpuh_epoch,"gen,tier","where(isnum(roll_eff_s), roll_eff_s * samples_epoch / 3600, roll_eff_s)",GPU-hr,rollout 每輪有效 GPU 小時
+roll_eff_gpuh,"gen,tier","where(isnum(roll_eff_s), roll_eff_s * samples_total / 3600, roll_eff_s)",GPU-hr,rollout 整個強化學習有效 GPU 小時
+roll_occ_gpuh_epoch,"gen,tier","where(isnum(roll_occ_s), roll_occ_s * samples_epoch / 3600, roll_occ_s)",GPU-hr,rollout 每輪占用 GPU 小時
+roll_occ_gpuh,"gen,tier","where(isnum(roll_occ_s), roll_occ_s * samples_total / 3600, roll_occ_s)",GPU-hr,rollout 整個強化學習占用 GPU 小時
+trainer_eff_gpuh_epoch,"gen,tier",trainer_side_eff_s * samples_epoch / 3600,GPU-hr,trainer 側每輪有效 GPU 小時（含參考／價值前向）
+trainer_eff_gpuh,"gen,tier",trainer_side_eff_s * samples_total / 3600,GPU-hr,trainer 側整個強化學習有效 GPU 小時（含參考／價值前向）
+trainer_occ_gpuh_epoch,"gen,tier",trainer_occ_s * samples_epoch / 3600,GPU-hr,trainer 側每輪占用 GPU 小時（含參考／價值前向）
+trainer_occ_gpuh,"gen,tier",trainer_occ_s * samples_total / 3600,GPU-hr,trainer 側整個強化學習占用 GPU 小時（含參考／價值前向）
+rl_occ_gpuh,"gen,tier","where(isnum(roll_occ_gpuh), roll_occ_gpuh + trainer_occ_gpuh, roll_occ_gpuh)",GPU-hr,整個強化學習占用 GPU 小時（rollout＋trainer 側）
+rl_eff_gpuh,"gen,tier","where(isnum(roll_eff_gpuh), roll_eff_gpuh + trainer_eff_gpuh, roll_eff_gpuh)",GPU-hr,整個強化學習有效 GPU 小時
+roll_in_fresh_t,tier,in_fresh * samples_total / 1e12,T,rollout 新輸入 token（整個強化學習）
+roll_in_cached_t,tier,in_cached * samples_total / 1e12,T,rollout 快取輸入 token（整個強化學習）
+roll_out_t,tier,osl * samples_total / 1e12,T,rollout 輸出 token（整個強化學習）
+gpus_per_gw,gen,training.gpus_per_gw,顆,每 GW 顆數＝training.gpus_per_gw（＝dc_cost 顆數 ÷ CTL_GW）
+roll_occ_gw_yr,"gen,tier","where(isnum(roll_occ_gpuh), roll_occ_gpuh / (gpus_per_gw * 8760), roll_occ_gpuh)",GW·年,rollout 占用 GW·年（IT 電力口徑）
+trainer_occ_gw_yr,"gen,tier",trainer_occ_gpuh / (gpus_per_gw * 8760),GW·年,trainer 側占用 GW·年
+rl_occ_gw_yr,"gen,tier","where(isnum(rl_occ_gpuh), rl_occ_gpuh / (gpus_per_gw * 8760), rl_occ_gpuh)",GW·年,整個強化學習占用 GW·年
+roll_borrowable_gpuh,"gen,tier","where(isnum(roll_occ_gpuh), roll_occ_gpuh * borrow_frac, roll_occ_gpuh)",GPU-hr,顯示用：rollout 占用中可放在離峰閒置推論機隊的 GPU 小時（不從占用扣除；比例無證據）
+tr_rollout_gpuh,"gen,tier",training.rl_rollout_gpuh,GPU-hr,並列：training 現行 rollout GPU 小時（舊長度下的每 M token GPU 秒，經 _bridge_Perf_Batch.csv；÷ rollout_eff）
+tr_trainer_gpuh,"gen,tier",training.rl_trainer_gpuh,GPU-hr,並列：training 現行 trainer 掛帳 GPU 小時（含 rl_trainer_idle_frac）
+tr_ratio,"gen,tier",training.rl_rollout_over_trainer_gpuh,x,並列：training 現行 rollout ÷ trainer（段 1E 一級 VR200 約 0.77）

@@ -13,7 +13,7 @@
   data/gov/gov_map.csv           Gov_Map 721 個登錄格的判斷欄（原值逐字）
 規則的算式沿用計算器的算式語言（calc/expr.py；不改計算器），運算元寫成 `模組.名稱[維度=鍵]`；
 另有三種本檔才認得的運算元：`src.<SRC_ID>[field=<欄>]`（data/src 的紀錄）、`chk.<名稱>`（V 節計數與 CHK_ 名稱）、
-`gov.<GM_ID>[field=low|high]`（Gov_Map 登錄格的低、高）。
+`gov.gm_<編號>[field=low|high]`（Gov_Map 登錄格的低、高）。
 本檔不含任何數值參數；容差（1e-9 相對、1e-12 絕對）照抄活頁簿公式裡的寫法，屬檢查規則而非模型參數。
 """
 import argparse
@@ -91,7 +91,7 @@ class Gov:
         if mod == "chk":
             return float(self.verify_counts()[name])
         if mod == "gov":
-            v = typed(self.govmap()[name][sel["field"]])
+            v = typed(self.govmap()["GM" + name[3:]][sel["field"]])   # gov.gm_594 → GM594
             return float(v) if isnum(v) else v
         md = self.tdb.model(mod)
         dims = md.dims_of(name)

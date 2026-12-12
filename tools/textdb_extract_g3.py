@@ -79,7 +79,7 @@ class RuleTr:
             return self.target_text(self.tix[(sh, a)])
         if sh == "Gov_Map" and get_column_letter(c) in ("K", "L") and self.wb.value(sh, 1, r):
             # Gov_Map 登錄格的低、高（判斷欄）：讀 data/gov/gov_map.csv
-            return f"gov.{self.wb.value(sh, 1, r)}[field={'low' if get_column_letter(c) == 'K' else 'high'}]"
+            return f"gov.gm_{str(self.wb.value(sh, 1, r))[2:]}[field={'low' if get_column_letter(c) == 'K' else 'high'}]"
         raw = self.wb.formula(sh, c, r)
         is_f = isinstance(raw, str) and raw.startswith("=")
         if not is_f:

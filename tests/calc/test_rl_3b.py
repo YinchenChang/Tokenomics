@@ -77,8 +77,11 @@ def test_tools_reproduce(tmp_path):
 
 
 def test_proposal_base_equals_master():
+    """改值 2026-12-12 起：base 情境＝改值前的 master（tools/rl_before.py 的覆寫）。"""
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    import rl_before
     rc = load("rl_compute", REPO)
-    v = rc.compute()
+    v = rc.compute(rl_before.overrides(rc))
     with open(os.path.join(REPO, "data", "results", "rl_3b_proposal.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["scenario"] == "base" and r["name"] == "ratio_occ":

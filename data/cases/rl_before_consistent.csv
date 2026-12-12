@@ -1,0 +1,4 @@
+name,mode,value,note_zh
+step_s,set,2095.7099035887577,改值前的允許步長（rl_inputs.rl_step_s 原值；Assumed 366–12,000 秒，幾何平均）
+conc_cap_on,set,0.0,改值前沒有併發上限
+wait_roll_total,name,roll_wait_parts,改值前 rollout 等待合計＝等環境＋排程空檔＋權重同步（0.075＋0.27＋0.017＝0.362；由 rl_compute.roll_wait_parts 帶入）

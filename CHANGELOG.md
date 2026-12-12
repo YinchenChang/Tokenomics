@@ -2,6 +2,16 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-12 文字資料庫改值：強化學習占用比採用一致做法（**判斷類；只動 `rl_inputs`、`rl_compute`；`rl_*` 以外的結果檔 0 變動；沒有 Excel 新版本**）
+
+- 分支 `claude/value-rl-consistent`；工作單 `docs/workorders/20261212_改值_強化學習占用比一致做法.md`；報告 `docs/reports/20261212_改值_強化學習占用比一致做法.md`。決定：Andy 2026-12-12 21:49 照 chat 端建議（Decisions 表尚未搬家，紀錄在此與工作單）。
+- 輸入：新增 `rl_conc_cap`（每顆同時軌跡上限 8，4–32.9，Interested-party／Analogy）、`rl_conc_cap_on`（1）、`rl_wait_roll_total`（0.5677，0.0865–0.796，Analogy；由加併發上限後五個驗證點的幾何平均推得）；`rl_step_s` 2,095.71 → 2,271.56 秒（366–12,000 → 430–12,000）。原值逐字留在說明欄。
+- 算式：`batch_engine`＝@perf_batch.batch；`batch`＝開關開時 min(batch_engine, conc_cap)；`roll_wait`＝wait_roll_total（原為三個分項相加，改列 `roll_wait_parts`；差額 `roll_wait_gap`）；`cap_binds`。
+- 結果：一級 VR200 rollout ÷ trainer（占用）0.781 → 2.314；同在 H100 上 1.257 → 1.817。工具：`tools/rl_before.py`（改值前狀態；`rl_3b_proposal.csv`、`rl_page_v2_fix.csv` 逐格不變）、`tools/rl_consistent_cases.py`（推導核對與對照情境）；`tools/rl_cases.py` 的等待改為兩項並新增「加步長」「加併發上限」兩層區間。
+- 驗收：`tests/calc` 659 通過、2 暫停（v2 頁重產與對數；v2 是改值前的快照）。
+- r1（chat 端裁定）：併發上限帶等級維度，只有一級開（8 條）；二到四級不開（無對應證據，待判斷；比照一級時 VR200 3.64／4.71／7.74，情境 `cap_all_tiers`）。二到四級 VR200：0.725／0.716／0.706 → 1.064／1.051／1.038。併入 master d959427，`rl_nonnv.csv` 以工具重產（同時反映 #250 與本項）。
+- r2（chat 端裁定；獨立核對 P13-V）：等待合計帶等級——一級 0.5677（加上限推得），二到四級 0.7039（不加上限推得，0.0865–0.829；無直接證據，待判斷）；二到四級 VR200 1.06／1.05／1.04 → 1.55／1.54／1.52。`tools/rl_cases.py` 修正解碼效率與每層延遲成對（原覆寫被略過）並加名稱檢查；一級 VR200 只動效率 0.642–8.06 → 0.736–7.77。併入 master cd7160d。
+
 ## 2026-12-12 各晶片產出頁 v2 修正（依獨立核對 P11-V；只改文字，不改數值）
 
 - 分支 `claude/stage1-html-v2-fix`；報告 `docs/reports/20261212_第1階段_各晶片產出_v2_修正.md`。**不自行合併**。

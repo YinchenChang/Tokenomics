@@ -25,3 +25,4 @@ Harness,harness,段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔�
 Theory_Rev,theory_rev,段 2F（D、E 節與自我檢查列讀 _Prod 複本頁與 Interface 的 IFW_* 列，為凍結值，在 theory_rev_bridge）
 Cap_In,cap_in_px,段 A（牌價回讀：只等 Price_Frontier 的凍結格改成算式）
 Alloc,alloc,段 A（A–F、I–L、N、Q 節與 O 節 4 個區間端點常數；G、H、O、P 節未搬）
+Sens_Perf,sens_perf,段 E（C:AH 共 32 欄＝16 情境 × VR200、GB300；沒有凍結格）

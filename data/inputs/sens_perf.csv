@@ -1,0 +1,20 @@
+name,hgen,value,unit,tag,low,high,source,date,note_zh
+ov_peak_pf_vr_peak50,,50.0,PF/GPU,,,,v22.6 活頁簿 Sens_Perf!M14,,情境「VR 峰值 50 PF（J2 高情境）」改動的輸入（黃底藍字常數；計算用峰值，只改 VR200 欄）；其他情境此列讀 spec_rack.sr_peak_pf；Sens_Perf 沒有標記欄，tag 留空
+ov_slo_tps_slo100,VR200,100.0,tok/s,,,,v22.6 活頁簿 Sens_Perf!Q41,,情境「SLO 100 tok/s」改動的輸入（黃底藍字常數；SLO：每用戶 decode 速度下限）；其他情境此列讀 serving.sv_slo_tps；Sens_Perf 沒有標記欄，tag 留空
+ov_slo_tps_slo100,GB300,100.0,tok/s,,,,v22.6 活頁簿 Sens_Perf!R41,,情境「SLO 100 tok/s」改動的輸入（黃底藍字常數；SLO：每用戶 decode 速度下限）；其他情境此列讀 serving.sv_slo_tps；Sens_Perf 沒有標記欄，tag 留空
+ov_slo_tps_slo40,VR200,40.0,tok/s,,,,v22.6 活頁簿 Sens_Perf!O41,,情境「SLO 40 tok/s」改動的輸入（黃底藍字常數；SLO：每用戶 decode 速度下限）；其他情境此列讀 serving.sv_slo_tps；Sens_Perf 沒有標記欄，tag 留空
+ov_slo_tps_slo40,GB300,40.0,tok/s,,,,v22.6 活頁簿 Sens_Perf!P41,,情境「SLO 40 tok/s」改動的輸入（黃底藍字常數；SLO：每用戶 decode 速度下限）；其他情境此列讀 serving.sv_slo_tps；Sens_Perf 沒有標記欄，tag 留空
+ov_isl_isl64k,VR200,65536.0,tok,,,,v22.6 活頁簿 Sens_Perf!Y43,,情境「ISL 64K」改動的輸入（黃底藍字常數；參考 ISL）；其他情境此列讀 serving.sv_isl；Sens_Perf 沒有標記欄，tag 留空
+ov_isl_isl64k,GB300,65536.0,tok,,,,v22.6 活頁簿 Sens_Perf!Z43,,情境「ISL 64K」改動的輸入（黃底藍字常數；參考 ISL）；其他情境此列讀 serving.sv_isl；Sens_Perf 沒有標記欄，tag 留空
+ov_isl_isl4k,VR200,4096.0,tok,,,,v22.6 活頁簿 Sens_Perf!W43,,情境「ISL 4K」改動的輸入（黃底藍字常數；參考 ISL）；其他情境此列讀 serving.sv_isl；Sens_Perf 沒有標記欄，tag 留空
+ov_isl_isl4k,GB300,4096.0,tok,,,,v22.6 活頁簿 Sens_Perf!X43,,情境「ISL 4K」改動的輸入（黃底藍字常數；參考 ISL）；其他情境此列讀 serving.sv_isl；Sens_Perf 沒有標記欄，tag 留空
+ov_draft_accept_mtp080,VR200,0.8,%,,,,v22.6 活頁簿 Sens_Perf!U48,,情境「MTP 接受率 0.80」改動的輸入（黃底藍字常數；草稿接受率）；其他情境此列讀 serving.sv_draft_accept；Sens_Perf 沒有標記欄，tag 留空
+ov_draft_accept_mtp080,GB300,0.8,%,,,,v22.6 活頁簿 Sens_Perf!V48,,情境「MTP 接受率 0.80」改動的輸入（黃底藍字常數；草稿接受率）；其他情境此列讀 serving.sv_draft_accept；Sens_Perf 沒有標記欄，tag 留空
+ov_draft_accept_mtp060,VR200,0.6,%,,,,v22.6 活頁簿 Sens_Perf!S48,,情境「MTP 接受率 0.60」改動的輸入（黃底藍字常數；草稿接受率）；其他情境此列讀 serving.sv_draft_accept；Sens_Perf 沒有標記欄，tag 留空
+ov_draft_accept_mtp060,GB300,0.6,%,,,,v22.6 活頁簿 Sens_Perf!T48,,情境「MTP 接受率 0.60」改動的輸入（黃底藍字常數；草稿接受率）；其他情境此列讀 serving.sv_draft_accept；Sens_Perf 沒有標記欄，tag 留空
+ov_prod_derate_derate07,VR200,0.7,x,,,,v22.6 活頁簿 Sens_Perf!AA50,,情境「生產折減 0.7（兩世代）」改動的輸入（黃底藍字常數；實測→生產效率折減）；其他情境此列讀 serving.sv_prod_derate；Sens_Perf 沒有標記欄，tag 留空
+ov_prod_derate_derate07,GB300,0.7,x,,,,v22.6 活頁簿 Sens_Perf!AB50,,情境「生產折減 0.7（兩世代）」改動的輸入（黃底藍字常數；實測→生產效率折減）；其他情境此列讀 serving.sv_prod_derate；Sens_Perf 沒有標記欄，tag 留空
+ov_h_etad_vr_etad_x15,,1.5,x,,,,v22.6 活頁簿 Sens_Perf!G52,,情境「VR η_d × 1.5」改動的輸入（黃底藍字常數；η_d 倍數，只改 VR200 欄）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_ETAD]；Sens_Perf 沒有標記欄，tag 留空
+ov_h_etad_vr_etad_x05,,0.5,x,,,,v22.6 活頁簿 Sens_Perf!E52,,情境「VR η_d × 0.5（新世代軟體未成熟）」改動的輸入（黃底藍字常數；η_d 倍數，只改 VR200 欄）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_ETAD]；Sens_Perf 沒有標記欄，tag 留空
+ov_h_tl_vr_tl_x15,,1.5,x,,,,v22.6 活頁簿 Sens_Perf!K54,,情境「VR 每層延遲 × 1.5」改動的輸入（黃底藍字常數；每層延遲倍數，只改 VR200 欄）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_TL]；Sens_Perf 沒有標記欄，tag 留空
+ov_h_tl_vr_tl_x07,,0.7,x,,,,v22.6 活頁簿 Sens_Perf!I54,,情境「VR 每層延遲 × 0.7」改動的輸入（黃底藍字常數；每層延遲倍數，只改 VR200 欄）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_TL]；Sens_Perf 沒有標記欄，tag 留空

@@ -1,14 +1,15 @@
-"""rl_compute 與 rl_validate 的區間結果與敏感度（段 3A）。
+"""rl_compute、rl_validate、rl_engine_check 的區間結果與敏感度；非 NVIDIA 晶片的 rollout 工作量（段 3A，第二輪）。
 
 用計算器的覆寫重算 Model.compute(overrides)（規格 v0.2 第 6 節），不寫任何輸入檔：
-  1. 同向區間（工作單 段3A 步驟 4）：形狀與等待輸入「全部取 low」「base」「全部取 high」；
-  2. 比值的包絡：每項輸入各取「使 rollout÷trainer（占用）最小／最大」的一端（依一次一項的方向）；
-  3. 敏感度：一次只把一項輸入改成 low 或 high；
-  4. 解碼效率情境：master 現值與 PR #220（尚未合併）的校準值（data/inputs/rl_cases_settings.csv）。
-  5. 驗證點（rl_validate）：每個 預測÷實際 的一次一項敏感度與包絡（Verified 輸入不動）。
-
-所有數值（low／high、情境值）都從輸入表或設定檔讀，本檔不寫參數。
-輸出：data/results/rl_compute_cases.csv、rl_compute_sens.csv、rl_validate_sens.csv
+  1. 同向區間（工作單步驟 4）：形狀與等待輸入全部取 low／base／high；
+  2. 兩層區間（第二輪補充第 6 點）：「只動效率」＝解碼效率（perf.csv 的 low／high，延遲成對）、trainer 利用率三項，
+     每項各取使 rollout÷trainer（占用）最小／最大的一端；「效率加等待」＝再加四項等待；
+  3. 情境：trainer 效率取 Olmo 3 隱含的 FP8 口徑值；rollout 時間依低互動度實測點縮放（rl_engine_check）；
+     rollout 相對 trainer 的每秒運算量比與 Olmo 3 在 H100 上一樣（只有一條類比路徑）；
+  4. 一次一項敏感度；5. 驗證點敏感度（Verified 輸入不動）；6. 批次引擎檢驗點的效率區間；
+  7. 非 NVIDIA 晶片（perf_nonnv 的互動服務引擎，改用強化學習長度與速度下限）。
+所有數值都從輸入表讀；本檔不寫參數。
+輸出：data/results/rl_compute_cases.csv、rl_compute_sens.csv、rl_validate_sens.csv、rl_engine_check_cases.csv、rl_nonnv.csv
 用法：python3 tools/rl_cases.py
 """
 import csv
@@ -21,74 +22,40 @@ sys.path.insert(0, REPO)
 from calc import load  # noqa: E402
 from calc.model import parse_tag  # noqa: E402
 
-SETTINGS = os.path.join(REPO, "data", "inputs", "rl_cases_settings.csv")
 OUT = os.path.join(REPO, "data", "results")
 
-# rl_compute 的本模組別名 → (來源模組, 來源輸入名)。同向區間用這些（工作單：等待比例與形狀輸入同向取端點）。
-CASE_ALIASES = [
-    ("tasks", "training", "rl_tasks"), ("group", "training", "grpo_group"),
-    ("isl", "training", "rollout_ref_isl"), ("osl", "training", "rollout_ref_osl"),
-    ("epochs", "training", "rl_epochs"), ("turns", "rl_inputs", "rl_turns"),
-    ("prefix_shared", "rl_inputs", "rl_prefix_shared"),
-    ("wait_trainer", "rl_inputs", "rl_wait_trainer_data"), ("wait_env", "rl_inputs", "rl_wait_env"),
-    ("wait_sched", "rl_inputs", "rl_wait_sched"), ("wait_sync", "rl_inputs", "rl_wait_sync"),
-]
-# 只做敏感度（開關或效率係數；不在工作單的同向區間內）
-SENS_ALIASES = [
-    ("ref_fwd", "training", "ref_model_fwd"), ("value_fwd", "rl_inputs", "rl_value_fwd"),
-    ("rl_trainer_mfu_coef", "training", "rl_trainer_mfu_coef"), ("goodput", "training", "goodput"),
-    ("grad_passes", "rl_inputs", "rl_grad_passes"),
-]
-# mfu_pre（gen）＝mfu_pre_base × 世代倍數 × H_MFU：以 mfu_pre_base 的 low／base、high／base 比例縮放
-SCALE_ALIASES = [("mfu_pre", "training", "mfu_pre_base")]
+SHAPE = [("tasks", "training", "rl_tasks"), ("group", "training", "grpo_group"),
+         ("isl", "training", "rollout_ref_isl"), ("osl", "training", "rollout_ref_osl"),
+         ("epochs", "training", "rl_epochs"), ("turns", "rl_inputs", "rl_turns"),
+         ("prefix_shared", "rl_inputs", "rl_prefix_shared"), ("step_s", "rl_inputs", "rl_step_s")]
+WAITS = [("wait_trainer", "rl_inputs", "rl_wait_trainer_data"), ("wait_env", "rl_inputs", "rl_wait_env"),
+         ("wait_sched", "rl_inputs", "rl_wait_sched"), ("wait_sync", "rl_inputs", "rl_wait_sync")]
+TRAINER_EFF = [("rl_trainer_mfu_coef", "training", "rl_trainer_mfu_coef"), ("goodput", "training", "goodput")]
+SWITCHES = [("ref_fwd", "training", "ref_model_fwd"), ("value_fwd", "rl_inputs", "rl_value_fwd"),
+            ("grad_passes", "rl_inputs", "rl_grad_passes")]
+ETA = "eta_pair"      # 解碼效率與每層延遲成對（data/cases/perf.csv：悲觀取 low 欄、樂觀取 high 欄）
+MFU = "mfu_pre"       # mfu_pre（gen）以 training.mfu_pre_base 的 low／base、high／base 比例縮放
 METRICS = ["ratio_occ", "ratio_eff", "ratio_flops", "roll_eff_s", "roll_occ_s", "trainer_side_eff_s", "trainer_occ_s",
            "roll_eff_gpuh", "roll_occ_gpuh", "trainer_eff_gpuh", "trainer_occ_gpuh", "rl_occ_gpuh", "rl_eff_gpuh",
            "rl_occ_gw_yr", "roll_occ_gw_yr", "trainer_occ_gw_yr", "roll_util_occ", "roll_util_occ_fp8", "trainer_util_occ",
            "f_flops", "f_speed", "f_wait", "roll_in_fresh_t", "roll_in_cached_t", "roll_out_t", "samples_total",
-           "roll_borrowable_gpuh", "batch", "user_tps", "binding", "gpu_s_per_m_decode", "gpu_s_per_m_prefill"]
+           "roll_borrowable_gpuh", "batch", "user_tps", "slo_tps", "binding", "gpu_s_per_m_decode", "gpu_s_per_m_prefill", "eta_d"]
 SENS_METRICS = ["ratio_occ", "ratio_eff", "rl_occ_gpuh", "roll_occ_gpuh", "trainer_occ_gpuh"]
-VAL_METRICS = ["r_total", "r_roll", "r_trainer", "pred_roll_eff_gpuh", "pred_trainer_eff_gpuh", "pred_ratio_eff"]
+VAL_METRICS = ["r_total", "r_roll", "r_trainer", "pred_roll_eff_gpuh", "pred_trainer_eff_gpuh", "pred_ratio_eff",
+               "implied_roll_wait", "need_trainer_util", "f_speed_act_min", "f_speed_act_max", "act_ratio_eff_min", "act_ratio_eff_max"]
 
 
-def src_input(m, mod, name):
-    return m.ext[mod].inputs[name]
+def num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def fmt(x):
+    return x if isinstance(x, str) else repr(float(x))
 
 
 def end_value(row, end):
     t = (row[end] or "").strip()
     return float(t) if t else row["_value"]
-
-
-def alias_overrides(m, specs, end):
-    ov = {}
-    for alias, mod, name in specs:
-        ent = src_input(m, mod, name)
-        ov[alias] = {c: end_value(row, end) for c, row in ent["cells"].items()}
-    return ov
-
-
-def scale_overrides(m, end, base_vals):
-    ov = {}
-    for alias, mod, name in SCALE_ALIASES:
-        row = src_input(m, mod, name)["cells"][()]
-        k = end_value(row, end) / row["_value"]
-        ov[alias] = {c: v * k for c, v in base_vals[alias].items()}
-    return ov
-
-
-def pr220_overrides(m):
-    pb = m.ext["perf_batch"].values
-    one = {}
-    with open(SETTINGS, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            one.setdefault(r["name"], {})[r["gen"]] = float(r["value"])
-    eta, lat = {}, {}
-    for (g,), v in pb["eta_d"].items():
-        if g in one["pr220_calib_eta_d"]:
-            eta[(g,)] = (one["pr220_calib_eta_d"][g] * pb["h_etad"][()] * pb["prod_derate"][()]
-                         * pb["pbc_cal_batch_eta_d"][(g,)])
-            lat[(g,)] = one["pr220_calib_layer_lat_us"][g] * pb["h_tl"][()] / pb["prod_derate"][()]
-    return {"eta_d": eta, "layer_lat_us": lat}
 
 
 def merged(*ovs):
@@ -99,139 +66,242 @@ def merged(*ovs):
     return out
 
 
-def run(m, ov):
-    return m.compute(ov)
+def perf_inputs(m):
+    """找到 perf 模組（data/inputs/perf.csv：calib_eta_d、calib_layer_lat_us 的中心與區間）。"""
+    stack = [m]
+    while stack:
+        x = stack.pop()
+        if x.module == "perf":
+            return x.inputs
+        stack += list(x.ext.values())
+    raise KeyError("perf")
 
 
-def rows_for(m, vals, case, etaset, metrics):
+class RC:
+    """rl_compute 的覆寫工具。"""
+
+    def __init__(self):
+        self.m = load("rl_compute", REPO)
+        self.base = self.m.compute()
+        self.pb = self.m.ext["perf_batch"].values
+        self.pi = perf_inputs(self.m)
+        self.mfu_base = dict(self.base["mfu_pre"])
+
+    def alias(self, specs, end):
+        ov = {}
+        for alias, mod, name in specs:
+            ent = self.m.ext[mod].inputs[name]
+            ov[alias] = {c: end_value(row, end) for c, row in ent["cells"].items()}
+        return ov
+
+    def eta(self, end):
+        eta, lat = {}, {}
+        for (g,), _ in self.pb["eta_d"].items():
+            chip = self.m.dim_map.get(("gen", g), {}).get("chip")
+            if not chip or (chip,) not in self.pi["calib_eta_d"]["cells"]:
+                continue
+            e = end_value(self.pi["calib_eta_d"]["cells"][(chip,)], end)
+            la = end_value(self.pi["calib_layer_lat_us"]["cells"][(chip,)], end)
+            eta[(g,)] = e * self.pb["h_etad"][()] * self.pb["prod_derate"][()] * self.pb["pbc_cal_batch_eta_d"][(g,)]
+            lat[(g,)] = la * self.pb["h_tl"][()] / self.pb["prod_derate"][()]
+        return {"eta_d": eta, "layer_lat_us": lat}
+
+    def mfu(self, end):
+        row = self.m.ext["training"].inputs["mfu_pre_base"]["cells"][()]
+        k = end_value(row, end) / row["_value"]
+        return {"mfu_pre": {c: v * k for c, v in self.mfu_base.items()}}
+
+    def one(self, key, end):
+        if key == ETA:
+            return self.eta(end)
+        if key == MFU:
+            return self.mfu(end)
+        spec = [s for s in SHAPE + WAITS + TRAINER_EFF + SWITCHES if s[0] == key][0]
+        return self.alias([spec], end)
+
+    def run(self, ov):
+        return self.m.compute(ov)
+
+
+def rows_for(m, vals, case, metrics):
     out = []
     for n in metrics:
         dims = m.dims_of(n)
         for c, v in vals[n].items():
             d = dict(zip(dims, c))
-            out.append({"case": case, "etaset": etaset, "gen": d.get("gen", ""), "tier": d.get("tier", ""),
-                        "name": n, "value": v if isinstance(v, str) else repr(float(v))})
+            out.append({"case": case, "gen": d.get("gen", ""), "tier": d.get("tier", ""), "name": n, "value": fmt(v)})
     return out
 
 
-def is_num(v):
-    return isinstance(v, float) or isinstance(v, int)
+def envelope(rc, keys, case_prefix, dirs, extra=None):
+    """逐格（gen × tier）各取使 ratio_occ 最小／最大的一端。"""
+    rows = []
+    rdims = rc.m.dims_of("ratio_occ")
+    for which in ("min", "max"):
+        vals = {n: {} for n in METRICS}
+        for c, bx in rc.base["ratio_occ"].items():
+            if not num(bx):
+                continue
+            ov = dict(extra or {})
+            for k in keys:
+                lo, hi = dirs[(k, "low")][c], dirs[(k, "high")][c]
+                if not (num(lo) and num(hi)):
+                    continue
+                end = ("low" if lo < hi else "high") if which == "min" else ("high" if lo < hi else "low")
+                ov = merged(ov, rc.one(k, end))
+            v = rc.run(ov)
+            cd = dict(zip(rdims, c))
+            for n in METRICS:
+                key = tuple(cd[d] for d in rc.m.dims_of(n))
+                vals[n][key] = v[n][key]
+        for n in METRICS:
+            dims = rc.m.dims_of(n)
+            for key, x in vals[n].items():
+                d = dict(zip(dims, key))
+                rows.append({"case": f"{case_prefix}_{which}", "gen": d.get("gen", ""), "tier": d.get("tier", ""), "name": n, "value": fmt(x)})
+    return rows
 
 
 def main():
-    m = load("rl_compute", REPO)
-    base = m.compute()
-    base_vals = {a: dict(base[a]) for a, _, _ in SCALE_ALIASES}
-    eta_sets = {"master": {}, "pr220": pr220_overrides(m)}
-    all_specs = CASE_ALIASES + SENS_ALIASES
-    case_rows, sens_rows = [], []
-    for es, eov in eta_sets.items():
-        b = run(m, eov)
-        case_rows += rows_for(m, b, "base", es, METRICS)
+    rc = RC()
+    m = rc.m
+    b = rc.base
+    case_rows = rows_for(m, b, "base", METRICS)
+    for end in ("low", "high"):
+        case_rows += rows_for(m, rc.run(rc.alias(SHAPE + WAITS, end)), end, METRICS)
+        case_rows += rows_for(m, rc.run(rc.eta(end)), f"eta_{end}", METRICS)
+    keys_eff = [ETA, MFU] + [s[0] for s in TRAINER_EFF]
+    keys_wait = [s[0] for s in WAITS]
+    all_keys = keys_eff + keys_wait + [s[0] for s in SHAPE] + [s[0] for s in SWITCHES]
+    dirs, sens_rows = {}, []
+    for k in all_keys:
         for end in ("low", "high"):
-            v = run(m, merged(eov, alias_overrides(m, CASE_ALIASES, end)))
-            case_rows += rows_for(m, v, end, es, METRICS)
-        # 一次一項敏感度（含只做敏感度的項目與 mfu_pre 縮放）
-        dirs = {}
-        for spec in all_specs + [(a, mo, n) for a, mo, n in SCALE_ALIASES]:
-            alias = spec[0]
-            for end in ("low", "high"):
-                ov = scale_overrides(m, end, base_vals) if spec in SCALE_ALIASES else alias_overrides(m, [spec], end)
-                ov = {alias: ov[alias]}
-                v = run(m, merged(eov, ov))
-                for n in SENS_METRICS:
-                    dims = m.dims_of(n)
-                    for c, x in v[n].items():
-                        d = dict(zip(dims, c))
-                        sens_rows.append({"etaset": es, "input": alias, "source": f"{spec[1]}.{spec[2]}", "end": end,
-                                          "gen": d.get("gen", ""), "tier": d.get("tier", ""), "name": n,
-                                          "value": x if isinstance(x, str) else repr(float(x)),
-                                          "base": b[n][c] if isinstance(b[n][c], str) else repr(float(b[n][c]))})
-                dirs[(alias, end)] = v["ratio_occ"]
-        # 比值包絡：同向區間內的輸入（CASE_ALIASES）＋效率係數，逐格各取使 ratio_occ 最小／最大的一端
-        env_specs = CASE_ALIASES + [s for s in SENS_ALIASES if s[0] in ("rl_trainer_mfu_coef", "goodput")]
-        for which in ("ratio_min", "ratio_max"):
-            ov = dict(eov)
-            per_cell = {}
-            for c, bx in b["ratio_occ"].items():
-                if not is_num(bx):
-                    continue
-                pick = {}
-                for spec in env_specs + list(SCALE_ALIASES):
-                    lo, hi = dirs[(spec[0], "low")][c], dirs[(spec[0], "high")][c]
-                    if not (is_num(lo) and is_num(hi)):
-                        continue
-                    pick[spec] = ("low" if lo < hi else "high") if which == "ratio_min" else ("high" if lo < hi else "low")
-                per_cell[c] = pick
-            # 包絡逐格計算（每格的端點組合不同）
-            env_vals = {n: {} for n in METRICS}
-            for c, pick in per_cell.items():
-                ovc = dict(ov)
-                for spec, end in pick.items():
-                    if spec in SCALE_ALIASES:
-                        o = scale_overrides(m, end, base_vals)
-                    else:
-                        o = alias_overrides(m, [spec], end)
-                    ovc = merged(ovc, o)
-                v = run(m, ovc)
-                for n in METRICS:
-                    dims = m.dims_of(n)
-                    key = tuple(dict(zip(m.dims_of("ratio_occ"), c))[d] for d in dims)
-                    env_vals[n][key] = v[n][key]
-            for n in METRICS:
+            v = rc.run(rc.one(k, end))
+            dirs[(k, end)] = dict(v["ratio_occ"])
+            for n in SENS_METRICS:
                 dims = m.dims_of(n)
-                for key, x in env_vals[n].items():
-                    d = dict(zip(dims, key))
-                    case_rows.append({"case": which, "etaset": es, "gen": d.get("gen", ""), "tier": d.get("tier", ""),
-                                      "name": n, "value": x if isinstance(x, str) else repr(float(x))})
-        # 「必須成立」對照：trainer 的（訓練利用率 × 有效時間比例）取 V1 Olmo 3 隱含值（rl_validate.need_trainer_util）
-        need = load("rl_validate", REPO).compute()["need_trainer_util"][("olmo3_32b",)]
-        gp = b["goodput"][()]
-        v = run(m, merged(eov, {"trainer_util": {c: need / gp for c in b["trainer_util"]}}))
-        case_rows += rows_for(m, v, "olmo3_trainer_eff", es, METRICS)
-    m.compute()
-    write(os.path.join(OUT, "rl_compute_cases.csv"), case_rows, ["case", "etaset", "gen", "tier", "name", "value"])
-    write(os.path.join(OUT, "rl_compute_sens.csv"), sens_rows,
-          ["etaset", "input", "source", "end", "gen", "tier", "name", "value", "base"])
+                for c, x in v[n].items():
+                    d = dict(zip(dims, c))
+                    sens_rows.append({"input": k, "end": end, "gen": d.get("gen", ""), "tier": d.get("tier", ""), "name": n,
+                                      "value": fmt(x), "base": fmt(b[n][c])})
+    case_rows += envelope(rc, keys_eff, "eff", dirs)
+    case_rows += envelope(rc, keys_eff + keys_wait, "effwait", dirs)
 
-    # ---- 驗證點 ----
+    # 情境：trainer 效率取 Olmo 3 隱含的 FP8 口徑值（rl_validate.need_trainer_util，V1）
     mv = load("rl_validate", REPO)
     vb = mv.compute()
+    need = vb["need_trainer_util"][("olmo3_32b",)]
+    gp = b["goodput"][()]
+    case_rows += rows_for(m, rc.run({"trainer_util": {c: need / gp for c in b["trainer_util"]}}), "olmo3_trainer_eff", METRICS)
+
+    # 情境：rollout 時間依低互動度實測點縮放（rl_engine_check.roll_time_scale；VR200 以 GB300 類比；Rubin Ultra 不縮放）
+    me = load("rl_engine_check", REPO)
+    ve = me.compute()
+    scale = {}
+    for (p,), s in ve["roll_time_scale"].items():
+        chip = me.dim_map[("rxp", p)]["chip"]
+        scale.setdefault(chip, []).append(s)
+    gmap = {"H100": "H100", "GB200": "GB200", "GB300": "GB300", "VR200": "GB300"}
+    rdims = m.dims_of("roll_eff_s")
+    for which in ("min", "max"):
+        ov = {}
+        for c, x in b["roll_eff_s"].items():
+            g = dict(zip(rdims, c))["gen"]
+            if g in gmap and num(x):
+                ss = scale[gmap[g]]
+                ov[c] = x * (min(ss) if which == "min" else max(ss))
+        case_rows += rows_for(m, rc.run({"roll_eff_s": ov}), f"ixcal_{which}", METRICS)
+
+    # 情境：rollout 相對效率與 Olmo 3 在 H100 上一樣（f_speed 取 Olmo 實況的區間；單一類比路径）
+    for which, nm in (("min", "f_speed_act_min"), ("max", "f_speed_act_max")):
+        fs = vb[nm][("olmo3_32b",)]
+        ov = {c: b["trainer_side_eff_s"][c] * b["ratio_flops"][c] * fs for c, x in b["roll_eff_s"].items() if num(x)}
+        case_rows += rows_for(m, rc.run({"roll_eff_s": ov}), f"olmo3_rel_eff_{which}", METRICS)
+    rc.run({})
+    write("rl_compute_cases.csv", case_rows, ["case", "gen", "tier", "name", "value"])
+    write("rl_compute_sens.csv", sens_rows, ["input", "end", "gen", "tier", "name", "value", "base"])
+
+    # ---- 驗證點 ----
     vrows = []
-    for n, ent in mv.inputs.items():
-        tags = parse_tag(next(iter(ent["cells"].values()))["tag"])[0] if ent["cells"] else []
-        for c, row in ent["cells"].items():
-            tags = parse_tag(row["tag"])[0]
-            if "Verified" in tags or not (row["low"] or "").strip():
-                continue
-            for end in ("low", "high"):
-                v = mv.compute({n: {c: float(row[end])}})
-                for mn in VAL_METRICS:
-                    dims = mv.dims_of(mn)
-                    for k, x in v[mn].items():
-                        d = dict(zip(dims, k))
-                        if "rlv" in d and c and d["rlv"] != c[0]:
-                            continue
-                        vrows.append({"input": n, "cell": ";".join(c), "end": end, "rlv": d.get("rlv", ""),
-                                      "etaset": d.get("etaset", ""), "name": mn,
-                                      "value": x if isinstance(x, str) else repr(float(x)),
-                                      "base": vb[mn][k] if isinstance(vb[mn][k], str) else repr(float(vb[mn][k]))})
-    # 每用戶速度下限（rl_validate 讀 perf_batch.slo_tps；區間取 training 的 batch_tps_floor[Terra]，Train_In 唯一有區間的格）
-    srow = mv.ext["training"].inputs["batch_tps_floor"]["cells"][("Terra",)]
-    for end in ("low", "high"):
-        v = mv.compute({"slo_tps": {(): float(srow[end])}})
+
+    def vrecord(inp, cell, end, v):
         for mn in VAL_METRICS:
             dims = mv.dims_of(mn)
             for k, x in v[mn].items():
                 d = dict(zip(dims, k))
-                vrows.append({"input": "slo_tps", "cell": "", "end": end, "rlv": d.get("rlv", ""), "etaset": d.get("etaset", ""),
-                              "name": mn, "value": x if isinstance(x, str) else repr(float(x)),
-                              "base": vb[mn][k] if isinstance(vb[mn][k], str) else repr(float(vb[mn][k]))})
+                if cell and d.get("rlv") and d["rlv"] != cell:
+                    continue
+                vrows.append({"input": inp, "cell": cell, "end": end, "rlv": d.get("rlv", ""), "name": mn,
+                              "value": fmt(x), "base": fmt(vb[mn][k])})
+    for n, ent in mv.inputs.items():
+        for c, row in ent["cells"].items():
+            if "Verified" in parse_tag(row["tag"])[0] and n not in ("rv_infer_bpp", "rv_kv_bytes_elem"):
+                continue
+            if not ((row["low"] or "").strip() and (row["high"] or "").strip()):
+                continue
+            if float(row["low"]) == float(row["high"]) == row["_value"]:
+                continue
+            for end in ("low", "high"):
+                vrecord(n, ";".join(c), end, mv.compute({n: {c: float(row[end])}}))
+    pi = perf_inputs(mv)
+    for end in ("low", "high"):
+        e = end_value(pi["calib_eta_d"]["cells"][("H100",)], end)
+        la = end_value(pi["calib_layer_lat_us"]["cells"][("H100",)], end)
+        vrecord(ETA, "", end, mv.compute({"calib_eta_d": {c: e for c in vb["calib_eta_d"]},
+                                          "calib_layer_lat_us": {c: la for c in vb["calib_layer_lat_us"]}}))
     mv.compute()
-    write(os.path.join(OUT, "rl_validate_sens.csv"), vrows, ["input", "cell", "end", "rlv", "etaset", "name", "value", "base"])
+    write("rl_validate_sens.csv", vrows, ["input", "cell", "end", "rlv", "name", "value", "base"])
+
+    # ---- 批次引擎檢驗點：解碼效率 low／high ----
+    erows = []
+    pie = perf_inputs(me)
+    for case in ("base", "low", "high"):
+        ov = {}
+        if case != "base":
+            ov = {"calib_eta_d": {}, "calib_layer_lat_us": {}}
+            for (p,) in ve["calib_eta_d"]:
+                chip = me.dim_map[("rxp", p)]["chip"]
+                ov["calib_eta_d"][(p,)] = end_value(pie["calib_eta_d"]["cells"][(chip,)], case)
+                ov["calib_layer_lat_us"][(p,)] = end_value(pie["calib_layer_lat_us"]["cells"][(chip,)], case)
+        v = me.compute(ov)
+        for n in ("ratio", "pred_tps", "meas_tps", "batch", "user_tps", "seq_bind", "eta_d", "layer_lat_us"):
+            for (p,), x in v[n].items():
+                erows.append({"case": case, "rxp": p, "name": n, "value": fmt(x)})
+    me.compute()
+    write("rl_engine_check_cases.csv", erows, ["case", "rxp", "name", "value"])
+
+    # ---- 非 NVIDIA 晶片（perf_nonnv 的互動服務引擎，換成強化學習長度、速度下限、無服務快取） ----
+    mn = load("perf_nonnv", REPO)
+    nrows = []
+    for case in ("base", "low", "high"):
+        ov = {"isl": dict(b["isl"]), "osl": dict(b["osl"]), "ctx_decode": dict(b["ctx_decode"]),
+              "ctx_prefill": dict(b["ctx_prefill"]), "slo_tps": dict(b["slo_tps"]), "cache_hit": {(): float()}}  # 0：rollout 沒有服務快取（共用開頭與重讀另以 in_cached 計）
+        if case != "base":
+            for nm in ("calib_eta_d", "calib_layer_lat_us"):
+                ov[nm] = {c: end_value(row, case) for c, row in mn.inputs[nm]["cells"].items()}
+        v0 = mn.compute(ov)
+        ov["ttft_ok"] = {c: "是" for c in v0["ttft_ok"]}   # 強化學習 rollout 沒有首 token 時間上限
+        v = mn.compute(ov)
+        ndims = mn.dims_of("gpu_s_per_m_decode")
+        for c, dec in v["gpu_s_per_m_decode"].items():
+            d = dict(zip(ndims, c))
+            t, x = d["tier"], d["chip_x"]
+            if not num(dec):
+                eff = dec
+            else:
+                eff = (b["in_fresh"][(t,)] * v["gpu_s_per_m_prefill"][c] + b["in_cached"][(t,)] * v["gpu_s_per_m_cached"][(t,)]
+                       + b["osl"][(t,)] * dec) / 10 ** 6
+            occ = eff / (1 - b["roll_wait"][()]) if num(eff) else eff
+            gpuh = occ * b["samples_total"][(t,)] / 3600 if num(occ) else occ
+            gw = gpuh / (v["chips_per_gw"][(x,)] * 8760) if num(gpuh) else gpuh
+            for n, val in (("roll_eff_s", eff), ("roll_occ_s", occ), ("roll_occ_gpuh", gpuh), ("roll_occ_gw_yr", gw),
+                           ("batch", v["batch"][c]), ("binding", v["binding"][c]), ("eta_d", v["eta_d"][(x,)])):
+                nrows.append({"case": case, "chip_x": x, "tier": t, "name": n, "value": fmt(val)})
+    write("rl_nonnv.csv", nrows, ["case", "chip_x", "tier", "name", "value"])
 
 
-def write(path, rows, cols):
+def write(fname, rows, cols):
+    path = os.path.join(OUT, fname)
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()

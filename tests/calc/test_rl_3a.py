@@ -30,7 +30,7 @@ def rv():
     return m
 
 
-@pytest.mark.parametrize("mod", ["rl_inputs", "rl_compute", "rl_validate"])
+@pytest.mark.parametrize("mod", ["rl_inputs", "rl_compute", "rl_validate", "rl_engine_check"])
 def test_results_up_to_date_and_strict(mod):
     m = load(mod, REPO)
     m.compute()
@@ -100,7 +100,8 @@ def test_token_conservation(rc):
 def test_engine_reuse_reproduces_perf_batch(rc):
     """把長度換回 perf_batch 的值（單回合）時，批次引擎的每 M token GPU 秒與 perf_batch 逐格相同。"""
     pb = rc.ext["perf_batch"].values
-    ov = {"isl": dict(pb["isl"]), "osl": dict(pb["osl"]), "turns": {(): 1.0}, "prefix_shared": {(): 0.0}}
+    ov = {"isl": dict(pb["isl"]), "osl": dict(pb["osl"]), "turns": {(): 1.0}, "prefix_shared": {(): 0.0},
+          "slo_tps": dict(pb["slo_tps"])}
     v = rc.compute(ov)
     for n in ("gpu_s_per_m_prefill", "gpu_s_per_m_decode", "gpu_s_per_m_cached", "flops_decode_g", "flops_prefill_g", "batch"):
         for c, x in pb[n].items():
@@ -132,14 +133,16 @@ def test_literal_reading_is_reference_only(rc):
             assert "trainer_eff_s_literal" not in f["expr"], n
 
 
-# ---- 驗證點：輸入等於證據（P5-R 卡片與 (c) 驗證點表） ----
+# ---- 驗證點：輸入等於證據（P5-R 卡片、P5-S 補讀） ----
 EVID = {
     "olmo3_32b": dict(rv_steps=750, rv_prompts=128, rv_group=8, rv_osl=14628, rv_gpus_rollout=160, rv_gpus_trainer=64,
-                      rv_hours=5 * 24, rv_trainer_wait_rep=0.75, rv_ref_fwd=0, rv_grad_passes=1, rv_tp_fixed=8, rv_colocated=0),
-    "olmo31_32b": dict(rv_steps=2300 - 750, rv_prompts=128, rv_group=8, rv_gpus_rollout=160, rv_gpus_trainer=64, rv_hours=21 * 24),
-    "r1zero": dict(rv_steps=10400, rv_prompts=32, rv_group=16, rv_gpus_rollout=512, rv_gpus_trainer=512, rv_hours=198,
-                   rv_ref_fwd=1, rv_grad_passes=16, rv_colocated=1),
+                      rv_ref_fwd=0, rv_grad_passes=1, rv_tp_fixed=8, rv_colocated=0, rv_infer_bpp=2, rv_kv_bytes_elem=2),
+    "olmo31_32b": dict(rv_steps=2300 - 750, rv_prompts=128, rv_group=8, rv_gpus_rollout=160, rv_gpus_trainer=64),
+    "r1zero": dict(rv_steps=10400, rv_prompts=32, rv_group=16, rv_gpus_rollout=512, rv_gpus_trainer=512,
+                   rv_ref_fwd=1, rv_grad_passes=16, rv_colocated=1, rv_sample_passes=1),
 }
+OLMO_CFG = dict(ol_layers=64, ol_d_model=5120, ol_heads=40, ol_kv_heads=8, ol_head_dim=128, ol_ffn=27648,
+                ol_vocab=100278, ol_full_attn_frac=0.25, ol_other_window=4096)
 
 
 def test_validation_inputs_equal_evidence(rv):
@@ -147,17 +150,23 @@ def test_validation_inputs_equal_evidence(rv):
     for k, d in EVID.items():
         for n, want in d.items():
             assert v[n][(k,)] == want, (k, n)
-    assert v["act_total_gpuh"][("olmo3_32b",)] == 26880
-    assert v["act_roll_occ_gpuh"][("olmo3_32b",)] == 19200
-    assert v["act_trainer_occ_gpuh"][("olmo3_32b",)] == 7680
-    assert v["act_total_gpuh"][("olmo31_32b",)] == 112896
-    assert v["act_total_gpuh"][("r1zero",)] == 101376
+    for n, want in OLMO_CFG.items():
+        assert v[n][()] == want, n
+        assert rv.inputs[n]["cells"][()]["tag"] in ("Verified", "Derived"), n
+    # 步長：V1 576–1,000 秒；V2、V3 由公布的牆鐘推得，牆鐘等於公布值
+    row = rv.inputs["rv_step_s"]["cells"][("olmo3_32b",)]
+    assert (float(row["low"]), float(row["high"])) == (576, 1000)
+    assert close(v["hours"][("olmo31_32b",)], 21 * 24)
+    assert close(v["hours"][("r1zero",)], 198)
+    assert close(v["act_total_gpuh"][("r1zero",)], 512 * 198)
+    assert close(v["act_total_gpuh"][("olmo31_32b",)], 224 * 21 * 24)
+    busy = rv.inputs["rv_trainer_busy"]["cells"][("olmo3_32b",)]
+    assert (float(busy["low"]), float(busy["high"])) == (0.125, 0.25)
     assert v["samples"][("olmo3_32b",)] == 768000
     assert v["samples"][("r1zero",)] == 10400 * 512
     lo, hi = (float(rv.inputs["rv_osl"]["cells"][("r1zero",)][e]) for e in ("low", "high"))
     assert (lo, hi) == (6100, 7000)
-    lo, hi = (float(rv.inputs["rv_osl"]["cells"][("olmo3_32b",)][e]) for e in ("low", "high"))
-    assert (lo, hi) == (10000, 15000)
+    assert 31 < v["ol_params_from_config"][()] < 33
 
 
 def test_r1_architecture_from_calib_bench(rv):
@@ -166,14 +175,61 @@ def test_r1_architecture_from_calib_bench(rv):
         assert v[n][("r1zero",)] == v[f"calib_bench.{n}"][("r1_fp8",)], n
 
 
-def test_two_eta_sets(rv):
+def test_eta_is_master_center(rv):
+    """解碼效率中心＝master（v22.6），不再有 PR #220 舊分支值。"""
     v = rv.values
     pb = rv.ext["perf_batch"].values
-    assert v["calib_eta_d"][("olmo3_32b", "v226")] == pb["calib_eta_d"][("H100",)]
-    assert v["calib_eta_d"][("olmo3_32b", "pr220")] == pytest.approx(0.010058867951858667)
-    assert v["calib_layer_lat_us"][("olmo3_32b", "pr220")] == pytest.approx(195.11135504720082)
-    src = rv.inputs["rv_cal_eta_d_h100"]["cells"][()]["source"]
-    assert "PR #220" in src and "尚未合併" in src
+    for k in EVID:
+        assert v["calib_eta_d"][(k,)] == pb["calib_eta_d"][("H100",)]
+        assert v["calib_layer_lat_us"][(k,)] == pb["calib_layer_lat_us"][("H100",)]
+    for n in rv.inputs:
+        assert not n.startswith("rv_cal_"), n
+
+
+def test_trainer_denominator_is_fp8(rv):
+    """trainer 利用率是 FP8 口徑：分母一律 FP8 峰值；同一實體算力用兩種峰值表示時換算回來相等。"""
+    v = rv.values
+    tr = rv.ext["training"].values
+    for k in EVID:
+        assert v["train_peak_pf"][(k,)] == tr["train_peak_pf"][("H100",)]
+        pf = v["trainer_pf_model"][(k,)]
+        assert close(pf, v["train_peak_pf"][(k,)] * v["trainer_util"][(k,)] * v["goodput"][()])
+        assert close(v["trainer_util_model_bf16"][(k,)] * v["rv_h100_bf16_pf"][()], pf)
+    for k in ("olmo3_32b", "olmo31_32b"):
+        a, b = v["need_trainer_util"][(k,)], v["need_trainer_util_bf16"][(k,)]
+        assert close(a * v["train_peak_pf"][(k,)], b * v["rv_h100_bf16_pf"][()])
+        assert close(a, v["trainer_util"][(k,)] * v["goodput"][()] * v["r_trainer"][(k,)])
+
+
+def test_speed_floor_from_step_time(rc, rv):
+    for (t,), x in rc.values["slo_tps"].items():
+        assert close(x, rc.values["osl"][(t,)] / rc.values["step_s"][()])
+    for (k,), x in rv.values["slo_tps"].items():
+        assert close(x, rv.values["osl"][(k,)] / rv.values["rv_step_s"][(k,)])
+
+
+def test_sliding_window_attended_not_above_full(rv):
+    """滑窗層平均看到的 token 不超過窗口，也不超過全注意力的上下文。"""
+    v = rv.values
+    k = ("olmo3_32b",)
+    assert v["swa_dec_avg"][k] <= v["ol_other_window"][()]
+    assert v["attended_decode"][k] <= v["ctx_decode"][k]
+    assert v["rl_trainer_attended"][k] <= (v["isl"][k] + v["osl"][k]) / 2
+    assert v["kv_bpt"][k] <= v["kv_bpt_full"][k]
+    # R1 全注意力：等於 perf 寫法
+    r = ("r1zero",)
+    assert close(v["attended_decode"][r], v["ctx_decode"][r])
+
+
+def test_engine_check_points(rv):
+    m = load("rl_engine_check", REPO)
+    v = m.compute()
+    want = {"r1z4_GB300_029p8": (29.8, 18131.6), "r1z4_GB200_027p1": (27.1, 14952.0),
+            "r1z_GB300_036p6": (36.6, 8811.7), "r1z_H100_039p9": (39.9, 850.1)}
+    for p, (u, tps) in want.items():
+        assert close(v["slo_tps"][(p,)], u) and v["meas_tps"][(p,)] == tps, p
+        assert close(v["user_tps"][(p,)], u, 1e-9), p
+        assert close(v["ratio"][(p,)], v["pred_tps"][(p,)] / tps)
 
 
 def test_validation_reuses_rl_compute(rv):
@@ -186,7 +242,7 @@ def test_validation_reuses_rl_compute(rv):
 
 def test_cases_files_up_to_date(tmp_path, monkeypatch):
     import tools.rl_cases as t
-    files = ["rl_compute_cases.csv", "rl_compute_sens.csv", "rl_validate_sens.csv"]
+    files = ["rl_compute_cases.csv", "rl_compute_sens.csv", "rl_validate_sens.csv", "rl_engine_check_cases.csv", "rl_nonnv.csv"]
     monkeypatch.setattr(t, "OUT", str(tmp_path))
     t.main()
     for f in files:
@@ -198,7 +254,7 @@ def test_cases_files_up_to_date(tmp_path, monkeypatch):
 def test_cases_base_equals_results(rc):
     rows = list(csv.DictReader(open(os.path.join(REPO, "data", "results", "rl_compute_cases.csv"), encoding="utf-8")))
     got = {(r["gen"], r["tier"]): float(r["value"]) for r in rows
-           if r["case"] == "base" and r["etaset"] == "master" and r["name"] == "ratio_occ"}
+           if r["case"] == "base" and r["name"] == "ratio_occ"}
     dims = rc.dims_of("ratio_occ")
     for (g, t), x in got.items():
         key = tuple({"gen": g, "tier": t}[d] for d in dims)

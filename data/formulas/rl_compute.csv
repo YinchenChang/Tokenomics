@@ -23,7 +23,7 @@ in_cached_reread,tier,(in_turn + out_turn) * turns * (turns - 1) / 2,tok,多回�
 in_cached,tier,in_cached_shared + in_cached_reread,tok,每個樣本的快取輸入合計
 ctx_decode,tier,isl * (turns + 1) / (2 * turns) + osl / 2,tok,decode 平均上下文（多回合軌跡）：第 k 回合輸出位於 k 份輸入與 k−1 份輸出之後，對 k 平均＝isl(T+1)/(2T)＋osl/2；T＝1 時等於 perf_batch 的 isl＋osl/2
 ctx_prefill,tier,(turns - 1) / 2 * (in_turn + out_turn) + in_turn / 2,tok,prefill 平均位置（多回合）；T＝1 時等於 perf_batch 的 isl/2
-peak_pf,gen,perf_batch.peak_pf,PF/GPU,批次引擎輸入，與長度無關：讀 perf_batch.peak_pf
+peak_pf,gen,perf_batch.peak_pf,PF/GPU,推論計算用峰值＝perf_batch.peak_pf（H100 FP8 1.979；GB200 10、GB300 15、VR200 35、Rubin Ultra 70 為 NVFP4）；解碼與 prefill 效率的分母
 hbm_gb,gen,perf_batch.hbm_gb,GB/GPU,批次引擎輸入，與長度無關：讀 perf_batch.hbm_gb
 hbm_bw_tbs,gen,perf_batch.hbm_bw_tbs,TB/s/GPU,批次引擎輸入，與長度無關：讀 perf_batch.hbm_bw_tbs
 ep_bw_tbs,gen,perf_batch.ep_bw_tbs,TB/s/GPU,批次引擎輸入，與長度無關：讀 perf_batch.ep_bw_tbs
@@ -39,12 +39,13 @@ full_attn_frac,tier,perf_batch.full_attn_frac,%,批次引擎輸入，與長度�
 full_attn_span,tier,perf_batch.full_attn_span,tok,批次引擎輸入，與長度無關：讀 perf_batch.full_attn_span
 other_compress,tier,perf_batch.other_compress,x,批次引擎輸入，與長度無關：讀 perf_batch.other_compress
 other_window,tier,perf_batch.other_window,tok,批次引擎輸入，與長度無關：讀 perf_batch.other_window
-slo_tps,tier,perf_batch.slo_tps,tok/s,批次引擎輸入，與長度無關：讀 perf_batch.slo_tps
+step_s,,rl_inputs.rl_step_s,秒,允許的步長時間＝rl_inputs.rl_step_s
+slo_tps,tier,osl / step_s,tok/s,rollout 的每用戶速度下限＝每條軌跡輸出 token ÷ 允許的步長時間（段 3A 第二輪：取代 perf_batch 的 Train_In 20 tok/s）。注意：用平均長度，長尾軌跡要更快
 ttft_max_s,tier,perf_batch.ttft_max_s,s,批次引擎輸入，與長度無關：讀 perf_batch.ttft_max_s
 mtp_drafts,,perf_batch.mtp_drafts,tok,批次引擎輸入，與長度無關：讀 perf_batch.mtp_drafts
 accepted_per_step,,perf_batch.accepted_per_step,tok,批次引擎輸入，與長度無關：讀 perf_batch.accepted_per_step
-eta_p,gen,perf_batch.eta_p,%,批次引擎輸入，與長度無關：讀 perf_batch.eta_p
-eta_d,gen,perf_batch.eta_d,%,批次引擎輸入，與長度無關：讀 perf_batch.eta_d
+eta_p,gen,perf_batch.eta_p,%,prefill 效率（占 peak_pf，同上口徑）：讀 perf_batch.eta_p
+eta_d,gen,perf_batch.eta_d,%,解碼效率（占 peak_pf＝perf_batch 的推論計算用峰值：H100 為 FP8 1.979 PF，Blackwell 起為 NVFP4）：讀 perf_batch.eta_d（中心＝v22.6；low／high 見 data/inputs/perf.csv calib_eta_d 的區間，由 tools/rl_cases.py 覆寫）
 kv_read_eff,,perf_batch.kv_read_eff,%,批次引擎輸入，與長度無關：讀 perf_batch.kv_read_eff
 ep_link_eff,,perf_batch.ep_link_eff,%,批次引擎輸入，與長度無關：讀 perf_batch.ep_link_eff
 ep_bytes_per_elem,,perf_batch.ep_bytes_per_elem,B,批次引擎輸入，與長度無關：讀 perf_batch.ep_bytes_per_elem
@@ -89,11 +90,11 @@ rl_sample_isl,tier,isl,tok,供沿用 training 算式的名稱（＝isl）
 rl_sample_osl,tier,osl,tok,供沿用 training 算式的名稱（＝osl）
 rl_trainer_attended,tier,@training.rl_trainer_attended,tok,沿用 training.rl_trainer_attended：trainer 平均被注意 token（整條軌跡一次）
 rl_trainer_flops_per_tok_g,"gen,tier",@training.rl_trainer_flops_per_tok_g,GFLOP,沿用 training.rl_trainer_flops_per_tok_g：每 token 訓練 FLOPs（前向 1＋反向 2）
-train_peak_pf,gen,training.train_peak_pf,PF/GPU,訓練用峰值（FP8）＝training.train_peak_pf
+train_peak_pf,gen,training.train_peak_pf,PF/GPU,訓練用峰值＝training.train_peak_pf（各世代 FP8 dense；trainer 利用率的分母）
 mfu_pre,gen,training.mfu_pre,%,預訓練 MFU＝training.mfu_pre
 rl_trainer_mfu_coef,,training.rl_trainer_mfu_coef,x,RL trainer 相對預訓練 MFU 係數＝training.rl_trainer_mfu_coef
 goodput,,training.goodput,%,有效訓練時間比例＝training.goodput
-trainer_util,gen,mfu_pre * rl_trainer_mfu_coef,%,trainer 訓練利用率＝預訓練 MFU × RL 係數（training 第 72 列同法）
+trainer_util,gen,mfu_pre * rl_trainer_mfu_coef,%,trainer 訓練利用率＝預訓練 MFU × RL 係數（training 第 72 列同法）。口徑：占 FP8 訓練峰值（train_peak_pf）；mfu_pre_base 0.25 的來源是 Llama 3 405B BF16 38–43% 折半成 FP8 口徑
 trainer_tok,tier,isl + osl,tok,trainer 每個樣本處理的 token（整條軌跡的輸入＋輸出，各一次）
 trainer_eff_s,"gen,tier",trainer_tok * rl_trainer_flops_per_tok_g * 1e9 * sample_passes / (train_peak_pf * 1e15 * trainer_util * goodput),GPU-s,trainer 每個樣本有效 GPU 秒＝token × 每 token 訓練 FLOPs × 每個樣本訓練次數 ÷（峰值 × 訓練利用率 × 有效訓練時間比例）
 trainer_eff_s_literal,"gen,tier",trainer_eff_s * grad_passes / sample_passes,GPU-s,對照列：照工作單字面「× 權重更新次數」（rl_grad_passes）算的 trainer 有效 GPU 秒；不進任何合計（見報告待 Project 判斷第 1 項）

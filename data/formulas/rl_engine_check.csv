@@ -1,0 +1,40 @@
+name,dims,expr,unit,note_zh
+peak_pf,rxp,calib_bench.peak_pf,PF/GPU,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+mtp_drafts,rxp,calib_bench.mtp_drafts,tok,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+flops_decode_g,rxp,calib_bench.flops_decode_g,GFLOP,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+accepted_per_step,rxp,calib_bench.accepted_per_step,tok,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+slo_tps,rxp,calib_bench.slo_tps,tok/s,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+weight_gb,rxp,calib_bench.weight_gb,GB,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+hbm_bw_tbs,rxp,calib_bench.hbm_bw_tbs,TB/s/GPU,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+layers,rxp,calib_bench.layers,層,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+t_seq_kv_ms,rxp,calib_bench.t_seq_kv_ms,ms,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+t_seq_ep_ms,rxp,calib_bench.t_seq_ep_ms,ms,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+batch_hbm,rxp,calib_bench.batch_hbm,序列/GPU,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+isl,rxp,calib_bench.isl,tok,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+osl,rxp,calib_bench.osl,tok,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+cache_hit,rxp,calib_bench.cache_hit,%,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+prefill_tps_gpu,rxp,calib_bench.prefill_tps_gpu,tok/s,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+meas_tps,rxp,calib_bench.meas_tps,tok/s/顆,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+hbm_avail_gb,rxp,calib_bench.hbm_avail_gb,GB,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+kv_bpt,rxp,calib_bench.kv_bpt,B,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+ctx_decode,rxp,calib_bench.ctx_decode,tok,"讀 calib_bench（同一個實測點；DeepSeek-R1 架構、該點精度的峰值與權重 bytes、速度下限＝該點實測每用戶速度、ISL 8,192／OSL 1,024）"
+calib_eta_d,rxp,calib_bench.calib_eta_d,%,解碼效率中心（perf.calib_eta_d，v22.6；占該點精度的峰值）；low／high 由 tools/rl_cases.py 取 perf.csv 區間覆寫
+h_etad,,calib_bench.h_etad,x,η_d 倍數
+prod_derate,,calib_bench.prod_derate,x,實測→生產折減
+pbc_cal_batch_eta_d,rxp,perf_batch.pbc_cal_batch_eta_d,x,批次口徑 η_d 倍數（Calib 第 156 列；perf_batch 與 perf 唯一的引擎差別）
+eta_d,rxp,calib_eta_d * h_etad * prod_derate * pbc_cal_batch_eta_d,%,批次引擎的 η_d（＝perf_batch 第 53 列算法）
+calib_layer_lat_us,rxp,calib_bench.calib_layer_lat_us,µs,每層延遲中心（v22.6）；low／high 與 η_d 成對
+h_tl,,calib_bench.h_tl,x,每層延遲倍數
+layer_lat_us,rxp,@perf_batch.layer_lat_us,µs,沿用 perf_batch.layer_lat_us
+t_fixed_ms,rxp,@perf_batch.t_fixed_ms,ms,沿用 perf_batch.t_fixed_ms（批次引擎）
+t_seq_compute_ms,rxp,@perf_batch.t_seq_compute_ms,ms,沿用 perf_batch.t_seq_compute_ms（批次引擎）
+t_seq_ms,rxp,@perf_batch.t_seq_ms,ms,沿用 perf_batch.t_seq_ms（批次引擎）
+seq_bind,rxp,@perf_batch.seq_bind,,沿用 perf_batch.seq_bind（批次引擎）
+batch_slo,rxp,@perf_batch.batch_slo,序列/GPU,沿用 perf_batch.batch_slo（批次引擎）
+batch,rxp,@perf_batch.batch,序列/GPU,沿用 perf_batch.batch（批次引擎）
+decode_tps_gpu,rxp,@perf_batch.decode_tps_gpu,tok/s,沿用 perf_batch.decode_tps_gpu（批次引擎）
+user_tps,rxp,@perf_batch.user_tps,tok/s,沿用 perf_batch.user_tps（批次引擎）
+pred_tps,rxp,@calib_bench.pred_tps,tok/s/顆,沿用 calib_bench.pred_tps：每顆總 tok/s（含輸入 token；P:D 依工作量配比；不設 TTFT 上限）
+ratio,rxp,"where(pred_tps > 0, pred_tps / meas_tps, 0)",x,批次引擎 ÷ 實測（1＝正好重現）
+ratio_serving,rxp,calib_bench.ratio,x,並列：互動服務引擎（perf，無批次倍數）÷ 實測（calib_bench 已算）
+roll_time_scale,rxp,ratio,x,把模型 rollout 時間換成「與實測同樣快」要乘的倍數（＝模型÷實測：< 1 表示模型高估時間）

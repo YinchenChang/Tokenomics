@@ -1,0 +1,6 @@
+ext_name,name,select,note_zh
+CTL_GW,ig_ctl_gw,,Inputs!$E$5（1 格；對應到 1 格）
+CTL_PowerCase,ig_power_case,,Inputs!$E$6（1 格；對應到 1 格）
+IF_WarrantyYrs,ig_warranty_yr,,Interface!$C$315（1 格；=Inputs!E36）
+IF_ScaleOutShare,ig_net_frac,,Interface!$C$365:$Q$365（15 欄＝5 世代 × 3 成本情境；每世代依序讀 Inputs D13、E13、F13，同成本情境各世代同值）
+IF_StoragePerGPU,ig_storage_per_gpu,,Interface!$C$366:$Q$366（15 欄＝5 世代 × 3 成本情境；每世代依序讀 Inputs D14、E14、F14，同成本情境各世代同值）

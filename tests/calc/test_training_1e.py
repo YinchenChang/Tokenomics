@@ -136,3 +136,23 @@ def test_no_numbers_in_cases_tool():
     for node in ast.walk(tree):
         if isinstance(node, ast.Constant) and isinstance(node.value, float):
             raise AssertionError(f"第 {node.lineno} 行有小數 {node.value}")
+
+
+def test_training_cards():
+    """預訓練規格卡：兩家各一列、不選邊；Anthropic 是上限（low 空、high＝value）；跨模組引用等於 training 現值。"""
+    c = load("training_cards", REPO)
+    c.compute()
+    assert not c.warnings
+    cells = c.inputs["ext_train_flop"]["cells"]
+    assert set(cells) == {("OpenAI",), ("Anthropic",)}
+    a = cells[("Anthropic",)]
+    assert not a["low"].strip() and float(a["high"]) == a["_value"] and "上限" in a["note_zh"]
+    o = cells[("OpenAI",)]
+    assert float(o["low"]) < o["_value"] < float(o["high"])
+    t = load("training", REPO)
+    t.compute()
+    assert c.values["tc_pre_flops_t1"][()] == t.values["pre_flops"][("Astra", "VR200")]
+    assert c.values["tc_final_flops_t1"][()] == t.values["final_flops"][("Astra", "VR200")]
+    header, rows = c.result_rows()
+    with open(c.results_path(), encoding="utf-8") as f:
+        assert list(csv.reader(f)) == [header] + [[str(x) for x in r] for r in rows]

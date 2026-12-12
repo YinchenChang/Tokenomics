@@ -1,0 +1,47 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "684ccdd34c199b2dd3189741a776ed392453688f",
+ "github_sha": "05f6bbbdd2285a78b34d588000448316ce354126",
+ "ref": "refs/pull/229/merge",
+ "event": "pull_request",
+ "run_id": 48946445095,
+ "run_number": 970,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 150543284782,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-12T09:13:11Z",
+   "completed_at": "2026-12-12T09:14:48Z",
+   "seconds": 97,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150543284967,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-12T09:21:28Z",
+   "completed_at": "2026-12-12T10:34:44Z",
+   "seconds": 4396,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150599167957,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-12T12:58:30Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "pr_number": 229,
+ "generated_at": "2026-12-12T12:58:41Z",
+ "errors": []
+}

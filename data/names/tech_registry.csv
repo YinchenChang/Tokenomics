@@ -1,0 +1,25 @@
+ext_name,name,select,note_zh
+CST_MainMin,tr_main_min,,Tech_Registry!$J$17（1 格；對應到 1 格）
+TR_Acts,,,Tech_Registry!$D$5:$D$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_Adopt,tr_adopt,,Tech_Registry!$N$5:$N$16（12 格；對應到 12 格）
+TR_Base,tr_mult_base,,Tech_Registry!$F$5:$F$16（12 格；對應到 12 格）
+TR_Check,tr_check,,Tech_Registry!$T$5:$T$16（12 格；對應到 12 格）
+TR_Eff,tr_eff_mult,,Tech_Registry!$P$5:$P$16（12 格；對應到 12 格）
+TR_Hi,tr_mult_hi,,Tech_Registry!$G$5:$G$16（12 格；對應到 12 格）
+TR_Hook,,,Tech_Registry!$C$5:$C$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_HookCode,,,Tech_Registry!$A$20:$A$30；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_HookName,,,Tech_Registry!$B$20:$B$30；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_HookVal,tr_hook_mult,,Tech_Registry!$E$20:$E$30（11 格；對應到 11 格）
+TR_ID,,,Tech_Registry!$A$5:$A$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_InBase,,,Tech_Registry!$M$5:$M$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_Labs,tr_labs,,Tech_Registry!$J$5:$J$16（12 格；對應到 12 格）
+TR_Lo,tr_mult_lo,,Tech_Registry!$E$5:$E$16（12 格；對應到 12 格）
+TR_Main,tr_mainstream,,Tech_Registry!$K$5:$K$16（12 格；對應到 12 格）
+TR_Override,,,Tech_Registry!$L$5:$L$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_Sel,tr_case,,Tech_Registry!$H$5:$H$16（12 格；對應到 12 格）
+TR_Source,,,Tech_Registry!$R$5:$R$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_Status,,,Tech_Registry!$I$5:$I$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_Switch,tr_switch,,Tech_Registry!$O$5:$O$16（12 格；對應到 12 格）
+TR_Tag,,,Tech_Registry!$Q$5:$Q$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_Tech,,,Tech_Registry!$B$5:$B$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+TR_Trigger,,,Tech_Registry!$S$5:$S$16；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））

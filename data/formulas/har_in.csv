@@ -1,0 +1,13 @@
+name,dims,expr,unit,note_zh
+hi_profile_name,,"where(hi_profile - 1 == 1, ""供應商原生增強（保留推理狀態＋上下文壓縮）"", ""多代理編排（主代理＋並行子代理）"")",,"v22.6 Har_In C6（選定檔案名稱）；原算式：=CHOOSE(C5-1,""供應商原生增強（保留推理狀態＋上下文壓縮）"",""多代理編排（主代理＋並行子代理）"")"
+hi_w,,tech_registry.tr_switch[tech=T12] * tech_registry.tr_adopt[tech=T12],x,v22.6 Har_In C7（混合權重 w＝T12 開關 × 採用比例）；原算式：=Tech_Registry!O16*Tech_Registry!N16
+hi_sel_turns,task,"where(hi_profile - 1 == 1, hi_p2_turns, hi_p3_turns)",x,"v22.6 Har_In C36（輪數倍數）；原算式：=CHOOSE(B5_Profile-1,C12,C24)"
+hi_sel_rho,task,"where(hi_profile - 1 == 1, hi_p2_rho, hi_p3_rho)",%,"v22.6 Har_In C37（思考保留 ρ）；原算式：=CHOOSE(B5_Profile-1,C13,C25)"
+hi_sel_think,task,"where(hi_profile - 1 == 1, hi_p2_think, hi_p3_think)",x,"v22.6 Har_In C38（每輪思考倍數）；原算式：=CHOOSE(B5_Profile-1,C14,C26)"
+hi_sel_hist,task,"where(hi_profile - 1 == 1, hi_p2_hist, hi_p3_hist)",x,"v22.6 Har_In C39（歷史保留比 c（壓縮後））；原算式：=CHOOSE(B5_Profile-1,C15,C27)"
+hi_sel_cache_dpp,task,"where(hi_profile - 1 == 1, hi_p2_cache_dpp, hi_p3_cache_dpp)",百分點,"v22.6 Har_In C40（快取命中變動）；原算式：=CHOOSE(B5_Profile-1,C16,C28)"
+hi_sel_subagents,task,"where(hi_profile - 1 == 1, hi_p2_subagents, hi_p3_subagents)",個,"v22.6 Har_In C41（子代理數增量）；原算式：=CHOOSE(B5_Profile-1,C17,C29)"
+hi_sel_ret_hr,task,"where(hi_profile - 1 == 1, hi_p2_ret_hr, hi_p3_ret_hr)",hr,"v22.6 Har_In C42（狀態保留時間）；原算式：=CHOOSE(B5_Profile-1,C18,C30)"
+hi_sel_horizon,task,"where(hi_profile - 1 == 1, hi_p2_horizon, hi_p3_horizon)",x,"v22.6 Har_In C43（時間範圍倍數（本任務））；原算式：=CHOOSE(B5_Profile-1,C19,C31)"
+hi_anth_multi_tok_ratio,,hi_src_har_002 / hi_src_har_001,x,v22.6 Har_In E75（Anthropic 多代理研究系統（相對單代理））；原算式：=SRC_HAR_002/SRC_HAR_001
+hi_metr_ratio,metrm,hi_metr_h50_hr / hi_metr_h80_hr,x,v22.6 Har_In E77（GPT-5）；原算式：=C77/D77

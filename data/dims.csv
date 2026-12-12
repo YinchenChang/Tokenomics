@@ -263,3 +263,5 @@ vp,v8,13,V8 LMSYS GB200 decode（條件對齊）,樣本外驗證點（v22.6 Chec
 vp,v15,14,V15 DeepSeek 線上服務 H800 decode,樣本外驗證點（v22.6 Checks V 節）,chip=H100
 vp,v21,15,V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）,樣本外驗證點（v22.6 Checks V 節）,chip=GB300
 vp,v22,16,V22 TensorRT-LLM H200 8 GPU（批次口徑）,樣本外驗證點（v22.6 Checks V 節）,chip=H100
+pbx,VR200_Sol_fp8,1,VR200 NVL72 · Sol（FP8 rollout 情境）,v22.6 Perf_Batch W 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Sol
+pbx,VR200_Astra_fp8,2,VR200 NVL72 · Astra（FP8 rollout 情境）,v22.6 Perf_Batch X 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Astra

@@ -9,3 +9,6 @@ arch,,,v22.6 Arch 頁搬家（段 1D）；不讀橋接檔
 serving,,,v22.6 Serving 頁搬家（段 1D）；不讀橋接檔
 training_cards,,,預訓練規格卡（段 1E）：OpenAI、Anthropic 各家一級模型訓練算力外部錨點，與 training 模組現值以跨模組引用 training.名稱 並列；不讀橋接檔
 calib_vp,,,樣本外驗證點（段 1B-2 第三輪）：v22.6 Checks V 節服務口徑的效能驗證點；沿用 perf 的算式，perf 與校準台的值以跨模組引用讀取
+perf_batch,Calib_perf_batch,,v22.6 Perf_Batch 頁 C:V 欄搬家（段 1F）；與 Perf 相同的列以 @perf.名稱 沿用算式；上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、inputs_global、perf（Tech_Registry、Energy）；Calib 第 70–72、156 列讀 _bridge_Calib_perf_batch.csv；Train_In 三列抄在 perf_batch.csv
+inputs_global,,,v22.6 Inputs 頁（全域輸入）搬家（段 1F）；第 30 列 IT 維護等值費率為算式；不讀橋接檔
+perf_batch_fp8,,,v22.6 Perf_Batch 頁 W、X 欄（VR200 FP8 rollout 敏感度情境，段 1F）；算式列以 @perf_batch.名稱 沿用、連結列讀 perf_batch.名稱，只有第 14、19、20、53 列不同；不讀橋接檔

@@ -3,7 +3,7 @@
 用法：python3 tools/textdb_extract_perf.py [活頁簿路徑]
 
 產出：
-  data/dims.csv                     晶片與層級的鍵
+  data/dims.csv                     晶片與層級的鍵：只追加缺少的列，既有列不動（段 1F 修正；原本整檔覆寫）
   data/inputs/perf.csv              常數格與直接引用 SRC_ 的格（帶標記、區間、來源）
   data/inputs/_bridge_<頁>.csv      上游頁面的算式格（過渡期橋接；tag 一律 Derived）
 
@@ -157,7 +157,32 @@ def num(v):
     return float(v)
 
 
-def main(wb_path):
+DIMS_HDR = ["dim", "key", "order", "label_zh", "note_zh"]
+
+
+def append_dims(path, rows):
+    """dims.csv 只追加缺少的 (dim, key) 列，既有列逐字不動（含後來追加的維度與 map 欄）。
+    檔案不存在時才以 DIMS_HDR 新建。回傳追加列數。"""
+    if not os.path.exists(path):
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            csv.writer(fh, lineterminator="\n").writerow(DIMS_HDR)
+    with open(path, encoding="utf-8", newline="") as fh:
+        text = fh.read()
+    rd = list(csv.reader(text.splitlines()))
+    ncol = len(rd[0])
+    have = {(r[0], r[1]) for r in rd[1:] if r}
+    add = [list(map(str, r)) + [""] * (ncol - len(r)) for r in rows if (r[0], r[1]) not in have]
+    if add:
+        with open(path, "a", newline="", encoding="utf-8") as fh:
+            if text and not text.endswith("\n"):
+                fh.write("\n")
+            csv.writer(fh, lineterminator="\n").writerows(add)
+    return len(add)
+
+
+def main(wb_path, root=None):
+    """root：輸出的 repo 根目錄（預設本 repo；測試用暫存目錄）。"""
+    root = root or REPO
     wbf = openpyxl.load_workbook(wb_path)
     wbv = openpyxl.load_workbook(wb_path, data_only=True)
     dn = wbf.defined_names
@@ -245,19 +270,15 @@ def main(wb_path):
             w.writerow(HDR)
             w.writerows(rows)
 
-    os.makedirs(os.path.join(REPO, "data", "inputs"), exist_ok=True)
-    with open(os.path.join(REPO, "data", "dims.csv"), "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["dim", "key", "order", "label_zh", "note_zh"])
-        for i, (k, idx, lab) in enumerate(CHIPS, 1):
-            w.writerow(["chip", k, i, lab, f"v22.6 Perf 世代索引 {idx}"])
-        for i, (k, idx, lab) in enumerate(TIERS, 1):
-            w.writerow(["tier", k, i, lab, f"v22.6 Perf 層級索引 {idx}"])
-    write(os.path.join(REPO, "data", "inputs", "perf.csv"), main_rows)
+    os.makedirs(os.path.join(root, "data", "inputs"), exist_ok=True)
+    dim_rows = ([["chip", k, i, lab, f"v22.6 Perf 世代索引 {idx}"] for i, (k, idx, lab) in enumerate(CHIPS, 1)] +
+                [["tier", k, i, lab, f"v22.6 Perf 層級索引 {idx}"] for i, (k, idx, lab) in enumerate(TIERS, 1)])
+    n_dims = append_dims(os.path.join(root, "data", "dims.csv"), dim_rows)
+    write(os.path.join(root, "data", "inputs", "perf.csv"), main_rows)
     for sheet, rows in bridge.items():
-        write(os.path.join(REPO, "data", "inputs", f"_bridge_{sheet}.csv"), rows)
+        write(os.path.join(root, "data", "inputs", f"_bridge_{sheet}.csv"), rows)
     print(f"perf.csv {len(main_rows)} 列；橋接 " +
-          "、".join(f"{s} {len(r)} 列" for s, r in bridge.items()))
+          "、".join(f"{s} {len(r)} 列" for s, r in bridge.items()) + f"；dims.csv 追加 {n_dims} 列")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+name,gen,value,unit,tag,low,high,source,date,note_zh
+pbc_calib_eta_d,H100,0.0429060401998604,%,Derived,,,v22.6 活頁簿 Calib!C70,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!C70 為算式 =$C$60*C67
+pbc_calib_eta_d,GB200,0.0411182885248662,%,Derived,,,v22.6 活頁簿 Calib!D70,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!D70 為算式 =$C$60*D67
+pbc_calib_eta_d,GB300,0.0357550334998836,%,Derived,,,v22.6 活頁簿 Calib!E70,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!E70 為算式 =$C$60*E67
+pbc_calib_eta_d,VR200,0.0357550334998836,%,Derived,,,v22.6 活頁簿 Calib!F70,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!F70 為算式 =$C$60*F67
+pbc_calib_eta_d,RubinUltra,0.0357550334998836,%,Derived,,,v22.6 活頁簿 Calib!G70,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!G70 為算式 =$C$60*G67
+pbc_calib_layer_lat_us,H100,241.778007200547,µs,Derived,,,v22.6 活頁簿 Calib!C71,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 55 列讀此格；活頁簿格 Calib!C71 為算式 =$C$62*C68
+pbc_calib_layer_lat_us,GB200,161.185338133698,µs,Derived,,,v22.6 活頁簿 Calib!D71,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 55 列讀此格；活頁簿格 Calib!D71 為算式 =$C$62*D68
+pbc_calib_layer_lat_us,GB300,161.185338133698,µs,Derived,,,v22.6 活頁簿 Calib!E71,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 55 列讀此格；活頁簿格 Calib!E71 為算式 =$C$62*E68
+pbc_calib_layer_lat_us,VR200,161.185338133698,µs,Derived,,,v22.6 活頁簿 Calib!F71,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 55 列讀此格；活頁簿格 Calib!F71 為算式 =$C$62*F68
+pbc_calib_layer_lat_us,RubinUltra,161.185338133698,µs,Derived,,,v22.6 活頁簿 Calib!G71,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 55 列讀此格；活頁簿格 Calib!G71 為算式 =$C$62*G68
+pbc_calib_eta_p,H100,0.149924204143507,%,Derived,,,v22.6 活頁簿 Calib!C72,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 51 列讀此格；活頁簿格 Calib!C72 為算式 =$C$5*C69
+pbc_calib_eta_p,GB200,0.3,%,Derived,,,v22.6 活頁簿 Calib!D72,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 51 列讀此格；活頁簿格 Calib!D72 為算式 =$C$5*D69
+pbc_calib_eta_p,GB300,0.3,%,Derived,,,v22.6 活頁簿 Calib!E72,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 51 列讀此格；活頁簿格 Calib!E72 為算式 =$C$5*E69
+pbc_calib_eta_p,VR200,0.3,%,Derived,,,v22.6 活頁簿 Calib!F72,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 51 列讀此格；活頁簿格 Calib!F72 為算式 =$C$5*F69
+pbc_calib_eta_p,RubinUltra,0.3,%,Derived,,,v22.6 活頁簿 Calib!G72,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 51 列讀此格；活頁簿格 Calib!G72 為算式 =$C$5*G69
+pbc_cal_batch_eta_d,H100,1.0,x,Derived,,,v22.6 活頁簿 Calib!C156,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!C156 為常數（同列有算式格，整名放橋接）
+pbc_cal_batch_eta_d,GB200,2.04991072821079,x,Derived,,,v22.6 活頁簿 Calib!D156,2026-12-12,"過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!D156 為算式 =IF(AND(ISNUMBER(C254),ISNUMBER(D201)),SQRT(C254*D201/$D$67),1)"
+pbc_cal_batch_eta_d,GB300,1.0,x,Derived,,,v22.6 活頁簿 Calib!E156,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!E156 為常數（同列有算式格，整名放橋接）
+pbc_cal_batch_eta_d,VR200,0.75,x,Derived,,,v22.6 活頁簿 Calib!F156,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!F156 為常數（同列有算式格，整名放橋接）
+pbc_cal_batch_eta_d,RubinUltra,1.0,x,Derived,,,v22.6 活頁簿 Calib!G156,2026-12-12,過渡期橋接：Calib 頁尚未搬家，Perf_Batch 第 53 列讀此格；活頁簿格 Calib!G156 為常數（同列有算式格，整名放橋接）

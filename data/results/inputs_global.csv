@@ -1,0 +1,4 @@
+name,cost,value,unit
+ig_it_maint_rate,Low,0.010244349722442507,% IT 資本/年
+ig_it_maint_rate,Base,0.015725010725010723,% IT 資本/年
+ig_it_maint_rate,High,0.02314759909385945,% IT 資本/年

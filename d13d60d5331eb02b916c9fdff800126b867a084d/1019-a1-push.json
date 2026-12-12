@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "d13d60d5331eb02b916c9fdff800126b867a084d",
+ "github_sha": "d13d60d5331eb02b916c9fdff800126b867a084d",
+ "ref": "refs/heads/claude/textdb-capB",
+ "event": "push",
+ "run_id": 48956949590,
+ "run_number": 1019,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 150577067402,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-12T11:56:55Z",
+   "completed_at": "2026-12-12T11:57:58Z",
+   "seconds": 63,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150577067572,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-12T11:58:42Z",
+   "completed_at": "2026-12-12T12:48:38Z",
+   "seconds": 2996,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150637884322,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-12T13:39:28Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-12T13:39:43Z",
+ "errors": []
+}

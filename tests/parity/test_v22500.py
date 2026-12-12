@@ -10,10 +10,15 @@ import openpyxl
 import pytest
 from openpyxl.utils import range_boundaries
 
-from conftest import model_path
 
 REPO = Path(__file__).resolve().parents[2]
 V2240 = REPO / "model" / "archive" / "20261206_Tokenomics_v22.4.xlsx"
+# v22.6：v22.5 已移到 archive；本檔改為看守封存的 v22.5 檔本身（v22.4 → v22.5 的改變）。現行 v22.6 對 v22.5 的比較由 test_v22600 看守。
+V2250 = REPO / "model" / "archive" / "20261206_Tokenomics_v22.5.xlsx"
+
+
+def model_path() -> Path:
+    return V2250
 SRC_SHEETS = ("SRC_HW", "SRC_DC", "SRC_Model", "SRC_Perf", "SRC_Price", "SRC_Cap", "SRC_Harness", "SRC_Demand")
 L1_CHANGED = {"L1_PretrainFLOP_Astra_Ext": 9.4e26, "L1_AstraExtTok_180B": 9.4e26 / (6 * 180e9) / 1e12,
               "L1_AstraExtTok_400B": 9.4e26 / (6 * 400e9) / 1e12, "L1_AstraExtTok_800B": 9.4e26 / (6 * 800e9) / 1e12}

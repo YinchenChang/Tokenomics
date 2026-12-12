@@ -8,13 +8,10 @@ ai_rq_cap_tok_per_gpu_s,ref,34647.332468792,tok/GPU 秒,Derived,,,v22.6 活頁�
 ai_rq_cap_tok_per_gpu_s,api,53377.731935468,tok/GPU 秒,Derived,,,v22.6 活頁簿 Alloc_In!G38,2026-12-12,過渡期凍結（讀到凍結格 F38（讀尚未搬家的頁 Sens_Perf（C101）））；待 Sens_Perf 搬家後改成算式；活頁簿算式 =(B38+C38)/F38
 ai_rq_cap_tok_per_gpu_s,chat_paid,23861.1119037163,tok/GPU 秒,Derived,,,v22.6 活頁簿 Alloc_In!G39,2026-12-12,過渡期凍結（讀到凍結格 F39（讀尚未搬家的頁 Sens_Perf（C101）））；待 Sens_Perf 搬家後改成算式；活頁簿算式 =(B39+C39)/F39
 ai_rq_cap_tok_per_gpu_s,chat_free,22291.4230455993,tok/GPU 秒,Derived,,,v22.6 活頁簿 Alloc_In!G40,2026-12-12,過渡期凍結（讀到凍結格 F40（讀尚未搬家的頁 Sens_Perf（C101）））；待 Sens_Perf 搬家後改成算式；活頁簿算式 =(B40+C40)/F40
-ai_rq_demand_mtok_api,,2365200000.0,M tok/年,Derived,,,v22.6 活頁簿 Alloc_In!E38,2026-12-12,過渡期凍結（讀尚未搬家的頁 Alloc（C5））；待 Alloc 搬家後改成算式；活頁簿算式 =AL_DAPI
 ai_rq_kappa_api,,1.54060148738859,x,Derived,,,v22.6 活頁簿 Alloc_In!H38,2026-12-12,過渡期凍結（讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））））；待 Sens_Perf 搬家後改成算式；活頁簿算式 =G38/$G$37
 ai_rq_w_over_kappa_api,,1535244525.83072,M tok/年,Derived,,,v22.6 活頁簿 Alloc_In!I38,2026-12-12,過渡期凍結（讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5）））；待 Alloc、Sens_Perf 搬家後改成算式；活頁簿算式 =E38/H38
-ai_rq_demand_mtok_chat_paid,,1460000000.0,M tok/年,Derived,,,v22.6 活頁簿 Alloc_In!E39,2026-12-12,過渡期凍結（讀尚未搬家的頁 Alloc（C8））；待 Alloc 搬家後改成算式；活頁簿算式 =AL_DChatPaid
 ai_rq_kappa_chat_paid,,0.688685396637932,x,Derived,,,v22.6 活頁簿 Alloc_In!H39,2026-12-12,過渡期凍結（讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））））；待 Sens_Perf 搬家後改成算式；活頁簿算式 =G39/$G$37
 ai_rq_w_over_kappa_chat_paid,,2119981064.10782,M tok/年,Derived,,,v22.6 活頁簿 Alloc_In!I39,2026-12-12,過渡期凍結（讀到凍結格 E39（讀尚未搬家的頁 Alloc（C8）））；待 Alloc、Sens_Perf 搬家後改成算式；活頁簿算式 =E39/H39
-ai_rq_demand_mtok_chat_free,,2190000000.0,M tok/年,Derived,,,v22.6 活頁簿 Alloc_In!E40,2026-12-12,過渡期凍結（讀尚未搬家的頁 Alloc（C7））；待 Alloc 搬家後改成算式；活頁簿算式 =AL_DChatFree
 ai_rq_kappa_chat_free,,0.643380643103706,x,Derived,,,v22.6 活頁簿 Alloc_In!H40,2026-12-12,過渡期凍結（讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））））；待 Sens_Perf 搬家後改成算式；活頁簿算式 =G40/$G$37
 ai_rq_w_over_kappa_chat_free,,3403894760.39458,M tok/年,Derived,,,v22.6 活頁簿 Alloc_In!I40,2026-12-12,過渡期凍結（讀到凍結格 E40（讀尚未搬家的頁 Alloc（C7）））；待 Alloc、Sens_Perf 搬家後改成算式；活頁簿算式 =E40/H40
 al_kappacalc,,0.852117502107205,,Derived,,,v22.6 活頁簿 Alloc_In!H41,2026-12-12,過渡期凍結（讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5）））；待 Alloc、Sens_Perf 搬家後改成算式；活頁簿算式 =SUM(E38:E40)/SUM(I38:I40)

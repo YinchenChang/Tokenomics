@@ -1,0 +1,4 @@
+name,dims,expr,unit,note_zh
+ai_rq_demand_mtok_api,,alloc.al_d_api,M tok/年,"v22.6 Alloc_In E38（API（6,000／400，χ 0.55））；原算式：=AL_DAPI"
+ai_rq_demand_mtok_chat_paid,,alloc.al_d_chat_paid,M tok/年,"v22.6 Alloc_In E39（ChatGPT 付費（3,500／800，χ 0.8））；原算式：=AL_DChatPaid"
+ai_rq_demand_mtok_chat_free,,alloc.al_d_chat_free,M tok/年,"v22.6 Alloc_In E40（ChatGPT 免費（2,000／500，χ 0.8））；原算式：=AL_DChatFree"

@@ -1,0 +1,4 @@
+name,value,unit
+ai_rq_demand_mtok_api,2365200000.0,M tok/年
+ai_rq_demand_mtok_chat_paid,1460000000.0,M tok/年
+ai_rq_demand_mtok_chat_free,2190000000.0,M tok/年

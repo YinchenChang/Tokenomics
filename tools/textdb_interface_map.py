@@ -6,7 +6,7 @@
 讀：
   data/names/_downstream_names.txt   下游實際讀取的名稱（P4-A 第 2 節大表，259 個）
   data/names/_sheet_owner.csv        已搬家的活頁簿頁 → 文字模組（只有這些頁的格才算「已在文字模組」）
-  tests/calc/perf_rowmap.csv、training_rowmap.csv、upstream_cellmap.csv、data/inputs/<模組>.csv 的 source 欄
+  tests/calc/perf_rowmap.csv、training_rowmap.csv、*cellmap*.csv、data/inputs/<模組>.csv 的 source 欄
   data/src/*.csv（段 2B-A 的來源登錄）、data/names/*.csv（各模組的下游名稱對照，僅作對照）
 寫：
   data/names/_interface_map.csv        一個名稱一列（分類、轉接來源、是否已可由文字模組產生）
@@ -251,12 +251,14 @@ def dims_table():
 
 def text_index(wb):
     """(頁, 格) → (模組, 名稱, {維度: 鍵}, 依據)。只收 _sheet_owner.csv 列的頁。"""
-    owner = {r["sheet"]: r["module"] for r in read_csv(rel("data/names/_sheet_owner.csv"))}
+    owner = {}
+    for r in read_csv(rel("data/names/_sheet_owner.csv")):
+        owner.setdefault(r["sheet"], set()).add(r["module"])
     di = dims_table()
     out = {}
 
     def put(sh, cell, mod, name, coords, why):
-        if owner.get(sh) != mod:
+        if mod not in owner.get(sh, ()):
             return
         out.setdefault((sh, cell), (mod, name, coords, why))
 
@@ -278,11 +280,14 @@ def text_index(wb):
             if ("gen", g) in di and ("tier", t) in di:
                 put("Training", a1(c, r), "training", row["name"], {"gen": di[("gen", g)], "tier": di[("tier", t)]},
                     "tests/calc/training_rowmap.csv")
-    for row in read_csv(rel("tests/calc/upstream_cellmap.csv")):
-        if row["status"] != "ok":
-            continue
-        coords = dict(x.split("=", 1) for x in row["coords"].split(";") if x)
-        put(row["sheet"], row["cell"], row["module"], row["name"], coords, "tests/calc/upstream_cellmap.csv")
+    # 格對照表：upstream_cellmap（status=ok）、textdb_1f_cellmap 等（kind=data／mirror）
+    for path in sorted(glob.glob(rel("tests/calc/*cellmap*.csv"))):
+        for row in read_csv(path):
+            ok = row.get("status") == "ok" or row.get("kind") in ("data", "mirror")
+            if not ok or not row["name"]:
+                continue
+            coords = dict(x.split("=", 1) for x in row["coords"].split(";") if x)
+            put(row["sheet"], row["cell"], row["module"], row["name"], coords, os.path.relpath(path, REPO))
     # 輸入表 source 欄寫的活頁簿位址（例 Train_In!C13）；橋接檔不算
     dimnames = {r["dim"] for r in read_csv(rel("data/dims.csv"))}
     for path in sorted(glob.glob(rel("data/inputs/*.csv"))):

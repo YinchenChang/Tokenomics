@@ -127,10 +127,10 @@ IF_RevGW_Astra,xlsx:v22.6,轉接,0/15,Theory_Rev
 IF_RevGW_Luna,xlsx:v22.6,轉接,0/15,Theory_Rev
 IF_RevGW_Sol,xlsx:v22.6,轉接,0/15,Theory_Rev
 IF_RevGW_Terra,xlsx:v22.6,轉接,0/15,Theory_Rev
-IF_ScaleOutShare,xlsx:v22.6,轉接,0/15,Inputs
+IF_ScaleOutShare,textdb:inputs_global.ig_net_frac,轉接,15/15,
 IF_ServeShare,xlsx:v22.6,轉接,0/1,Cap_In
 IF_StaffSW,xlsx:v22.6,另有運算,0/15,Interface
-IF_StoragePerGPU,xlsx:v22.6,轉接,0/15,Inputs
+IF_StoragePerGPU,textdb:inputs_global.ig_storage_per_gpu,轉接,15/15,
 IF_TaskLen,xlsx:v22.6,轉接,0/5,Har_In
 IF_TaskSucc_Astra,xlsx:v22.6,轉接,0/5,Harness
 IF_TaskSucc_Luna,xlsx:v22.6,轉接,0/5,Harness
@@ -153,7 +153,7 @@ IF_Util,textdb:serving.sv_base_util,轉接,1/1,
 IF_UtilActual,xlsx:v22.6,轉接,0/1,Alloc_In
 IF_UtilActual_Hi,xlsx:v22.6,轉接,0/1,Alloc_In
 IF_UtilActual_Lo,xlsx:v22.6,轉接,0/1,Alloc_In
-IF_WarrantyYrs,xlsx:v22.6,轉接,0/1,Inputs
+IF_WarrantyYrs,textdb:inputs_global.ig_warranty_yr,轉接,1/1,
 L1_Ans3,xlsx:v22.6,轉接,2/5,Alloc;L1
 L1_Ans3_Hi,xlsx:v22.6,另有運算,2/5,L1
 L1_Ans3_Lo,xlsx:v22.6,另有運算,2/5,L1

@@ -24,3 +24,4 @@ workload,,,v22.6 Workload 頁搬家（段 2C）：任務制工作負載；Har_In
 alloc_in,,alloc_in_bridge,v22.6 Alloc_In 頁搬家（段 2C）：Block 6 輸入；κ 推導表讀 Sens_Perf、Alloc、Cap_In 的格凍結在 alloc_in_bridge
 cap_in,,cap_in_bridge,v22.6 Cap_In 頁搬家（段 2C）：全部常數格與 A 段公式；讀 Alloc（B 段）或其他未搬頁的公式格凍結在 cap_in_bridge，待 Alloc 等頁搬家後改成算式
 price_frontier,,,v22.6 Price_Frontier 頁搬家（段 2C）：單價前緣；讀 cap_in、serving、tech_registry；讀未搬頁或計算器表達不了的格凍結在 price_frontier_bridge
+rl_validate_step,,,強化學習單步驗證（段 3B）：INTELLECT-3、LlamaRL 405B、RollArt Qwen3-8B 代入 rl_compute 與 perf_batch 的同一組算式（@ 沿用），算每步 GPU 秒的預測 ÷ 實際與時間分解；另列「併發上限」對照；不讀橋接檔

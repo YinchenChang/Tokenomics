@@ -365,3 +365,6 @@ mper,y2025,1,2025 年度,v22.6 Cap_In H10／K 節的期間欄（C 欄）,
 mper,q1_2026,2,2026 Q1 年化,v22.6 Cap_In H10／K 節的期間欄（D 欄）,
 mper,q2_2026,3,2026 Q2 年化,v22.6 Cap_In H10／K 節的期間欄（E 欄）,
 mper,fy2026,4,FY2026 預測,v22.6 Cap_In H10／K 節的期間欄（F 欄）,
+rls,intellect3,1,V5 INTELLECT-3（106B／12B MoE；H200 352＋128 顆；每步約 1 500 秒）,段 3B rl_validate_step；P5-R A8、(c) V5,gen=H100;chip=H100
+rls,llamarl405,2,V6 LlamaRL 405B（稠密；H100 512＋512 顆；每步 59.5 秒）,段 3B rl_validate_step；P5-R A9、(c) V6,gen=H100;chip=H100
+rls,rollart8b,3,V8 RollArt Qwen3-8B SWE（32 顆 H800；每步 366 秒）,段 3B rl_validate_step；P5-R A10、(c) V8；H800 計算與記憶體同 H100,gen=H100;chip=H100

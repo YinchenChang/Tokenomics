@@ -1,0 +1,9 @@
+name,chip,value,unit,tag,low,high,source,date,note_zh
+scn_share_all_gb200,H100,0.0,%,,,,v22.6 活頁簿 Alloc!I94,,情境「服務世代組合：全 GB200」指定的服務世代占比（G 節的常數格；H100）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空
+scn_share_all_gb200,GB200,1.0,%,,,,v22.6 活頁簿 Alloc!J94,,情境「服務世代組合：全 GB200」指定的服務世代占比（G 節的常數格；GB200）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空
+scn_share_all_gb200,GB300,0.0,%,,,,v22.6 活頁簿 Alloc!K94,,情境「服務世代組合：全 GB200」指定的服務世代占比（G 節的常數格；GB300）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空
+scn_share_all_gb200,VR200,0.0,%,,,,v22.6 活頁簿 Alloc!L94,,情境「服務世代組合：全 GB200」指定的服務世代占比（G 節的常數格；VR200）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空
+scn_share_all_vr200,H100,0.0,%,,,,v22.6 活頁簿 Alloc!I95,,情境「服務世代組合：全 VR200」指定的服務世代占比（G 節的常數格；H100）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空
+scn_share_all_vr200,GB200,0.0,%,,,,v22.6 活頁簿 Alloc!J95,,情境「服務世代組合：全 VR200」指定的服務世代占比（G 節的常數格；GB200）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空
+scn_share_all_vr200,GB300,0.0,%,,,,v22.6 活頁簿 Alloc!K95,,情境「服務世代組合：全 VR200」指定的服務世代占比（G 節的常數格；GB300）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空
+scn_share_all_vr200,VR200,1.0,%,,,,v22.6 活頁簿 Alloc!L95,,情境「服務世代組合：全 VR200」指定的服務世代占比（G 節的常數格；VR200）；其他情境與檢查列讀 alloc.al_gen_share；G 節沒有標記欄，tag 留空

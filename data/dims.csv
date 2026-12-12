@@ -394,3 +394,20 @@ spscn,derate07,13,生產折減 0.7（兩世代）,v22.6 Sens_Perf 第 3 列 AA �
 spscn,astra_kv1,14,Astra KV 情境 1（混合）,v22.6 Sens_Perf 第 3 列 AC 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
 spscn,astra_kv2,15,Astra KV 情境 2（全層 MLA，基準）,v22.6 Sens_Perf 第 3 列 AE 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
 spscn,astra_kv3,16,Astra KV 情境 3（GQA-8）,v22.6 Sens_Perf 第 3 列 AG 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
+alscn,base,1,基準,v22.6 Alloc G 節第 81 列（情境列）與第 97 列（檢查列）,
+alscn,nmajor_lo,2,N_major 低,v22.6 Alloc G 節第 82 列（情境列）與第 98 列（檢查列）,
+alscn,nmajor_hi,3,N_major 高,v22.6 Alloc G 節第 83 列（情境列）與第 99 列（檢查列）,
+alscn,nrefresh_lo,4,N_refresh 低,v22.6 Alloc G 節第 84 列（情境列）與第 100 列（檢查列）,
+alscn,nrefresh_hi,5,N_refresh 高,v22.6 Alloc G 節第 85 列（情境列）與第 101 列（檢查列）,
+alscn,k_lo,6,k 低,v22.6 Alloc G 節第 86 列（情境列）與第 102 列（檢查列）,
+alscn,k_hi,7,k 高,v22.6 Alloc G 節第 87 列（情境列）與第 103 列（檢查列）,
+alscn,tokperprompt_lo,8,每則提示 token 數 低,v22.6 Alloc G 節第 88 列（情境列）與第 104 列（檢查列）,
+alscn,tokperprompt_hi,9,每則提示 token 數 高,v22.6 Alloc G 節第 89 列（情境列）與第 105 列（檢查列）,
+alscn,apiratio_lo,10,API 全年平均比例 低,v22.6 Alloc G 節第 90 列（情境列）與第 106 列（檢查列）,
+alscn,apiratio_hi,11,API 全年平均比例 高,v22.6 Alloc G 節第 91 列（情境列）與第 107 列（檢查列）,
+alscn,freeshare_lo,12,免費占比 低,v22.6 Alloc G 節第 92 列（情境列）與第 108 列（檢查列）,
+alscn,freeshare_hi,13,免費占比 高,v22.6 Alloc G 節第 93 列（情境列）與第 109 列（檢查列）,
+alscn,mix_all_gb200,14,服務世代組合：全 GB200,v22.6 Alloc G 節第 94 列（情境列）與第 110 列（檢查列）,
+alscn,mix_all_vr200,15,服務世代組合：全 VR200,v22.6 Alloc G 節第 95 列（情境列）與第 111 列（檢查列）,
+alrow,scn,1,情境列,v22.6 Alloc G 節第 81–95 列：該情境的輸入取區間端點（或指定的世代組合），其餘輸入為基準,
+alrow,chk,2,檢查列（輸入全為基準）,v22.6 Alloc G 節第 97–111 列：同一套公式、輸入全部改回基準；供 X 欄自我檢查,

@@ -34,3 +34,4 @@ theory_rev,,theory_rev_bridge,v22.6 Theory_Rev 頁搬家（段 2F）：每 GW �
 cap_in_px,,,v22.6 Cap_In 頁「牌價回讀」的格（段 A）：只讀 cap_in 與 price_frontier 的公式格（段 2C 當時凍結）；排在 price_frontier 之後、alloc 之前；沒有輸入與橋接
 alloc,,,v22.6 Alloc 頁計算核心搬家（段 A）：需求 D、服務 GW、研發 GW 年、Q1／Q2、校準反推、支出路線、機隊口徑單價、研發世代組合、2025 單價與機隊損益兩平、token 路線對照、區間情境表、推論支出區間；讀 alloc_in、cap_in、cap_in_px、price_frontier、perf、dc_cost、training、serving、calib_v22、inputs_global；G、H、O、P 節未搬
 sens_perf,,,v22.6 Sens_Perf 頁搬家（段 E）：效能敏感度，16 個情境 × VR200、GB300（維度 spscn × hgen）；與 Perf 同一條公式的列以 @perf.名稱 沿用算式，上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、calib_v22、tech_registry、inputs_global、perf（Energy 與快取命中率）；情境改動的常數在 sens_perf.csv；不讀橋接檔
+alloc_sens,,,v22.6 Alloc 頁 G 節（敏感度表）搬家（段 C）：15 個情境 × 情境列／檢查列（維度 alscn × alrow），服務世代四欄用 chip；輸入端點讀 alloc_in，核心的中間量讀 alloc；與核心同一條公式的欄以 @alloc.名稱 沿用算式；「全 GB200」「全 VR200」兩個情境的世代占比常數在 alloc_sens.csv；另含 L1 上讀 G 節的低／高端；不讀橋接檔；排在 alloc 之後

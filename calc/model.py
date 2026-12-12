@@ -6,6 +6,7 @@ v0.2 新增：輸入表選用欄（source2、label_zh、tag_note）、標記的�
 以及 compute(overrides) 供擬合工具替換個別格。"""
 import csv
 import glob
+import hashlib
 import itertools
 import os
 import re
@@ -80,6 +81,61 @@ def _read_csv(path):
         return rd.fieldnames or [], rows
 
 
+# ---------------------------------------------------------------- 載入快取（純內部）
+# 深的模組樹裡，同一個上游模組會被每一個引用它的模組各載入一次（各自一個 Model 物件），
+# 每次都重讀、重新檢查同一批 CSV。這裡把「載入並檢查通過後的狀態」依（root、模組、輸入資料夾）記下來，
+# 之後再載入同一個模組時，只要它讀過的每一個檔（含上游的上游）內容雜湊都沒變，就直接複製這份狀態。
+# 對外行為不變：每次載入仍得到全新、互不共用的 Model 物件（含各自的上游物件）；只有載入成功的結果會被記住；
+# 任何一個檔的內容或橋接檔清單變了就整個重新載入。環境變數 CALC_LOAD_CACHE=0 可關閉。
+# 由 tests/calc/test_load_cache.py 證明有無快取的結果逐位元相同。
+_PROTO = {}
+
+
+def _cache_on():
+    return os.environ.get("CALC_LOAD_CACHE", "1") != "0"
+
+
+def clear_load_cache():
+    _PROTO.clear()
+
+
+def _digest(path, ctx):
+    """檔案內容雜湊（不存在＝None）；同一次頂層載入內每個檔只讀一次。"""
+    key = ("file", path)
+    if key not in ctx:
+        try:
+            with open(path, "rb") as f:
+                ctx[key] = hashlib.sha1(f.read()).hexdigest()
+        except OSError:
+            ctx[key] = None
+    return ctx[key]
+
+
+def _copy_state(src):
+    """載入後的狀態 → 一份獨立的複本（只共用不可變的字串、數字與算式語法樹）。"""
+    inputs = {}
+    for n, e in src["inputs"].items():
+        cells = {}
+        for c, r in e["cells"].items():
+            row = dict(r)
+            row["_tags"] = list(r["_tags"])
+            cells[c] = row
+        inputs[n] = {"dims": e["dims"], "unit": e["unit"], "cells": cells, "files": set(e["files"])}
+    return {
+        "dim_map": {k: dict(v) for k, v in src["dim_map"].items()},
+        "dim_maps_to": {k: set(v) for k, v in src["dim_maps_to"].items()},
+        "dim_keys": {k: list(v) for k, v in src["dim_keys"].items()},
+        "dim_labels": dict(src["dim_labels"]),
+        "warnings": list(src["warnings"]),
+        "inputs": inputs,
+        "formulas": {n: dict(f) for n, f in src["formulas"].items()},
+        "order": list(src["order"]),
+    }
+
+
+_STATE_FIELDS = ("dim_map", "dim_maps_to", "dim_keys", "dim_labels", "warnings", "inputs", "formulas", "order")
+
+
 def _float(text, where):
     try:
         return float(text)
@@ -88,7 +144,10 @@ def _float(text, where):
 
 
 class Model:
-    def __init__(self, root, module, _stack=(), inputs_dir=None):
+    def __init__(self, root, module, _stack=(), inputs_dir=None, _ctx=None):
+        self._ctx = {} if _ctx is None else _ctx   # 單次頂層載入共用：檔案雜湊與快取有效性
+        self._deps = []       # 本模組載入時讀過（或檢查過是否存在）的檔
+        self._glob = None     # 橋接檔萬用字元的結果（有用到才記）
         self.root = root
         self.module = module
         # v0.3：指定輸入資料夾（預設 data/inputs）；只作用在本模組，被引用的模組仍讀 data/inputs
@@ -105,7 +164,48 @@ class Model:
         self.formulas = {}    # name -> dict(dims, expr, ast, unit, note, where)
         self.order = []       # 算式計算順序
         self.values = {}      # name -> {coords tuple: value}
+        if not _cache_on():
+            self._load()
+            return
+        key = (self.root, self.module, self.inputs_dir)
+        proto = _PROTO.get(key)
+        if proto is not None and self._proto_valid(proto):
+            self._adopt(proto)
+            return
         self._load()
+        _PROTO[key] = {
+            "state": _copy_state({f: getattr(self, f) for f in _STATE_FIELDS}),
+            "deps": [(p, _digest(p, self._ctx)) for p in self._deps],
+            "glob": self._glob,
+            "ext": [(mod, _PROTO.get((self.root, mod, os.path.join(self.root, "data", "inputs"))))
+                    for mod in self.ext],
+        }
+
+    # ------------------------------------------------------------ load cache（純內部）
+    def _proto_valid(self, proto):
+        """快取的載入狀態仍然有效：讀過的每個檔內容相同、橋接檔清單相同、每個上游的快取也仍有效且是同一份。"""
+        vkey = ("valid", id(proto))
+        if vkey in self._ctx:
+            return self._ctx[vkey][1]
+        ok = all(_digest(p, self._ctx) == d for p, d in proto["deps"])
+        if ok and proto["glob"] is not None:
+            pattern, found = proto["glob"]
+            ok = sorted(glob.glob(pattern)) == found
+        if ok:
+            default_inputs = os.path.join(self.root, "data", "inputs")
+            for mod, child in proto["ext"]:
+                if child is None or _PROTO.get((self.root, mod, default_inputs)) is not child \
+                        or not self._proto_valid(child):
+                    ok = False
+                    break
+        self._ctx[vkey] = (proto, ok)   # 連同 proto 本身存著，id 不會被別的物件重用
+        return ok
+
+    def _adopt(self, proto):
+        for f, v in _copy_state(proto["state"]).items():
+            setattr(self, f, v)
+        for mod, _ in proto["ext"]:   # 上游各自一個新物件，順序與重新載入時相同
+            self.ext[mod] = Model(self.root, mod, self._stack, _ctx=self._ctx)
 
     # ------------------------------------------------------------ loading
     def _rel(self, path):
@@ -124,21 +224,26 @@ class Model:
         return None
 
     def _load(self):
+        self._deps.append(os.path.join(self.root, "data", "dims.csv"))
+        self._deps.append(os.path.join(self.root, "data", "modules.csv"))
         self._load_dims()
         inp_dir = self.inputs_dir
         files = [os.path.join(inp_dir, f"{self.module}.csv")]
+        self._deps.append(files[0])
         if not os.path.exists(files[0]):
             raise CalcError(f"找不到輸入表 {self._rel(files[0])}")
         reg = self._registry()
         extra = []
         if reg is None or (reg.get("bridges") or "").strip() == "*":
             bridges = sorted(glob.glob(os.path.join(inp_dir, "_bridge_*.csv")))
+            self._glob = (os.path.join(inp_dir, "_bridge_*.csv"), list(bridges))
         else:
             bridges = [os.path.join(inp_dir, f"_bridge_{b.strip()}.csv")
                        for b in (reg.get("bridges") or "").split(";") if b.strip()]
         if reg is not None:
             extra = [os.path.join(inp_dir, f"{x.strip()}.csv")
                      for x in (reg.get("inputs") or "").split(";") if x.strip()]
+        self._deps += extra + bridges
         for path in extra + bridges:
             if not os.path.exists(path):
                 self.errors.append(f"data/modules.csv：{self.module} 登記的 {self._rel(path)} 不存在")
@@ -147,6 +252,7 @@ class Model:
             self._load_inputs(path, bridge=os.path.basename(path).startswith("_bridge_"))
         self._check_input_coverage()
         fpath = os.path.join(self.root, "data", "formulas", f"{self.module}.csv")
+        self._deps.append(fpath)
         if not os.path.exists(fpath):
             raise CalcError(f"找不到算式表 {self._rel(fpath)}")
         self._load_formulas(fpath)
@@ -319,7 +425,7 @@ class Model:
         if mod == self.module or mod in self._stack:
             raise CalcError(f"跨模組循環：{' → '.join(self._stack + (mod,))}")
         if mod not in self.ext:
-            self.ext[mod] = Model(self.root, mod, self._stack)
+            self.ext[mod] = Model(self.root, mod, self._stack, _ctx=self._ctx)
         return self.ext[mod]
 
     def has_name(self, name):

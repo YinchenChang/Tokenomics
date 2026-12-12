@@ -1,0 +1,25 @@
+tier,item,value,unit,note_zh
+Luna,epochs_at_example,45.013427734375,輪,題數 100000、樣本 16、長度 32768 時需要的輪數
+Luna,epochs_at_v22_6_osl,180.0537109375,輪,題數 100000、樣本 16、長度用 v22.6 該層級 8192 時需要的輪數
+Luna,epochs_at_base,7.999310632062946,輪,其他三項取 base 時需要的輪數
+Luna,tasks_at_base_1epoch,2332179.7743741795,題,樣本、長度取 base、只跑 1 輪時需要的題數
+Luna,tasks_at_example_1epoch,4501342.7734375,題,樣本 16、長度 32768、只跑 1 輪時需要的題數
+Luna,ratio_old_over_base,1.7887002346429557,x,v22.6 倒推值 ÷ 新 base
+Sol,epochs_at_example,45.013427734375,輪,題數 100000、樣本 16、長度 32768 時需要的輪數
+Sol,epochs_at_v22_6_osl,90.02685546875,輪,題數 100000、樣本 16、長度用 v22.6 該層級 16384 時需要的輪數
+Sol,epochs_at_base,7.999310632062946,輪,其他三項取 base 時需要的輪數
+Sol,tasks_at_base_1epoch,2332179.7743741795,題,樣本、長度取 base、只跑 1 輪時需要的題數
+Sol,tasks_at_example_1epoch,4501342.7734375,題,樣本 16、長度 32768、只跑 1 輪時需要的題數
+Sol,ratio_old_over_base,1.7887002346429557,x,v22.6 倒推值 ÷ 新 base
+Terra,epochs_at_example,45.013427734375,輪,題數 100000、樣本 16、長度 32768 時需要的輪數
+Terra,epochs_at_v22_6_osl,90.02685546875,輪,題數 100000、樣本 16、長度用 v22.6 該層級 16384 時需要的輪數
+Terra,epochs_at_base,7.999310632062946,輪,其他三項取 base 時需要的輪數
+Terra,tasks_at_base_1epoch,2332179.7743741795,題,樣本、長度取 base、只跑 1 輪時需要的題數
+Terra,tasks_at_example_1epoch,4501342.7734375,題,樣本 16、長度 32768、只跑 1 輪時需要的題數
+Terra,ratio_old_over_base,1.7887002346429557,x,v22.6 倒推值 ÷ 新 base
+Astra,epochs_at_example,183.10546875,輪,題數 100000、樣本 16、長度 32768 時需要的輪數
+Astra,epochs_at_v22_6_osl,183.10546875,輪,題數 100000、樣本 16、長度用 v22.6 該層級 32768 時需要的輪數
+Astra,epochs_at_base,32.539568672798424,輪,其他三項取 base 時需要的輪數
+Astra,tasks_at_base_1epoch,9486832.980505139,題,樣本、長度取 base、只跑 1 輪時需要的題數
+Astra,tasks_at_example_1epoch,18310546.875,題,樣本 16、長度 32768、只跑 1 輪時需要的題數
+Astra,ratio_old_over_base,7.27606875108999,x,v22.6 倒推值 ÷ 新 base

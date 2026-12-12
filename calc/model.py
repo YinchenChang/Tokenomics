@@ -1,4 +1,9 @@
-"""讀輸入表與算式表、檢查、依相依順序計算、寫結果表（規格 v0.1 第 2–7 節）。"""
+"""讀輸入表與算式表、檢查、依相依順序計算、寫結果表（規格 v0.2 第 2–7 節）。
+
+v0.2 新增：輸入表選用欄（source2、label_zh、tag_note）、標記的括號說明與「／」雙標記、
+過渡標記（待證據、—）、模組登記表 data/modules.csv（橋接檔與額外輸入檔）、
+維度對應（dims.csv 的 map 欄）、跨模組引用（模組.名稱）、沿用他模組算式（@模組.名稱）、
+以及 compute(overrides) 供擬合工具替換個別格。"""
 import csv
 import glob
 import itertools
@@ -9,13 +14,52 @@ from .expr import FUNCS, CalcError, dims_used, evaluate, parse, refs
 
 INPUT_FIXED = ["name", "value", "unit", "tag", "low", "high",
                "source", "date", "note_zh"]
+OPTIONAL_COLS = ["source2", "label_zh", "tag_note"]  # 選用欄，不是維度（規格 v0.2 第 3.1 節）
 FORMULA_COLS = ["name", "dims", "expr", "unit", "note_zh"]
 TAGS = {"Verified", "Interested-party", "Analogy", "Assumed", "Derived",
         "Decision"}
 RANGE_TAGS = {"Analogy", "Assumed"}
+TRANSITIONAL_TAGS = {"待證據", "—"}  # 搬家期間的過渡值：只發警告（規格 v0.2 第 3.3 節）
+TAG_PAREN_RE = re.compile(r"^(.*?)\s*[（(](.*)[）)]\s*$")
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 BRIDGE_SOURCE_RE = re.compile(r"^v[0-9.]+ 活頁簿 [A-Za-z_0-9]+![A-Z]+[0-9]+")
 RESERVED = set(FUNCS)
+
+
+def parse_tag(text):
+    """標記文字 → (主標記清單, 錯誤訊息或 None, 是否為過渡值)。
+
+    允許：標準標記；標準標記＋括號說明（例 Interested-party（NVIDIA））；
+    以「／」連接的兩個標準標記（例 Derived／Assumed）；過渡值 待證據、—；空白。"""
+    t = (text or "").strip()
+    if not t:
+        return [], None, False
+    if t in TRANSITIONAL_TAGS:
+        return [], None, True
+    m = TAG_PAREN_RE.match(t)
+    core = m.group(1).strip() if m else t
+    parts = [p.strip() for p in core.split("／")]
+    if len(parts) > 2:
+        return [], f"tag {t!r} 最多兩個標記以「／」連接", False
+    bad = [p for p in parts if p not in TAGS]
+    if bad:
+        return [], f"tag {t!r} 不在規格清單（無法辨識 {bad}）", False
+    return parts, None, False
+
+
+class _Coords(dict):
+    """本格座標；查不到的維度依 dims.csv 的 map 欄由本格其他維度對應過去。"""
+
+    def __init__(self, base, dim_map):
+        super().__init__(base)
+        self._map = dim_map
+
+    def __missing__(self, d):
+        for p, k in list(self.items()):
+            m = self._map.get((p, k), {})
+            if d in m:
+                return m[d]
+        raise CalcError(f"本格 {dict(self)} 沒有對應到維度 {d} 的鍵（dims.csv map 欄）")
 
 
 def default_root():
@@ -39,9 +83,13 @@ def _float(text, where):
 
 
 class Model:
-    def __init__(self, root, module):
+    def __init__(self, root, module, _stack=()):
         self.root = root
         self.module = module
+        self._stack = tuple(_stack) + (module,)
+        self.ext = {}         # 跨模組引用：模組名 -> Model
+        self.dim_map = {}     # (dim, key) -> {另一維度: 鍵}
+        self.dim_maps_to = {}  # dim -> 這個維度可對應到的其他維度集合
         self.errors = []      # 致命錯誤（build 會停）
         self.warnings = []    # 規格要求但搬家期間允許暫缺的項目
         self.dim_keys = {}    # dim -> [key, ...]（依 order）
@@ -56,12 +104,38 @@ class Model:
     def _rel(self, path):
         return os.path.relpath(path, self.root)
 
+    def _registry(self):
+        """data/modules.csv：module、bridges（* 全部｜空白＝無｜以 ; 分隔的來源頁）、inputs（額外輸入檔，以 ; 分隔）。
+        模組沒有登記時沿用 v0.1：讀全部橋接檔、沒有額外輸入檔。"""
+        path = os.path.join(self.root, "data", "modules.csv")
+        if not os.path.exists(path):
+            return None
+        _, rows = _read_csv(path)
+        for _, r in rows:
+            if (r.get("module") or "").strip() == self.module:
+                return r
+        return None
+
     def _load(self):
         self._load_dims()
-        files = [os.path.join(self.root, "data", "inputs", f"{self.module}.csv")]
-        files += sorted(glob.glob(os.path.join(self.root, "data", "inputs", "_bridge_*.csv")))
+        inp_dir = os.path.join(self.root, "data", "inputs")
+        files = [os.path.join(inp_dir, f"{self.module}.csv")]
         if not os.path.exists(files[0]):
             raise CalcError(f"找不到輸入表 {self._rel(files[0])}")
+        reg = self._registry()
+        extra = []
+        if reg is None or (reg.get("bridges") or "").strip() == "*":
+            bridges = sorted(glob.glob(os.path.join(inp_dir, "_bridge_*.csv")))
+        else:
+            bridges = [os.path.join(inp_dir, f"_bridge_{b.strip()}.csv")
+                       for b in (reg.get("bridges") or "").split(";") if b.strip()]
+        if reg is not None:
+            extra = [os.path.join(inp_dir, f"{x.strip()}.csv")
+                     for x in (reg.get("inputs") or "").split(";") if x.strip()]
+        for path in extra + bridges:
+            if not os.path.exists(path):
+                self.errors.append(f"data/modules.csv：{self.module} 登記的 {self._rel(path)} 不存在")
+        files += [p for p in extra + bridges if os.path.exists(p)]
         for path in files:
             self._load_inputs(path, bridge=os.path.basename(path).startswith("_bridge_"))
         self._check_input_coverage()
@@ -80,6 +154,7 @@ class Model:
         path = os.path.join(self.root, "data", "dims.csv")
         cols, rows = _read_csv(path)
         tmp = {}
+        maps = []
         for ln, r in rows:
             d, k = r["dim"].strip(), r["key"].strip()
             where = f"{self._rel(path)}:{ln}"
@@ -89,11 +164,27 @@ class Model:
                 self.errors.append(f"{where}：鍵不合規則 {k!r}")
             tmp.setdefault(d, []).append((_float(r["order"], where), k))
             self.dim_labels[(d, k)] = r.get("label_zh", "")
+            mp = {}
+            for part in filter(None, ((r.get("map") or "").split(";"))):
+                if "=" not in part:
+                    self.errors.append(f"{where}：map 欄寫法應為 維度=鍵；以 ; 分隔，看到 {part!r}")
+                    continue
+                d2, k2 = (x.strip() for x in part.split("=", 1))
+                mp[d2] = k2
+                maps.append((where, d, d2, k2))
+            self.dim_map[(d, k)] = mp
         for d, lst in tmp.items():
             keys = [k for _, k in sorted(lst)]
             if len(set(keys)) != len(keys):
                 self.errors.append(f"{self._rel(path)}：維度 {d} 有重複的鍵")
             self.dim_keys[d] = keys
+        for where, d, d2, k2 in maps:
+            if d2 == d or d2 not in tmp:
+                self.errors.append(f"{where}：map 指向未定義或自身的維度 {d2}")
+            elif k2 not in self.dim_keys[d2]:
+                self.errors.append(f"{where}：map {d2}={k2} 鍵未定義")
+            else:
+                self.dim_maps_to.setdefault(d, set()).add(d2)
 
     def _load_inputs(self, path, bridge):
         cols, rows = _read_csv(path)
@@ -102,7 +193,7 @@ class Model:
         if missing:
             self.errors.append(f"{rel}：缺欄位 {missing}")
             return
-        dimcols = [c for c in cols if c not in INPUT_FIXED]
+        dimcols = [c for c in cols if c not in INPUT_FIXED and c not in OPTIONAL_COLS]
         for d in dimcols:
             if d not in self.dim_keys:
                 self.errors.append(f"{rel}：欄位 {d} 不是已定義的維度（data/dims.csv）")
@@ -123,10 +214,13 @@ class Model:
                 self.errors.append(str(e))
                 continue
             tag = (r["tag"] or "").strip()
-            if tag and tag not in TAGS:
-                self.errors.append(f"{where}：tag {tag!r} 不在規格清單")
+            prim, terr, transitional = parse_tag(tag)
+            if terr:
+                self.errors.append(f"{where}：{terr}")
+            if transitional:
+                self.warnings.append(f"{where}：{name} tag 為過渡值 {tag!r}（--strict 不通過）")
             if bridge:
-                if tag != "Derived":
+                if prim != ["Derived"]:
                     self.errors.append(f"{where}：橋接表的 tag 必須是 Derived")
                 if not BRIDGE_SOURCE_RE.match(r["source"] or ""):
                     self.errors.append(f"{where}：橋接表 source 須寫「v<版> 活頁簿 <頁>!<格>」")
@@ -138,7 +232,7 @@ class Model:
                         _float(r[b], where)
                     except CalcError as e:
                         self.errors.append(str(e))
-            if tag in RANGE_TAGS and not ((r["low"] or "").strip() and (r["high"] or "").strip()):
+            if set(prim) & RANGE_TAGS and not ((r["low"] or "").strip() and (r["high"] or "").strip()):
                 self.warnings.append(f"{where}：{name} 為 {tag} 但缺 low/high")
             ent = self.inputs.setdefault(name, {"dims": dims, "unit": r["unit"], "cells": {}, "files": set()})
             ent["files"].add(rel)
@@ -153,6 +247,7 @@ class Model:
             row = dict(r)
             row["_where"] = where
             row["_value"] = val
+            row["_tags"] = prim
             ent["cells"][coords] = row
 
     def _check_input_coverage(self):
@@ -186,27 +281,68 @@ class Model:
                 self.errors.append(f"{where}：未定義的維度 {bad}")
                 continue
             dims = tuple(d for d in self.dim_order() if d in dims)
+            expr_text, reused = (r["expr"] or "").strip(), None
+            if expr_text.startswith("@"):
+                # 沿用他模組的算式文字，名稱在本模組解析（規格 v0.2 第 4.6 節）
+                ref = expr_text[1:].strip()
+                mod, _, fname = ref.partition(".")
+                try:
+                    other = self._ext(mod)
+                except CalcError as e:
+                    self.errors.append(f"{where}：{name} 沿用 {ref} 失敗：{e}")
+                    continue
+                if fname not in other.formulas:
+                    self.errors.append(f"{where}：{name} 沿用的 {ref} 不是 {mod} 的算式")
+                    continue
+                reused = ref
+                expr_text = other.formulas[fname]["expr"]
             try:
-                ast = parse(r["expr"] or "", self.dim_keys.keys())
+                ast = parse(expr_text, self.dim_keys.keys())
             except CalcError as e:
                 self.errors.append(f"{where}：{name} 算式錯誤：{e}")
                 continue
-            self.formulas[name] = {"dims": dims, "expr": r["expr"], "ast": ast,
+            self.formulas[name] = {"dims": dims, "expr": expr_text, "ast": ast, "reused_from": reused,
                                    "unit": r["unit"], "note": r["note_zh"], "where": where}
 
     def dim_order(self):
         return list(self.dim_keys.keys())
 
+    def _ext(self, mod):
+        """載入被引用的模組（同一 root、同一 dims.csv）；禁止跨模組循環。"""
+        if mod == self.module or mod in self._stack:
+            raise CalcError(f"跨模組循環：{' → '.join(self._stack + (mod,))}")
+        if mod not in self.ext:
+            self.ext[mod] = Model(self.root, mod, self._stack)
+        return self.ext[mod]
+
+    def has_name(self, name):
+        if "." in name:
+            mod, _, n = name.partition(".")
+            try:
+                other = self._ext(mod)
+            except CalcError as e:
+                self.errors.append(str(e))
+                return False
+            return n in other.inputs or n in other.formulas
+        return name in self.inputs or name in self.formulas
+
     def dims_of(self, name):
+        if "." in name:
+            mod, _, n = name.partition(".")
+            return self.ext[mod].dims_of(n)
         if name in self.inputs:
             return self.inputs[name]["dims"]
         return self.formulas[name]["dims"]
+
+    def reachable(self, d, fdims):
+        """維度 d 在宣告維度 fdims 的算式裡是否可用（直接宣告，或由某個宣告維度對應過去）。"""
+        return d in fdims or any(d in self.dim_maps_to.get(p, ()) for p in fdims)
 
     def _check_formulas(self):
         for name, f in self.formulas.items():
             where = f["where"]
             for _, rn, sel in refs(f["ast"]):
-                if rn not in self.inputs and rn not in self.formulas:
+                if not self.has_name(rn):
                     self.errors.append(f"{where}：{name} 用到未定義的名稱 {rn}")
                     continue
                 rd = self.dims_of(rn)
@@ -216,12 +352,12 @@ class Model:
                     elif k not in self.dim_keys[d]:
                         self.errors.append(f"{where}：{rn}[{d}={k}] 鍵未定義")
                 free = [d for d in rd if d not in sel]
-                extra = [d for d in free if d not in f["dims"]]
+                extra = [d for d in free if not self.reachable(d, f["dims"])]
                 if extra:
                     self.errors.append(
                         f"{where}：維度不符：{name} 宣告 {list(f['dims'])}，但 {rn} 帶有 {extra}")
             for d in dims_used(f["ast"]):
-                if d not in f["dims"]:
+                if not self.reachable(d, f["dims"]):
                     self.errors.append(f"{where}：{name} 使用維度變數 {d} 但未宣告該維度")
 
     def _toposort(self):
@@ -254,10 +390,19 @@ class Model:
         self.order = order
 
     # ------------------------------------------------------------ compute
-    def compute(self):
+    def compute(self, overrides=None):
+        """依序計算。overrides＝{name: {座標 tuple: 值}}：算完該名稱後以這些值取代對應格
+        （供擬合工具試算參數；不寫檔）。"""
+        overrides = overrides or {}
         vals = {}
+        for mod, other in self.ext.items():
+            if not other.values:
+                other.compute()
+            for n, cells in other.values.items():
+                vals[f"{mod}.{n}"] = cells
         for name, ent in self.inputs.items():
             vals[name] = {c: row["_value"] for c, row in ent["cells"].items()}
+            vals[name].update(overrides.get(name, {}))
 
         def lookup(rn, sel, coords):
             rd = self.dims_of(rn)
@@ -268,11 +413,12 @@ class Model:
             f = self.formulas[name]
             out = {}
             for combo in itertools.product(*[self.dim_keys[d] for d in f["dims"]]):
-                coords = dict(zip(f["dims"], combo))
+                coords = _Coords(zip(f["dims"], combo), self.dim_map)
                 try:
                     out[combo] = evaluate(f["ast"], lookup, coords)
                 except CalcError as e:
                     raise CalcError(f"{f['where']}：{name}{list(combo)} 計算失敗：{e}")
+            out.update(overrides.get(name, {}))
             vals[name] = out
         self.values = vals
         return vals

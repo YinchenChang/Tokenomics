@@ -17,7 +17,7 @@ _TOKEN_RE = re.compile(r"""
     (?P<ws>\s+)
   | (?P<num>(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)
   | (?P<str>"[^"]*")
-  | (?P<name>[A-Za-z_][A-Za-z0-9_]*)
+  | (?P<name>[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?)
   | (?P<op>==|!=|<=|>=|[-+*/^(),<>\[\]=])
 """, re.VERBOSE)
 
@@ -129,7 +129,13 @@ class _Parser:
             return node
         if kind == "name":
             self.i += 1
-            if self.peek() == ("op", "("):
+            if "." in val:  # 跨模組引用 模組.名稱（規格 v0.2 第 7.4 節）
+                mod, _, base = val.partition(".")
+                if self.peek() == ("op", "("):
+                    raise CalcError(f"{val}( ：函式名稱不可帶模組前綴")
+                if re.match(r"^\$?[A-Za-z]{1,3}\$?\d+$", base):
+                    raise CalcError(f"{val} 看起來像儲存格位址；算式只能用名稱")
+            if "." not in val and self.peek() == ("op", "("):
                 if val not in FUNCS:
                     raise CalcError(f"未列於規格的函式 {val}()")
                 self.i += 1
@@ -144,7 +150,7 @@ class _Parser:
                 if len(args) < lo or (hi is not None and len(args) > hi):
                     raise CalcError(f"函式 {val}() 參數數目不對：{len(args)}")
                 return ("call", val, args)
-            if val in self.dim_names:
+            if "." not in val and val in self.dim_names:
                 return ("dim", val)
             if re.match(r"^\$?[A-Za-z]{1,3}\$?\d+$", val):
                 raise CalcError(f"{val} 看起來像儲存格位址；算式只能用名稱")

@@ -1,0 +1,172 @@
+name,dims,expr,unit,note_zh
+isl,rls,rs_isl,tok,驗證點自己的值（rl_validate_step.csv rs_isl）：每條軌跡新輸入合計（各回合加總）
+osl,rls,rs_osl,tok,驗證點自己的值（rl_validate_step.csv rs_osl）：每條軌跡輸出合計（各回合加總，含思考）
+turns,rls,rs_turns,回合,驗證點自己的值（rl_validate_step.csv rs_turns）：回合數
+group,rls,rs_group,個,驗證點自己的值（rl_validate_step.csv rs_group）：每題樣本數
+prefix_shared,rls,rs_prefix_shared,%,驗證點自己的值（rl_validate_step.csv rs_prefix_shared）：同題樣本共用開頭比例
+sample_passes,rls,rs_sample_passes,次,驗證點自己的值（rl_validate_step.csv rs_sample_passes）：每個樣本被訓練次數
+grad_passes,rls,rs_grad_passes,次,驗證點自己的值（rl_validate_step.csv rs_grad_passes）：每次 rollout 權重更新次數（只用在對照列）
+ref_fwd,rls,rs_ref_fwd,選擇,驗證點自己的值（rl_validate_step.csv rs_ref_fwd）：參考模型前向（0／1）
+value_fwd,rls,rs_value_fwd,選擇,驗證點自己的值（rl_validate_step.csv rs_value_fwd）：價值模型前向（0／1）
+mtp_drafts,rls,rs_mtp,tok,驗證點自己的值（rl_validate_step.csv rs_mtp）：推測解碼草稿數
+in_turn,rls,@rl_compute.in_turn,tok,沿用 rl_compute.in_turn 的算式
+out_turn,rls,@rl_compute.out_turn,tok,沿用 rl_compute.out_turn 的算式
+in_fresh,rls,@rl_compute.in_fresh,tok,沿用 rl_compute.in_fresh 的算式
+in_cached_shared,rls,@rl_compute.in_cached_shared,tok,沿用 rl_compute.in_cached_shared 的算式
+in_cached_reread,rls,@rl_compute.in_cached_reread,tok,沿用 rl_compute.in_cached_reread 的算式
+in_cached,rls,@rl_compute.in_cached,tok,沿用 rl_compute.in_cached 的算式
+ctx_decode,rls,@rl_compute.ctx_decode,tok,沿用 rl_compute.ctx_decode 的算式
+ctx_prefill,rls,@rl_compute.ctx_prefill,tok,沿用 rl_compute.ctx_prefill 的算式
+moe_layers,rls,rs_layers - rs_dense_layers,層,MoE 層數＝總層數 − 前段稠密 FFN 層數（稠密模型＝0）
+attn_params_layer,rls,2 * rs_d_model * rs_heads * rs_head_dim + 2 * rs_d_model * rs_kv_heads * rs_head_dim,param,每層注意力參數＝Q、O（d×heads×head_dim）＋K、V（d×kv_heads×head_dim）；不含偏置與 norm
+expert_params_one,rls,3 * rs_d_model * rs_moe_ffn,param,每個專家參數＝SwiGLU 三個矩陣 × d × 專家中間維度
+dense_ffn_params,rls,rs_dense_layers * 3 * rs_d_model * rs_ffn,param,稠密 FFN 層參數合計（稠密模型＝全部層）
+shared_ffn_params,rls,moe_layers * rs_shared_experts * expert_params_one,param,共享專家參數合計（每個 token 都會用到，歸非專家）
+router_params,rls,moe_layers * rs_d_model * rs_experts,param,路由器參數
+embed_params,rls,2 * rs_vocab * rs_d_model,param,輸入詞嵌入＋輸出 LM head（不共用權重）
+arch_exp_params,rls,moe_layers * rs_experts * expert_params_one / 1e9,B,專家參數（routed experts 全部；決定權重記憶體）
+arch_nonexp_params,rls,(rs_layers * attn_params_layer + dense_ffn_params + shared_ffn_params + router_params + embed_params) / 1e9,B,非專家參數（注意力＋稠密 FFN＋共享專家＋路由器＋詞嵌入；不含 MTP 層）
+arch_total_params,rls,arch_exp_params + arch_nonexp_params,B,檢查列：總參數（與公布值比）
+arch_active_params,rls,arch_nonexp_params - rs_vocab * rs_d_model / 1e9 + moe_layers * rs_active_experts * expert_params_one / 1e9,B,每 token 啟用參數（算 FLOPs 用）＝非專家 − 輸入詞嵌入（查表、不做矩陣乘）＋每 token 啟用的 routed experts
+layers,rls,rs_layers,層,層數
+d_model,rls,rs_d_model,,d_model
+routed_experts,rls,rs_active_experts,個,每 token 啟用 routed experts（稠密＝0，EP 通訊項為 0）
+arch_kv_bpt,rls,2 * rs_kv_heads * rs_head_dim * rs_layers * rs_kv_bytes_elem,B,KV bytes/token＝2（K、V）× KV heads × head 維度 × 層數 × 每元素 bytes
+attn_flops_per_tok,rls,4 * rs_heads * rs_head_dim * rs_layers,FLOP,注意力 FLOPs／被注意 token（與 rl_validate 的 Olmo 同法）
+full_attn_frac,rls,rs_full_attn_frac,%,全注意力層比例（三個驗證點都是全注意力＝1）
+full_attn_span,rls,0,tok,全注意力跨度上限（0＝不設上限）
+other_compress,rls,1,x,其他層壓縮比（不適用）
+other_window,rls,0,tok,其他層滑動窗（不適用：全部全注意力）
+arch_scale_gen,,calib_bench.arch_scale_gen,x,模型規模倍數（定義＝1）
+hbm_gb,rls,rs_hbm_gb,GB/GPU,驗證點晶片 HBM 容量（H200 141；H100、H800 80）
+hbm_bw_tbs,rls,rs_hbm_bw_tbs,TB/s/GPU,驗證點晶片 HBM 頻寬（H200 4.8；H100、H800 3.35）
+ep_bw_tbs,rls,rs_ep_bw_tbs,TB/s/GPU,EP 通訊頻寬（INTELLECT-3 假設 EP 在單節點內走 NVLink；稠密模型不用）
+ep_width_base,rls,perf_batch.ep_width_base,GPU,讀 perf_batch.ep_width_base（H100）
+prefill_gpus,rls,perf_batch.prefill_gpus,GPU,讀 perf_batch.prefill_gpus（H100）
+h_wb,,perf_batch.h_wb,x,讀 perf_batch.h_wb
+h_kv,,perf_batch.h_kv,x,讀 perf_batch.h_kv
+h_flop,,perf_batch.h_flop,x,讀 perf_batch.h_flop
+h_etad,,perf_batch.h_etad,x,讀 perf_batch.h_etad
+h_tl,,perf_batch.h_tl,x,讀 perf_batch.h_tl
+prod_derate,,perf_batch.prod_derate,x,讀 perf_batch.prod_derate
+draft_accept,,perf_batch.draft_accept,%,讀 perf_batch.draft_accept
+hbm_reserve,,perf_batch.hbm_reserve,%,讀 perf_batch.hbm_reserve
+nonexp_hbm_cap,,perf_batch.nonexp_hbm_cap,%,讀 perf_batch.nonexp_hbm_cap
+exp_hbm_cap,,perf_batch.exp_hbm_cap,%,讀 perf_batch.exp_hbm_cap
+ep_bytes_per_elem,,perf_batch.ep_bytes_per_elem,B,讀 perf_batch.ep_bytes_per_elem
+kv_read_eff,,perf_batch.kv_read_eff,%,讀 perf_batch.kv_read_eff
+ep_link_eff,,perf_batch.ep_link_eff,%,讀 perf_batch.ep_link_eff
+cache_load_tbs,,perf_batch.cache_load_tbs,TB/s,讀 perf_batch.cache_load_tbs
+calib_eta_p,rls,perf_batch.calib_eta_p,%,讀 perf_batch.calib_eta_p（H100；H200、H800 計算單元與 H100 相同，沿用）
+pbc_cal_batch_eta_d,rls,perf_batch.pbc_cal_batch_eta_d,x,讀 perf_batch.pbc_cal_batch_eta_d（H100）
+ttft_max_s,,perf_batch.ttft_max_s[tier=Astra],s,TTFT 上限（取一級 5 秒；驗證點不綁定）
+spec_expert_bpp,rls,rs_infer_bpp,B,專家權重 bytes/param（rollout 精度）
+spec_nonexp_bpp,rls,rs_infer_bpp,B,非專家權重 bytes/param（rollout 精度）
+peak_pf,rls,"where(rs_infer_bpp >= 2, rs_h100_bf16_pf, perf_batch.peak_pf)",PF/GPU,rollout 計算峰值＝rollout 實際精度的峰值：BF16（每參數 2 B）用 H100 BF16 0.989 PF；FP8 用 perf_batch 的 H100 FP8 1.979 PF（H200、H800 計算峰值與 H100 相同）。與 rl_validate 同法
+calib_eta_d,rls,perf_batch.calib_eta_d,%,H100 解碼效率中心（4.29%，FP8 資料擬合；對 BF16 峰值沿用同比例＝假設，與 rl_validate 同）
+calib_layer_lat_us,rls,perf_batch.calib_layer_lat_us,µs,H100 每層延遲中心（242 µs）
+gen_window_s,rls,rs_step_s * rs_gen_frac,秒,每步可用來生成的牆鐘秒數＝每步秒數 × 生成占比（非同步分離式＝1）
+slo_tps,rls,osl / gen_window_s,tok/s,rollout 每用戶速度下限＝每條軌跡輸出 ÷ 每步生成時間（平均長度；長尾要更快）
+expert_bpp,rls,@perf_batch.expert_bpp,B,沿用 perf_batch.expert_bpp 的算式
+nonexp_bpp,rls,@perf_batch.nonexp_bpp,B,沿用 perf_batch.nonexp_bpp 的算式
+active_params,rls,@perf_batch.active_params,B,沿用 perf_batch.active_params 的算式
+nonexp_params,rls,@perf_batch.nonexp_params,B,沿用 perf_batch.nonexp_params 的算式
+exp_params,rls,@perf_batch.exp_params,B,沿用 perf_batch.exp_params 的算式
+accepted_per_step,rls,@perf_batch.accepted_per_step,tok,沿用 perf_batch.accepted_per_step 的算式
+eta_p,rls,@perf_batch.eta_p,%,沿用 perf_batch.eta_p 的算式
+eta_d,rls,@perf_batch.eta_d,%,沿用 perf_batch.eta_d 的算式
+layer_lat_us,rls,@perf_batch.layer_lat_us,µs,沿用 perf_batch.layer_lat_us 的算式
+flops_decode_g,rls,@perf_batch.flops_decode_g,GFLOP,沿用 perf_batch.flops_decode_g 的算式
+flops_prefill_g,rls,@perf_batch.flops_prefill_g,GFLOP,沿用 perf_batch.flops_prefill_g 的算式
+hbm_avail_gb,rls,@perf_batch.hbm_avail_gb,GB,沿用 perf_batch.hbm_avail_gb 的算式
+attn_tp_auto,rls,@perf_batch.attn_tp,,沿用 perf_batch.attn_tp 的算式（自動注意力 TP）
+attn_tp,rls,"where(rs_tp_fixed > 0, rs_tp_fixed, attn_tp_auto)",,注意力 TP：驗證點有公布就用公布值（LlamaRL 生成端 mp8），否則自動
+ep_width_auto,rls,@perf_batch.ep_width,GPU,沿用 perf_batch.ep_width 的算式（自動 EP 寬度；H100 底數 64 是 DeepSeek 跨節點寬 EP 的設定）
+ep_width,rls,"where(rs_ep_fixed > 0, rs_ep_fixed, ep_width_auto)",GPU,EP 寬度：驗證點有設定就用（INTELLECT-3 假設單節點 8 顆），否則自動
+weight_gb,rls,@perf_batch.weight_gb,GB,沿用 perf_batch.weight_gb 的算式
+weight_frac,rls,@perf_batch.weight_frac,%,沿用 perf_batch.weight_frac 的算式
+prefill_tps_gpu,rls,@perf_batch.prefill_tps_gpu,tok/s,沿用 perf_batch.prefill_tps_gpu 的算式
+ttft_s,rls,@perf_batch.ttft_s,s,沿用 perf_batch.ttft_s 的算式
+ttft_ok,rls,@perf_batch.ttft_ok,,沿用 perf_batch.ttft_ok 的算式
+t_fixed_ms,rls,@perf_batch.t_fixed_ms,ms,沿用 perf_batch.t_fixed_ms 的算式
+t_seq_compute_ms,rls,@perf_batch.t_seq_compute_ms,ms,沿用 perf_batch.t_seq_compute_ms 的算式
+t_seq_kv_ms,rls,@perf_batch.t_seq_kv_ms,ms,沿用 perf_batch.t_seq_kv_ms 的算式
+t_seq_ep_ms,rls,@perf_batch.t_seq_ep_ms,ms,沿用 perf_batch.t_seq_ep_ms 的算式
+t_seq_ms,rls,@perf_batch.t_seq_ms,ms,沿用 perf_batch.t_seq_ms 的算式
+seq_bind,rls,@perf_batch.seq_bind,,沿用 perf_batch.seq_bind 的算式
+batch_slo,rls,@perf_batch.batch_slo,序列/GPU,沿用 perf_batch.batch_slo 的算式
+batch_hbm,rls,@perf_batch.batch_hbm,序列/GPU,沿用 perf_batch.batch_hbm 的算式
+batch,rls,@perf_batch.batch,序列/GPU,沿用 perf_batch.batch 的算式
+decode_tps_gpu,rls,@perf_batch.decode_tps_gpu,tok/s,沿用 perf_batch.decode_tps_gpu 的算式
+user_tps,rls,@perf_batch.user_tps,tok/s,沿用 perf_batch.user_tps 的算式
+binding,rls,@perf_batch.binding,,沿用 perf_batch.binding 的算式
+kv_frac_hbm,rls,@perf_batch.kv_frac_hbm,%,沿用 perf_batch.kv_frac_hbm 的算式
+gpu_s_per_m_prefill,rls,@perf_batch.gpu_s_per_m_prefill,GPU-s/M,沿用 perf_batch.gpu_s_per_m_prefill 的算式
+gpu_s_per_m_cached,rls,@perf_batch.gpu_s_per_m_cached,GPU-s/M,沿用 perf_batch.gpu_s_per_m_cached 的算式
+gpu_s_per_m_decode,rls,@perf_batch.gpu_s_per_m_decode,GPU-s/M,沿用 perf_batch.gpu_s_per_m_decode 的算式
+mfu_decode,rls,@perf_batch.mfu_decode,%,沿用 perf_batch.mfu_decode 的算式
+roll_prefill_s,rls,@rl_compute.roll_prefill_s,GPU-s,沿用 rl_compute.roll_prefill_s 的算式
+roll_cached_s,rls,@rl_compute.roll_cached_s,GPU-s,沿用 rl_compute.roll_cached_s 的算式
+roll_decode_s,rls,@rl_compute.roll_decode_s,GPU-s,沿用 rl_compute.roll_decode_s 的算式
+roll_eff_s,rls,@rl_compute.roll_eff_s,GPU-s,沿用 rl_compute.roll_eff_s 的算式
+rl_sample_isl,rls,isl,tok,供沿用 training 算式的名稱
+rl_sample_osl,rls,osl,tok,供沿用 training 算式的名稱
+rl_trainer_flops_per_tok_g,rls,@rl_compute.rl_trainer_flops_per_tok_g,GFLOP,沿用 rl_compute（＝training）算式：每 token 訓練 FLOPs
+mfu_pre,rls,training.mfu_pre,%,預訓練 MFU（training，H100 世代）
+rl_trainer_mfu_coef,,training.rl_trainer_mfu_coef,x,RL trainer MFU 係數（training）
+goodput,,training.goodput,%,有效訓練時間比例（training）
+trainer_util,rls,@rl_compute.trainer_util,%,沿用 rl_compute.trainer_util 的算式
+trainer_tok,rls,@rl_compute.trainer_tok,tok,沿用 rl_compute.trainer_tok 的算式
+trainer_eff_s,rls,@rl_compute.trainer_eff_s,GPU-s,沿用 rl_compute.trainer_eff_s 的算式
+trainer_eff_s_literal,rls,@rl_compute.trainer_eff_s_literal,GPU-s,沿用 rl_compute.trainer_eff_s_literal 的算式
+ref_eff_s,rls,@rl_compute.ref_eff_s,GPU-s,沿用 rl_compute.ref_eff_s 的算式
+trainer_side_eff_s,rls,@rl_compute.trainer_side_eff_s,GPU-s,沿用 rl_compute.trainer_side_eff_s 的算式
+roll_flops,rls,@rl_compute.roll_flops,FLOP,沿用 rl_compute.roll_flops 的算式
+trainer_flops,rls,@rl_compute.trainer_flops,FLOP,沿用 rl_compute.trainer_flops 的算式
+ref_flops,rls,@rl_compute.ref_flops,FLOP,沿用 rl_compute.ref_flops 的算式
+trainer_side_flops,rls,@rl_compute.trainer_side_flops,FLOP,沿用 rl_compute.trainer_side_flops 的算式
+dec_a,rls,ctx_decode - osl / 2,tok,decode 起點位置（單回合＝isl）（同 rl_validate）
+dec_b,rls,ctx_decode + osl / 2,tok,decode 終點位置（單回合＝isl＋osl）（同 rl_validate）
+swa_dec_avg,rls,"where(dec_b <= other_window, (dec_a + dec_b) / 2, where(dec_a >= other_window, other_window, ((other_window ^ 2 - dec_a ^ 2) / 2 + other_window * (dec_b - other_window)) / (dec_b - dec_a)))",tok,"滑窗層在 decode 期間平均看到的 token＝位置 p 由 dec_a 到 dec_b 時 min(p, 窗口) 的平均（段 3A 第二輪另寫：perf 的「ctx÷壓縮比＋窗口」寫法在純滑窗、壓縮比 1 時會變成 ctx＋窗口，比全注意力還多）（同 rl_validate）"
+attended_decode,rls,"full_attn_frac * where(full_attn_span == 0, ctx_decode, min(ctx_decode, full_attn_span)) + (1 - full_attn_frac) * swa_dec_avg",tok,decode 被注意 token（全注意力層看完整上下文、滑窗層看 swa_dec_avg）；R1 全部 61 層全注意力，與 perf 同（同 rl_validate）
+attended_prefill,rls,"full_attn_frac * where(full_attn_span == 0, ctx_prefill, min(ctx_prefill, full_attn_span)) + (1 - full_attn_frac) * min(ctx_prefill, other_window)",tok,"prefill 被注意 token（滑窗層取 min(平均位置, 窗口)）（同 rl_validate）"
+kv_bpt_full,rls,@perf_batch.kv_bpt,B,KV bytes/token（所有層都存完整上下文時）；沿用 perf_batch.kv_bpt（同 rl_validate）
+kv_bpt,rls,kv_bpt_full * (full_attn_frac + (1 - full_attn_frac) * swa_dec_avg / ctx_decode),B,等效 KV bytes/token：滑窗層只存窗口內的 KV，使 kv_bpt × ctx_decode＝實際每序列 KV（R1 全注意力時等於 kv_bpt_full）（同 rl_validate）
+tr_len,rls,isl + osl,tok,trainer 每條軌跡長度（同 rl_validate）
+swa_tr_avg,rls,"where(tr_len <= other_window, tr_len / 2, (other_window ^ 2 / 2 + other_window * (tr_len - other_window)) / tr_len)",tok,"trainer：滑窗層平均看到的 token（位置 0 到軌跡長度的 min(p, 窗口) 平均）（同 rl_validate）"
+rl_trainer_attended,rls,full_attn_frac * tr_len / 2 + (1 - full_attn_frac) * swa_tr_avg,tok,trainer 平均被注意 token（另寫；training 的同名算式用「ctx÷壓縮比＋窗口」）（同 rl_validate）
+train_peak_pf,rls,training.train_peak_pf,PF/GPU,trainer 利用率的分母＝H100 FP8 1.979 PF（training 的訓練利用率是 FP8 口徑）。Olmo 3 trainer 實際以 BF16 執行（rv_train_bpp），但利用率 × FP8 峰值＝實體 FLOP/秒，所以不再乘 BF16 峰值（段 3A 第二輪更正核對 M1）（同 rl_validate）
+trainer_pf_model,rls,train_peak_pf * trainer_util * goodput,PF/GPU,模型 trainer 每顆實體算力（PFLOP/s）＝FP8 峰值 × 訓練利用率 × 有效時間比例（同 rl_validate）
+samples_step,rls,rs_prompts * rs_group,個,每步樣本數（軌跡數）＝每步題數 × 每題樣本數
+pred_roll_gpus_s,rls,"where(isnum(roll_eff_s), roll_eff_s * samples_step, roll_eff_s)",GPU-s,預測：每步 rollout 有效 GPU 秒（引擎原樣，批次不受併發上限）
+pred_tr_gpus_s,rls,trainer_side_eff_s * samples_step,GPU-s,預測：每步 trainer 側有效 GPU 秒（訓練＋參考前向）
+act_roll_gpus_s,rls,rs_gpus_rollout * gen_window_s,GPU-s,實際：每步 rollout 占用 GPU 秒＝rollout 顆數 × 每步生成時間
+act_tr_gpus_s,rls,rs_gpus_trainer * rs_step_s * rs_train_frac,GPU-s,實際：每步 trainer 時段 GPU 秒＝trainer 顆數 × 每步秒數 × 訓練占比（分離式＝1，即占用）
+r_roll_step,rls,"where(isnum(pred_roll_gpus_s), pred_roll_gpus_s / act_roll_gpus_s, pred_roll_gpus_s)",x,預測 ÷ 實際：rollout 每步 GPU 秒（有效 對 占用）。< 1 時要成立須有 1 − 本值的等待；> 1 物理上不可能（模型太慢）
+implied_roll_wait_step,rls,"where(isnum(r_roll_step), 1 - r_roll_step, r_roll_step)",%,要成立須有的 rollout 等待比例（負值＝模型預測比實際還慢）
+r_tr_step,rls,pred_tr_gpus_s / act_tr_gpus_s,x,預測 ÷ 實際：trainer 每步 GPU 秒（有效 對 trainer 時段）
+need_trainer_util_step,rls,trainer_util * goodput * r_tr_step,%,必須成立：trainer 全程忙碌時「訓練利用率 × 有效時間比例」要多少（FP8 峰值口徑；trainer 有等待則實際更高）
+pred_gen_s,rls,"where(isnum(pred_roll_gpus_s), pred_roll_gpus_s / rs_gpus_rollout, pred_roll_gpus_s)",秒,預測：每步生成牆鐘秒＝rollout 有效 GPU 秒 ÷ rollout 顆數
+pred_train_s,rls,pred_tr_gpus_s / rs_gpus_trainer,秒,預測：每步訓練牆鐘秒
+pred_step_s,rls,"where(isnum(pred_gen_s), where(rs_colocated == 1, pred_gen_s + pred_train_s + rs_step_s * rs_other_frac, max(pred_gen_s, pred_train_s)), pred_gen_s)",秒,預測每步秒：同步共用＝生成＋訓練＋其他（環境等，取實測占比）；非同步分離＝兩者取大（完全重疊）
+r_step,rls,"where(isnum(pred_step_s), pred_step_s / rs_step_s, pred_step_s)",x,預測 ÷ 實際：每步牆鐘秒
+osl_needed_lin,rls,"where(isnum(r_roll_step), osl / r_roll_step, r_roll_step)",tok,必須成立（線性近似）：rollout 全程在算時，每條軌跡平均輸出要多少 token 才填滿實際占用（忽略上下文變長使每 token 變慢，所以是上限估計）
+need_tps_gpu,rls,samples_step * osl / act_roll_gpus_s,tok/s,實際（含等待）：每顆 rollout GPU 每秒輸出 token＝每步輸出 token ÷ 占用 GPU 秒（長度是假設）
+batch_conc,rls,samples_step * rs_inflight / rs_gpus_rollout,序列/GPU,併發上限：同時在生成的軌跡 ÷ rollout 顆數（每步樣本 × 同時在飛的步數）。批次引擎本身不知道每步只有這麼多條軌跡
+batch_capped,rls,"max(0, min(batch, batch_conc))",序列/GPU,加併發上限後的批次
+decode_tps_capped,rls,"where(batch_capped > 0, batch_capped * accepted_per_step / ((t_fixed_ms + batch_capped * t_seq_ms) / 1000), 0)",tok/s,加併發上限後的 decode tok/s（與 perf.decode_tps_gpu 同一算式，只換批次）
+roll_decode_capped_s,rls,"where(decode_tps_capped > 0, osl / decode_tps_capped, ""不可達"")",GPU-s,加併發上限：每個樣本 decode 有效 GPU 秒
+roll_eff_capped_s,rls,"where(isnum(roll_decode_capped_s), roll_prefill_s + roll_cached_s + roll_decode_capped_s, roll_decode_capped_s)",GPU-s,加併發上限：每個樣本 rollout 有效 GPU 秒
+r_roll_capped,rls,"where(isnum(roll_eff_capped_s), roll_eff_capped_s * samples_step / act_roll_gpus_s, roll_eff_capped_s)",x,預測 ÷ 實際（加併發上限）：rollout 每步 GPU 秒
+pred_step_capped_s,rls,"where(isnum(roll_eff_capped_s), where(rs_colocated == 1, roll_eff_capped_s * samples_step / rs_gpus_rollout + pred_train_s + rs_step_s * rs_other_frac, max(roll_eff_capped_s * samples_step / rs_gpus_rollout, pred_train_s)), roll_eff_capped_s)",秒,預測每步秒（加併發上限）
+r_step_capped,rls,"where(isnum(pred_step_capped_s), pred_step_capped_s / rs_step_s, pred_step_capped_s)",x,預測 ÷ 實際：每步牆鐘秒（加併發上限）
+roll_pf_pred,rls,"where(isnum(roll_eff_s), roll_flops / roll_eff_s, roll_eff_s)",FLOP/s,預測：rollout 真的在算時每顆實體算力
+pred_roll_util_eff,rls,"where(isnum(roll_pf_pred), roll_pf_pred / (peak_pf * 1e15), roll_pf_pred)",%,預測 rollout 等效利用率（對 rollout 實際精度峰值）
+pred_roll_util_fp8,rls,"where(isnum(roll_pf_pred), roll_pf_pred / (perf_batch.peak_pf * 1e15), roll_pf_pred)",%,同上，對 H100 FP8 峰值 1.979 PF（換算列）
+need_roll_util_fp8,rls,roll_flops * samples_step / act_roll_gpus_s / (perf_batch.peak_pf * 1e15),%,實際（含等待）：rollout 等效利用率，對 H100 FP8 峰值
+f_speed_model,rls,"where(isnum(roll_pf_pred), trainer_pf_model * 1e15 / roll_pf_pred, roll_pf_pred)",x,模型：真的在算時 trainer 每顆算力 ÷ rollout 每顆算力（同為實體 FLOP/秒）
+pred_ratio_eff,rls,"where(isnum(roll_eff_s), roll_eff_s / trainer_side_eff_s, roll_eff_s)",x,模型：rollout ÷ trainer（有效）
+act_ratio_occ,rls,act_roll_gpus_s / act_tr_gpus_s,x,實際：rollout ÷ trainer（每步占用 GPU 秒；分離式＝顆數比）
+chk_total_params,rls,arch_total_params / rs_pub_total_b,x,檢查列：由 config 推算的總參數 ÷ 公布值（應接近 1）
+chk_active_params,rls,arch_active_params / rs_pub_active_b,x,檢查列：由 config 推算的啟用參數 ÷ 公布值（INTELLECT-3 公布 12B 不含詞嵌入；本模型的啟用參數含輸出 LM head，所以略大於 1）
+rs_ctx_max_chk,rls,rs_ctx_max,tok,上下文上限（輸入 rs_ctx_max；供 tools/rl_step_cases.py 求解）

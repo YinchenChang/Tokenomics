@@ -87,7 +87,8 @@ ROLE = {4: "value", 5: "lo", 6: "hi", 13: "ext_lo", 14: "ext_hi"}
 SUFFIX = {("value",): "", ("lo",): "_lo", ("hi",): "_hi", ("lo", "hi"): "_range", ("ext_lo",): "_ext_lo",
           ("ext_hi",): "_ext_hi", ("ext_lo", "ext_hi"): "_ext", ("value", "lo", "hi"): ""}
 ROLE_ZH = {"value": "基準", "lo": "低", "hi": "高", "ext_lo": "外部低", "ext_hi": "外部高"}
-PLACEHOLDER = "—"          # L1 外部對照欄的文字常數「—」（沒有外部對照）：不是數字，名稱對照工具視同空白照抄
+PLACEHOLDER = "—"          # L1 外部對照欄的文字常數「—」（沒有外部對照）
+EXT_NONE = ("cap_in_px", "l1_ext_none")   # 段 A 已把「—」寫成文字常值；本段的「—」格對到同一個名稱
 # 表頭：下游名稱 → 維度（每一格的文字須等於 dims.csv 該鍵的標籤）
 LABELS = {"IF_HdrGen": "gen", "IF_HdrCost": "cost", "IF_HdrTask": "task"}
 
@@ -161,7 +162,7 @@ class Ex5(f2.Ex4):
         src = self.wbv[sh].cell(r, 12).value
         if src and src != "—":
             cols += [13, 14]
-        groups, forms = {}, {}
+        groups, forms, none = {}, {}, []
         for c in cols:
             cell = f"{get_column_letter(c)}{r}"
             raw = ws[cell].value
@@ -170,6 +171,7 @@ class Ex5(f2.Ex4):
                 continue                                   # 單純轉接：名稱對照工具一路追到來源（或追到已就地翻譯的 Interface 格）
             if res["cls"] == "constant":
                 assert raw == PLACEHOLDER, f"{sh}!{cell} 是常數 {raw!r}：不是「—」，需要另列輸入"
+                none.append(cell)
                 continue
             assert res["cls"] == "operation", (cell, res["cls"])
             expr = self.tr_cell(mod, sh, cell, {})
@@ -185,6 +187,9 @@ class Ex5(f2.Ex4):
             for cell in cells:
                 cm.append([mod, sh, cell, name, "", "face",
                            f"L1 上另有運算的格（{ext_name} 所在列）：公式已就地翻成 {mod}.{name}，算出的值須等於此格"])
+        for cell in none:      # 沒有外部對照的「—」：沿用段 A 的文字常值 cap_in_px.l1_ext_none（全 repo 共用一個，不另立名稱）
+            cm.append([EXT_NONE[0], sh, cell, EXT_NONE[1], "", "face",
+                       f"L1 的文字常數格「—」（{ext_name} 所在列沒有外部對照）：對到 {EXT_NONE[0]}.{EXT_NONE[1]}（段 A 的文字常值），須逐字相同"])
         return rows, cm
 
     # ------------------------------------------------------------ 表頭

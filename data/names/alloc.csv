@@ -1,0 +1,124 @@
+ext_name,name,select,note_zh
+AL_BlendFree,al_blend_cap_free,,Alloc!C34（1 格；就在本模組的格）
+AL_BlendPaid,al_blend_cap_paid,,Alloc!C33（1 格；就在本模組的格）
+AL_CapFree,al_cap_free,,Alloc!C30:F30（4 格；就在本模組的格）
+AL_CapPaid,al_cap_paid,,Alloc!C29:F29（4 格；就在本模組的格）
+AL_D,al_d_total,,Alloc!C11（1 格；就在本模組的格）
+AL_DAPI,al_d_api,,Alloc!C5（1 格；就在本模組的格）
+AL_DChat,al_d_chat,,Alloc!C6（1 格；就在本模組的格）
+AL_DChatFree,al_d_chat_free,,Alloc!C7（1 格；就在本模組的格）
+AL_DChatPaid,al_d_chat_paid,,Alloc!C8（1 格；就在本模組的格）
+AL_DDaily,al_d_daily_ttok,,Alloc!C12（1 格；就在本模組的格）
+AL_DFree,al_d_free,,Alloc!C10（1 格；就在本模組的格）
+AL_DPaid,al_d_paid,,Alloc!C9（1 格；就在本模組的格）
+AL_FamGWyr,al_fam_gwyr_total,,Alloc!F46（1 格；就在本模組的格）
+AL_FleetBE25,al_fleet_be25,,Alloc!C158（1 格；就在本模組的格）
+AL_FleetBE25_Hi,al_fleet_be25_hi,,Alloc!E158（1 格；就在本模組的格）
+AL_FleetBE25_Lo,al_fleet_be25_lo,,Alloc!D158（1 格；就在本模組的格）
+AL_FleetHold,al_fleet_hold,,Alloc!C157（1 格；就在本模組的格）
+AL_FleetHold_Hi,al_fleet_hold_hi,,Alloc!E157（1 格；就在本模組的格）
+AL_FleetHold_Lo,al_fleet_hold_lo,,Alloc!D157（1 格；就在本模組的格）
+AL_FleetRev25,al_fleet_rev25,,Alloc!C156（1 格；就在本模組的格）
+AL_FreeServeShare,al_free_serve_share,,Alloc!C72（1 格；就在本模組的格）
+AL_FreeSpendShare,al_free_spend_share,,Alloc!C73（1 格；就在本模組的格）
+AL_GenOK,al_gen_ok,,Alloc!C26:F26（4 格；就在本模組的格）
+AL_GenShareOK,al_gen_share_ok,,Alloc!C31（1 格；就在本模組的格）
+AL_HoldGen,al_hold_gen,,Alloc!C39:F39（4 格；就在本模組的格）
+AL_HoldGen_Hi,al_hold_gen_hi,,Alloc!C155:F155（4 格；就在本模組的格）
+AL_HoldGen_Lo,al_hold_gen_lo,,Alloc!C154:F154（4 格；就在本模組的格）
+AL_HoldRD,al_hold_rd,,Alloc!C140（1 格；就在本模組的格）
+AL_HoldTrain,al_hold_train,,Alloc!C52（1 格；就在本模組的格）
+AL_ImpliedNk,al_implied_nk,,Alloc!C66（1 格；就在本模組的格）
+AL_ImpliedRDGW,al_implied_rd_gw,,Alloc!C65（1 格；就在本模組的格）
+AL_J8Gap,al_j8_gap,,Alloc!C67（1 格；就在本模組的格）
+AL_PriceFleet,al_price_fleet,,Alloc!C120（1 格；就在本模組的格）
+AL_PriceFleet25,al_price_fleet25,,Alloc!C151（1 格；就在本模組的格）
+AL_PriceFleet25_Hi,al_price_fleet25_hi,,Alloc!E151（1 格；就在本模組的格）
+AL_PriceFleet25_Lo,al_price_fleet25_lo,,Alloc!D151（1 格；就在本模組的格）
+AL_PriceGen,al_price_gen,,Alloc!C119:F119（4 格；就在本模組的格）
+AL_PriceGen25,al_price_gen25,,Alloc!C148:F148（4 格；就在本模組的格）
+AL_PriceGen25_Hi,al_price_gen25_hi,,Alloc!C150:F150（4 格；就在本模組的格）
+AL_PriceGen25_Lo,al_price_gen25_lo,,Alloc!C149:F149（4 格；就在本模組的格）
+AL_Q1,al_q1,,Alloc!C56（1 格；就在本模組的格）
+AL_Q1R2,al_q1_r2,,Alloc!C57（1 格；就在本模組的格）
+AL_Q1_Tok,al_q1_tok,,Alloc!C161（1 格；就在本模組的格）
+AL_Q1g,al_q1_growth,,Alloc!C59（1 格；就在本模組的格）
+AL_Q2,al_q2,,Alloc!C58（1 格；就在本模組的格）
+AL_Q2_Tok,al_q2_tok,,Alloc!C162（1 格；就在本模組的格）
+AL_Q2g,al_q2_growth,,Alloc!C60（1 格；就在本模組的格）
+AL_RDCost,al_rd_cost,,Alloc!C53（1 格；就在本模組的格）
+AL_RDGW,al_rd_gw,,Alloc!C50（1 格；就在本模組的格）
+AL_RDGWg,al_rd_gw_growth,,Alloc!C51（1 格；就在本模組的格）
+AL_RDGenOK,al_rd_gen_ok,,Alloc!C133:F133（4 格；就在本模組的格）
+AL_RDShareExcl,al_rd_share_excl,,Alloc!C135（1 格；就在本模組的格）
+AL_RDShareGen,al_rd_gen_share,,Alloc!C126:F126（4 格；就在本模組的格）
+AL_RDShareOK,al_rd_share_ok,,Alloc!C134（1 格；就在本模組的格）
+AL_RDWeight,al_rd_weight,,Alloc!C136:F136（4 格；就在本模組的格）
+AL_RefGWyr,al_ref_gwyr_total,,Alloc!F49（1 格；就在本模組的格）
+AL_RevGW25,al_rev_gw25,,Alloc!C153:F153（4 格；就在本模組的格）
+AL_RngQ1_Hi,al_rngcase_q1,rngcase=hi,Alloc!G170（1 格；就在本模組的格）
+AL_RngQ1_Lo,al_rngcase_q1,rngcase=lo,Alloc!G171（1 格；就在本模組的格）
+AL_RngRDGW_Hi,al_rngcase_rd_gw,rngcase=hi,Alloc!F170（1 格；就在本模組的格）
+AL_RngRDGW_Lo,al_rngcase_rd_gw,rngcase=lo,Alloc!F171（1 格；就在本模組的格）
+AL_ServeGW,al_serve_gw,,Alloc!C37（1 格；就在本模組的格）
+AL_ServeGWFree,al_serve_gw_free,,Alloc!C36（1 格；就在本模組的格）
+AL_ServeGWPaid,al_serve_gw_paid,,Alloc!C35（1 格；就在本模組的格）
+AL_ServeGWSpend,al_serve_gw_spend,,Alloc!C70（1 格；就在本模組的格）
+AL_ServeGen,al_serve_gw_gen,,Alloc!C38:F38（4 格；就在本模組的格）
+AL_ShareGen,al_gen_share,,Alloc!C18:F18（4 格；就在本模組的格）
+AL_SpendRatio,al_spend_ratio,,Alloc!C64（1 格；就在本模組的格）
+AL_TrainCol,al_train_col,,Alloc!C43（1 格；就在本模組的格）
+AL_TrainGen,al_train_gen,,Alloc!C42（1 格；就在本模組的格）
+AL_UnavailTxt,al_unavail_txt,,Alloc!C123（1 格；就在本模組的格）
+AL_UnservedFree,al_unserved_free,,Alloc!C25:F25（4 格；就在本模組的格）
+AL_UnservedGen,al_unserved_gen,,Alloc!C32（1 格；就在本模組的格）
+AL_UnservedPaid,al_unserved_paid,,Alloc!C24:F24（4 格；就在本模組的格）
+IF_AllocDemand,al_d_total,,Interface!C200（1 格；經轉接到 Alloc!C11）
+IF_AllocImpliedNk,al_implied_nk,,Interface!C201（1 格；經轉接到 Alloc!C66）
+IF_AllocQ1,al_q1,,Interface!C195（1 格；經轉接到 Alloc!C56）
+IF_AllocQ1_R2,al_q1_r2,,Interface!C196（1 格；經轉接到 Alloc!C57）
+IF_AllocQ2,al_q2,,Interface!C197（1 格；經轉接到 Alloc!C58）
+IF_AllocRDGW,al_rd_gw,,Interface!C199（1 格；經轉接到 Alloc!C50）
+IF_AllocServeGW,if_alloc_serve_gw,,Interface!C198（1 格；就在本模組的格）
+IF_AllocServeGW_Tok,al_serve_gw,,Interface!C318（1 格；經轉接到 Alloc!C37）
+IF_TokGWPaidMix,if_tok_gw_paid_mix,,Interface!C361:Q361（15 格；就在本模組的格）
+L1_Ans1,al_q1,,L1!D37（1 格；經轉接到 Alloc!C56）
+L1_Ans2,al_q2,,L1!D38（1 格；經轉接到 Alloc!C58）
+L1_Ans3,al_rd_cost,,L1!D39（1 格；經轉接到 Alloc!C53）
+L1_ExtDaily,al_d_daily_ttok,,L1!D48（1 格；經轉接到 Alloc!C12）
+L1_ExtDaily_Hi,al_d_daily_ttok,,L1!F48（1 格；經轉接到 Alloc!C12）
+L1_ExtDaily_Lo,al_d_daily_ttok,,L1!E48（1 格；經轉接到 Alloc!C12）
+L1_ExtFreeShare,al_free_serve_share,,L1!D47（1 格；經轉接到 Alloc!C72）
+L1_ExtFreeShare_Hi,al_free_serve_share,,L1!F47（1 格；經轉接到 Alloc!C72）
+L1_ExtFreeShare_Lo,al_free_serve_share,,L1!E47（1 格；經轉接到 Alloc!C72）
+L1_ExtServeGW,if_alloc_serve_gw,,L1!D46（1 格；經轉接到 Interface!C198）
+L1_ExtServeGW_Hi,if_alloc_serve_gw,,L1!F46（1 格；經轉接到 Interface!C198）
+L1_ExtServeGW_Lo,if_alloc_serve_gw,,L1!E46（1 格；經轉接到 Interface!C198）
+L1_FleetBreakeven2025,al_fleet_be25,,L1!D105（1 格；經轉接到 Alloc!C158）
+L1_FleetBreakeven2025_Hi,al_fleet_be25_hi,,L1!F105（1 格；經轉接到 Alloc!E158）
+L1_FleetBreakeven2025_Lo,al_fleet_be25_lo,,L1!E105（1 格；經轉接到 Alloc!D158）
+L1_M_2026Q2_Hi,l1_m_2026q2_hi,,L1!F119（1 格；就在本模組的格）
+L1_M_2026Q2_Lo,l1_m_2026q2_lo,,L1!E119（1 格；就在本模組的格）
+L1_M_Hi,l1_m_2026q2_hi,,L1!F121（1 格；經轉接到 L1!F119）
+L1_M_Lo,l1_m_2026q2_lo,,L1!E121（1 格；經轉接到 L1!E119）
+L1_PriceFleet25,al_price_fleet25,,L1!D104（1 格；經轉接到 Alloc!C151）
+L1_PriceFleet25_Hi,al_price_fleet25_hi,,L1!F104（1 格；經轉接到 Alloc!E151）
+L1_PriceFleet25_Lo,al_price_fleet25_lo,,L1!E104（1 格；經轉接到 Alloc!D151）
+L1_ScaleServe,l1_scale_serve,,L1!D69（1 格；就在本模組的格）
+L1_TokMW_Gen_ratio_GB200,l1_tok_gen_ratio_gb200,,L1!D58（1 格；就在本模組的格）
+L1_TokMW_Gen_ratio_GB200_Hi,l1_tok_gen_ratio_gb200,,L1!F58（1 格；就在本模組的格）
+L1_TokMW_Gen_ratio_GB200_Lo,l1_tok_gen_ratio_gb200,,L1!E58（1 格；就在本模組的格）
+L1_TokMW_Gen_ratio_GB300,l1_tok_gen_ratio_gb300,,L1!D59（1 格；就在本模組的格）
+L1_TokMW_Gen_ratio_GB300_Hi,l1_tok_gen_ratio_gb300,,L1!F59（1 格；就在本模組的格）
+L1_TokMW_Gen_ratio_GB300_Lo,l1_tok_gen_ratio_gb300,,L1!E59（1 格；就在本模組的格）
+RNG_Dem004_IF_AllocQ1_Hi,al_dem004_rng_q1_hi,,Alloc!C1394（1 格；就在本模組的格）
+RNG_Dem004_IF_AllocQ1_Lo,al_dem004_rng_q1_lo,,Alloc!C1393（1 格；就在本模組的格）
+RNG_Dem004_IF_AllocQ2_Hi,al_dem004_rng_q2_hi,,Alloc!C1396（1 格；就在本模組的格）
+RNG_Dem004_IF_AllocQ2_Lo,al_dem004_rng_q2_lo,,Alloc!C1395（1 格；就在本模組的格）
+RNG_Dem004_IF_AllocServeGW_Hi,al_dem004_rng_serve_gw_hi,,Alloc!C1392（1 格；就在本模組的格）
+RNG_Dem004_IF_AllocServeGW_Lo,al_dem004_rng_serve_gw_lo,,Alloc!C1391（1 格；就在本模組的格）
+RNG_Dem004_OutCount,al_dem004_out_count,,Alloc!C1397（1 格；就在本模組的格）
+RNG_IF_AllocQ1_Hi,al_rng_q1_hi,,Alloc!C194（1 格；就在本模組的格）
+RNG_IF_AllocQ1_Lo,al_rng_q1_lo,,Alloc!C192（1 格；就在本模組的格）
+RNG_IF_AllocRDGW_Hi,al_rng_rd_gw_hi,,Alloc!C203（1 格；就在本模組的格）
+RNG_IF_AllocRDGW_Lo,al_rng_rd_gw_lo,,Alloc!C201（1 格；就在本模組的格）

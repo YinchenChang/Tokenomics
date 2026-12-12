@@ -18,7 +18,9 @@ from test_textdb_2e import REPO, WB, _is_formula, _rows, _want, baseline_model, 
 
 CELLMAP = os.path.join(REPO, "tests", "calc", "textdb_iface_cellmap.csv")
 FACE_MODS = ["dc_cost", "alloc_in", "fleet_1gw"]
-EXPECT = {"dc_cost": 279, "alloc_in": 6, "fleet_1gw": 3}       # 各模組就地翻譯的格數
+EXT_NONE_MOD = "cap_in_px"     # L1 外部低／高欄的文字常數「—」：對到段 A 的文字常值 cap_in_px.l1_ext_none
+EXPECT = {"dc_cost": 279, "alloc_in": 6, "fleet_1gw": 3, EXT_NONE_MOD: 4}       # 各模組的格數
+NTEXT = {"fleet_1gw": 2, EXT_NONE_MOD: 4}      # 文字結果：L1!E127、F127 的「無區間」；M73、N73、M127、N127 的「—」
 # 本段解開的下游名稱（由文字資料庫出值）
 UNLOCKED = """IF_CapexFacility IF_CapexIT IF_CapexTotal IF_DeprFac IF_DeprIT IF_FacilityGW IF_GPUsPerGW IF_HdrCost IF_HdrGen
 IF_HdrTask IF_HoldAcct IF_HoldEcon IF_MaintFac IF_MaintIT IF_MaintITPost IF_MaintITWarr IF_OpexGW IF_PowerCost IF_RacksPerGW
@@ -44,7 +46,7 @@ def wbf():
 
 @pytest.fixture(scope="module")
 def models():
-    return {m: baseline_model(m) for m in FACE_MODS}
+    return {m: baseline_model(m) for m in FACE_MODS + [EXT_NONE_MOD]}
 
 
 def cellmap():
@@ -61,14 +63,14 @@ def test_statuses_and_no_duplicate_cells():
     assert {r["sheet"] for r in rows if r["status"] == "face"} == {"Interface", "L1"}
 
 
-@pytest.mark.parametrize("mod", FACE_MODS)
+@pytest.mark.parametrize("mod", FACE_MODS + [EXT_NONE_MOD])
 def test_face_cells_match(wb, wbf, models, mod):
     """就地翻譯的算式結果等於 Interface／L1 的每一格；那些格在活頁簿確實是公式。"""
     n, ntext, bad = 0, 0, []
     for r in cellmap():
         if r["status"] != "face" or r["module"] != mod:
             continue
-        assert _is_formula(wbf[r["sheet"]][r["cell"]].value), r
+        assert _is_formula(wbf[r["sheet"]][r["cell"]].value) or (mod == EXT_NONE_MOD and r["name"] == "l1_ext_none"), r
         co = {d: k for d, k in r["_coords"].items() if d in models[mod].dims_of(r["name"])}
         want, got = _want(wb, r["sheet"], r["cell"]), value_at(models[mod], r["name"], co)
         n += 1
@@ -77,7 +79,7 @@ def test_face_cells_match(wb, wbf, models, mod):
             bad.append(f"{r['sheet']}!{r['cell']} {r['name']}{co}：新 {got!r} vs 活頁簿 {want!r}")
     assert not bad, "\n".join(bad[:30]) + f"\n共 {len(bad)} 格不一致（比對 {n} 格）"
     assert n == EXPECT[mod]
-    assert ntext == (2 if mod == "fleet_1gw" else 0)      # L1!E127、F127 的「無區間」逐字比對
+    assert ntext == NTEXT.get(mod, 0)
 
 
 def test_labels_match_dims(wb):

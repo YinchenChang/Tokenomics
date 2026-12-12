@@ -78,13 +78,13 @@ CTL_Monetize,ctl_monetize,,Cap_In!$C$64（1 格；對應到 1 格）
 CTL_PriceLife,ctl_pricelife,,Cap_In!$C$63（1 格；對應到 1 格）
 L1_LDiscGen,l1_ldiscgen,,Cap_In!$C$322:$F$322（4 格；對應到 4 格）
 L1_LTotalV,l1_ltotalv,,Cap_In!$C$313:$F$313（4 格；對應到 4 格）
-L1_MAPI_Ser,l1_mapi_ser,,Cap_In!$C$206:$F$206（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MAPI_Ser,,,Cap_In!$C$206:$F$206（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）
 L1_MFleet_P25Hi,,,Cap_In!$C$286:$E$286；未對應（範圍內對應到的名稱：l1_mfleet_p25hi、l1_mfleet_p25hi_hi、l1_mfleet_p25hi_lo）
 L1_MFleet_P25Lo,,,Cap_In!$C$285:$E$285；未對應（範圍內對應到的名稱：l1_mfleet_p25lo、l1_mfleet_p25lo_hi、l1_mfleet_p25lo_lo）
 L1_MFleet_Ser,l1_mfleet_ser,,Cap_In!$C$223:$F$223（4 格；對應到 4 格）；含凍結格（橋接）
-L1_MImplied_Ser,l1_mimplied_ser,,Cap_In!$C$209:$F$209（4 格；對應到 4 格）；含凍結格（橋接）
-L1_MSeat_Ser,l1_mseat_ser,,Cap_In!$C$208:$F$208（4 格；對應到 4 格）；含凍結格（橋接）
-L1_MSub_Ser,l1_msub_ser,,Cap_In!$C$207:$F$207（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MImplied_Ser,,,Cap_In!$C$209:$F$209（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）
+L1_MSeat_Ser,,,Cap_In!$C$208:$F$208（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）
+L1_MSub_Ser,,,Cap_In!$C$207:$F$207（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）
 Cap_In!C95,,,文字常數（同列沒有數值名稱，原文存於此）：C95 為文字「—（無外部 token：OpenAI 未揭露 ChatGPT token 數）」
 Cap_In!D95,,,文字常數（同列沒有數值名稱，原文存於此）：D95 為文字「—」
 Cap_In!E95,,,文字常數（同列沒有數值名稱，原文存於此）：E95 為文字「—」

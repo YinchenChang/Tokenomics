@@ -18,7 +18,7 @@
   forward   直接轉接：公式只是一個引用（=頁!格、=本頁格、=具名單格、=INDEX(範圍, 索引)），
             經 Interface／L1 的轉接一路追到第一個不在 Interface／L1 的格
   （介面層段）格對照表 status=label 且說明為 dims:<維度>:<鍵> 的文字表頭 → dims.csv 的標籤，記成 dims.<維度>[key=<鍵>]；
-            L1 外部對照欄（M、N）的文字常數「—」不擋（照抄，同空白格）。
+            Interface 上的文字表頭常數（IF_HdrCost）經段 A 的「常數格已在文字模組」規則出值。
   operation 在 Interface／L1 上另有運算（不是單純引用）；名稱本身在計算頁時（RNG_StaleFlag）亦記此類
             段 2F 起：這類格的公式若已就地翻成某個模組的算式（格對照表 status=face），視為已在文字模組
 INDEX 的索引以活頁簿快取值計算（例：Unit_Cost 第 6 列的世代索引，常數），索引用到的格記在 index_from。
@@ -39,7 +39,6 @@ from openpyxl.utils import column_index_from_string, get_column_letter
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACE = ("Interface", "L1")
 SRC_RECORD_COLS = {2: "指標", 4: "低", 5: "高", 6: "單位", 7: "口徑", 9: "日期", 10: "出處", 11: "來源等級", 15: "狀態"}
-NO_EXTERNAL = "—"   # L1 的 M、N 欄（外部低／高）沒有外部對照時填的文字；不是數字，快照照抄（介面層段）
 CLASS_ZH = {"constant": "常數", "forward": "轉接", "operation": "另有運算", "empty": "空白"}
 
 REF_RE = re.compile(r"(?:'([^']+)'|([A-Za-z_][A-Za-z0-9_]*))!\$?([A-Z]{1,3})\$?(\d+)(?::\$?([A-Z]{1,3})\$?(\d+))?")
@@ -416,19 +415,19 @@ def build(xlsx):
             elif cls == "forward" and fin and (fin[0], a1(fin[1], fin[2])) in tix:
                 mod, nm, co, why = tix[(fin[0], a1(fin[1], fin[2]))]
                 tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
-            elif cls == "constant" and (csh, a1(c, r)) in tix and tix[(csh, a1(c, r))][0] == "dims":
-                mod, nm, co, why = tix[(csh, a1(c, r))]       # Interface 上的文字表頭常數（IF_HdrCost）
-                tgt = f"{mod}.{nm}[key={co['key']}]"
             elif cls == "operation":
                 # 段 2F：另有運算的格（本格，或經轉接到的 Interface／L1 格）若已就地翻成算式（對照表 status=face）→ 可出值
                 op = fin if fin else (csh, c, r)
                 if op[0] in FACE and (op[0], a1(op[1], op[2])) in tix:
                     mod, nm, co, why = tix[(op[0], a1(op[1], op[2]))]
                     tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
+            elif cls == "constant" and not fin and (csh, a1(c, r)) in tix:
+                # 段 A：常數格本身已在文字模組：(1) 名稱直接定義在計算頁的常數格、該格已是某模組的輸入（RNG_ 區間端點）；
+                # (2) L1 的文字常數格（外部低／高欄的「—」）已就地寫成文字常值（對照表 status=face）
+                mod, nm, co, why = tix[(csh, a1(c, r))]
+                tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
             if role == "value" or role.startswith(("by_name", "record:")) or role in ("range_lo", "range_hi", "ext_lo", "ext_hi"):
-                placeholder = (cls == "constant" and csh == "L1" and role in ("ext_lo", "ext_hi")
-                               and wb.value(csh, c, r) == NO_EXTERNAL)
-                if cls != "empty" and not placeholder:  # 空白格照抄空白，不擋；L1 外部對照欄的文字常數「—」（沒有外部對照）同樣照抄
+                if cls != "empty":  # 空白格照抄空白，不擋
                     n_val += 1
                     if tgt:
                         n_cov += 1

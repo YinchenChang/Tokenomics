@@ -284,9 +284,13 @@ alloc_in,L1,F72,al_gap_isl_hi,,face,L1 上另有運算的格（L1_GapISL 所在�
 alloc_in,L1,D73,al_gap_util,,face,L1 上另有運算的格（L1_GapUtil 所在列）：公式已就地翻成 alloc_in.al_gap_util，算出的值須等於此格
 alloc_in,L1,E73,al_gap_util_lo,,face,L1 上另有運算的格（L1_GapUtil 所在列）：公式已就地翻成 alloc_in.al_gap_util_lo，算出的值須等於此格
 alloc_in,L1,F73,al_gap_util_hi,,face,L1 上另有運算的格（L1_GapUtil 所在列）：公式已就地翻成 alloc_in.al_gap_util_hi，算出的值須等於此格
+cap_in_px,L1,M73,l1_ext_none,,face,L1 的文字常數格「—」（L1_GapUtil 所在列沒有外部對照）：對到 cap_in_px.l1_ext_none（段 A 的文字常值），須逐字相同
+cap_in_px,L1,N73,l1_ext_none,,face,L1 的文字常數格「—」（L1_GapUtil 所在列沒有外部對照）：對到 cap_in_px.l1_ext_none（段 A 的文字常值），須逐字相同
 fleet_1gw,L1,D127,fl_tok_gw_paid_cap_vr200,,face,L1 上另有運算的格（L1_TokGW_PaidCap_VR200 所在列）：公式已就地翻成 fleet_1gw.fl_tok_gw_paid_cap_vr200，算出的值須等於此格
 fleet_1gw,L1,E127,fl_tok_gw_paid_cap_vr200_range,,face,L1 上另有運算的格（L1_TokGW_PaidCap_VR200 所在列）：公式已就地翻成 fleet_1gw.fl_tok_gw_paid_cap_vr200_range，算出的值須等於此格
 fleet_1gw,L1,F127,fl_tok_gw_paid_cap_vr200_range,,face,L1 上另有運算的格（L1_TokGW_PaidCap_VR200 所在列）：公式已就地翻成 fleet_1gw.fl_tok_gw_paid_cap_vr200_range，算出的值須等於此格
+cap_in_px,L1,M127,l1_ext_none,,face,L1 的文字常數格「—」（L1_TokGW_PaidCap_VR200 所在列沒有外部對照）：對到 cap_in_px.l1_ext_none（段 A 的文字常值），須逐字相同
+cap_in_px,L1,N127,l1_ext_none,,face,L1 的文字常數格「—」（L1_TokGW_PaidCap_VR200 所在列沒有外部對照）：對到 cap_in_px.l1_ext_none（段 A 的文字常值），須逐字相同
 spec_rack,Spec_Rack,C4,,gen=H100,label,dims:gen:H100
 spec_rack,Spec_Rack,D4,,gen=GB200,label,dims:gen:GB200
 spec_rack,Spec_Rack,E4,,gen=GB300,label,dims:gen:GB300

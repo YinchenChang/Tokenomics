@@ -2,6 +2,13 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 20261212_Tokenomics_v22.6.xlsx（取代 v22.5；**修補版：只新增 DB_Evidence E583–E586 與 Decisions SL76-01；所有模型數值、公式、具名範圍、藍字輸入、SRC 值欄不變**）
+
+- 分支 `claude/v22-6-openai-evidence`；PR 與 SHA 見報告 `docs/reports/20261212_v22.6修補版_OpenAI營收證據登錄.md`；進度檔 `docs/reports/20261212_v22.6修補版_進度.md`。工作單 `docs/workorders/20261212_v22.6修補版_OpenAI營收證據登錄.md`，證據 `docs/evidence/20261212_OpenAI_Q4營收落後內部目標/`。**不合併**（工作單明文例外：chat 端派未參與代理核對後合併）。
+- builder：新模組 `builder/v22600.py`（只新增列、冪等；「Tokenomics 當時值」取自 LibreOffice 重算後的 v22.5 活頁簿，新增時以藍字輸入與 SRC 值守衛）；`build.py`、`finish.py` 接線；`v1300_ranges.json`、`v1310_fingerprint.json` 只換版本字串。
+- DB_Evidence：E583（OpenAI 2026 Q3 營收 100 億美元等；只並列，`L1_M_2026Q3` 列下一個次版待辦）、E584（11 月底年化 500 億、低於內部 Q4 目標近 20%；FY2026 推得約 34.9 對 Cap_In 含廣告同口徑 36＝+3.2%，在 5% 內，只並列）、E585（企業產品落後 42% 等；只並列）、E586（GPT-6.3 Astra 牌價不變；只並列）；Decisions SL76-01。
+- 驗收：錯誤格 0；全部 `IF_`（307）／`IFW_`（66）／`IFC_`（4）／`L1_`（448）名稱逐格與 v22.5 相同（0 個變動）；SRC 各頁值欄與等級不變；GOV 0／136／183（與 v22.5 相同）；冪等 0 差異；restore unmatched 0、kept 80；契約快照 `contract_snapshot_v22.6.json`（變動名稱只有 `RNG_Version`、`RNG_Current`、`LB_Days`）；`test_v22600.py`；`test_v22500.py` 改看守封存的 v22.5；趨勢活頁簿 `trend/20261212_Tokenomics_Trend_v22.6-t1.xlsx`（153 點，資料點 0 變動，`--verify` ERROR 0）。company-models 下游快照不動。
+
 ## 20261206_Tokenomics_v22.5.xlsx（取代 v22.4；**次版：SRC_MOD_055 Active 值改變；`IF_`／`IFW_` 0 變動，`L1_` 只有 Epoch 外部對照列變動**）
 
 - 分支 `claude/v22-5-loadbearing-reread`；PR 與 SHA 見報告 `docs/reports/20261206_v22.5_承重來源補讀與Epoch改值.md`；進度檔 `docs/reports/20261206_v22.5_進度.md`。工作單 `docs/workorders/20261206_v22.5_承重來源補讀與Epoch改值.md`，證據 `docs/evidence/20261206_承重來源逐字補讀與Epoch改值/`。**不合併**（待未參與代理查核與 CI）。

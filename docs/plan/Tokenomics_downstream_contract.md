@@ -1,4 +1,4 @@
-# Tokenomics 下游資料契約 v0.28（2026-12-04；對應 Tokenomics v22.5，契約版號未升：v22.1、v22.2、v22.3、v22.4、v22.5 無名稱增刪）
+# Tokenomics 下游資料契約 v0.28（2026-12-04；對應 Tokenomics v22.6，契約版號未升：v22.1、v22.2、v22.3、v22.4、v22.5、v22.6 無名稱增刪）
 
 適用對象：OpenAI、CoreWeave、Nebius、Oracle、Anthropic、MiniMax 等公司模型，以及任何用到 AI 算力數據的產業或個股研究。依據：Decisions G8（邊界）、X13（規模分工）、X14（輸出契約，v5.29 工作單）；整合版評估報告 `docs/reports/20261008_eval_integrated.md`。
 
@@ -214,6 +214,7 @@
   **必須不變且實測不變**：全部 `L1_RevGW_PQ_*`、`L1_LReqFleet_Full`、`L1_LTotalFleetVDisc`、`L1_M_2025`、`IF_HoldEcon*`、`IF_TokGW_*`、`IF_FullCost*`、NonNV 名稱、`IF_FrontModel_Luna／Astra／Terra` 與全部 `IF_FrontRef_*`、Luna／Terra 的價格名稱、`GOV_Errors`＝0。**下游注意**：Astra 的牌價口徑營收下降與 m 上升互相抵銷（`L1_M × IF_PxEffMix` 不變）；`IF_GMDefault_Astra` 轉負請勿讀成 OpenAI 毛利判斷。契約快照 `contract_snapshot_v22.2.json`。
 
 - v22.5（次版；**全部 `IF_`／`IFW_` 名稱數值 0 變動，契約名稱無增刪，下游不必換快照**；`L1_` 只有 Epoch 外部對照列的 5 個名稱變動，皆不在契約、company-models 全庫無讀取：`L1_PretrainFLOP_Astra_Ext` 1.0001e27 → 9.4e26、`L1_AstraExtTok_180B／400B／800B` 926.0／416.7／208.4 → 870.4／391.7／195.8 T、連帶 `L1_AstraScale` 14.62 → 13.74；分支 `claude/v22-5-loadbearing-reread`，Decisions SL75-01，工作單 `docs/workorders/20261206_v22.5_承重來源補讀與Epoch改值.md`）：SRC_MOD_055 改值 9.4e26（Epoch 資料集現值）、承重輸入來源逐字補讀（SRC_HW_067–070 → 1 級）、vLLM 線索登錄（E582，不採用）。
+- v22.6（修補版；**全部 `IF_`／`IFW_`／`IFC_`／`L1_` 名稱逐格與 v22.5 相同（0 變動），契約名稱無增刪，下游不必換快照**；分支 `claude/v22-6-openai-evidence`，Decisions SL76-01，工作單 `docs/workorders/20261212_v22.6修補版_OpenAI營收證據登錄.md`）：只新增 DB_Evidence E583–E586（OpenAI 2026 Q3 實績、11 月營收落後內部目標、GPT-6.3 Astra；全部只並列、不改值）與 Decisions SL76-01；待辦：`L1_M_2026Q3` 列下一個次版。
 - v22.4（修補版；只動治理欄與說明文字，**全部 `IF_`／`IFW_`／`L1_` 名稱數值 0 變動**，契約名稱無增刪；分支 `claude/v22-4-grade-backfill`，Decisions SL74-01，工作單 `docs/workorders/20261206_v22.4修補版_等級回溯與官方頁複核.md`）：Google 官方定價頁逐字讀取（SRC_PRC_078–089 → 1 級、Cap_In F2 標記 Verified、E577 結案）；G0-7a 回溯舊紀錄等級（SRC_HW_067–070、SRC_MOD_055、057–062 → 2；SRC_DC_018、SRC_PERF_074、081 逐字讀取後維持 1）。`GOV_Warnings` 136 不變、`GOV_Info` 184 → 183（E577 結案）、`GOV_Errors` 0 不變；`IFC_*` 與 v22.3 相同。下游快照各模型下次改版時換。
 - v22.3（修補版；只動治理欄與說明文字，**全部 `IF_`／`IFW_`／`L1_` 名稱數值 0 變動**，契約名稱無增刪；分支 `claude/v22-2-patch-grades`，Decisions SL73-01，工作單 `docs/workorders/20261205_v22.2修補版_來源等級規則與文字更正.md`）：來源等級規則 G0-7a 明文化並套用（SRC_PRC_078–080、093–098 等級 1 → 2；SRC_CAP_025／026 等級 2 → 3）；DB_Evidence E573 撤回一個推論、E575–E577 月度補登。`GOV_Info` 183 → 184（E577 待判定），`GOV_Errors`／`GOV_Warnings` 0／136 不變。下游快照各模型下次改版時換。
 

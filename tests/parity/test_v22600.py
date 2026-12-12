@@ -128,6 +128,10 @@ def test_v22600_e584_rule(new):
     assert db.cell(r, 9).value == "只並列（現值在推得區間附近，不改值）" and db.cell(r, 12).value == "已處理"
     k = str(db.cell(r, 11).value)
     assert "+3.2%" in k and "+0.3%" in k and "第 186 列" in k and "含廣告" in k
+    h = str(db.cell(r, 8).value)
+    assert "Q3 取 9.9–10.05" in h and "49–51" in h and "0–6%" in h and "34.4–35.3" in h and "34.8–35.0" in h and "來源未寫" in h
+    ev = _rows(db)
+    assert "季增一倍（為 Q2 的 2 倍）" in str(db.cell(ev["E583"], 8).value) and "OpenRouter 份額流失一項部分為摘要工具讀數（等級 3）" in str(db.cell(ev["E585"], 11).value)
 
 
 def test_v22600_decisions(new, old):

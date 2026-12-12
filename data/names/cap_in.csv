@@ -76,8 +76,8 @@ CAP_Px25_Sol_Lo,cap_px25_sol_lo,,Cap_In!$D$279（1 格；對應到 1 格）
 CAP_TokGWPaidMix25,cap_tokgwpaidmix25,,Cap_In!$C$356:$F$356（4 格；對應到 4 格）；含凍結格（橋接）
 CTL_Monetize,ctl_monetize,,Cap_In!$C$64（1 格；對應到 1 格）
 CTL_PriceLife,ctl_pricelife,,Cap_In!$C$63（1 格；對應到 1 格）
-L1_LDiscGen,l1_ldiscgen,,Cap_In!$C$322:$F$322（4 格；對應到 4 格）；含凍結格（橋接）
-L1_LTotalV,l1_ltotalv,,Cap_In!$C$313:$F$313（4 格；對應到 4 格）；含凍結格（橋接）
+L1_LDiscGen,l1_ldiscgen,,Cap_In!$C$322:$F$322（4 格；對應到 4 格）
+L1_LTotalV,l1_ltotalv,,Cap_In!$C$313:$F$313（4 格；對應到 4 格）
 L1_MAPI_Ser,l1_mapi_ser,,Cap_In!$C$206:$F$206（4 格；對應到 4 格）；含凍結格（橋接）
 L1_MFleet_P25Hi,,,Cap_In!$C$286:$E$286；未對應（範圍內對應到的名稱：l1_mfleet_p25hi、l1_mfleet_p25hi_hi、l1_mfleet_p25hi_lo）
 L1_MFleet_P25Lo,,,Cap_In!$C$285:$E$285；未對應（範圍內對應到的名稱：l1_mfleet_p25lo、l1_mfleet_p25lo_hi、l1_mfleet_p25lo_lo）

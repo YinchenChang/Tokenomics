@@ -1,5 +1,5 @@
 sheet,module,note_zh
-Perf,perf,段 1A；只含前 4 世代（C:R），Rubin Ultra 4 欄（S:V）未搬
+Perf,perf,段 1A（前 4 世代 C:R，chip 維度）；段 2D-1 補 Rubin Ultra 4 欄（S:V，名稱加 _ru）
 Training,training,段 1C
 Train_In,training,段 1C（輸入頁；以 data/inputs/training.csv 的 source 欄對應）
 Spec_Rack,spec_rack,段 1D
@@ -17,6 +17,7 @@ Workload,workload,段 2C
 Alloc_In,alloc_in,段 2C（κ 推導表讀 Sens_Perf、Alloc 的格為凍結值）
 Cap_In,cap_in,段 2C（常數格與 A 段公式；B 段與其他讀未搬頁的公式格為凍結值，在 cap_in_bridge）
 Price_Frontier,price_frontier,段 2C
+Unit_Cost,unit_cost,段 2D-1（整頁；沒有凍結格）
 Fleet_1GW,fleet_1gw,段 2D-2（第 43 列排除層級文字未搬；Perf 的 Rubin Ultra 產出為凍結值，在 fleet_1gw_bridge）
 Cache_Store,cache_store,段 2D-2（Unit_Cost 第 8 列為凍結值，在 cache_store_bridge）
 Amortize,amortize,段 2E（Unit_Cost 第 8 列與各層級「經濟、100%」成本列為凍結值，在 amortize_bridge）

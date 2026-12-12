@@ -7,10 +7,12 @@
 - 每格公式由 xl_translate 逐格翻成名稱算式；同一名稱各格翻出不同算式或部分為常數 → where(維度 == 鍵, …)。
 - 依數值查表（INDEX）→ 巢狀 where；SRC_ 運算元成為輸入列；Tech_Registry 等已搬頁以跨模組引用讀取。
 - 段 2C 另加（本檔的 Translator2C）：SUM／MIN／MAX／SUMPRODUCT／COUNT／COUNTIF 對範圍展開成明列的項；
-  EXP(a*LN(b)) 改寫成 b ^ a；INDEX(範圍, MATCH(值, 範圍, 0)) 與 IFERROR 改寫成巢狀 where；
+  EXP(a*LN(b)) 改寫成 b ^ a；
+  段 2D-1（規格 v0.4）：LN → ln()、其餘 EXP → exp()；上述範圍函式的範圍若剛好是「同一個名稱沿一個維度的全部鍵、
+  順序相同」，改寫成 sum_over／min_over／max_over 一行（否則照舊明列）；INDEX(範圍, MATCH(值, 範圍, 0)) 與 IFERROR 改寫成巢狀 where；
   空白格在算術中為 0、ISNUMBER(空白) 為假（同活頁簿）；引用本段頁上的文字常數格 → 文字常值。
 - 凍結（機械判定）：一格公式只要 (a) 讀到尚未搬家的頁（Interface／L1 上單純轉接到已搬格者可穿過），
-  (b) 讀到本段順序在後的模組，(c) 用到計算器沒有的函式（LN、TEXT…），或 (d) 讀到已凍結的格（遞移），
+  (b) 讀到本段順序在後的模組，(c) 用到計算器沒有的函式（TEXT…；LN、EXP 自段 2D-1 起已支援），或 (d) 讀到已凍結的格（遞移），
   就凍結：值抄 v22.6、tag Derived，放 data/inputs/<模組>_bridge.csv（數值）；文字結果不能凍結為輸入 → 不搬（untranslated）。
   Cap_In 的 A／B 段：A＝未凍結的公式格；B＝凍結且依賴鏈碰到 Alloc 的格；其他凍結格另列原因。
 - 名稱：一列一個名稱；列上有活頁簿具名範圍者用其小寫（例 B4_Disc → b4_disc；_Lo／_Hi 欄為 <名稱>_lo／_hi），
@@ -194,18 +196,54 @@ class Translator2C(Translator):
         i1, i2 = column_index_from_string(c1), column_index_from_string(c2)
         return [(sheet, get_column_letter(i), r) for r in range(r1, r2 + 1) for i in range(i1, i2 + 1)]
 
-    def _terms(self, args, ctx, skip_blank=True):
+    def _terms(self, args, ctx, skip_blank=True, used=None):
+        """明列每一項。used（選用）：收集用到的格 [(頁, 欄, 列)]；有任何一個參數不是範圍時放入 None。"""
         out = []
         for a in args:
             cells = self._cells(a, ctx)
             if cells is None or len(cells) == 1 and a[0] != "ref" and a[0] != "name":
                 out.append(self.emit(a, ctx)[0])
+                if used is not None:
+                    used.append(None)
                 continue
             for sh, c, r in cells:
                 if skip_blank and self.ex.blank(sh, c, r):
                     continue
                 out.append(self.ex.r_ref(sh, c, r, True, True, ctx))
+                if used is not None:
+                    used.append((sh, c, r))
         return out
+
+    # ---- 段 2D-1（規格 v0.4）：整段範圍剛好是「同一個名稱沿一個維度的全部鍵」→ 改寫成沿維度彙總的一行
+    def _hit(self, sh, c, r):
+        h = self.ex.asg.get((sh, f"{c}{r}"))
+        if h is not None:
+            if h["kind"] not in ("in", "fx", "frozen") or not h["name"]:
+                return None
+            return h["module"], h["name"], dict(h["coords"])
+        e = self.ex.ext.get((sh, f"{c}{r}"))
+        if e is None:
+            return None
+        mod, name, coords, _ = e
+        nd = self.ex.ext_dims(mod, name)
+        return mod, name, {d: k for d, k in coords.items() if d in nd}
+
+    def _over(self, cells, ctx):
+        """cells 依序剛好是同一名稱沿某一維度的全部鍵（其餘維度相同）→ (x 的文字, 維度)；否則 None（照舊明列）。
+        順序須與維度鍵的次序相同，這樣 sum_over 的相加順序與明列相同，結果逐位元不變。"""
+        if not cells or any(x is None for x in cells):
+            return None
+        hits = [self._hit(*x) for x in cells]
+        if len(hits) < 2 or any(h is None for h in hits) or len({(h[0], h[1]) for h in hits}) != 1:
+            return None
+        dims = set(hits[0][2])
+        if any(set(h[2]) != dims for h in hits):
+            return None
+        vary = [d for d in sorted(dims) if len({h[2][d] for h in hits}) > 1]
+        if len(vary) != 1 or [h[2][vary[0]] for h in hits] != list(self.ex.dim_keys.get(vary[0], [])):
+            return None
+        fixed = {k: v for k, v in hits[0][2].items() if k != vary[0]}
+        return self.ex._name_text(dict(module=hits[0][0], name=hits[0][1], coords=fixed), ctx), vary[0]
 
     def emit(self, n, ctx):
         if n[0] == "ref":
@@ -214,7 +252,27 @@ class Translator2C(Translator):
                 _, c, _, r = parts[0]
                 if self.ex.blank(sheet or ctx["sheet"], c, r):
                     return "0", 9
+        # 段 2D-1：COUNTIF(範圍甲, 條件) + COUNTIF(範圍乙, 同一條件)，兩段合起來剛好是一個維度的全部鍵 → 一行 sum_over
+        if n[0] == "bin" and n[1] == "+" and all(x[0] == "call" and x[1] == "COUNTIF" and len(x[2]) == 2
+                                                 for x in (n[2], n[3])) and n[2][2][1] == n[3][2][1]:
+            merged = self._countif([n[2][2][0], n[3][2][0]], n[2][2][1], ctx, over_only=True)
+            if merged:
+                return merged, 9
         return super().emit(n, ctx)
+
+    def _countif(self, ranges, crit, ctx, over_only=False):
+        m = re.fullmatch(r'"(<=|>=|<>|<|>|=)?([-+0-9.Ee]+)"', crit[1]) if crit[0] == "str" else None
+        if not m:
+            raise Untranslatable("COUNTIF 只支援「比較 數值」的條件")
+        op = {"=": "==", "<>": "!=", None: "=="}.get(m.group(1), m.group(1))
+        used = []
+        t = self._terms(ranges, ctx, used=used)
+        ov = self._over(used, ctx)
+        if ov:
+            return f"sum_over(where(isnum({ov[0]}), where({ov[0]} {op} {m.group(2)}, 1, 0), 0), {ov[1]})"
+        if over_only:
+            return None
+        return "(" + " + ".join(f"where(isnum({x}), where({x} {op} {m.group(2)}, 1, 0), 0)" for x in t) + ")"
 
     def call(self, f, args, ctx):
         e = lambda a: self.emit(a, ctx)[0]  # noqa: E731
@@ -226,26 +284,39 @@ class Translator2C(Translator):
             return f"not(isnum({e(args[0])}))"
         if f in ("ABS", "NOT"):
             return f"{f.lower()}({e(args[0])})"
+        if f == "LN":
+            return f"ln({e(args[0])})"
         if f == "SUM":
-            t = self._terms(args, ctx)
+            used = []
+            t = self._terms(args, ctx, used=used)
+            ov = self._over(used, ctx)
+            if ov:
+                return f"sum_over({ov[0]}, {ov[1]})"
             return "(" + " + ".join(t) + ")" if t else "0"
         if f in ("MIN", "MAX"):
-            t = self._terms(args, ctx)
+            used = []
+            t = self._terms(args, ctx, used=used)
+            ov = self._over(used, ctx)
+            if ov:
+                return f"{f.lower()}_over({ov[0]}, {ov[1]})"
             return f"{f.lower()}({', '.join(t)})"
         if f == "COUNT":
-            t = self._terms(args, ctx)
+            used = []
+            t = self._terms(args, ctx, used=used)
+            ov = self._over(used, ctx)
+            if ov:
+                return f"sum_over(where(isnum({ov[0]}), 1, 0), {ov[1]})"
             return "(" + " + ".join(f"where(isnum({x}), 1, 0)" for x in t) + ")" if t else "0"
         if f == "COUNTIF":
-            m = re.fullmatch(r'"(<=|>=|<>|<|>|=)?([-+0-9.Ee]+)"', args[1][1]) if args[1][0] == "str" else None
-            if not m:
-                raise Untranslatable("COUNTIF 只支援「比較 數值」的條件")
-            op = {"=": "==", "<>": "!=", None: "=="}.get(m.group(1), m.group(1))
-            t = self._terms([args[0]], ctx)
-            return "(" + " + ".join(f"where(isnum({x}), where({x} {op} {m.group(2)}, 1, 0), 0)" for x in t) + ")"
+            return self._countif([args[0]], args[1], ctx)
         if f == "SUMPRODUCT":
-            lists = [self._terms([a], ctx, skip_blank=False) for a in args]
+            useds = [[] for _ in args]
+            lists = [self._terms([a], ctx, skip_blank=False, used=u) for a, u in zip(args, useds)]
             if len({len(x) for x in lists}) != 1 or any(a[0] not in ("ref", "name") for a in args):
                 raise Untranslatable("SUMPRODUCT 只支援等長的範圍")
+            ovs = [self._over(u, ctx) for u in useds]
+            if all(ovs) and len({o[1] for o in ovs}) == 1:
+                return f"sum_over({' * '.join(o[0] for o in ovs)}, {ovs[0][1]})"
             return "(" + " + ".join(" * ".join(f"{x}" for x in grp) for grp in zip(*lists)) + ")"
         if f == "EXP":
             a = args[0]
@@ -255,7 +326,7 @@ class Translator2C(Translator):
                 for x, y in ((a[2], a[3]), (a[3], a[2])):
                     if x[0] == "call" and x[1] == "LN":
                         return f"({e(x[2][0])}) ^ ({e(y)})"
-            raise Untranslatable("計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）")
+            return f"exp({e(a)})"   # 段 2D-1（規格 v0.4）：其餘寫法直接用 exp()
         if f == "IFERROR":
             a = args[0]
             if a[0] == "call" and a[1] == "INDEX" and len(a[2]) == 2 and a[2][1][0] == "call" and a[2][1][1] == "MATCH":

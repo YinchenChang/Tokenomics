@@ -1,0 +1,14 @@
+name,dims,expr,unit,note_zh
+uc_gpu_hr_econ,"gen,cost",dc_cost.dcc_gpu_hr_econ,$/GPU-hr,每 GPU 小時持有成本 — 經濟。v22.6 Unit_Cost 第 8 列（C:Q）；原算式（首格 C8）：=DC_Cost!C58
+uc_gpu_hr_acct,"gen,cost",dc_cost.dcc_gpu_hr_acct,$/GPU-hr,每 GPU 小時持有成本 — 會計。v22.6 Unit_Cost 第 9 列（C:Q）；原算式（首格 C9）：=DC_Cost!C57
+uc_base_util,,serving.sv_base_util,%,基準利用率。v22.6 Unit_Cost 第 10 列（C:Q）；原算式（首格 C10）：=Serving!$C$17；R 欄用途：顯示用：C10:Q10（同表其他世代／層級欄）
+uc_gpu_s_fresh,"gen,tier","where(gen == ""RubinUltra"", perf.gpu_s_per_m_prefill_ru, perf.gpu_s_per_m_prefill)",GPU-s,"GPU 秒／M 新鮮 prefill。v22.6 Unit_Cost 第 13、26、39、52 列（C:Q）；原算式（首格 C13）：=INDEX(Perf!$C$101:$V$101,4*(C$6-1)+1)；各世代讀 perf 的名稱不同（Rubin Ultra 為 _ru 名稱），依 gen 選擇"
+uc_gpu_s_cached,tier,perf.gpu_s_per_m_cached,GPU-s,"GPU 秒／M 快取命中 prefill。v22.6 Unit_Cost 第 14、27、40、53 列（C:Q）；原算式（首格 C14）：=INDEX(Perf!$C$102:$V$102,4*(C$6-1)+1)"
+uc_gpu_s_decode,"gen,tier","where(gen == ""RubinUltra"", perf.gpu_s_per_m_decode_ru, perf.gpu_s_per_m_decode)",GPU-s,"GPU 秒／M decode（含思考 token；文字「SLO 不可達」＝不可達）。v22.6 Unit_Cost 第 15、28、41、54 列（C:Q）；原算式（首格 C15）：=INDEX(Perf!$C$103:$V$103,4*(C$6-1)+1)；各世代讀 perf 的名稱不同（Rubin Ultra 為 _ru 名稱），依 gen 選擇"
+uc_cost_fresh_econ_full,"gen,cost,tier",uc_gpu_hr_econ / 3600 * uc_gpu_s_fresh,$/M,新鮮 prefill $/M — 經濟、100%。v22.6 Unit_Cost 第 16、29、42、55 列（C:Q）；原算式（首格 C16）：=C$8/3600*C13
+uc_cost_cached_econ_full,"gen,cost,tier",uc_gpu_hr_econ / 3600 * uc_gpu_s_cached,$/M,快取命中 prefill $/M — 經濟、100%。v22.6 Unit_Cost 第 17、30、43、56 列（C:Q）；原算式（首格 C17）：=C$8/3600*C14
+uc_cost_decode_econ_full,"gen,cost,tier","where(isnum(uc_gpu_s_decode), uc_gpu_hr_econ / 3600 * uc_gpu_s_decode, ""SLO 不可達"")",$/M,"decode（含思考 token）$/M — 經濟、100%。v22.6 Unit_Cost 第 18、31、44、57 列（C:Q）；原算式（首格 C18）：=IF(ISNUMBER(C15),C$8/3600*C15,""SLO 不可達"")"
+uc_cost_fresh_econ_util,"gen,cost,tier",uc_cost_fresh_econ_full / uc_base_util,$/M,新鮮 prefill $/M — 經濟、基準利用率。v22.6 Unit_Cost 第 19、32、45、58 列（C:Q）；原算式（首格 C19）：=C16/C$10；R 欄用途：顯示用：C19:Q19（同表其他世代／層級欄）
+uc_cost_cached_econ_util,"gen,cost,tier",uc_cost_cached_econ_full / uc_base_util,$/M,快取命中 prefill $/M — 經濟、基準利用率。v22.6 Unit_Cost 第 20、33、46、59 列（C:Q）；原算式（首格 C20）：=C17/C$10；R 欄用途：顯示用：C20:Q20（同表其他世代／層級欄）
+uc_cost_decode_econ_util,"gen,cost,tier","where(isnum(uc_cost_decode_econ_full), uc_cost_decode_econ_full / uc_base_util, uc_cost_decode_econ_full)",$/M,"decode（含思考 token）$/M — 經濟、基準利用率。v22.6 Unit_Cost 第 21、34、47、60 列（C:Q）；原算式（首格 C21）：=IF(ISNUMBER(C18),C18/C$10,C18)；R 欄用途：顯示用：C21:Q21（同表其他世代／層級欄）"
+uc_cost_decode_acct_full,"gen,cost,tier","where(isnum(uc_gpu_s_decode), uc_gpu_hr_acct / 3600 * uc_gpu_s_decode, ""SLO 不可達"")",$/M,"decode（含思考 token）$/M — 會計、100%。v22.6 Unit_Cost 第 22、35、48、61 列（C:Q）；原算式（首格 C22）：=IF(ISNUMBER(C15),C$9/3600*C15,""SLO 不可達"")"

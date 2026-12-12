@@ -24,6 +24,7 @@ workload,,,v22.6 Workload 頁搬家（段 2C）：任務制工作負載；Har_In
 alloc_in,,alloc_in_bridge,v22.6 Alloc_In 頁搬家（段 2C）：Block 6 輸入；κ 推導表讀 Sens_Perf、Alloc、Cap_In 的格凍結在 alloc_in_bridge
 cap_in,,cap_in_bridge,v22.6 Cap_In 頁搬家（段 2C）：全部常數格與 A 段公式；讀 Alloc（B 段）或其他未搬頁的公式格凍結在 cap_in_bridge，待 Alloc 等頁搬家後改成算式
 price_frontier,,,v22.6 Price_Frontier 頁搬家（段 2C）：單價前緣；讀 cap_in、serving、tech_registry；讀未搬頁或計算器表達不了的格凍結在 price_frontier_bridge
+unit_cost,,,v22.6 Unit_Cost 頁搬家（段 2D-1）：每 M token 成本（世代 × 成本情境 × 層級；新鮮 prefill／快取 prefill／decode）；每 GPU 小時持有成本讀 dc_cost、基準利用率讀 serving、每 M token GPU 秒讀 perf（Rubin Ultra 讀 _ru 名稱）；沒有輸入與橋接
 fleet_1gw,,fleet_1gw_bridge,v22.6 Fleet_1GW 頁搬家（段 2D-2）：1 GW 參考機隊的用途配置與服務 token；讀 cap_in、serving、training、perf；Perf 的 Rubin Ultra 欄（未搬）凍結在 fleet_1gw_bridge
 cache_store,,cache_store_bridge,v22.6 Cache_Store 頁搬家（段 2D-2）：快取儲存成本；讀 cap_in、arch、spec_rack；Unit_Cost 第 8 列（每 GPU 小時持有成本，待 unit_cost 模組）凍結在 cache_store_bridge
 rl_validate_step,,,強化學習單步驗證（段 3B）：INTELLECT-3、LlamaRL 405B、RollArt Qwen3-8B 代入 rl_compute 與 perf_batch 的同一組算式（@ 沿用），算每步 GPU 秒的預測 ÷ 實際與時間分解；另列「併發上限」對照；不讀橋接檔

@@ -1,31 +1,31 @@
 ext_name,name,select,note_zh
-DRV_FlopDec,flops_decode_g,,v22.6 Perf!C65:V65（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_FlopPre,flops_prefill_g,,v22.6 Perf!C67:V67（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_WeightGB,weight_gb,,v22.6 Perf!C72:V72（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_PreTokGPU,prefill_tps_gpu,,v22.6 Perf!C75:V75（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_TfixMs,t_fixed_ms,,v22.6 Perf!C79:V79（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_SeqMs,t_seq_ms,,v22.6 Perf!C83:V83（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_SeqBind,seq_bind,,v22.6 Perf!C84:V84（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_Batch,batch,,v22.6 Perf!C87:V87（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_DecTokGPU,decode_tps_gpu,,v22.6 Perf!C88:V88（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_Bind,binding,,v22.6 Perf!C90:V90（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_PreShare,prefill_share,,v22.6 Perf!C94:V94（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_RackTok,rack_tps,,v22.6 Perf!C95:V95（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_GWTok,tok_gw_year,,v22.6 Perf!C98:V98（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-DRV_Close,energy_closure,,v22.6 Perf!C116:V116（20 欄＝5 世代 × 4 層級）；本模組只含前 4 世代 16 欄，Rubin Ultra 4 欄未搬
-IF_TokRack_Luna,rack_tps,tier=Luna,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokRack_Sol,rack_tps,tier=Sol,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokRack_Astra,rack_tps,tier=Astra,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokRack_Terra,rack_tps,tier=Terra,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokRackD_Luna,rack_decode_tps,tier=Luna,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokRackD_Sol,rack_decode_tps,tier=Sol,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokRackD_Astra,rack_decode_tps,tier=Astra,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokRackD_Terra,rack_decode_tps,tier=Terra,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokGW_Luna,tok_gw_year,tier=Luna,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokGW_Sol,tok_gw_year,tier=Sol,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokGW_Astra,tok_gw_year,tier=Astra,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokGW_Terra,tok_gw_year,tier=Terra,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokPerJ_Luna,tok_per_j,tier=Luna,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokPerJ_Sol,tok_per_j,tier=Sol,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokPerJ_Astra,tok_per_j,tier=Astra,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
-IF_TokPerJ_Terra,tok_per_j,tier=Terra,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代
+DRV_FlopDec,flops_decode_g,,v22.6 Perf!C65:V65（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝flops_decode_g_ru（段 2D-1）
+DRV_FlopPre,flops_prefill_g,,v22.6 Perf!C67:V67（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝flops_prefill_g_ru（段 2D-1）
+DRV_WeightGB,weight_gb,,v22.6 Perf!C72:V72（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝weight_gb_ru（段 2D-1）
+DRV_PreTokGPU,prefill_tps_gpu,,v22.6 Perf!C75:V75（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝prefill_tps_gpu_ru（段 2D-1）
+DRV_TfixMs,t_fixed_ms,,v22.6 Perf!C79:V79（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝t_fixed_ms_ru（段 2D-1）
+DRV_SeqMs,t_seq_ms,,v22.6 Perf!C83:V83（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝t_seq_ms_ru（段 2D-1）
+DRV_SeqBind,seq_bind,,v22.6 Perf!C84:V84（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝seq_bind_ru（段 2D-1）
+DRV_Batch,batch,,v22.6 Perf!C87:V87（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝batch_ru（段 2D-1）
+DRV_DecTokGPU,decode_tps_gpu,,v22.6 Perf!C88:V88（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝decode_tps_gpu_ru（段 2D-1）
+DRV_Bind,binding,,v22.6 Perf!C90:V90（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝binding_ru（段 2D-1）
+DRV_PreShare,prefill_share,,v22.6 Perf!C94:V94（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝prefill_share_ru（段 2D-1）
+DRV_RackTok,rack_tps,,v22.6 Perf!C95:V95（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝rack_tps_ru（段 2D-1）
+DRV_GWTok,tok_gw_year,,v22.6 Perf!C98:V98（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝tok_gw_year_ru（段 2D-1）
+DRV_Close,energy_closure,,v22.6 Perf!C116:V116（20 欄＝5 世代 × 4 層級）；前 4 世代 16 欄＝本名稱（chip 維度）；Rubin Ultra 4 欄＝energy_closure_ru（段 2D-1）
+IF_TokRack_Luna,rack_tps,tier=Luna,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_tps_ru（段 2D-1）
+IF_TokRack_Sol,rack_tps,tier=Sol,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_tps_ru（段 2D-1）
+IF_TokRack_Astra,rack_tps,tier=Astra,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_tps_ru（段 2D-1）
+IF_TokRack_Terra,rack_tps,tier=Terra,v22.6 Interface 讀 Perf 第 95 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_tps_ru（段 2D-1）
+IF_TokRackD_Luna,rack_decode_tps,tier=Luna,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_decode_tps_ru（段 2D-1）
+IF_TokRackD_Sol,rack_decode_tps,tier=Sol,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_decode_tps_ru（段 2D-1）
+IF_TokRackD_Astra,rack_decode_tps,tier=Astra,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_decode_tps_ru（段 2D-1）
+IF_TokRackD_Terra,rack_decode_tps,tier=Terra,v22.6 Interface 讀 Perf 第 96 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 rack_decode_tps_ru（段 2D-1）
+IF_TokGW_Luna,tok_gw_year,tier=Luna,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_gw_year_ru（段 2D-1）
+IF_TokGW_Sol,tok_gw_year,tier=Sol,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_gw_year_ru（段 2D-1）
+IF_TokGW_Astra,tok_gw_year,tier=Astra,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_gw_year_ru（段 2D-1）
+IF_TokGW_Terra,tok_gw_year,tier=Terra,v22.6 Interface 讀 Perf 第 98 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_gw_year_ru（段 2D-1）
+IF_TokPerJ_Luna,tok_per_j,tier=Luna,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_per_j_ru（段 2D-1）
+IF_TokPerJ_Sol,tok_per_j,tier=Sol,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_per_j_ru（段 2D-1）
+IF_TokPerJ_Astra,tok_per_j,tier=Astra,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_per_j_ru（段 2D-1）
+IF_TokPerJ_Terra,tok_per_j,tier=Terra,v22.6 Interface 讀 Perf 第 117 列；Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），同世代 3 欄同值；本模組依 chip 維度給 4 世代；Rubin Ultra 為 tok_per_j_ru（段 2D-1）

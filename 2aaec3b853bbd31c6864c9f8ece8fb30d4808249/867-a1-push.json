@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "2aaec3b853bbd31c6864c9f8ece8fb30d4808249",
+ "github_sha": "2aaec3b853bbd31c6864c9f8ece8fb30d4808249",
+ "ref": "refs/heads/claude/v22-6-openai-evidence",
+ "event": "push",
+ "run_id": 48913774427,
+ "run_number": 867,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 150435500227,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-12T01:35:11Z",
+   "completed_at": "2026-12-12T02:28:56Z",
+   "seconds": 3225,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150435500500,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-12T01:35:11Z",
+   "completed_at": "2026-12-12T01:36:22Z",
+   "seconds": 71,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150454600826,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-12T02:28:59Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-12T02:29:20Z",
+ "errors": []
+}

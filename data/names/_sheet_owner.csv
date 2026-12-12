@@ -22,3 +22,8 @@ Fleet_1GW,fleet_1gw,段 2D-2（第 43 列排除層級文字未搬；Perf 的 Rub
 Cache_Store,cache_store,段 2D-2（Unit_Cost 第 8 列為凍結值，在 cache_store_bridge）
 Amortize,amortize,段 2E（Unit_Cost 第 8 列與各層級「經濟、100%」成本列為凍結值，在 amortize_bridge）
 Harness,harness,段 2E（Unit_Cost 各層級「經濟、基準利用率」成本列的 VR200、GB300 基準欄為凍結值，在 harness_bridge）
+Cap_In,cap_in_px,段 A（牌價回讀：只等 Price_Frontier 的凍結格改成算式）
+Alloc,alloc,段 A（A–F、I–L、N、Q 節與 O 節 4 個區間端點常數；G、H、O、P 節未搬）
+L1,cap_in_px,段 A（L1_M_FY2026 的低／高欄：文字常值「無區間」）
+Interface,alloc,段 A（IF_AllocServeGW、IF_TokGWPaidMix：Interface 上另有運算、讀 Alloc 的格，就地翻成算式）
+L1,alloc,段 A（L1_ScaleServe 基準欄、L1_TokMW_Gen_ratio_GB200／GB300、L1_M_2026Q2 的低／高：L1 上另有運算、讀 Alloc 的格）

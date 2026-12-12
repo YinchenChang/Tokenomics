@@ -99,7 +99,8 @@ class TextDB:
         return self.models["perf@baseline"]
 
     def _swap_perf(self, m, seen=None):
-        """m 引用的模組（遞迴）中，perf 一律換成基線 perf。"""
+        """m 引用的模組（遞迴）中，perf 一律換成基線 perf；training 以基線覆寫重算
+        （段 A：alloc 經 training 讀研發計畫 GW 年，上游的 training 也要是 v22.6 基線）。由最上游往下算。"""
         seen = seen if seen is not None else set()
         for k in list(m.ext):
             if k == "perf":
@@ -107,6 +108,11 @@ class TextDB:
             elif id(m.ext[k]) not in seen:
                 seen.add(id(m.ext[k]))
                 self._swap_perf(m.ext[k], seen)
+                if k == "training":
+                    from training_cases import baseline_overrides
+                    m.ext[k].compute(baseline_overrides(m.ext[k], rel("tests/calc/baseline_v22_6")))
+                else:
+                    m.ext[k].compute()
 
     def model(self, mod):
         if mod not in self.models:

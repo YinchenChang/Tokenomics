@@ -373,3 +373,8 @@ hprof,cur,2,現行（Workload）,v22.6 Harness 的 harness 檔案：現行（依
 hprof,sel,3,選定檔案全採用,v22.6 Harness 的 harness 檔案：選定檔案全採用,
 hgen,VR200,1,VR200 NVL72,v22.6 Harness D、E、G、H 節列出的世代（只有 VR200 與 GB300；基準成本情境）,gen=VR200;chip=VR200
 hgen,GB300,2,GB300 NVL72,v22.6 Harness D、E、G、H 節列出的世代（只有 VR200 與 GB300；基準成本情境）,gen=GB300;chip=GB300
+rngcase,hi,1,高端（GB200 1.59、Hopper 1）,v22.6 Alloc N 節第 170 列（區間情境表：批次口徑 η_d 倍數與 C68 的情境；值為 tools/gen_ranges.py 當時重算的常數）,
+rngcase,lo,2,低端（GB200 2.64、Hopper 3.74）,v22.6 Alloc N 節第 171 列（區間情境表：批次口徑 η_d 倍數與 C68 的情境；值為 tools/gen_ranges.py 當時重算的常數）,
+rngcase,gb200_lo_only,3,GB200 2.64、Hopper 1,v22.6 Alloc N 節第 172 列（區間情境表：批次口徑 η_d 倍數與 C68 的情境；值為 tools/gen_ranges.py 當時重算的常數）,
+rngcase,hopper_lo_only,4,GB200 2.05、Hopper 3.74（只加 Hopper）,v22.6 Alloc N 節第 173 列（區間情境表：批次口徑 η_d 倍數與 C68 的情境；值為 tools/gen_ranges.py 當時重算的常數）,
+rngcase,c68_one,5,C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,v22.6 Alloc N 節第 174 列（區間情境表：批次口徑 η_d 倍數與 C68 的情境；值為 tools/gen_ranges.py 當時重算的常數）,

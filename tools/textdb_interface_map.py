@@ -399,6 +399,11 @@ def build(xlsx):
             elif cls == "forward" and fin and (fin[0], a1(fin[1], fin[2])) in tix:
                 mod, nm, co, why = tix[(fin[0], a1(fin[1], fin[2]))]
                 tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
+            elif cls in ("operation", "constant") and (fin[0] if fin else csh, a1(*(fin[1:] if fin else (c, r)))) in tix:
+                # 段 A：Interface／L1 上另有運算的格（或轉接到這種格），公式已就地翻進某個模組；
+                # 以及名稱直接定義在計算頁常數格（例 RNG_ 端點）而該格已是某模組的輸入
+                mod, nm, co, why = tix[(fin[0] if fin else csh, a1(*(fin[1:] if fin else (c, r))))]
+                tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
             if role == "value" or role.startswith(("by_name", "record:")) or role in ("range_lo", "range_hi", "ext_lo", "ext_hi"):
                 if cls != "empty":  # 空白格照抄空白，不擋
                     n_val += 1

@@ -30,3 +30,5 @@ cache_store,,cache_store_bridge,v22.6 Cache_Store 頁搬家（段 2D-2）：快�
 rl_validate_step,,,強化學習單步驗證（段 3B）：INTELLECT-3、LlamaRL 405B、RollArt Qwen3-8B 代入 rl_compute 與 perf_batch 的同一組算式（@ 沿用），算每步 GPU 秒的預測 ÷ 實際與時間分解；另列「併發上限」對照；不讀橋接檔
 amortize,,amortize_bridge,v22.6 Amortize 頁搬家（段 2E）：訓練攤提（自下而上、由上而下、下游預設 (c)、(d)）；讀 training、fleet_1gw、cache_store、cap_in、serving、price_frontier；Unit_Cost 的格（待 unit_cost 模組）凍結在 amortize_bridge
 harness,,harness_bridge,v22.6 Harness 頁搬家（段 2E）：每成功任務的 token、成本與營收；讀 workload、har_in、cap_in、cache_store、price_frontier；Unit_Cost 的格（待 unit_cost 模組）凍結在 harness_bridge
+cap_in_px,,,v22.6 Cap_In 頁「牌價回讀」的格（段 A）：只讀 cap_in 與 price_frontier 的公式格（段 2C 當時凍結）；排在 price_frontier 之後、alloc 之前；沒有輸入與橋接
+alloc,,,v22.6 Alloc 頁計算核心搬家（段 A）：需求 D、服務 GW、研發 GW 年、Q1／Q2、校準反推、支出路線、機隊口徑單價、研發世代組合、2025 單價與機隊損益兩平、token 路線對照、區間情境表、推論支出區間；讀 alloc_in、cap_in、cap_in_px、price_frontier、perf、dc_cost、training、serving、calib_v22、inputs_global；G、H、O、P 節未搬

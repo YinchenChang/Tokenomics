@@ -1,0 +1,373 @@
+module,sheet,cell,name,coords,status,note_zh
+cap_in_px,Cap_In,C90,px_eff_mix_2026,,ok,
+cap_in_px,Cap_In,D90,px_eff_mix_2026_lo,,ok,
+cap_in_px,Cap_In,E90,px_eff_mix_2026_hi,,ok,
+cap_in_px,Cap_In,C106,px_agent_sol_eff_price,,ok,
+cap_in_px,Cap_In,D106,px_agent_sol_eff_price_lo,,ok,
+cap_in_px,Cap_In,E106,px_agent_sol_eff_price_hi,,ok,
+cap_in_px,Cap_In,C107,px_agent_price_struct_mult,,ok,
+cap_in_px,Cap_In,D107,px_agent_price_struct_mult_lo,,ok,
+cap_in_px,Cap_In,E107,px_agent_price_struct_mult_hi,,ok,
+cap_in_px,Cap_In,C152,px_agent_extreme_mix_factor,,ok,
+cap_in_px,Cap_In,D152,px_agent_extreme_mix_factor_lo,,ok,
+cap_in_px,Cap_In,E152,px_agent_extreme_mix_factor_hi,,ok,
+cap_in_px,Cap_In,D205,px_eff_mix_q1_2026,,ok,
+cap_in_px,Cap_In,E205,px_eff_mix_q2_2026,,ok,
+cap_in_px,Cap_In,F205,px_eff_mix_fy2026,,ok,
+cap_in_px,Cap_In,D206,px_m_api_q1_2026,,ok,
+cap_in_px,Cap_In,E206,px_m_api_q2_2026,,ok,
+cap_in_px,Cap_In,F206,px_m_api_fy2026,,ok,
+cap_in_px,Cap_In,D207,px_m_sub_q1_2026,,ok,
+cap_in_px,Cap_In,E207,px_m_sub_q2_2026,,ok,
+cap_in_px,Cap_In,F207,px_m_sub_fy2026,,ok,
+cap_in_px,Cap_In,D208,px_m_seat_q1_2026,,ok,
+cap_in_px,Cap_In,E208,px_m_seat_q2_2026,,ok,
+cap_in_px,Cap_In,F208,px_m_seat_fy2026,,ok,
+cap_in_px,Cap_In,D209,px_m_overall_q1_2026,,ok,
+cap_in_px,Cap_In,E209,px_m_overall_q2_2026,,ok,
+cap_in_px,Cap_In,F209,px_m_overall_fy2026,,ok,
+cap_in_px,Cap_In,D228,px_demote_value_ratio_lo,,ok,
+cap_in_px,Cap_In,D233,px_l_total_lo,,ok,
+cap_in_px,Cap_In,D234,px_l_demote_lo,,ok,
+cap_in_px,Cap_In,C261,px_sol_ref_price_undisc,,ok,
+cap_in_px,Cap_In,C263,px_price_time_rho,,ok,
+cap_in_px,Cap_In,D263,px_price_time_rho_lo,,ok,
+cap_in_px,Cap_In,E263,px_price_time_rho_hi,,ok,
+cap_in_px,Cap_In,C309,px_l_rel_lo_combo,chip=H100,ok,
+cap_in_px,Cap_In,D309,px_l_rel_lo_combo,chip=GB200,ok,
+cap_in_px,Cap_In,E309,px_l_rel_lo_combo,chip=GB300,ok,
+cap_in_px,Cap_In,F309,px_l_rel_lo_combo,chip=VR200,ok,
+cap_in_px,Cap_In,D314,px_l_total_disc_lo,,ok,
+cap_in_px,Cap_In,C323,px_l_rel_disc_lo_combo,chip=H100,ok,
+cap_in_px,Cap_In,D323,px_l_rel_disc_lo_combo,chip=GB200,ok,
+cap_in_px,Cap_In,E323,px_l_rel_disc_lo_combo,chip=GB300,ok,
+cap_in_px,Cap_In,F323,px_l_rel_disc_lo_combo,chip=VR200,ok,
+cap_in_px,L1,M114,l1_ext_none,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+cap_in_px,L1,N114,l1_ext_none,,ok,重複格：算式同 M114
+cap_in_px,L1,E120,l1_m_fy2026_lo,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+cap_in_px,L1,F120,l1_m_fy2026_hi,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+cap_in_px,L1,M120,l1_ext_none,,ok,重複格：算式同 M114
+cap_in_px,L1,N120,l1_ext_none,,ok,重複格：算式同 M114
+cap_in_px,L1,M121,l1_ext_none,,ok,重複格：算式同 M114
+cap_in_px,L1,N121,l1_ext_none,,ok,重複格：算式同 M114
+alloc,Alloc,C5,al_d_api,,ok,
+alloc,Alloc,C6,al_d_chat,,ok,
+alloc,Alloc,C7,al_d_chat_free,,ok,
+alloc,Alloc,C8,al_d_chat_paid,,ok,
+alloc,Alloc,C9,al_d_paid,,ok,
+alloc,Alloc,C10,al_d_free,,ok,
+alloc,Alloc,C11,al_d_total,,ok,
+alloc,Alloc,C12,al_d_daily_ttok,,ok,
+alloc,Alloc,C15,,,label,dims:chip:H100
+alloc,Alloc,D15,,,label,dims:chip:GB200
+alloc,Alloc,E15,,,label,dims:chip:GB300
+alloc,Alloc,F15,,,label,dims:chip:VR200
+alloc,Alloc,C16,,,index,世代索引（版面；由 chip 維度取代）
+alloc,Alloc,D16,,,index,世代索引（版面；由 chip 維度取代）
+alloc,Alloc,E16,,,index,世代索引（版面；由 chip 維度取代）
+alloc,Alloc,F16,,,index,世代索引（版面；由 chip 維度取代）
+alloc,Alloc,C17,,,index,Interface 欄索引（版面；由 chip 維度取代）
+alloc,Alloc,D17,,,index,Interface 欄索引（版面；由 chip 維度取代）
+alloc,Alloc,E17,,,index,Interface 欄索引（版面；由 chip 維度取代）
+alloc,Alloc,F17,,,index,Interface 欄索引（版面；由 chip 維度取代）
+alloc,Alloc,C18,al_gen_share,chip=H100,ok,
+alloc,Alloc,D18,al_gen_share,chip=GB200,ok,
+alloc,Alloc,E18,al_gen_share,chip=GB300,ok,
+alloc,Alloc,F18,al_gen_share,chip=VR200,ok,
+alloc,Alloc,C19,al_reach_luna,chip=H100,ok,
+alloc,Alloc,D19,al_reach_luna,chip=GB200,ok,
+alloc,Alloc,E19,al_reach_luna,chip=GB300,ok,
+alloc,Alloc,F19,al_reach_luna,chip=VR200,ok,
+alloc,Alloc,C20,al_reach_sol,chip=H100,ok,
+alloc,Alloc,D20,al_reach_sol,chip=GB200,ok,
+alloc,Alloc,E20,al_reach_sol,chip=GB300,ok,
+alloc,Alloc,F20,al_reach_sol,chip=VR200,ok,
+alloc,Alloc,C21,al_reach_astra,chip=H100,ok,
+alloc,Alloc,D21,al_reach_astra,chip=GB200,ok,
+alloc,Alloc,E21,al_reach_astra,chip=GB300,ok,
+alloc,Alloc,F21,al_reach_astra,chip=VR200,ok,
+alloc,Alloc,C22,al_paid_w_kept,chip=H100,ok,
+alloc,Alloc,D22,al_paid_w_kept,chip=GB200,ok,
+alloc,Alloc,E22,al_paid_w_kept,chip=GB300,ok,
+alloc,Alloc,F22,al_paid_w_kept,chip=VR200,ok,
+alloc,Alloc,C23,al_free_w_kept,chip=H100,ok,
+alloc,Alloc,D23,al_free_w_kept,chip=GB200,ok,
+alloc,Alloc,E23,al_free_w_kept,chip=GB300,ok,
+alloc,Alloc,F23,al_free_w_kept,chip=VR200,ok,
+alloc,Alloc,C24,al_unserved_paid,chip=H100,ok,
+alloc,Alloc,D24,al_unserved_paid,chip=GB200,ok,
+alloc,Alloc,E24,al_unserved_paid,chip=GB300,ok,
+alloc,Alloc,F24,al_unserved_paid,chip=VR200,ok,
+alloc,Alloc,C25,al_unserved_free,chip=H100,ok,
+alloc,Alloc,D25,al_unserved_free,chip=GB200,ok,
+alloc,Alloc,E25,al_unserved_free,chip=GB300,ok,
+alloc,Alloc,F25,al_unserved_free,chip=VR200,ok,
+alloc,Alloc,C26,al_gen_ok,chip=H100,ok,
+alloc,Alloc,D26,al_gen_ok,chip=GB200,ok,
+alloc,Alloc,E26,al_gen_ok,chip=GB300,ok,
+alloc,Alloc,F26,al_gen_ok,chip=VR200,ok,
+alloc,Alloc,C27,al_paid_inv_cap,chip=H100,ok,
+alloc,Alloc,D27,al_paid_inv_cap,chip=GB200,ok,
+alloc,Alloc,E27,al_paid_inv_cap,chip=GB300,ok,
+alloc,Alloc,F27,al_paid_inv_cap,chip=VR200,ok,
+alloc,Alloc,C28,al_free_inv_cap,chip=H100,ok,
+alloc,Alloc,D28,al_free_inv_cap,chip=GB200,ok,
+alloc,Alloc,E28,al_free_inv_cap,chip=GB300,ok,
+alloc,Alloc,F28,al_free_inv_cap,chip=VR200,ok,
+alloc,Alloc,C29,al_cap_paid,chip=H100,ok,
+alloc,Alloc,D29,al_cap_paid,chip=GB200,ok,
+alloc,Alloc,E29,al_cap_paid,chip=GB300,ok,
+alloc,Alloc,F29,al_cap_paid,chip=VR200,ok,
+alloc,Alloc,C30,al_cap_free,chip=H100,ok,
+alloc,Alloc,D30,al_cap_free,chip=GB200,ok,
+alloc,Alloc,E30,al_cap_free,chip=GB300,ok,
+alloc,Alloc,F30,al_cap_free,chip=VR200,ok,
+alloc,Alloc,C31,al_gen_share_ok,,ok,
+alloc,Alloc,C32,al_unserved_gen,,ok,
+alloc,Alloc,C33,al_blend_cap_paid,,ok,
+alloc,Alloc,C34,al_blend_cap_free,,ok,
+alloc,Alloc,C35,al_serve_gw_paid,,ok,
+alloc,Alloc,C36,al_serve_gw_free,,ok,
+alloc,Alloc,C37,al_serve_gw,,ok,
+alloc,Alloc,C38,al_serve_gw_gen,chip=H100,ok,
+alloc,Alloc,D38,al_serve_gw_gen,chip=GB200,ok,
+alloc,Alloc,E38,al_serve_gw_gen,chip=GB300,ok,
+alloc,Alloc,F38,al_serve_gw_gen,chip=VR200,ok,
+alloc,Alloc,C39,al_hold_gen,chip=H100,ok,
+alloc,Alloc,D39,al_hold_gen,chip=GB200,ok,
+alloc,Alloc,E39,al_hold_gen,chip=GB300,ok,
+alloc,Alloc,F39,al_hold_gen,chip=VR200,ok,
+alloc,Alloc,C42,al_train_gen,,ok,
+alloc,Alloc,C43,al_train_col,,ok,
+alloc,Alloc,C44,,,text,header
+alloc,Alloc,D44,,,text,header
+alloc,Alloc,E44,,,text,header
+alloc,Alloc,F44,,,text,header
+alloc,Alloc,C45,,,index,層級索引（版面；名稱字尾 _luna／_sol／_astra 取代）
+alloc,Alloc,D45,,,index,層級索引（版面；名稱字尾 _luna／_sol／_astra 取代）
+alloc,Alloc,E45,,,index,層級索引（版面；名稱字尾 _luna／_sol／_astra 取代）
+alloc,Alloc,C46,al_fam_gwyr_luna,,ok,
+alloc,Alloc,D46,al_fam_gwyr_sol,,ok,
+alloc,Alloc,E46,al_fam_gwyr_astra,,ok,
+alloc,Alloc,F46,al_fam_gwyr_total,,ok,
+alloc,Alloc,C47,al_post_gpu_hr_luna,,ok,
+alloc,Alloc,D47,al_post_gpu_hr_sol,,ok,
+alloc,Alloc,E47,al_post_gpu_hr_astra,,ok,
+alloc,Alloc,F47,al_post_gpu_hr_total,,ok,
+alloc,Alloc,C48,al_train_gpus_per_gw_luna,,ok,
+alloc,Alloc,D48,al_train_gpus_per_gw_sol,,ok,
+alloc,Alloc,E48,al_train_gpus_per_gw_astra,,ok,
+alloc,Alloc,C49,al_ref_gwyr_luna,,ok,
+alloc,Alloc,D49,al_ref_gwyr_sol,,ok,
+alloc,Alloc,E49,al_ref_gwyr_astra,,ok,
+alloc,Alloc,F49,al_ref_gwyr_total,,ok,
+alloc,Alloc,C50,al_rd_gw,,ok,
+alloc,Alloc,C51,al_rd_gw_growth,,ok,
+alloc,Alloc,C52,al_hold_train,,ok,
+alloc,Alloc,C53,al_rd_cost,,ok,
+alloc,Alloc,C56,al_q1,,ok,
+alloc,Alloc,C57,al_q1_r2,,ok,
+alloc,Alloc,C58,al_q2,,ok,
+alloc,Alloc,C59,al_q1_growth,,ok,
+alloc,Alloc,C60,al_q2_growth,,ok,
+alloc,Alloc,C61,,,text,header
+alloc,Alloc,C64,al_spend_ratio,,ok,
+alloc,Alloc,C65,al_implied_rd_gw,,ok,
+alloc,Alloc,C66,al_implied_nk,,ok,
+alloc,Alloc,C67,al_j8_gap,,ok,
+alloc,Alloc,C70,al_serve_gw_spend,,ok,
+alloc,Alloc,C71,al_serve_gw_spend_msft,,ok,
+alloc,Alloc,C72,al_free_serve_share,,ok,
+alloc,Alloc,C73,al_free_spend_share,,ok,
+alloc,Alloc,C119,al_price_gen,chip=H100,ok,
+alloc,Alloc,D119,al_price_gen,chip=GB200,ok,
+alloc,Alloc,E119,al_price_gen,chip=GB300,ok,
+alloc,Alloc,F119,al_price_gen,chip=VR200,ok,
+alloc,Alloc,C120,al_price_fleet,,ok,
+alloc,Alloc,C121,al_price_full_mix_ref,,ok,
+alloc,Alloc,C123,al_unavail_txt,,ok,
+alloc,Alloc,C126,al_rd_gen_share,chip=H100,ok,
+alloc,Alloc,D126,al_rd_gen_share,chip=GB200,ok,
+alloc,Alloc,E126,al_rd_gen_share,chip=GB300,ok,
+alloc,Alloc,F126,al_rd_gen_share,chip=VR200,ok,
+alloc,Alloc,C127,al_fam_gwyr_gen_luna,chip=H100,ok,
+alloc,Alloc,D127,al_fam_gwyr_gen_luna,chip=GB200,ok,
+alloc,Alloc,E127,al_fam_gwyr_gen_luna,chip=GB300,ok,
+alloc,Alloc,F127,al_fam_gwyr_gen_luna,chip=VR200,ok,
+alloc,Alloc,C128,al_fam_gwyr_gen_sol,chip=H100,ok,
+alloc,Alloc,D128,al_fam_gwyr_gen_sol,chip=GB200,ok,
+alloc,Alloc,E128,al_fam_gwyr_gen_sol,chip=GB300,ok,
+alloc,Alloc,F128,al_fam_gwyr_gen_sol,chip=VR200,ok,
+alloc,Alloc,C129,al_fam_gwyr_gen_astra,chip=H100,ok,
+alloc,Alloc,D129,al_fam_gwyr_gen_astra,chip=GB200,ok,
+alloc,Alloc,E129,al_fam_gwyr_gen_astra,chip=GB300,ok,
+alloc,Alloc,F129,al_fam_gwyr_gen_astra,chip=VR200,ok,
+alloc,Alloc,C130,al_ref_gwyr_gen_luna,chip=H100,ok,
+alloc,Alloc,D130,al_ref_gwyr_gen_luna,chip=GB200,ok,
+alloc,Alloc,E130,al_ref_gwyr_gen_luna,chip=GB300,ok,
+alloc,Alloc,F130,al_ref_gwyr_gen_luna,chip=VR200,ok,
+alloc,Alloc,C131,al_ref_gwyr_gen_sol,chip=H100,ok,
+alloc,Alloc,D131,al_ref_gwyr_gen_sol,chip=GB200,ok,
+alloc,Alloc,E131,al_ref_gwyr_gen_sol,chip=GB300,ok,
+alloc,Alloc,F131,al_ref_gwyr_gen_sol,chip=VR200,ok,
+alloc,Alloc,C132,al_ref_gwyr_gen_astra,chip=H100,ok,
+alloc,Alloc,D132,al_ref_gwyr_gen_astra,chip=GB200,ok,
+alloc,Alloc,E132,al_ref_gwyr_gen_astra,chip=GB300,ok,
+alloc,Alloc,F132,al_ref_gwyr_gen_astra,chip=VR200,ok,
+alloc,Alloc,C133,al_rd_gen_ok,chip=H100,ok,
+alloc,Alloc,D133,al_rd_gen_ok,chip=GB200,ok,
+alloc,Alloc,E133,al_rd_gen_ok,chip=GB300,ok,
+alloc,Alloc,F133,al_rd_gen_ok,chip=VR200,ok,
+alloc,Alloc,C134,al_rd_share_ok,,ok,
+alloc,Alloc,C135,al_rd_share_excl,,ok,
+alloc,Alloc,C136,al_rd_weight,chip=H100,ok,
+alloc,Alloc,D136,al_rd_weight,chip=GB200,ok,
+alloc,Alloc,E136,al_rd_weight,chip=GB300,ok,
+alloc,Alloc,F136,al_rd_weight,chip=VR200,ok,
+alloc,Alloc,C137,,,index,層級索引（版面；名稱字尾取代）
+alloc,Alloc,D137,,,index,層級索引（版面；名稱字尾取代）
+alloc,Alloc,E137,,,index,層級索引（版面；名稱字尾取代）
+alloc,Alloc,F137,,,text,header
+alloc,Alloc,C138,al_fam_gwyr_mix_luna,,ok,
+alloc,Alloc,D138,al_fam_gwyr_mix_sol,,ok,
+alloc,Alloc,E138,al_fam_gwyr_mix_astra,,ok,
+alloc,Alloc,F138,al_fam_gwyr_mix_total,,ok,
+alloc,Alloc,C139,al_ref_gwyr_mix_luna,,ok,
+alloc,Alloc,D139,al_ref_gwyr_mix_sol,,ok,
+alloc,Alloc,E139,al_ref_gwyr_mix_astra,,ok,
+alloc,Alloc,F139,al_ref_gwyr_mix_total,,ok,
+alloc,Alloc,C140,al_hold_rd,,ok,
+alloc,Alloc,C141,al_fam_gwyr_single_gen,,ok,
+alloc,Alloc,C142,al_ref_gwyr_single_gen,,ok,
+alloc,Alloc,C143,al_rd_gw_single_gen,,ok,
+alloc,Alloc,C148,al_price_gen25,chip=H100,ok,
+alloc,Alloc,D148,al_price_gen25,chip=GB200,ok,
+alloc,Alloc,E148,al_price_gen25,chip=GB300,ok,
+alloc,Alloc,F148,al_price_gen25,chip=VR200,ok,
+alloc,Alloc,C149,al_price_gen25_lo,chip=H100,ok,
+alloc,Alloc,D149,al_price_gen25_lo,chip=GB200,ok,
+alloc,Alloc,E149,al_price_gen25_lo,chip=GB300,ok,
+alloc,Alloc,F149,al_price_gen25_lo,chip=VR200,ok,
+alloc,Alloc,C150,al_price_gen25_hi,chip=H100,ok,
+alloc,Alloc,D150,al_price_gen25_hi,chip=GB200,ok,
+alloc,Alloc,E150,al_price_gen25_hi,chip=GB300,ok,
+alloc,Alloc,F150,al_price_gen25_hi,chip=VR200,ok,
+alloc,Alloc,C151,al_price_fleet25,,ok,
+alloc,Alloc,D151,al_price_fleet25_lo,,ok,
+alloc,Alloc,E151,al_price_fleet25_hi,,ok,
+alloc,Alloc,C153,al_rev_gw25,chip=H100,ok,
+alloc,Alloc,D153,al_rev_gw25,chip=GB200,ok,
+alloc,Alloc,E153,al_rev_gw25,chip=GB300,ok,
+alloc,Alloc,F153,al_rev_gw25,chip=VR200,ok,
+alloc,Alloc,C154,al_hold_gen_lo,chip=H100,ok,
+alloc,Alloc,D154,al_hold_gen_lo,chip=GB200,ok,
+alloc,Alloc,E154,al_hold_gen_lo,chip=GB300,ok,
+alloc,Alloc,F154,al_hold_gen_lo,chip=VR200,ok,
+alloc,Alloc,C155,al_hold_gen_hi,chip=H100,ok,
+alloc,Alloc,D155,al_hold_gen_hi,chip=GB200,ok,
+alloc,Alloc,E155,al_hold_gen_hi,chip=GB300,ok,
+alloc,Alloc,F155,al_hold_gen_hi,chip=VR200,ok,
+alloc,Alloc,C156,al_fleet_rev25,,ok,
+alloc,Alloc,C157,al_fleet_hold,,ok,
+alloc,Alloc,D157,al_fleet_hold_lo,,ok,
+alloc,Alloc,E157,al_fleet_hold_hi,,ok,
+alloc,Alloc,C158,al_fleet_be25,,ok,
+alloc,Alloc,D158,al_fleet_be25_lo,,ok,
+alloc,Alloc,E158,al_fleet_be25_hi,,ok,
+alloc,Alloc,C161,al_q1_tok,,ok,
+alloc,Alloc,C162,al_q2_tok,,ok,
+alloc,Alloc,C168,,,text,header
+alloc,Alloc,D168,,,text,header
+alloc,Alloc,E168,,,text,header
+alloc,Alloc,F168,,,text,header
+alloc,Alloc,G168,,,text,header
+alloc,Alloc,C169,al_rng_live_eta_gb200,,ok,
+alloc,Alloc,D169,al_rng_live_eta_hopper,,ok,
+alloc,Alloc,E169,al_rng_live_c68,,ok,
+alloc,Alloc,F169,al_rng_live_rd_gw,,ok,
+alloc,Alloc,G169,al_rng_live_q1,,ok,
+alloc,Alloc,A170,,,label,dims:rngcase:hi
+alloc,Alloc,C170,al_rngcase_eta_gb200,rngcase=hi,ok,
+alloc,Alloc,D170,al_rngcase_eta_hopper,rngcase=hi,ok,
+alloc,Alloc,E170,al_rngcase_c68,rngcase=hi,ok,
+alloc,Alloc,F170,al_rngcase_rd_gw,rngcase=hi,ok,
+alloc,Alloc,G170,al_rngcase_q1,rngcase=hi,ok,
+alloc,Alloc,A171,,,label,dims:rngcase:lo
+alloc,Alloc,C171,al_rngcase_eta_gb200,rngcase=lo,ok,
+alloc,Alloc,D171,al_rngcase_eta_hopper,rngcase=lo,ok,
+alloc,Alloc,E171,al_rngcase_c68,rngcase=lo,ok,
+alloc,Alloc,F171,al_rngcase_rd_gw,rngcase=lo,ok,
+alloc,Alloc,G171,al_rngcase_q1,rngcase=lo,ok,
+alloc,Alloc,A172,,,label,dims:rngcase:gb200_lo_only
+alloc,Alloc,C172,al_rngcase_eta_gb200,rngcase=gb200_lo_only,ok,
+alloc,Alloc,D172,al_rngcase_eta_hopper,rngcase=gb200_lo_only,ok,
+alloc,Alloc,E172,al_rngcase_c68,rngcase=gb200_lo_only,ok,
+alloc,Alloc,F172,al_rngcase_rd_gw,rngcase=gb200_lo_only,ok,
+alloc,Alloc,G172,al_rngcase_q1,rngcase=gb200_lo_only,ok,
+alloc,Alloc,A173,,,label,dims:rngcase:hopper_lo_only
+alloc,Alloc,C173,al_rngcase_eta_gb200,rngcase=hopper_lo_only,ok,
+alloc,Alloc,D173,al_rngcase_eta_hopper,rngcase=hopper_lo_only,ok,
+alloc,Alloc,E173,al_rngcase_c68,rngcase=hopper_lo_only,ok,
+alloc,Alloc,F173,al_rngcase_rd_gw,rngcase=hopper_lo_only,ok,
+alloc,Alloc,G173,al_rngcase_q1,rngcase=hopper_lo_only,ok,
+alloc,Alloc,A174,,,label,dims:rngcase:c68_one
+alloc,Alloc,C174,al_rngcase_eta_gb200,rngcase=c68_one,ok,
+alloc,Alloc,D174,al_rngcase_eta_hopper,rngcase=c68_one,ok,
+alloc,Alloc,E174,al_rngcase_c68,rngcase=c68_one,ok,
+alloc,Alloc,F174,al_rngcase_rd_gw,rngcase=c68_one,ok,
+alloc,Alloc,G174,al_rngcase_q1,rngcase=c68_one,ok,
+alloc,Alloc,C192,al_rng_q1_lo,,ok,
+alloc,Alloc,C194,al_rng_q1_hi,,ok,
+alloc,Alloc,C201,al_rng_rd_gw_lo,,ok,
+alloc,Alloc,C203,al_rng_rd_gw_hi,,ok,
+alloc,Alloc,C1382,al_dem004_hold_denom,,ok,
+alloc,Alloc,C1383,al_dem004_serve_gw_at_lo,,ok,
+alloc,Alloc,C1384,al_dem004_serve_gw_at_hi,,ok,
+alloc,Alloc,C1385,al_dem004_q1_at_lo,,ok,
+alloc,Alloc,C1386,al_dem004_q1_at_hi,,ok,
+alloc,Alloc,C1387,al_dem004_q2_at_lo,,ok,
+alloc,Alloc,C1388,al_dem004_q2_at_hi,,ok,
+alloc,Alloc,C1390,,,text,header
+alloc,Alloc,D1390,,,text,header
+alloc,Alloc,E1390,,,text,header
+alloc,Alloc,C1391,al_dem004_rng_serve_gw_lo,,ok,
+alloc,Alloc,C1392,al_dem004_rng_serve_gw_hi,,ok,
+alloc,Alloc,D1392,al_dem004_serve_gw_base,,ok,
+alloc,Alloc,E1392,al_dem004_serve_gw_out,,ok,
+alloc,Alloc,C1393,al_dem004_rng_q1_lo,,ok,
+alloc,Alloc,C1394,al_dem004_rng_q1_hi,,ok,
+alloc,Alloc,D1394,al_dem004_q1_base,,ok,
+alloc,Alloc,E1394,al_dem004_q1_out,,ok,
+alloc,Alloc,C1395,al_dem004_rng_q2_lo,,ok,
+alloc,Alloc,C1396,al_dem004_rng_q2_hi,,ok,
+alloc,Alloc,D1396,al_dem004_q2_base,,ok,
+alloc,Alloc,E1396,al_dem004_q2_out,,ok,
+alloc,Alloc,C1397,al_dem004_out_count,,ok,
+alloc,Alloc,D1397,,,text,header
+alloc,Interface,C198,if_alloc_serve_gw,,ok,Interface 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,Interface,C361,if_tok_gw_paid_mix,gen=H100,ok,重複格：算式同 D361
+alloc,Interface,D361,if_tok_gw_paid_mix,gen=H100,ok,Interface 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,Interface,E361,if_tok_gw_paid_mix,gen=H100,ok,重複格：算式同 D361
+alloc,Interface,F361,if_tok_gw_paid_mix,gen=GB200,ok,重複格：算式同 G361
+alloc,Interface,G361,if_tok_gw_paid_mix,gen=GB200,ok,Interface 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,Interface,H361,if_tok_gw_paid_mix,gen=GB200,ok,重複格：算式同 G361
+alloc,Interface,I361,if_tok_gw_paid_mix,gen=GB300,ok,重複格：算式同 J361
+alloc,Interface,J361,if_tok_gw_paid_mix,gen=GB300,ok,Interface 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,Interface,K361,if_tok_gw_paid_mix,gen=GB300,ok,重複格：算式同 J361
+alloc,Interface,L361,if_tok_gw_paid_mix,gen=VR200,ok,重複格：算式同 M361
+alloc,Interface,M361,if_tok_gw_paid_mix,gen=VR200,ok,Interface 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,Interface,N361,if_tok_gw_paid_mix,gen=VR200,ok,重複格：算式同 M361
+alloc,Interface,O361,if_tok_gw_paid_mix,gen=RubinUltra,ok,重複格：算式同 P361
+alloc,Interface,P361,if_tok_gw_paid_mix,gen=RubinUltra,ok,Interface 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,Interface,Q361,if_tok_gw_paid_mix,gen=RubinUltra,ok,重複格：算式同 P361
+alloc,L1,D58,l1_tok_gen_ratio_gb200,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,L1,E58,l1_tok_gen_ratio_gb200,,ok,重複格：算式同 D58
+alloc,L1,F58,l1_tok_gen_ratio_gb200,,ok,重複格：算式同 D58
+alloc,L1,D59,l1_tok_gen_ratio_gb300,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,L1,E59,l1_tok_gen_ratio_gb300,,ok,重複格：算式同 D59
+alloc,L1,F59,l1_tok_gen_ratio_gb300,,ok,重複格：算式同 D59
+alloc,L1,M59,l1_tok_gen_ratio_gb300_ext,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,L1,N59,l1_tok_gen_ratio_gb300_ext,,ok,重複格：算式同 M59
+alloc,L1,D69,l1_scale_serve,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,L1,E119,l1_m_2026q2_lo,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式
+alloc,L1,F119,l1_m_2026q2_hi,,ok,L1 頁上另有運算的格，公式就地翻成本模組的算式

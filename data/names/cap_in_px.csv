@@ -1,0 +1,19 @@
+ext_name,name,select,note_zh
+IF_LTotalDisc_Lo,px_l_total_disc_lo,,Interface!D359（1 格；經轉接到 Cap_In!D314）
+IF_PxEffMix,px_eff_mix_2026,,Interface!C357（1 格；經轉接到 Cap_In!C90）
+L1_LDemote_Lo,px_l_demote_lo,,L1!E87（1 格；經轉接到 Cap_In!D234）
+L1_LTotalDisc_Lo,px_l_total_disc_lo,,L1!E114（1 格；經轉接到 Cap_In!D314）
+L1_LTotal_Lo,px_l_total_lo,,L1!E88（1 格；經轉接到 Cap_In!D233）
+L1_M,px_m_overall_q2_2026,,L1!D121（1 格；經轉接到 Cap_In!E209）
+L1_M_2026Q1,px_m_overall_q1_2026,,L1!D118（1 格；經轉接到 Cap_In!D209）
+L1_M_2026Q2,px_m_overall_q2_2026,,L1!D119（1 格；經轉接到 Cap_In!E209）
+L1_M_API,px_m_api_q2_2026,,L1!D122（1 格；經轉接到 Cap_In!E206）
+L1_M_FY2026,px_m_overall_fy2026,,L1!D120（1 格；經轉接到 Cap_In!F209）
+L1_M_FY2026_Hi,l1_m_fy2026_hi,,L1!F120（1 格；就在本模組的格）
+L1_M_FY2026_Lo,l1_m_fy2026_lo,,L1!E120（1 格；就在本模組的格）
+L1_M_Seat,px_m_seat_q2_2026,,L1!D124（1 格；經轉接到 Cap_In!E208）
+L1_M_Sub,px_m_sub_q2_2026,,L1!D123（1 格；經轉接到 Cap_In!E207）
+L1_PriceRho,px_price_time_rho,,L1!D94（1 格；經轉接到 Cap_In!C263）
+L1_PriceRho_Hi,px_price_time_rho_hi,,L1!F94（1 格；經轉接到 Cap_In!E263）
+L1_PriceRho_Lo,px_price_time_rho_lo,,L1!E94（1 格；經轉接到 Cap_In!D263）
+L1_PxEff_2026,px_eff_mix_q2_2026,,L1!D125（1 格；經轉接到 Cap_In!E205）

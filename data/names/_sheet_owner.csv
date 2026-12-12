@@ -1,0 +1,11 @@
+sheet,module,note_zh
+Perf,perf,段 1A；只含前 4 世代（C:R），Rubin Ultra 4 欄（S:V）未搬
+Training,training,段 1C
+Train_In,training,段 1C（輸入頁；以 data/inputs/training.csv 的 source 欄對應）
+Spec_Rack,spec_rack,段 1D
+DC_Cost,dc_cost,段 1D
+Arch,arch,段 1D
+Serving,serving,段 1D
+Inputs,inputs_global,段 1F
+Perf_Batch,perf_batch,段 1F（C:V 欄）
+Perf_Batch,perf_batch_fp8,段 1F（W、X 欄）

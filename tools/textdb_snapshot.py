@@ -1,0 +1,316 @@
+#!/usr/bin/env python3
+"""文字資料庫 段 2B-B2：名稱快照產生器（過渡期：文字資料庫＋v22.6 活頁簿）。
+
+用法：
+  python3 tools/textdb_snapshot.py --out <快照.json> [--names <名稱清單>] [--optional a,b] [--baseline]
+         [--coverage data/results/_snapshot_coverage.csv]
+
+輸出格式與 company-models `tools/tokenomics/import_tokenomics.py` 相同（頂層 source、items；每個名稱的
+sheet、ref、label、unit、kind、values、cell／cells、L1 的 condition／range／external、SRC_ 的 record、
+IFC_ 的 by_name），另加兩項：
+  - 每個名稱的 `valueSource`：`textdb:<模組>.<名稱>`（多個以「;」分隔）或 `xlsx:v22.6`；
+  - 頂層 `textdb`：產生工具、模式、各取值來源的名稱數。import_tokenomics 的讀者不讀這兩項。
+取值規則：data/names/_interface_map.csv 中 producible=yes 的名稱，值（含 L1 的低／高、外部低／高，SRC_ 的同列紀錄）
+取文字資料庫的結果；其餘名稱、以及所有名稱的標籤、單位、條件、區間定義文字，取活頁簿（v22.6，LibreOffice 重算後的快取值）。
+--baseline：文字模組一律以 tests/calc/baseline_v22_6/ 的基線輸入重算（目前只有 training 有基線；
+其他模組的輸入表尚未改值，本身就是 v22.6）。
+名稱清單：一行一個，`#` 之後為註解，行尾 `optional`＝活頁簿沒有時記 {"missing": true}。預設 data/names/_downstream_names.txt。
+與 import_tokenomics 的差異：另接受 IF_Hdr*、RNG_（下游 tk_link 直接讀這些名稱；import_tokenomics 會拒收）。
+"""
+import argparse
+import csv
+import datetime
+import json
+import os
+import re
+import subprocess
+import sys
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.join(REPO, "tools"))
+
+import openpyxl  # noqa: E402
+from openpyxl.utils import get_column_letter  # noqa: E402
+
+from textdb_interface_map import Workbook, read_csv, src_records  # noqa: E402
+
+GEN_CODES = [('Hopper', 'H100'), ('GB200', 'GB200'), ('GB300', 'GB300'), ('VR200', 'VR200'), ('Rubin Ultra', 'RU')]
+SRC_FIELDS = {2: '指標', 4: '低', 5: '高', 6: '單位', 7: '口徑', 9: '日期', 10: '出處', 11: '來源等級', 15: '狀態'}
+ALLOWED_PREFIX = ('IF_', 'IFW_', 'IFC_', 'L1_', 'SRC_', 'RNG_')
+NOTE = '主值取「基準」成本情境；低成本／高成本只作敏感度。每 GW＝IT 關鍵電力（Tokenomics Interface 第 1 列）。'
+XLSX_TAG = "xlsx:v22.6"
+
+
+def rel(p):
+    return os.path.join(REPO, p)
+
+
+def gen_code(header):
+    for key, code in GEN_CODES:
+        if str(header).startswith(key):
+            return code
+    raise SystemExit(f'無法辨識的世代表頭：{header!r}')
+
+
+def read_names(path):
+    req, opt = [], []
+    for ln in open(path, encoding='utf-8'):
+        ln = ln.split('#', 1)[0].strip()
+        if not ln:
+            continue
+        parts = ln.split()
+        if not parts[0].startswith(ALLOWED_PREFIX):
+            raise SystemExit(f'名稱不合規則：{parts[0]}')
+        (opt if len(parts) > 1 and parts[1].lower() == 'optional' else req).append(parts[0])
+    return req, opt
+
+
+def src_typed(field, text):
+    """data/src 的文字 → 活頁簿的型別（README：date 一律文字；其他能讀成數字的是數字）。"""
+    if text == "":
+        return None
+    if field == "date":
+        return text
+    try:
+        return int(text)
+    except ValueError:
+        pass
+    try:
+        return float(text)
+    except ValueError:
+        return text
+
+
+# ---------------------------------------------------------------- 文字資料庫的值
+class TextDB:
+    def __init__(self, baseline):
+        from calc import load
+        self.baseline = baseline
+        self.models = {}
+        self._load = load
+        self.src = src_records()
+        self.src_cols = {(r["sheet"], r["xlsx_col"]): r["field"] for r in read_csv(rel("data/src/_columns.csv"))}
+
+    def model(self, mod):
+        if mod not in self.models:
+            m = self._load(mod, REPO)
+            if self.baseline and mod == "training":
+                from training_cases import baseline_overrides
+                m.compute(baseline_overrides(m, rel("tests/calc/baseline_v22_6")))
+            else:
+                m.compute()
+            self.models[mod] = m
+        return self.models[mod]
+
+    def value(self, target):
+        """target：`模組.名稱[維度=鍵,…]`（_interface_map_cells.csv 的 textdb 欄）。"""
+        m = re.fullmatch(r"([a-z0-9_]+)\.([A-Za-z0-9_.]+?)(?:\[(.*)\])?", target)
+        mod, name, sel = m.group(1), m.group(2), m.group(3) or ""
+        coords = dict(x.split("=", 1) for x in sel.split(",") if x)
+        if mod == "src":
+            sh, sid = name.split(".", 1)
+            rec = next(r for (s, _), r in self.src.items() if s == sh and r["src_id"] == sid)
+            if "col" in coords:
+                fld = self.src_cols[(sh, coords["col"])]
+            else:
+                fld = coords["field"]
+            return src_typed(fld, rec[fld])
+        md = self.model(mod)
+        dims = md.dims_of(name)
+        return md.values[name][tuple(coords[d] for d in dims)]
+
+
+def load_map():
+    names = {r["ext_name"]: r for r in read_csv(rel("data/names/_interface_map.csv"))}
+    cells = {}
+    for r in read_csv(rel("data/names/_interface_map_cells.csv")):
+        if r["textdb"]:
+            cells[(r["ext_name"], r["cell"])] = r["textdb"]
+    return names, cells
+
+
+# ---------------------------------------------------------------- 快照
+def extract(wb, names, optional, tdb, nmap, cmap):
+    dn = wb.names
+    plan, missing = {}, []
+    for n in names:
+        if n not in dn:
+            if n in optional:
+                missing.append(n)
+                continue
+            raise SystemExit(f'Tokenomics 沒有名稱 {n}（未列為 optional）')
+        plan[n] = dn[n]
+    ws_f = wb.wf
+    ws_v = wb.wv
+
+    gs, gc1, gr1, gc2, _ = dn['IF_HdrGen']
+    cs, cc1, cr1, _, _ = dn['IF_HdrCost']
+    gen_by_col = {c: ws_v[gs].cell(gr1, c).value for c in range(gc1, gc2 + 1)}
+    cost_by_col = {c: ws_v[cs].cell(cr1, c).value for c in range(gc1, gc2 + 1)}
+    generations = []
+    for c in range(gc1, gc2 + 1):
+        g = gen_by_col[c]
+        if g not in [x['name'] for x in generations]:
+            generations.append({'name': g, 'code': gen_code(g)})
+
+    items = {}
+    for n, (sh, c1, r1, c2, r2) in plan.items():
+        use_tdb = nmap.get(n, {}).get("producible") == "yes"
+        used = []
+
+        def val(s, r, c, _n=n, _use=use_tdb, _used=used):
+            key = (_n, f"{s}!{get_column_letter(c)}{r}")
+            if _use and key in cmap:
+                _used.append(cmap[key].split("[")[0])
+                return tdb.value(cmap[key])
+            return ws_v[s].cell(r, c).value
+
+        ws = ws_v[sh]
+        it = {'sheet': sh, 'ref': (f'{sh}!{get_column_letter(c1)}{r1}' if (c1, r1) == (c2, r2)
+                                   else f'{sh}!{get_column_letter(c1)}{r1}:{get_column_letter(c2)}{r2}')}
+        if n.startswith('IFC_'):
+            row_name = {}
+            for m, (msh, _, mr1, _, mr2) in dn.items():
+                if m.startswith(('IF_', 'IFW_')) and not m.startswith('IF_Hdr') and msh == sh and mr1 == mr2 and r1 <= mr1 <= r2:
+                    row_name.setdefault(mr1, m)
+            it['label'] = next((ws.cell(r, c1).value for r in range(r1 - 1, 0, -1)
+                                if ws.cell(r, c1).value not in (None, '')), None)
+            it['unit'] = None
+            it['kind'] = 'by_name'
+            it['values'] = {row_name[r]: val(sh, r, c1) for r in sorted(row_name)}
+            it['cells'] = {row_name[r]: f'{sh}!{get_column_letter(c1)}{r}' for r in sorted(row_name)}
+        elif sh.startswith('SRC_'):
+            rec = {k: (val(sh, r1, c) if c not in (2, 6) else ws.cell(r1, c).value) for c, k in SRC_FIELDS.items()}
+            if use_tdb:  # 標籤與單位也取 data/src（同一筆紀錄，逐字相同）
+                srow = tdb.src[(sh, r1)]
+                rec['指標'], rec['單位'] = src_typed("metric", srow["metric"]), src_typed("unit", srow["unit"])
+            if rec['狀態'] != 'Active':
+                # import_tokenomics 在此報錯；下游 tk_link 直接讀活頁簿、不檢查狀態。照實輸出並警告。
+                print(f'警告：{n} 狀態為 {rec["狀態"]!r}（契約只允許 Active；import_tokenomics 會拒收）', file=sys.stderr)
+            it['label'] = rec.pop('指標')
+            it['unit'] = rec.pop('單位')
+            it['kind'] = 'single'
+            it['values'] = val(sh, r1, c1)
+            it['cell'] = f'{sh}!{get_column_letter(c1)}{r1}'
+            it['record'] = rec
+        elif sh == 'L1':
+            it['label'] = ws.cell(r1, 2).value
+            it['unit'] = ws.cell(r1, 7).value
+            it['condition'] = ws.cell(r1, 3).value
+            it['kind'] = 'single'
+            it['values'] = val(sh, r1, c1)
+            it['cell'] = f'{sh}!{get_column_letter(c1)}{r1}'
+            it['range'] = {'低': val(sh, r1, 5), '高': val(sh, r1, 6), 'def': ws.cell(r1, 8).value,
+                           'cells': {'低': f'{sh}!E{r1}', '高': f'{sh}!F{r1}'}}
+            ext = {'srcId': ws.cell(r1, 12).value, '外部低': val(sh, r1, 13), '外部高': val(sh, r1, 14)}
+            if ext['srcId'] and ext['srcId'] != '—':
+                it['external'] = ext
+        else:
+            lab = ws.cell(r1, 1).value
+            it['label'] = re.sub(r'\s*\[(IF|IFW|L1)_[^\]]*\]\s*$', '', str(lab)).strip() if lab is not None else None
+            it['unit'] = ws.cell(r1, 2).value
+            if r1 == r2 and c1 == c2:
+                it['kind'] = 'single'
+                it['values'] = val(sh, r1, c1)
+                it['cell'] = f'{sh}!{get_column_letter(c1)}{r1}'
+            elif r1 == r2 and (c1, c2) == (gc1, gc2) and sh == gs:
+                it['kind'] = 'gen_cost'
+                v, cells = {}, {}
+                for c in range(c1, c2 + 1):
+                    g, k = gen_by_col[c], cost_by_col[c]
+                    v.setdefault(g, {})[k] = val(sh, r1, c)
+                    cells.setdefault(g, {})[k] = f'{sh}!{get_column_letter(c)}{r1}'
+                it['values'], it['cells'] = v, cells
+            else:
+                it['kind'] = 'vector'
+                rng = [(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)]
+                it['values'] = [val(sh, r, c) for r, c in rng]
+                it['cells'] = [f'{sh}!{get_column_letter(c)}{r}' for r, c in rng]
+        if use_tdb and not used:
+            raise SystemExit(f'{n}：對照表標為可由文字資料庫產生，但沒有任何格取到文字資料庫的值')
+        it['valueSource'] = ("textdb:" + ";".join(dict.fromkeys(used))) if use_tdb else XLSX_TAG
+        items[n] = it
+    for n in missing:
+        print(f'警告：Tokenomics 尚無名稱 {n}（optional），快照記為 missing', file=sys.stderr)
+        items[n] = {'missing': True, 'valueSource': XLSX_TAG}
+    return {n: items[n] for n in names}, generations
+
+
+def git_head():
+    try:
+        return subprocess.run(['git', '-C', REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except Exception:
+        return None
+
+
+def build_snapshot(names=None, optional=(), baseline=False, xlsx=None):
+    cur = open(rel("model/CURRENT"), encoding="utf-8").read().strip()
+    xlsx = xlsx or rel(f"model/{cur}")
+    if names is None:
+        req, opt = read_names(rel("data/names/_downstream_names.txt"))
+        names, optional = req + opt, set(opt)
+    wb = Workbook(xlsx)
+    nmap, cmap = load_map()
+    tdb = TextDB(baseline)
+    items, gens = extract(wb, names, set(optional), tdb, nmap, cmap)
+    fname = os.path.basename(xlsx)
+    m = re.search(r'_v(\d+\.\d+)\.xlsx$', fname)
+    counts = {}
+    for it in items.values():
+        k = it['valueSource'].split(':')[0]
+        counts[k] = counts.get(k, 0) + 1
+    snap = {'source': {'file': fname, 'current': cur, 'version': 'v' + m.group(1) if m else None,
+                       'commit': git_head(), 'extractedAt': datetime.date.today().isoformat(),
+                       'repo': 'YinchenChang/Tokenomics', 'recalculated': False,
+                       'optional': [n for n in names if n in optional], 'generations': gens, 'note': NOTE},
+            'items': items,
+            'textdb': {'generator': 'Tokenomics tools/textdb_snapshot.py（文字資料庫 段 2B）',
+                       'mode': 'baseline' if baseline else 'live',
+                       'map': 'data/names/_interface_map.csv',
+                       'valueSourceCounts': counts}}
+    return snap
+
+
+def write_coverage(snap, path):
+    nmap, _ = load_map()
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["ext_name", "value_source", "class", "textdb_cells", "blocking_sheets"])
+        for n, it in snap["items"].items():
+            r = nmap.get(n, {})
+            w.writerow([n, it["valueSource"], r.get("class", ""), r.get("textdb_cells", ""), r.get("blocking_sheets", "")])
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--names')
+    ap.add_argument('--optional', help='逗號分隔')
+    ap.add_argument('--baseline', action='store_true')
+    ap.add_argument('--coverage', help='另寫覆蓋報告 CSV（例 data/results/_snapshot_coverage.csv）')
+    a = ap.parse_args(argv)
+    names, optional = None, set()
+    if a.names:
+        req, opt = read_names(a.names)
+        names, optional = req + opt, set(opt)
+    if a.optional:
+        extra = [x.strip() for x in a.optional.split(',') if x.strip()]
+        names = (names or read_names(rel("data/names/_downstream_names.txt"))[0])
+        names += [x for x in extra if x not in names]
+        optional |= set(extra)
+    snap = build_snapshot(names, optional, a.baseline)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    with open(a.out, 'w', encoding='utf-8') as f:
+        json.dump(snap, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+    if a.coverage:
+        write_coverage(snap, a.coverage)
+    print(f"快照：{a.out}（{snap['source']['file']}；{len(snap['items'])} 個名稱；模式 {snap['textdb']['mode']}；"
+          f"取值來源 {snap['textdb']['valueSourceCounts']}）")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

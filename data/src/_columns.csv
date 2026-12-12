@@ -1,0 +1,229 @@
+sheet,xlsx_col,field,header_zh
+SRC_HW,A,src_id,SRC_ID
+SRC_HW,B,metric,指標
+SRC_HW,C,value,數值
+SRC_HW,D,low,低
+SRC_HW,E,high,高
+SRC_HW,F,unit,單位
+SRC_HW,G,basis,口徑
+SRC_HW,H,applies_to,適用對象
+SRC_HW,I,date,日期
+SRC_HW,J,source,出處
+SRC_HW,K,grade,來源等級
+SRC_HW,L,stance,立場
+SRC_HW,M,stance_note,立場說明
+SRC_HW,N,hand,一手／二手
+SRC_HW,O,status,狀態
+SRC_HW,P,superseded_by,取代者
+SRC_HW,Q,evidence_id,Evidence ID
+SRC_HW,R,second_src_id,第二來源 SRC_ID
+SRC_HW,S,review_date,審查日
+SRC_HW,T,andy_quote,Andy 原話
+SRC_HW,U,orig_s_id,原 S 編號
+SRC_HW,V,model_use,模型使用位置
+SRC_HW,W,note,備註
+SRC_HW,X,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_HW,Y,chk_missing_evidence,缺 Evidence（公式）
+SRC_HW,Z,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_HW,AH,same_metric_key,同指標鍵（公式；X 欄用，v5.12）
+SRC_DC,A,src_id,SRC_ID
+SRC_DC,B,metric,指標
+SRC_DC,C,value,數值
+SRC_DC,D,low,低
+SRC_DC,E,high,高
+SRC_DC,F,unit,單位
+SRC_DC,G,basis,口徑
+SRC_DC,H,applies_to,適用對象
+SRC_DC,I,date,日期
+SRC_DC,J,source,出處
+SRC_DC,K,grade,來源等級
+SRC_DC,L,stance,立場
+SRC_DC,M,stance_note,立場說明
+SRC_DC,N,hand,一手／二手
+SRC_DC,O,status,狀態
+SRC_DC,P,superseded_by,取代者
+SRC_DC,Q,evidence_id,Evidence ID
+SRC_DC,R,second_src_id,第二來源 SRC_ID
+SRC_DC,S,review_date,審查日
+SRC_DC,T,andy_quote,Andy 原話
+SRC_DC,U,orig_s_id,原 S 編號
+SRC_DC,V,model_use,模型使用位置
+SRC_DC,W,note,備註
+SRC_DC,X,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_DC,Y,chk_missing_evidence,缺 Evidence（公式）
+SRC_DC,Z,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_DC,AH,same_metric_key,同指標鍵（公式；X 欄用，v5.12）
+SRC_Model,A,src_id,SRC_ID
+SRC_Model,B,metric,指標
+SRC_Model,C,value,數值
+SRC_Model,D,low,低
+SRC_Model,E,high,高
+SRC_Model,F,unit,單位
+SRC_Model,G,basis,口徑
+SRC_Model,H,applies_to,適用對象
+SRC_Model,I,date,日期
+SRC_Model,J,source,出處
+SRC_Model,K,grade,來源等級
+SRC_Model,L,stance,立場
+SRC_Model,M,stance_note,立場說明
+SRC_Model,N,hand,一手／二手
+SRC_Model,O,status,狀態
+SRC_Model,P,superseded_by,取代者
+SRC_Model,Q,evidence_id,Evidence ID
+SRC_Model,R,second_src_id,第二來源 SRC_ID
+SRC_Model,S,review_date,審查日
+SRC_Model,T,andy_quote,Andy 原話
+SRC_Model,U,orig_s_id,原 S 編號
+SRC_Model,V,model_use,模型使用位置
+SRC_Model,W,note,備註
+SRC_Model,X,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_Model,Y,chk_missing_evidence,缺 Evidence（公式）
+SRC_Model,Z,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_Model,AH,same_metric_key,同指標鍵（公式；X 欄用，v5.12）
+SRC_Perf,A,src_id,SRC_ID
+SRC_Perf,B,metric,指標
+SRC_Perf,C,value,數值
+SRC_Perf,D,low,低
+SRC_Perf,E,high,高
+SRC_Perf,F,unit,單位
+SRC_Perf,G,basis,口徑
+SRC_Perf,H,applies_to,適用對象
+SRC_Perf,I,date,日期
+SRC_Perf,J,source,出處
+SRC_Perf,K,grade,來源等級
+SRC_Perf,L,stance,立場
+SRC_Perf,M,stance_note,立場說明
+SRC_Perf,N,hand,一手／二手
+SRC_Perf,O,status,狀態
+SRC_Perf,P,superseded_by,取代者
+SRC_Perf,Q,evidence_id,Evidence ID
+SRC_Perf,R,second_src_id,第二來源 SRC_ID
+SRC_Perf,S,review_date,審查日
+SRC_Perf,T,andy_quote,Andy 原話
+SRC_Perf,U,orig_s_id,原 S 編號
+SRC_Perf,V,model_use,模型使用位置
+SRC_Perf,W,note,備註
+SRC_Perf,X,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_Perf,Y,chk_missing_evidence,缺 Evidence（公式）
+SRC_Perf,Z,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_Perf,AA,platform,平台
+SRC_Perf,AB,software_date,軟體／日期
+SRC_Perf,AC,isl,ISL
+SRC_Perf,AD,osl,OSL
+SRC_Perf,AE,user_tps,每用戶速度 tok/s
+SRC_Perf,AF,mtp,MTP（1＝有）
+SRC_Perf,AG,token_basis,token 口徑
+SRC_Perf,AH,same_metric_key,同指標鍵（公式；X 欄用，v5.12）
+SRC_Price,A,src_id,SRC_ID
+SRC_Price,B,metric,指標
+SRC_Price,C,value,數值
+SRC_Price,D,low,低
+SRC_Price,E,high,高
+SRC_Price,F,unit,單位
+SRC_Price,G,basis,口徑
+SRC_Price,H,applies_to,適用對象
+SRC_Price,I,date,日期
+SRC_Price,J,source,出處
+SRC_Price,K,grade,來源等級
+SRC_Price,L,stance,立場
+SRC_Price,M,stance_note,立場說明
+SRC_Price,N,hand,一手／二手
+SRC_Price,O,status,狀態
+SRC_Price,P,superseded_by,取代者
+SRC_Price,Q,evidence_id,Evidence ID
+SRC_Price,R,second_src_id,第二來源 SRC_ID
+SRC_Price,S,review_date,審查日
+SRC_Price,T,andy_quote,Andy 原話
+SRC_Price,U,orig_s_id,原 S 編號
+SRC_Price,V,model_use,模型使用位置
+SRC_Price,W,note,備註
+SRC_Price,X,price_tier,價格層（隨需／預留／長約）
+SRC_Price,Y,contract_months,合約期（月）
+SRC_Price,Z,customer_size,客戶規模
+SRC_Price,AA,interruptible,可中斷性（是／否）
+SRC_Price,AB,pricing_unit,計價單位（token／GPU-hr／MW-year）
+SRC_Price,AC,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_Price,AD,chk_missing_evidence,缺 Evidence（公式）
+SRC_Price,AE,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_Price,AM,same_metric_key,同指標鍵（公式；X 欄用，v5.12）
+SRC_Cap,A,src_id,SRC_ID
+SRC_Cap,B,metric,指標
+SRC_Cap,C,value,數值
+SRC_Cap,D,low,低
+SRC_Cap,E,high,高
+SRC_Cap,F,unit,單位
+SRC_Cap,G,basis,口徑
+SRC_Cap,H,applies_to,適用對象
+SRC_Cap,I,date,日期
+SRC_Cap,J,source,出處
+SRC_Cap,K,grade,來源等級
+SRC_Cap,L,stance,立場
+SRC_Cap,M,stance_note,立場說明
+SRC_Cap,N,hand,一手／二手
+SRC_Cap,O,status,狀態
+SRC_Cap,P,superseded_by,取代者
+SRC_Cap,Q,evidence_id,Evidence ID
+SRC_Cap,R,second_src_id,第二來源 SRC_ID
+SRC_Cap,S,review_date,審查日
+SRC_Cap,T,andy_quote,Andy 原話
+SRC_Cap,U,orig_s_id,原 S 編號
+SRC_Cap,V,model_use,模型使用位置
+SRC_Cap,W,note,備註
+SRC_Cap,X,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_Cap,Y,chk_missing_evidence,缺 Evidence（公式）
+SRC_Cap,Z,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_Cap,AH,same_metric_key,同指標鍵（公式；X 欄用，v5.12）
+SRC_Harness,A,src_id,SRC_ID
+SRC_Harness,B,metric,指標
+SRC_Harness,C,value,數值
+SRC_Harness,D,low,低
+SRC_Harness,E,high,高
+SRC_Harness,F,unit,單位
+SRC_Harness,G,basis,口徑
+SRC_Harness,H,applies_to,適用對象
+SRC_Harness,I,date,日期
+SRC_Harness,J,source,出處
+SRC_Harness,K,grade,來源等級
+SRC_Harness,L,stance,立場
+SRC_Harness,M,stance_note,立場說明
+SRC_Harness,N,hand,一手／二手
+SRC_Harness,O,status,狀態
+SRC_Harness,P,superseded_by,取代者
+SRC_Harness,Q,evidence_id,Evidence ID
+SRC_Harness,R,second_src_id,第二來源 SRC_ID
+SRC_Harness,S,review_date,審查日
+SRC_Harness,T,andy_quote,Andy 原話
+SRC_Harness,U,orig_s_id,原 S 編號
+SRC_Harness,V,model_use,模型使用位置
+SRC_Harness,W,note,備註
+SRC_Harness,X,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_Harness,Y,chk_missing_evidence,缺 Evidence（公式）
+SRC_Harness,Z,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_Harness,AH,same_metric_key,同指標鍵（公式；X 欄用，v5.12）
+SRC_Demand,A,src_id,SRC_ID
+SRC_Demand,B,metric,指標
+SRC_Demand,C,value,數值
+SRC_Demand,D,low,低
+SRC_Demand,E,high,高
+SRC_Demand,F,unit,單位
+SRC_Demand,G,basis,口徑
+SRC_Demand,H,applies_to,適用對象
+SRC_Demand,I,date,日期
+SRC_Demand,J,source,出處
+SRC_Demand,K,grade,來源等級
+SRC_Demand,L,stance,立場
+SRC_Demand,M,stance_note,立場說明
+SRC_Demand,N,hand,一手／二手
+SRC_Demand,O,status,狀態
+SRC_Demand,P,superseded_by,取代者
+SRC_Demand,Q,evidence_id,Evidence ID
+SRC_Demand,R,second_src_id,第二來源 SRC_ID
+SRC_Demand,S,review_date,審查日
+SRC_Demand,T,andy_quote,Andy 原話
+SRC_Demand,U,orig_s_id,原 S 編號
+SRC_Demand,V,model_use,模型使用位置
+SRC_Demand,W,note,備註
+SRC_Demand,X,chk_active_same_key,同指標同口徑 Active 數（公式）
+SRC_Demand,Y,chk_missing_evidence,缺 Evidence（公式）
+SRC_Demand,Z,chk_interested_no_second,利害關係方缺第二來源（公式）
+SRC_Demand,AH,same_metric_key,同指標鍵（公式；X 欄用，v5.12）

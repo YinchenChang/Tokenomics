@@ -275,13 +275,15 @@ def test_names_map_resolves(models, mod):
 
 
 def _existing_bridge_cells():
-    """master 上既有模組的橋接表中，來源位址落在三頁的每一格。
+    """master 上既有模組的橋接表與輸入表中，來源位址落在三頁的每一格。
 
     perf 的校準值在另一個尚未合併的分支上已改值；master 上 tests/calc/baseline_v22_6/ 沒有 perf 的基線檔，
     因此比對 master 現有的 perf 橋接檔（_bridge_Calib、_bridge_Tech_Registry）與 training 的
     _bridge_Tech_Registry_training。若日後有 tests/calc/baseline_v22_6/perf*.csv，改讀基線檔。
     """
-    files = sorted(glob.glob(os.path.join(REPO, "data", "inputs", "_bridge_*.csv")))
+    own = {f"{m}{x}.csv" for m in PAGE for x in ("", "_bridge")}
+    files = sorted(p for p in glob.glob(os.path.join(REPO, "data", "inputs", "*.csv"))
+                   if os.path.basename(p) not in own)
     base = sorted(glob.glob(os.path.join(REPO, "tests", "calc", "baseline_v22_6", "perf*.csv")))
     out = []
     for path in files + base:
@@ -309,4 +311,4 @@ def test_existing_bridge_consistency(models):
             bad.append(f"{base} {name} = {val!r}；{mod}.{hit['name']}{hit['_coords']} = {got!r}")
     assert not bad, "\n".join(bad)
     if len(PRESENT) == len(PAGE):
-        assert n == 21, n
+        assert n >= 41, n   # 2026-12-12 master：perf 17 格（_bridge_Calib 12、_bridge_Tech_Registry 5）、training 4（_bridge_Tech_Registry_training）、perf_batch 20（_bridge_Calib_perf_batch）

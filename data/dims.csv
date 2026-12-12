@@ -203,3 +203,5 @@ jpt,j_v8,5,GB200 驗證點 V8：LMSYS 條件對齊（同上，NVFP4 實測）,v2
 lpt,l_v20,1,"V20：GB200 NVL72 — MLPerf v6.0 offline（NVIDIA 72 GPU；輸入 800／輸出 3,880；無 SLO；批次填滿 HBM）",v22.6 Calib L 節大批次驗證點,
 lpt,l_v21,2,V21：GB300 NVL72 — MLPerf v6.0 offline（同上）,v22.6 Calib L 節大批次驗證點,
 lpt,l_v22,3,"V22：Hopper H200 8 GPU — TensorRT-LLM（輸入 1K／輸出 2K；並行 1,024＝每 rank 128；EP8；無 SLO）",v22.6 Calib L 節大批次驗證點,
+pbx,VR200_Sol_fp8,1,VR200 NVL72 · Sol（FP8 rollout 情境）,v22.6 Perf_Batch W 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Sol
+pbx,VR200_Astra_fp8,2,VR200 NVL72 · Astra（FP8 rollout 情境）,v22.6 Perf_Batch X 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Astra

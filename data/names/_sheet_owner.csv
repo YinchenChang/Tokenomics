@@ -30,3 +30,5 @@ Perf_Prod,perf_prod,段 F1（Perf 的生產折減鏡像；左半 360 格由算�
 Perf_Batch_Prod,perf_batch_prod,段 F1（Perf_Batch 的生產折減鏡像；左半 300 格由算式算出，右半自我檢查副本 300 格以折減改回 Serving!C18 重算比對；沒有凍結格）
 Training_Prod,training_prod,段 F1（Training 的生產折減鏡像；左半 300 格由算式算出，右半自我檢查副本 300 格以折減改回 Serving!C18 重算比對；沒有凍結格）
 Unit_Cost_Prod,unit_cost_prod,段 F1（Unit_Cost 的生產折減鏡像；左半 240 格由算式算出，右半自我檢查副本 240 格以折減改回 Serving!C18 重算比對；沒有凍結格）
+Cap_In,cap_in_b,段 B（B 段：讀 Alloc 核心的凍結格改成算式；第 268 列整列由 cap_in 移來）
+Alloc_In,alloc_in_b,段 B（κ 推導表中讀 Alloc、Sens_Perf 的格改成算式）

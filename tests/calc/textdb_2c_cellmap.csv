@@ -271,32 +271,32 @@ alloc_in,Alloc_In,B37,ai_rq_in_tok,rqt=ref,ok,
 alloc_in,Alloc_In,C37,ai_rq_out_tok,rqt=ref,ok,
 alloc_in,Alloc_In,D37,ai_rq_chi,rqt=ref,bridge,frozen｜讀尚未搬家的頁 Cap_In（C13）
 alloc_in,Alloc_In,E37,,,text,meta
-alloc_in,Alloc_In,F37,ai_rq_gpu_s,rqt=ref,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G37,ai_rq_cap_tok_per_gpu_s,rqt=ref,bridge,frozen｜讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,F37,ai_rq_gpu_s_ref,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
+alloc_in,Alloc_In,G37,ai_rq_cap_tok_per_gpu_s_ref,,bridge,frozen｜讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））
 alloc_in,Alloc_In,H37,,,text,meta
 alloc_in,Alloc_In,I37,,,text,meta
 alloc_in,Alloc_In,B38,ai_rq_in_tok,rqt=api,ok,
 alloc_in,Alloc_In,C38,ai_rq_out_tok,rqt=api,ok,
 alloc_in,Alloc_In,D38,ai_rq_chi,rqt=api,ok,
-alloc_in,Alloc_In,E38,ai_rq_demand_mtok_api,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
-alloc_in,Alloc_In,F38,ai_rq_gpu_s,rqt=api,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G38,ai_rq_cap_tok_per_gpu_s,rqt=api,bridge,frozen｜讀到凍結格 F38（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,E38,,,moved,段 B：改由 alloc_in_b.ai_rq_demand_mtok_api 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,F38,,,moved,段 B：改由 alloc_in_b.ai_rq_gpu_s_api 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,G38,,,moved,段 B：改由 alloc_in_b.ai_rq_cap_tok_per_gpu_s_api 算出（見 textdb_capb_cellmap.csv）
 alloc_in,Alloc_In,H38,ai_rq_kappa_api,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
 alloc_in,Alloc_In,I38,ai_rq_w_over_kappa_api,,bridge,B｜讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5））
 alloc_in,Alloc_In,B39,ai_rq_in_tok,rqt=chat_paid,ok,
 alloc_in,Alloc_In,C39,ai_rq_out_tok,rqt=chat_paid,ok,
 alloc_in,Alloc_In,D39,ai_rq_chi,rqt=chat_paid,ok,
-alloc_in,Alloc_In,E39,ai_rq_demand_mtok_chat_paid,,bridge,B｜讀尚未搬家的頁 Alloc（C8）
-alloc_in,Alloc_In,F39,ai_rq_gpu_s,rqt=chat_paid,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G39,ai_rq_cap_tok_per_gpu_s,rqt=chat_paid,bridge,frozen｜讀到凍結格 F39（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,E39,,,moved,段 B：改由 alloc_in_b.ai_rq_demand_mtok_chat_paid 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,F39,,,moved,段 B：改由 alloc_in_b.ai_rq_gpu_s_chat_paid 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,G39,,,moved,段 B：改由 alloc_in_b.ai_rq_cap_tok_per_gpu_s_chat_paid 算出（見 textdb_capb_cellmap.csv）
 alloc_in,Alloc_In,H39,ai_rq_kappa_chat_paid,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
 alloc_in,Alloc_In,I39,ai_rq_w_over_kappa_chat_paid,,bridge,B｜讀到凍結格 E39（讀尚未搬家的頁 Alloc（C8））
 alloc_in,Alloc_In,B40,ai_rq_in_tok,rqt=chat_free,ok,
 alloc_in,Alloc_In,C40,ai_rq_out_tok,rqt=chat_free,ok,
 alloc_in,Alloc_In,D40,ai_rq_chi,rqt=chat_free,ok,
-alloc_in,Alloc_In,E40,ai_rq_demand_mtok_chat_free,,bridge,B｜讀尚未搬家的頁 Alloc（C7）
-alloc_in,Alloc_In,F40,ai_rq_gpu_s,rqt=chat_free,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G40,ai_rq_cap_tok_per_gpu_s,rqt=chat_free,bridge,frozen｜讀到凍結格 F40（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,E40,,,moved,段 B：改由 alloc_in_b.ai_rq_demand_mtok_chat_free 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,F40,,,moved,段 B：改由 alloc_in_b.ai_rq_gpu_s_chat_free 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,G40,,,moved,段 B：改由 alloc_in_b.ai_rq_cap_tok_per_gpu_s_chat_free 算出（見 textdb_capb_cellmap.csv）
 alloc_in,Alloc_In,H40,ai_rq_kappa_chat_free,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
 alloc_in,Alloc_In,I40,ai_rq_w_over_kappa_chat_free,,bridge,B｜讀到凍結格 E40（讀尚未搬家的頁 Alloc（C7））
 alloc_in,Alloc_In,H41,al_kappacalc,,bridge,B｜讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5））
@@ -388,16 +388,16 @@ cap_in,Cap_In,E78,,,text,meta
 cap_in,Cap_In,C79,ci_r79,,ok,
 cap_in,Cap_In,D79,ci_r79_lo,,ok,
 cap_in,Cap_In,E79,ci_r79_hi,,ok,
-cap_in,Cap_In,C81,ci_r81,,bridge,B｜讀尚未搬家的頁 Alloc（C8）
+cap_in,Cap_In,C81,,,moved,段 B：改由 cap_in_b.ci_r81 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D81,ci_r81_lo,,ok,
 cap_in,Cap_In,E81,ci_r81_hi,,ok,
-cap_in,Cap_In,C82,ci_r82,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
+cap_in,Cap_In,C82,,,moved,段 B：改由 cap_in_b.ci_r82 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D82,ci_r82_lo,,ok,
 cap_in,Cap_In,E82,ci_r82_hi,,ok,
-cap_in,Cap_In,C83,ci_r83,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,C83,,,moved,段 B：改由 cap_in_b.ci_r83 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D83,ci_r83_lo,,ok,
 cap_in,Cap_In,E83,ci_r83_hi,,ok,
-cap_in,Cap_In,C84,ci_r84,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,C84,,,moved,段 B：改由 cap_in_b.ci_r84 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D84,ci_r84_lo,,ok,
 cap_in,Cap_In,E84,ci_r84_hi,,ok,
 cap_in,Cap_In,C85,ci_r85,,ok,
@@ -415,13 +415,13 @@ cap_in,Cap_In,E88,ci_r88_hi,,ok,
 cap_in,Cap_In,C90,,,moved,段 A：改由 cap_in_px.px_eff_mix_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,D90,,,moved,段 A：改由 cap_in_px.px_eff_mix_2026_lo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E90,,,moved,段 A：改由 cap_in_px.px_eff_mix_2026_hi 算出（見 textdb_alloca_cellmap.csv）
-cap_in,Cap_In,C92,ci_r92,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,C92,,,moved,段 B：改由 cap_in_b.ci_r92 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D92,ci_r92_lo,,ok,
 cap_in,Cap_In,E92,ci_r92_hi,,ok,
-cap_in,Cap_In,C93,ci_r93,,bridge,B｜讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））
+cap_in,Cap_In,C93,,,moved,段 B：改由 cap_in_b.ci_r93 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D93,ci_r93_lo,,ok,
 cap_in,Cap_In,E93,ci_r93_hi,,ok,
-cap_in,Cap_In,C94,ci_r94,,bridge,B｜讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,C94,,,moved,段 B：改由 cap_in_b.ci_r94 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D94,ci_r94_lo,,ok,
 cap_in,Cap_In,E94,ci_r94_hi,,ok,
 cap_in,Cap_In,C95,,,text,meta
@@ -460,61 +460,61 @@ cap_in,Cap_In,E106,,,moved,段 A：改由 cap_in_px.px_agent_sol_eff_price_hi �
 cap_in,Cap_In,C107,,,moved,段 A：改由 cap_in_px.px_agent_price_struct_mult 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,D107,,,moved,段 A：改由 cap_in_px.px_agent_price_struct_mult_lo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E107,,,moved,段 A：改由 cap_in_px.px_agent_price_struct_mult_hi 算出（見 textdb_alloca_cellmap.csv）
-cap_in,Cap_In,C109,ci_r109,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
-cap_in,Cap_In,D109,ci_r109_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
-cap_in,Cap_In,E109,ci_r109_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
-cap_in,Cap_In,C110,ci_r110,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,D110,ci_r110_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,E110,ci_r110_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,C111,ci_r111,,bridge,B｜讀尚未搬家的頁 Alloc（C34）
-cap_in,Cap_In,D111,ci_r111_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C34）
-cap_in,Cap_In,E111,ci_r111_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C34）
-cap_in,Cap_In,C112,ci_r112,,bridge,B｜讀尚未搬家的頁 Alloc（C10）
-cap_in,Cap_In,D112,ci_r112_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C10）
-cap_in,Cap_In,E112,ci_r112_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C10）
-cap_in,Cap_In,C113,ci_r113,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D113,ci_r113_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E113,ci_r113_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C109,,,moved,段 B：改由 cap_in_b.ci_r109 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D109,,,moved,段 B：改由 cap_in_b.ci_r109_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E109,,,moved,段 B：改由 cap_in_b.ci_r109_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C110,,,moved,段 B：改由 cap_in_b.ci_r110 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D110,,,moved,段 B：改由 cap_in_b.ci_r110_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E110,,,moved,段 B：改由 cap_in_b.ci_r110_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C111,,,moved,段 B：改由 cap_in_b.ci_r111 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D111,,,moved,段 B：改由 cap_in_b.ci_r111_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E111,,,moved,段 B：改由 cap_in_b.ci_r111_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C112,,,moved,段 B：改由 cap_in_b.ci_r112 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D112,,,moved,段 B：改由 cap_in_b.ci_r112_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E112,,,moved,段 B：改由 cap_in_b.ci_r112_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C113,,,moved,段 B：改由 cap_in_b.ci_r113 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D113,,,moved,段 B：改由 cap_in_b.ci_r113_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E113,,,moved,段 B：改由 cap_in_b.ci_r113_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C114,ci_r114,,ok,
 cap_in,Cap_In,D114,ci_r114_lo,,ok,
 cap_in,Cap_In,E114,ci_r114_hi,,ok,
 cap_in,Cap_In,C115,ci_r115,,bridge,B｜讀尚未搬家的頁 Alloc（C116）
 cap_in,Cap_In,D115,ci_r115_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C116）
 cap_in,Cap_In,E115,ci_r115_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C116）
-cap_in,Cap_In,C116,ci_r116,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D116,ci_r116_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E116,ci_r116_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C117,ci_r117,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D117,ci_r117_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E117,ci_r117_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C116,,,moved,段 B：改由 cap_in_b.ci_r116 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D116,,,moved,段 B：改由 cap_in_b.ci_r116_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E116,,,moved,段 B：改由 cap_in_b.ci_r116_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C117,,,moved,段 B：改由 cap_in_b.ci_r117 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D117,,,moved,段 B：改由 cap_in_b.ci_r117_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E117,,,moved,段 B：改由 cap_in_b.ci_r117_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C118,ci_r118,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D118,ci_r118_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,E118,ci_r118_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,C119,ci_r119,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
 cap_in,Cap_In,D119,ci_r119_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
 cap_in,Cap_In,E119,ci_r119_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,C120,ci_r120,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,D120,ci_r120_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,E120,ci_r120_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,C120,,,moved,段 B：改由 cap_in_b.ci_r120 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D120,,,moved,段 B：改由 cap_in_b.ci_r120_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E120,,,moved,段 B：改由 cap_in_b.ci_r120_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C121,ci_r121,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
 cap_in,Cap_In,D121,ci_r121_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
 cap_in,Cap_In,E121,ci_r121_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,C123,ci_r123,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,D123,ci_r123_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,C123,,,moved,段 B：改由 cap_in_b.ci_r123 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D123,,,moved,段 B：改由 cap_in_b.ci_r123_lo 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,E123,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C124,ci_r124,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,D124,ci_r124_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,C124,,,moved,段 B：改由 cap_in_b.ci_r124 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D124,,,moved,段 B：改由 cap_in_b.ci_r124_lo 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,E124,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C125,ci_r125,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,D125,ci_r125_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,C125,,,moved,段 B：改由 cap_in_b.ci_r125 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D125,,,moved,段 B：改由 cap_in_b.ci_r125_lo 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,E125,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,C127,ci_r127,,ok,
 cap_in,Cap_In,D127,ci_r127_lo,,ok,
 cap_in,Cap_In,E127,ci_r127_hi,,ok,
-cap_in,Cap_In,C128,ci_r128,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,C128,,,moved,段 B：改由 cap_in_b.ci_r128 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D128,ci_r128_lo,,ok,
 cap_in,Cap_In,E128,ci_r128_hi,,ok,
-cap_in,Cap_In,C129,ci_r129,,bridge,B｜讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,C129,,,moved,段 B：改由 cap_in_b.ci_r129 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D129,ci_r129_lo,,ok,
 cap_in,Cap_In,E129,ci_r129_hi,,ok,
 cap_in,Cap_In,C131,ci_r131,,ok,
@@ -535,34 +535,34 @@ cap_in,Cap_In,E136,ci_r136_hi,,ok,
 cap_in,Cap_In,C137,ci_r137,,ok,
 cap_in,Cap_In,D137,ci_r137_lo,,ok,
 cap_in,Cap_In,E137,ci_r137_hi,,ok,
-cap_in,Cap_In,C140,ci_r140,,bridge,B｜讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））
+cap_in,Cap_In,C140,,,moved,段 B：改由 cap_in_b.ci_r140 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D140,ci_r140_lo,,ok,
 cap_in,Cap_In,E140,ci_r140_hi,,ok,
-cap_in,Cap_In,C141,ci_r141,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,C141,,,moved,段 B：改由 cap_in_b.ci_r141 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D141,ci_r141_lo,,ok,
 cap_in,Cap_In,E141,ci_r141_hi,,ok,
-cap_in,Cap_In,C142,ci_r142,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,C142,,,moved,段 B：改由 cap_in_b.ci_r142 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D142,ci_r142_lo,,ok,
 cap_in,Cap_In,E142,ci_r142_hi,,ok,
-cap_in,Cap_In,C144,ci_r144,,bridge,B｜讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5）））
+cap_in,Cap_In,C144,,,moved,段 B：改由 cap_in_b.ci_r144 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D144,ci_r144_lo,,ok,
 cap_in,Cap_In,E144,ci_r144_hi,,ok,
-cap_in,Cap_In,C145,ci_r145,,bridge,B｜讀到凍結格 C141（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,C145,,,moved,段 B：改由 cap_in_b.ci_r145 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D145,ci_r145_lo,,ok,
 cap_in,Cap_In,E145,ci_r145_hi,,ok,
-cap_in,Cap_In,C146,ci_r146,,bridge,B｜讀到凍結格 C142（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,C146,,,moved,段 B：改由 cap_in_b.ci_r146 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D146,ci_r146_lo,,ok,
 cap_in,Cap_In,E146,ci_r146_hi,,ok,
-cap_in,Cap_In,C147,ci_r147,,bridge,B｜讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5）））
+cap_in,Cap_In,C147,,,moved,段 B：改由 cap_in_b.ci_r147 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D147,ci_r147_lo,,ok,
 cap_in,Cap_In,E147,ci_r147_hi,,ok,
-cap_in,Cap_In,C148,ci_r148,,bridge,B｜讀到凍結格 C147（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
+cap_in,Cap_In,C148,,,moved,段 B：改由 cap_in_b.ci_r148 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D148,ci_r148_lo,,ok,
 cap_in,Cap_In,E148,ci_r148_hi,,ok,
 cap_in,Cap_In,C150,ci_r150,,ok,
 cap_in,Cap_In,D150,ci_r150_lo,,ok,
 cap_in,Cap_In,E150,ci_r150_hi,,ok,
-cap_in,Cap_In,C151,ci_r151,,bridge,B｜讀到凍結格 C144（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
+cap_in,Cap_In,C151,,,moved,段 B：改由 cap_in_b.ci_r151 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D151,ci_r151_lo,,ok,
 cap_in,Cap_In,E151,ci_r151_hi,,ok,
 cap_in,Cap_In,C152,,,moved,段 A：改由 cap_in_px.px_agent_extreme_mix_factor 算出（見 textdb_alloca_cellmap.csv）
@@ -595,7 +595,7 @@ cap_in,Cap_In,E162,ci_r162_hi,,ok,
 cap_in,Cap_In,C163,ci_r163,,ok,
 cap_in,Cap_In,D163,ci_r163_lo,,ok,
 cap_in,Cap_In,E163,ci_r163_hi,,ok,
-cap_in,Cap_In,C164,ci_r164,,bridge,B｜讀到凍結格 C84（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,C164,,,moved,段 B：改由 cap_in_b.ci_r164 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D164,ci_r164_lo,,ok,
 cap_in,Cap_In,E164,ci_r164_hi,,ok,
 cap_in,Cap_In,C165,,,untranslated,frozen｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
@@ -610,36 +610,36 @@ cap_in,Cap_In,E168,ci_r168_hi,,ok,
 cap_in,Cap_In,C169,ci_r169,,ok,
 cap_in,Cap_In,D169,ci_r169_lo,,ok,
 cap_in,Cap_In,E169,ci_r169_hi,,ok,
-cap_in,Cap_In,C171,ci_r171,,bridge,B｜讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,C171,,,moved,段 B：改由 cap_in_b.ci_r171 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D171,ci_r171_lo,,ok,
 cap_in,Cap_In,E171,ci_r171_hi,,ok,
-cap_in,Cap_In,C172,ci_r172,,bridge,B｜讀到凍結格 C116（讀尚未搬家的頁 Alloc（C123））
-cap_in,Cap_In,D172,ci_r172_lo,,bridge,B｜讀到凍結格 D116（讀尚未搬家的頁 Alloc（C123））
-cap_in,Cap_In,E172,ci_r172_hi,,bridge,B｜讀到凍結格 E116（讀尚未搬家的頁 Alloc（C123））
+cap_in,Cap_In,C172,,,moved,段 B：改由 cap_in_b.ci_r172 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D172,,,moved,段 B：改由 cap_in_b.ci_r172_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E172,,,moved,段 B：改由 cap_in_b.ci_r172_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C173,ci_r173,,bridge,B｜讀到凍結格 C118（讀尚未搬家的頁 Alloc（C123））
 cap_in,Cap_In,D173,ci_r173_lo,,bridge,B｜讀到凍結格 D118（讀尚未搬家的頁 Alloc（C123））
 cap_in,Cap_In,E173,ci_r173_hi,,bridge,B｜讀到凍結格 E118（讀尚未搬家的頁 Alloc（C123））
-cap_in,Cap_In,C174,ci_r174,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D174,ci_r174_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E174,ci_r174_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C174,,,moved,段 B：改由 cap_in_b.ci_r174 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D174,,,moved,段 B：改由 cap_in_b.ci_r174_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E174,,,moved,段 B：改由 cap_in_b.ci_r174_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C175,ci_r175,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D175,ci_r175_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,E175,ci_r175_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C177,ci_r177,,bridge,B｜讀到凍結格 C109（讀尚未搬家的頁 Alloc（C70））
-cap_in,Cap_In,D177,ci_r177_lo,,bridge,B｜讀到凍結格 D109（讀尚未搬家的頁 Alloc（C70））
-cap_in,Cap_In,E177,ci_r177_hi,,bridge,B｜讀到凍結格 E109（讀尚未搬家的頁 Alloc（C70））
-cap_in,Cap_In,C178,ci_r178,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D178,ci_r178_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E178,ci_r178_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C179,ci_r179,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D179,ci_r179_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E179,ci_r179_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C177,,,moved,段 B：改由 cap_in_b.ci_r177 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D177,,,moved,段 B：改由 cap_in_b.ci_r177_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E177,,,moved,段 B：改由 cap_in_b.ci_r177_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C178,,,moved,段 B：改由 cap_in_b.ci_r178 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D178,,,moved,段 B：改由 cap_in_b.ci_r178_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E178,,,moved,段 B：改由 cap_in_b.ci_r178_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C179,,,moved,段 B：改由 cap_in_b.ci_r179 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D179,,,moved,段 B：改由 cap_in_b.ci_r179_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E179,,,moved,段 B：改由 cap_in_b.ci_r179_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C180,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,D180,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,E180,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
-cap_in,Cap_In,C181,ci_r181,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D181,ci_r181_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E181,ci_r181_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C181,,,moved,段 B：改由 cap_in_b.ci_r181 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D181,,,moved,段 B：改由 cap_in_b.ci_r181_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E181,,,moved,段 B：改由 cap_in_b.ci_r181_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C226,ci_r226,,ok,
 cap_in,Cap_In,D226,ci_r226_lo,,ok,
 cap_in,Cap_In,E226,ci_r226_hi,,ok,
@@ -673,40 +673,40 @@ cap_in,Cap_In,E238,,,untranslated,B｜文字結果不能凍結為數值輸入｜
 cap_in,Cap_In,C240,ci_r240,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
 cap_in,Cap_In,D240,ci_r240_lo,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
 cap_in,Cap_In,E240,ci_r240_hi,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
-cap_in,Cap_In,C241,ci_r241,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
-cap_in,Cap_In,D241,ci_r241_lo,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
-cap_in,Cap_In,E241,ci_r241_hi,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
+cap_in,Cap_In,C241,,,moved,段 B：改由 cap_in_b.ci_r241 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D241,,,moved,段 B：改由 cap_in_b.ci_r241_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E241,,,moved,段 B：改由 cap_in_b.ci_r241_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,D242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,E242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
-cap_in,Cap_In,C243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 C241（L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158））
-cap_in,Cap_In,D243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 D233（讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Pric）
-cap_in,Cap_In,E243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 E241（L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158））
-cap_in,Cap_In,C246,ci_r246,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
-cap_in,Cap_In,D246,ci_r246_lo,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（Y98）
-cap_in,Cap_In,E246,ci_r246_hi,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
+cap_in,Cap_In,C243,,,moved,段 B：改由 cap_in_b.ci_r243 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D243,,,moved,段 B：改由 cap_in_b.ci_r243_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E243,,,moved,段 B：改由 cap_in_b.ci_r243_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C246,,,moved,段 B：改由 cap_in_b.ci_r246 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D246,,,moved,段 B：改由 cap_in_b.ci_r246_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E246,,,moved,段 B：改由 cap_in_b.ci_r246_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C248,ci_r248,,ok,
 cap_in,Cap_In,D248,ci_r248_lo,,ok,
 cap_in,Cap_In,E248,ci_r248_hi,,ok,
-cap_in,Cap_In,C249,ci_r249,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,D249,ci_r249_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,E249,ci_r249_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,C250,ci_r250,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,D250,ci_r250_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,E250,ci_r250_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
-cap_in,Cap_In,C251,ci_r251,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D251,ci_r251_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E251,ci_r251_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C252,ci_r252,,bridge,B｜讀尚未搬家的頁 Alloc（C37）
+cap_in,Cap_In,C249,,,moved,段 B：改由 cap_in_b.ci_r249 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D249,,,moved,段 B：改由 cap_in_b.ci_r249_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E249,,,moved,段 B：改由 cap_in_b.ci_r249_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C250,,,moved,段 B：改由 cap_in_b.ci_r250 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D250,,,moved,段 B：改由 cap_in_b.ci_r250_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E250,,,moved,段 B：改由 cap_in_b.ci_r250_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C251,,,moved,段 B：改由 cap_in_b.ci_r251 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D251,,,moved,段 B：改由 cap_in_b.ci_r251_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E251,,,moved,段 B：改由 cap_in_b.ci_r251_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C252,,,moved,段 B：改由 cap_in_b.ci_r252 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D252,,,text,meta
 cap_in,Cap_In,E252,,,text,meta
-cap_in,Cap_In,C253,ci_r253,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
-cap_in,Cap_In,D253,ci_r253_lo,,bridge,B｜讀到凍結格 C253（讀尚未搬家的頁 Alloc（C70））
-cap_in,Cap_In,E253,ci_r253_hi,,bridge,B｜讀到凍結格 C253（讀尚未搬家的頁 Alloc（C70））
-cap_in,Cap_In,C255,ci_r255,,bridge,frozen｜L1!D69 在 L1 頁上另有運算（未搬）
+cap_in,Cap_In,C253,,,moved,段 B：改由 cap_in_b.ci_r253 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D253,,,moved,段 B：改由 cap_in_b.ci_r253_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E253,,,moved,段 B：改由 cap_in_b.ci_r253_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C255,,,moved,段 B：改由 cap_in_b.ci_r255 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D255,,,text,meta
 cap_in,Cap_In,E255,,,text,meta
-cap_in,Cap_In,C256,ci_r256,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C256,,,moved,段 B：改由 cap_in_b.ci_r256 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D256,,,text,meta
 cap_in,Cap_In,E256,,,text,meta
 cap_in,Cap_In,C258,ci_r258,,ok,
@@ -748,21 +748,21 @@ cap_in,Cap_In,E280,cap_px25_astra_hi,,ok,
 cap_in,Cap_In,C281,cap_price25mix,,ok,
 cap_in,Cap_In,D281,cap_price25mix_lo,,ok,
 cap_in,Cap_In,E281,cap_price25mix_hi,,ok,
-cap_in,Cap_In,C284,ci_r284,,bridge,B｜讀尚未搬家的頁 Alloc（C120）
-cap_in,Cap_In,D284,ci_r284_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C120）
-cap_in,Cap_In,E284,ci_r284_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C120）
+cap_in,Cap_In,C284,,,moved,段 B：改由 cap_in_b.ci_r284 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D284,,,moved,段 B：改由 cap_in_b.ci_r284_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E284,,,moved,段 B：改由 cap_in_b.ci_r284_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C285,l1_mfleet_p25lo,,bridge,B｜讀尚未搬家的頁 Alloc（D151）
 cap_in,Cap_In,D285,l1_mfleet_p25lo_lo,,bridge,B｜讀尚未搬家的頁 Alloc（D151）
 cap_in,Cap_In,E285,l1_mfleet_p25lo_hi,,bridge,B｜讀尚未搬家的頁 Alloc（D151）
 cap_in,Cap_In,C286,l1_mfleet_p25hi,,bridge,B｜讀尚未搬家的頁 Alloc（E151）
 cap_in,Cap_In,D286,l1_mfleet_p25hi_lo,,bridge,B｜讀尚未搬家的頁 Alloc（E151）
 cap_in,Cap_In,E286,l1_mfleet_p25hi_hi,,bridge,B｜讀尚未搬家的頁 Alloc（E151）
-cap_in,Cap_In,C288,ci_r288,,bridge,frozen｜L1!D52 在 L1 頁上另有運算（未搬）
-cap_in,Cap_In,D288,ci_r288_lo,,bridge,frozen｜L1!D52 在 L1 頁上另有運算（未搬）
-cap_in,Cap_In,E288,ci_r288_hi,,bridge,frozen｜L1!D52 在 L1 頁上另有運算（未搬）
-cap_in,Cap_In,C289,ci_r289,,bridge,B｜讀尚未搬家的頁 Alloc（C18）
-cap_in,Cap_In,D289,ci_r289_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C18）
-cap_in,Cap_In,E289,ci_r289_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C18）
+cap_in,Cap_In,C288,,,moved,段 B：改由 cap_in_b.ci_r288 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D288,,,moved,段 B：改由 cap_in_b.ci_r288_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E288,,,moved,段 B：改由 cap_in_b.ci_r288_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C289,,,moved,段 B：改由 cap_in_b.ci_r289 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D289,,,moved,段 B：改由 cap_in_b.ci_r289_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E289,,,moved,段 B：改由 cap_in_b.ci_r289_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C291,ci_r291,,ok,
 cap_in,Cap_In,C292,ci_r292,,ok,
 cap_in,Cap_In,C293,ci_r293,,ok,
@@ -779,57 +779,57 @@ cap_in,Cap_In,C303,ci_r303,,ok,
 cap_in,Cap_In,C304,ci_r304,,ok,
 cap_in,Cap_In,D304,ci_r304_lo,,ok,
 cap_in,Cap_In,E304,ci_r304_hi,,ok,
-cap_in,Cap_In,C312,ci_r312,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D312,ci_r312_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E312,ci_r312_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C312,,,moved,段 B：改由 cap_in_b.ci_r312 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D312,,,moved,段 B：改由 cap_in_b.ci_r312_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E312,,,moved,段 B：改由 cap_in_b.ci_r312_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C314,ci_r314,,ok,
 cap_in,Cap_In,D314,,,moved,段 A：改由 cap_in_px.px_l_total_disc_lo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E314,ci_r314_hi,,ok,
-cap_in,Cap_In,C315,ci_r315,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D315,ci_r315_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E315,ci_r315_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C315,,,moved,段 B：改由 cap_in_b.ci_r315 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D315,,,moved,段 B：改由 cap_in_b.ci_r315_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E315,,,moved,段 B：改由 cap_in_b.ci_r315_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C316,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,C317,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,C318,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
-cap_in,Cap_In,C325,ci_r325,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D325,ci_r325_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E325,ci_r325_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C325,,,moved,段 B：改由 cap_in_b.ci_r325 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D325,,,moved,段 B：改由 cap_in_b.ci_r325_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E325,,,moved,段 B：改由 cap_in_b.ci_r325_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C326,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,C329,ci_r329,,ok,
 cap_in,Cap_In,D330,al_prodderate_lo,,ok,
 cap_in,Cap_In,E330,al_prodderate_hi,,ok,
-cap_in,Cap_In,C331,al_fleetgw25,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D331,al_fleetgw25_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E331,al_fleetgw25_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C332,ci_r332,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D332,ci_r332_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E332,ci_r332_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C333,ci_r333,,bridge,frozen｜計算器表達不了：INDEX 只支援單列範圍
-cap_in,Cap_In,C334,ci_r334,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D334,ci_r334_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E334,ci_r334_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C335,ci_r335,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
-cap_in,Cap_In,D335,ci_r335_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
-cap_in,Cap_In,E335,ci_r335_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
-cap_in,Cap_In,C336,ci_r336,,bridge,B｜讀尚未搬家的頁 Alloc（C157）
-cap_in,Cap_In,D336,ci_r336_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C157）
-cap_in,Cap_In,E336,ci_r336_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C157）
-cap_in,Cap_In,C337,ci_r337,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D337,ci_r337_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E337,ci_r337_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C338,ci_r338,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D338,ci_r338_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E338,ci_r338_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C339,ci_r339,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D339,ci_r339_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E339,ci_r339_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C331,,,moved,段 B：改由 cap_in_b.al_fleetgw25 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D331,,,moved,段 B：改由 cap_in_b.al_fleetgw25_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E331,,,moved,段 B：改由 cap_in_b.al_fleetgw25_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C332,,,moved,段 B：改由 cap_in_b.ci_r332 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D332,,,moved,段 B：改由 cap_in_b.ci_r332_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E332,,,moved,段 B：改由 cap_in_b.ci_r332_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C333,,,moved,段 B：改由 cap_in_b.ci_r333 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C334,,,moved,段 B：改由 cap_in_b.ci_r334 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D334,,,moved,段 B：改由 cap_in_b.ci_r334_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E334,,,moved,段 B：改由 cap_in_b.ci_r334_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C335,,,moved,段 B：改由 cap_in_b.ci_r335 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D335,,,moved,段 B：改由 cap_in_b.ci_r335_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E335,,,moved,段 B：改由 cap_in_b.ci_r335_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C336,,,moved,段 B：改由 cap_in_b.ci_r336 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D336,,,moved,段 B：改由 cap_in_b.ci_r336_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E336,,,moved,段 B：改由 cap_in_b.ci_r336_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C337,,,moved,段 B：改由 cap_in_b.ci_r337 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D337,,,moved,段 B：改由 cap_in_b.ci_r337_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E337,,,moved,段 B：改由 cap_in_b.ci_r337_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C338,,,moved,段 B：改由 cap_in_b.ci_r338 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D338,,,moved,段 B：改由 cap_in_b.ci_r338_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E338,,,moved,段 B：改由 cap_in_b.ci_r338_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C339,,,moved,段 B：改由 cap_in_b.ci_r339 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D339,,,moved,段 B：改由 cap_in_b.ci_r339_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E339,,,moved,段 B：改由 cap_in_b.ci_r339_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C340,ci_r340,,ok,
 cap_in,Cap_In,D340,ci_r340_lo,,ok,
 cap_in,Cap_In,E340,ci_r340_hi,,ok,
-cap_in,Cap_In,C341,ci_r341,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
-cap_in,Cap_In,D341,ci_r341_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
-cap_in,Cap_In,E341,ci_r341_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
-cap_in,Cap_In,C342,ci_r342,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,C341,,,moved,段 B：改由 cap_in_b.ci_r341 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D341,,,moved,段 B：改由 cap_in_b.ci_r341_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E341,,,moved,段 B：改由 cap_in_b.ci_r341_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C342,,,moved,段 B：改由 cap_in_b.ci_r342 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C343,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,C345,ci_r345,,ok,
 cap_in,Cap_In,D345,ci_r345_lo,,ok,
@@ -837,12 +837,12 @@ cap_in,Cap_In,E345,ci_r345_hi,,ok,
 cap_in,Cap_In,C346,ci_r346,,ok,
 cap_in,Cap_In,D346,ci_r346_lo,,ok,
 cap_in,Cap_In,E346,ci_r346_hi,,ok,
-cap_in,Cap_In,C347,ci_r347,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D347,ci_r347_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E347,ci_r347_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C348,ci_r348,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D348,ci_r348_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E348,ci_r348_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C347,,,moved,段 B：改由 cap_in_b.ci_r347 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D347,,,moved,段 B：改由 cap_in_b.ci_r347_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E347,,,moved,段 B：改由 cap_in_b.ci_r347_hi 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C348,,,moved,段 B：改由 cap_in_b.ci_r348 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D348,,,moved,段 B：改由 cap_in_b.ci_r348_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E348,,,moved,段 B：改由 cap_in_b.ci_r348_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C354,b4_terrafam,,ok,
 cap_in,Cap_In,C6,b4_pricein,tier=Luna,ok,
 cap_in,Cap_In,D6,b4_pricein,tier=Sol,ok,
@@ -920,10 +920,10 @@ cap_in,Cap_In,C310,ci_r310,chip=H100,ok,
 cap_in,Cap_In,D310,ci_r310,chip=GB200,ok,
 cap_in,Cap_In,E310,ci_r310,chip=GB300,ok,
 cap_in,Cap_In,F310,ci_r310,chip=VR200,ok,
-cap_in,Cap_In,C311,ci_r311,chip=H100,bridge,B｜讀尚未搬家的頁 Alloc（C18）
-cap_in,Cap_In,D311,ci_r311,chip=GB200,bridge,B｜讀尚未搬家的頁 Alloc（D18）
-cap_in,Cap_In,E311,ci_r311,chip=GB300,bridge,B｜讀尚未搬家的頁 Alloc（E18）
-cap_in,Cap_In,F311,ci_r311,chip=VR200,bridge,B｜讀尚未搬家的頁 Alloc（F18）
+cap_in,Cap_In,C311,,,moved,段 B：改由 cap_in_b.ci_r311 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D311,,,moved,段 B：改由 cap_in_b.ci_r311 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E311,,,moved,段 B：改由 cap_in_b.ci_r311 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F311,,,moved,段 B：改由 cap_in_b.ci_r311 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C313,l1_ltotalv,chip=H100,ok,
 cap_in,Cap_In,D313,l1_ltotalv,chip=GB200,ok,
 cap_in,Cap_In,E313,l1_ltotalv,chip=GB300,ok,
@@ -940,10 +940,10 @@ cap_in,Cap_In,C324,ci_r324,chip=H100,ok,
 cap_in,Cap_In,D324,ci_r324,chip=GB200,ok,
 cap_in,Cap_In,E324,ci_r324,chip=GB300,ok,
 cap_in,Cap_In,F324,ci_r324,chip=VR200,ok,
-cap_in,Cap_In,C356,cap_tokgwpaidmix25,chip=H100,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,D356,cap_tokgwpaidmix25,chip=GB200,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E356,cap_tokgwpaidmix25,chip=GB300,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,F356,cap_tokgwpaidmix25,chip=VR200,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C356,,,moved,段 B：改由 cap_in_b.cap_tokgwpaidmix25 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D356,,,moved,段 B：改由 cap_in_b.cap_tokgwpaidmix25 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E356,,,moved,段 B：改由 cap_in_b.cap_tokgwpaidmix25 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F356,,,moved,段 B：改由 cap_in_b.cap_tokgwpaidmix25 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D185,ci_r185_q1_2026,,ok,
 cap_in,Cap_In,E185,ci_r185_q2_2026,,ok,
 cap_in,Cap_In,F185,ci_r185_fy2026,,ok,
@@ -1000,19 +1000,19 @@ cap_in,Cap_In,F202,ci_r202_fy2026,,ok,
 cap_in,Cap_In,D205,,,moved,段 A：改由 cap_in_px.px_eff_mix_q1_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E205,,,moved,段 A：改由 cap_in_px.px_eff_mix_q2_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,F205,,,moved,段 A：改由 cap_in_px.px_eff_mix_fy2026 算出（見 textdb_alloca_cellmap.csv）
-cap_in,Cap_In,C206,l1_mapi_ser_y2025,,bridge,B｜讀到凍結格 C144（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
+cap_in,Cap_In,C206,,,moved,段 B：改由 cap_in_b.l1_mapi_ser_y2025 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D206,,,moved,段 A：改由 cap_in_px.px_m_api_q1_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E206,,,moved,段 A：改由 cap_in_px.px_m_api_q2_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,F206,,,moved,段 A：改由 cap_in_px.px_m_api_fy2026 算出（見 textdb_alloca_cellmap.csv）
-cap_in,Cap_In,C207,l1_msub_ser_y2025,,bridge,B｜讀到凍結格 C145（讀到凍結格 C141（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,C207,,,moved,段 B：改由 cap_in_b.l1_msub_ser_y2025 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D207,,,moved,段 A：改由 cap_in_px.px_m_sub_q1_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E207,,,moved,段 A：改由 cap_in_px.px_m_sub_q2_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,F207,,,moved,段 A：改由 cap_in_px.px_m_sub_fy2026 算出（見 textdb_alloca_cellmap.csv）
-cap_in,Cap_In,C208,l1_mseat_ser_y2025,,bridge,B｜讀到凍結格 C146（讀到凍結格 C142（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,C208,,,moved,段 B：改由 cap_in_b.l1_mseat_ser_y2025 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D208,,,moved,段 A：改由 cap_in_px.px_m_seat_q1_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E208,,,moved,段 A：改由 cap_in_px.px_m_seat_q2_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,F208,,,moved,段 A：改由 cap_in_px.px_m_seat_fy2026 算出（見 textdb_alloca_cellmap.csv）
-cap_in,Cap_In,C209,l1_mimplied_ser_y2025,,bridge,B｜讀到凍結格 C94（讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,C209,,,moved,段 B：改由 cap_in_b.l1_mimplied_ser_y2025 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D209,,,moved,段 A：改由 cap_in_px.px_m_overall_q1_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E209,,,moved,段 A：改由 cap_in_px.px_m_overall_q2_2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,F209,,,moved,段 A：改由 cap_in_px.px_m_overall_fy2026 算出（見 textdb_alloca_cellmap.csv）
@@ -1039,44 +1039,44 @@ cap_in,Cap_In,F215,ci_r215,mper=fy2026,ok,
 cap_in,Cap_In,D216,ci_r216_q1_2026,,ok,
 cap_in,Cap_In,E216,ci_r216_q2_2026,,ok,
 cap_in,Cap_In,F216,ci_r216_fy2026,,ok,
-cap_in,Cap_In,D217,ci_r217_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C39）
-cap_in,Cap_In,E217,ci_r217_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C39）
-cap_in,Cap_In,F217,ci_r217_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C39）
-cap_in,Cap_In,D218,ci_r218_q1_2026,,bridge,B｜讀到凍結格 D217（讀尚未搬家的頁 Alloc（C39））
-cap_in,Cap_In,E218,ci_r218_q2_2026,,bridge,B｜讀到凍結格 E217（讀尚未搬家的頁 Alloc（C39））
-cap_in,Cap_In,F218,ci_r218_fy2026,,bridge,B｜讀到凍結格 F217（讀尚未搬家的頁 Alloc（C39））
-cap_in,Cap_In,D219,ci_r219_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C29）
-cap_in,Cap_In,E219,ci_r219_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C29）
-cap_in,Cap_In,F219,ci_r219_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C29）
-cap_in,Cap_In,D220,ci_r220_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C30）
-cap_in,Cap_In,E220,ci_r220_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C30）
-cap_in,Cap_In,F220,ci_r220_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C30）
+cap_in,Cap_In,D217,,,moved,段 B：改由 cap_in_b.ci_r217_q1_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E217,,,moved,段 B：改由 cap_in_b.ci_r217_q2_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F217,,,moved,段 B：改由 cap_in_b.ci_r217_fy2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D218,,,moved,段 B：改由 cap_in_b.ci_r218_q1_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E218,,,moved,段 B：改由 cap_in_b.ci_r218_q2_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F218,,,moved,段 B：改由 cap_in_b.ci_r218_fy2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D219,,,moved,段 B：改由 cap_in_b.ci_r219_q1_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E219,,,moved,段 B：改由 cap_in_b.ci_r219_q2_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F219,,,moved,段 B：改由 cap_in_b.ci_r219_fy2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D220,,,moved,段 B：改由 cap_in_b.ci_r220_q1_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E220,,,moved,段 B：改由 cap_in_b.ci_r220_q2_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F220,,,moved,段 B：改由 cap_in_b.ci_r220_fy2026 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D221,ci_r221_q1_2026,,ok,
 cap_in,Cap_In,E221,ci_r221_q2_2026,,ok,
 cap_in,Cap_In,F221,ci_r221_fy2026,,ok,
-cap_in,Cap_In,D222,ci_r222_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E222,ci_r222_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,F222,ci_r222_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C223,l1_mfleet_ser,mper=y2025,bridge,B｜讀到凍結格 C119（讀尚未搬家的頁 Alloc（C151））
-cap_in,Cap_In,D223,l1_mfleet_ser,mper=q1_2026,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,E223,l1_mfleet_ser,mper=q2_2026,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,F223,l1_mfleet_ser,mper=fy2026,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D222,,,moved,段 B：改由 cap_in_b.ci_r222_q1_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E222,,,moved,段 B：改由 cap_in_b.ci_r222_q2_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F222,,,moved,段 B：改由 cap_in_b.ci_r222_fy2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C223,l1_mfleet_ser_y2025,,bridge,B｜讀到凍結格 C119（讀尚未搬家的頁 Alloc（C151））
+cap_in,Cap_In,D223,,,moved,段 B：改由 cap_in_b.l1_mfleet_ser_q1_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E223,,,moved,段 B：改由 cap_in_b.l1_mfleet_ser_q2_2026 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F223,,,moved,段 B：改由 cap_in_b.l1_mfleet_ser_fy2026 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C224,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 C119（讀尚未搬家的頁 Alloc（C151））
 cap_in,Cap_In,D224,,,text,meta
 cap_in,Cap_In,E224,,,text,meta
 cap_in,Cap_In,F224,,,text,meta
-cap_in,Cap_In,C267,b4_pricefleet,mper=y2025,bridge,B｜讀尚未搬家的頁 Alloc（C151）
-cap_in,Cap_In,D267,b4_pricefleet,mper=q1_2026,bridge,B｜讀尚未搬家的頁 Alloc（C29）
-cap_in,Cap_In,E267,b4_pricefleet,mper=q2_2026,bridge,B｜讀尚未搬家的頁 Alloc（C29）
-cap_in,Cap_In,F267,b4_pricefleet,mper=fy2026,bridge,B｜讀尚未搬家的頁 Alloc（C29）
-cap_in,Cap_In,C268,ci_r268,mper=y2025,ok,
-cap_in,Cap_In,D268,ci_r268,mper=q1_2026,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,E268,ci_r268,mper=q2_2026,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,F268,ci_r268,mper=fy2026,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,C269,ci_r269,mper=y2025,bridge,B｜讀到凍結格 C267（讀尚未搬家的頁 Alloc（C151））
-cap_in,Cap_In,D269,ci_r269,mper=q1_2026,bridge,B｜讀到凍結格 D267（讀尚未搬家的頁 Alloc（C29））
-cap_in,Cap_In,E269,ci_r269,mper=q2_2026,bridge,B｜讀到凍結格 E267（讀尚未搬家的頁 Alloc（C29））
-cap_in,Cap_In,F269,ci_r269,mper=fy2026,bridge,B｜讀到凍結格 F267（讀尚未搬家的頁 Alloc（C29））
+cap_in,Cap_In,C267,,,moved,段 B：改由 cap_in_b.b4_pricefleet 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D267,,,moved,段 B：改由 cap_in_b.b4_pricefleet 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E267,,,moved,段 B：改由 cap_in_b.b4_pricefleet 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F267,,,moved,段 B：改由 cap_in_b.b4_pricefleet 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C268,,,moved,段 B：改由 cap_in_b.ci_r268 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D268,,,moved,段 B：改由 cap_in_b.ci_r268 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E268,,,moved,段 B：改由 cap_in_b.ci_r268 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F268,,,moved,段 B：改由 cap_in_b.ci_r268 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,C269,,,moved,段 B：改由 cap_in_b.ci_r269 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D269,,,moved,段 B：改由 cap_in_b.ci_r269 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E269,,,moved,段 B：改由 cap_in_b.ci_r269 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,F269,,,moved,段 B：改由 cap_in_b.ci_r269 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,E46,ci_mkt_price_in,mkt=gpt_6_luna,ok,
 cap_in,Cap_In,F46,ci_mkt_price_cache,mkt=gpt_6_luna,ok,
 cap_in,Cap_In,G46,ci_mkt_price_out,mkt=gpt_6_luna,ok,

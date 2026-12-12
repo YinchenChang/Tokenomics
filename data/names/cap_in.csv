@@ -1,7 +1,7 @@
 ext_name,name,select,note_zh
-AL_FleetGW25,al_fleetgw25,,Cap_In!$C$331（1 格；對應到 1 格）；含凍結格（橋接）
-AL_FleetGW25_Hi,al_fleetgw25_hi,,Cap_In!$E$331（1 格；對應到 1 格）；含凍結格（橋接）
-AL_FleetGW25_Lo,al_fleetgw25_lo,,Cap_In!$D$331（1 格；對應到 1 格）；含凍結格（橋接）
+AL_FleetGW25,,,Cap_In!$C$331（1 格；未對應（段 B 起全部或部分格改由 cap_in_b 算出）
+AL_FleetGW25_Hi,,,Cap_In!$E$331（1 格；未對應（段 B 起全部或部分格改由 cap_in_b 算出）
+AL_FleetGW25_Lo,,,Cap_In!$D$331（1 格；未對應（段 B 起全部或部分格改由 cap_in_b 算出）
 AL_ProdDerate_Hi,al_prodderate_hi,,Cap_In!$E$330（1 格；對應到 1 格）
 AL_ProdDerate_Lo,al_prodderate_lo,,Cap_In!$D$330（1 格；對應到 1 格）
 B4_CacheHit,b4_cachehit,,Cap_In!$C$13（1 格；對應到 1 格）
@@ -43,7 +43,7 @@ B4_OffPeak,b4_offpeak,,Cap_In!$C$18（1 格；對應到 1 格）
 B4_PeakHrs,b4_peakhrs,,Cap_In!$C$17（1 格；對應到 1 格）
 B4_PeakMode,b4_peakmode,,Cap_In!$C$16（1 格；對應到 1 格）
 B4_PriceCache,b4_pricecache,,Cap_In!$C$7:$F$7（4 格；對應到 4 格）
-B4_PriceFleet,b4_pricefleet,,Cap_In!$C$267:$F$267（4 格；對應到 4 格）；含凍結格（橋接）
+B4_PriceFleet,,,Cap_In!$C$267:$F$267（4 格；未對應（段 B 起全部或部分格改由 cap_in_b 算出）
 B4_PriceIn,b4_pricein,,Cap_In!$C$6:$F$6（4 格；對應到 4 格）
 B4_PriceOut,b4_priceout,,Cap_In!$C$8:$F$8（4 格；對應到 4 格）
 B4_Retain,b4_retain,,Cap_In!$C$37（1 格；對應到 1 格）
@@ -73,7 +73,7 @@ CAP_Px25_Luna_Lo,cap_px25_luna_lo,,Cap_In!$D$278（1 格；對應到 1 格）
 CAP_Px25_Sol,cap_px25_sol,,Cap_In!$C$279（1 格；對應到 1 格）
 CAP_Px25_Sol_Hi,cap_px25_sol_hi,,Cap_In!$E$279（1 格；對應到 1 格）
 CAP_Px25_Sol_Lo,cap_px25_sol_lo,,Cap_In!$D$279（1 格；對應到 1 格）
-CAP_TokGWPaidMix25,cap_tokgwpaidmix25,,Cap_In!$C$356:$F$356（4 格；對應到 4 格）；含凍結格（橋接）
+CAP_TokGWPaidMix25,,,Cap_In!$C$356:$F$356（4 格；未對應（段 B 起全部或部分格改由 cap_in_b 算出）
 CTL_Monetize,ctl_monetize,,Cap_In!$C$64（1 格；對應到 1 格）
 CTL_PriceLife,ctl_pricelife,,Cap_In!$C$63（1 格；對應到 1 格）
 L1_LDiscGen,l1_ldiscgen,,Cap_In!$C$322:$F$322（4 格；對應到 4 格）
@@ -81,7 +81,7 @@ L1_LTotalV,l1_ltotalv,,Cap_In!$C$313:$F$313（4 格；對應到 4 格）
 L1_MAPI_Ser,,,Cap_In!$C$206:$F$206（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）
 L1_MFleet_P25Hi,,,Cap_In!$C$286:$E$286；未對應（範圍內對應到的名稱：l1_mfleet_p25hi、l1_mfleet_p25hi_hi、l1_mfleet_p25hi_lo）
 L1_MFleet_P25Lo,,,Cap_In!$C$285:$E$285；未對應（範圍內對應到的名稱：l1_mfleet_p25lo、l1_mfleet_p25lo_hi、l1_mfleet_p25lo_lo）
-L1_MFleet_Ser,l1_mfleet_ser,,Cap_In!$C$223:$F$223（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MFleet_Ser,,,Cap_In!$C$223:$F$223（4 格；未對應（段 B 起全部或部分格改由 cap_in_b 算出）
 L1_MImplied_Ser,,,Cap_In!$C$209:$F$209（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）
 L1_MSeat_Ser,,,Cap_In!$C$208:$F$208（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）
 L1_MSub_Ser,,,Cap_In!$C$207:$F$207（4 格；未對應（段 A 起範圍跨 cap_in 與 cap_in_px 兩個模組）

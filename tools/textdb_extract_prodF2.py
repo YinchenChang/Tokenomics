@@ -400,6 +400,10 @@ CELLMAP_2F = os.path.join(REPO, "tests", "calc", "textdb_2f_cellmap.csv")
 # Theory_Rev 第 90–93 列（IFW_*_Life 的轉接）→ Interface 的列（在 Interface 上另有運算）
 LIFE_ROWS = {90: ("IFW_RevGW_Luna_Life", "tr_rev_gw_life_luna"), 91: ("IFW_RevGW_Sol_Life", "tr_rev_gw_life_sol"),
              92: ("IFW_RevGW_Astra_Life", "tr_rev_gw_life_astra"), 93: ("IFW_RevGWFleet_Life", "tr_fleet_rev_life")}
+# Theory_Rev 第 96–99、102–107 列（自我檢查）：名稱沿用段 2F 橋接檔的名稱
+CHK_ROWS = {96: "tr_chk_life_alias_luna", 97: "tr_chk_life_alias_sol", 98: "tr_chk_life_alias_astra", 99: "tr_chk_life_alias_fleet",
+            102: "tr_chk_prod_rev_luna", 103: "tr_chk_prod_rev_sol", 104: "tr_chk_prod_rev_astra",
+            105: "tr_chk_prod_front_luna", 106: "tr_chk_prod_front_sol", 107: "tr_chk_prod_front_astra"}
 ALLOC_H = [(114, "al_cap_paid_prod", "CDEF"), (115, "al_blend_cap_paid_prod", "C"), (116, "al_prod_ratio_paid", "C")]
 # Interface／L1 上另有運算、讀到 _Prod 的格：(模組, 頁, 列, 名稱)；L1 的 D／E／F 欄＝基準／低／高（名稱加 _lo、_hi）
 L1_FACES = [
@@ -453,17 +457,15 @@ def build_translated(wb_path, mirror_cmap):
                                 note=f"轉接：{v}＝Interface!{c}{r1}（同一個名稱）", alias_of=("Interface", f"{c}{r1}")))
             if fz is None:
                 errs.append(f"{TR_PAGE}!{c}{r} 不在段 2F 對照表的凍結格")
-    chk_names = {}
     for cell, fz in frozen.items():
         r = int(re.sub(r"[A-Z]+", "", cell))
         if r in LIFE_ROWS:
             continue
         c = re.sub(r"\d+", "", cell)
-        name = fz["name"] or chk_names.get(r)
-        if not name:
-            errs.append(f"{TR_PAGE}!{cell} 在段 2F 對照表沒有名稱")
+        name = CHK_ROWS.get(r)
+        if not name or fz["name"] not in ("", name):
+            errs.append(f"{TR_PAGE}!{cell} 不在預期的自我檢查列，或名稱與段 2F 不同（{fz['name']}）")
             continue
-        chk_names[r] = name
         targets.append(dict(module="theory_rev_prod", sheet=TR_PAGE, cell=cell, name=name, coords=gc[c], status="ok", note=""))
     # alloc_prod：Alloc H 節
     for r, name, cols in ALLOC_H:

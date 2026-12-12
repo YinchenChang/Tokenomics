@@ -335,6 +335,12 @@ def upsert_csv(path, header, rows, sort=False):
 
 
 def main(argv):
+    # 段 F2：本頁凍結的 210 格已改成算式並搬到 theory_rev_prod（tools/textdb_extract_prodF2.py）。本工具不知道這件事，
+    # 重跑會把那些格重新凍結回 theory_rev_bridge，所以對照表已有 moved 的格時直接停下。
+    if os.path.exists(CELLMAP):
+        with open(CELLMAP, encoding="utf-8") as fh:
+            if any(r["status"] == "moved" for r in csv.DictReader(fh)):
+                raise SystemExit("段 2F 的格已有一部分由段 F2 搬到 theory_rev_prod；本工具重跑會把它們重新凍結，已停止（未寫檔）。")
     wb = argv[0] if argv and argv[0].endswith(".xlsx") else c2.DEFAULT_WB
     # 借用前幾段抽取器的版面表（只在本行程內擴充，不改檔）
     for m in (c2, d2, e2):

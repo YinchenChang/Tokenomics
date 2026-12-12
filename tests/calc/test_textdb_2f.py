@@ -2,7 +2,7 @@
 
 對照表 tests/calc/textdb_2f_cellmap.csv（由 tools/textdb_extract_2f.py 產生）：活頁簿每一格 → 模組、name、維度鍵、狀態。
 狀態：ok＝由 theory_rev 的算式算出（同一個數字寫在多格時，每一格都比）；
-     bridge＝本頁凍結的格（讀尚未搬家的 _Prod 複本頁；值在 theory_rev_bridge.csv）；
+     moved＝段 2F 時凍結的格（讀 _Prod 複本頁）；段 F2 起改由 theory_rev_prod 算出（見 textdb_prodf2_cellmap.csv）；
      upstream＝上游格（Perf 第 98 列：彙整名稱 tr_tok_gw_year 須等於該格；Interface 的 IF_HoldEcon：公式已就地翻成 tr_hold_econ_year）；
      face＝Interface 上另有運算的下游名稱（IFW_RevGWFleet_100、IF_TrainCost_*）：公式已就地翻成算式，算出的值須等於 Interface 該格；
      label＝文字表頭（dims.csv 的標籤）；index＝版面索引常數。
@@ -126,17 +126,13 @@ def test_face_names_in_names_map(wbf):
 
 
 def test_bridge_file(wb, wbf):
-    """凍結的是本頁讀 _Prod 複本頁的 14 列（210 格）：值等於活頁簿該格；tag Derived；note 寫原算式與待哪一頁搬家。"""
-    rows = _rows(os.path.join(REPO, "data", "inputs", f"{MOD}_bridge.csv"))
-    frozen = {r["cell"]: r for r in cellmap() if r["status"] == "bridge"}
-    assert len(rows) == len(frozen) == 210
-    for b in rows:
-        sh, cell = SRC_ADDR.search(b["source"]).groups()
-        assert sh == PAGE and frozen[cell]["name"] == b["name"]
-        assert same(float(b["value"]), _want(wb, sh, cell)), b
-        assert b["tag"] == "Derived" and "待 Theory_Rev_Prod 搬家後改成算式" in b["note_zh"], b
-        assert f"活頁簿算式 {wbf[sh][cell].value}" in b["note_zh"], b
-    assert {int(re.sub("[A-Z]", "", c)) for c in frozen} == {90, 91, 92, 93, 96, 97, 98, 99, 102, 103, 104, 105, 106, 107}
+    """段 2F 時凍結的 14 列（210 格，讀 _Prod 複本頁）已在段 F2 改成算式並整列搬到 theory_rev_prod：
+    橋接檔已移除、對照表標 moved（逐格比對在 tests/calc/test_textdb_prodf2.py）。"""
+    assert not os.path.exists(os.path.join(REPO, "data", "inputs", f"{MOD}_bridge.csv"))
+    moved = {r["cell"]: r for r in cellmap() if r["status"] == "moved"}
+    assert len(moved) == 210 and not [r for r in cellmap() if r["status"] == "bridge"]
+    assert all("theory_rev_prod." in r["note_zh"] for r in moved.values())
+    assert {int(re.sub("[A-Z]", "", c)) for c in moved} == {90, 91, 92, 93, 96, 97, 98, 99, 102, 103, 104, 105, 106, 107}
     assert _rows(os.path.join(REPO, "data", "inputs", f"{MOD}.csv")) == [], "本頁沒有常數輸入"
 
 
@@ -157,7 +153,7 @@ def test_labels_and_layout_index(wb, dims):
 
 
 def test_statuses():
-    assert {r["status"] for r in cellmap()} == {"ok", "bridge", "upstream", "face", "label", "index"}
+    assert {r["status"] for r in cellmap()} == {"ok", "moved", "upstream", "face", "label", "index"}
 
 
 @pytest.mark.parametrize("mod", FACE_MODS)
@@ -190,7 +186,7 @@ def test_names_map_resolves_and_names_descriptive(models):
 
 def test_module_registry():
     reg = [r for r in _rows(os.path.join(REPO, "data", "modules.csv")) if r["module"] == MOD]
-    assert len(reg) == 1 and reg[0]["bridges"] == "" and reg[0]["inputs"] == "theory_rev_bridge"
+    assert len(reg) == 1 and reg[0]["bridges"] == "" and reg[0]["inputs"] == ""          # 段 F2：橋接檔移除
 
 
 def test_no_module_cycle_and_reads():

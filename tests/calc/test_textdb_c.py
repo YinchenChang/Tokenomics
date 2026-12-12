@@ -171,7 +171,7 @@ def test_nothing_frozen_and_order(base):
     reg = {r["module"]: r for r in _rows(os.path.join(REPO, "data", "modules.csv"))}[MOD]
     assert reg["bridges"] == "" and reg["inputs"] == ""
     owner = [r["module"] for r in _rows(os.path.join(REPO, "data", "names", "_sheet_owner.csv")) if r["sheet"] == PAGE]
-    assert owner == ["alloc", MOD]
+    assert owner[:2] == ["alloc", MOD] and set(owner) <= {"alloc", MOD, "alloc_prod"}      # 段 F2：H 節另成 alloc_prod
     assert set(base.ext) == {"alloc", "alloc_in"}
     seen = set()
 

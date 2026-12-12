@@ -75,6 +75,8 @@ FACES = [
     ("cap_in_b", "L1", "E133", "l1_tok_ledger_2026q2_lo", []),   # 文字「無區間（…）」
     ("cap_in_b", "L1", "F133", "l1_tok_ledger_2026q2_hi", []),
     # 主值在 cap_in_b 的 L1 列，其「外部低／外部高」欄（快照會讀）：算式格與文字常數「—」
+    # 段 F2：Cap_In 第 119 列（L1_MFleet）解凍後，L1_PriceRealFleet（L1_PriceReqBE 的外部低／高欄 M93、N93 轉接到它）
+    ("cap_in_b", "L1", "D91", "l1_price_real_fleet", []),
     ("cap_in_b", "L1", "M70", "l1_gap_prompt_ext", ["N70"]),
     ("cap_in_b", "L1", "M90", "l1_ext_none", ["N90", "M111", "N111", "M116", "N116", "M133", "N133", "M138", "N138",
                                               "M139", "N139", "M140", "N140"]),

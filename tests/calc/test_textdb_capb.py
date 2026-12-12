@@ -80,10 +80,12 @@ def test_all_cells_match(wb, models, mod):
 
 
 def test_cell_counts():
-    """段 B 的格數：cap_in_b 187 格（Cap_In）＋30 格（L1）；alloc_in_b 9 格。數字變了表示搬的範圍變了，要一併更新報告。"""
+    """段 B 的格數：cap_in_b 187 格（Cap_In）＋30 格（L1）；alloc_in_b 9 格。數字變了表示搬的範圍變了，要一併更新報告。
+    段 F2：_Prod 複本頁與 Alloc H 節搬完後，等它們的 32 格（28 個數值＋4 個文字）由同一個工具機械解凍 → Cap_In 219 格；
+    另加 L1 D91（L1_PriceRealFleet）→ L1 31 格。"""
     cm = cellmap()
     n = lambda mod, st: sum(1 for r in cm if r["module"] == mod and r["status"] == st)  # noqa: E731
-    assert (n("cap_in_b", "ok"), n("cap_in_b", "face"), n("alloc_in_b", "ok"), n("alloc_in_b", "face")) == (187, 30, 9, 0)
+    assert (n("cap_in_b", "ok"), n("cap_in_b", "face"), n("alloc_in_b", "ok"), n("alloc_in_b", "face")) == (219, 31, 9, 0)
 
 
 def test_text_results_computed(wb, models):

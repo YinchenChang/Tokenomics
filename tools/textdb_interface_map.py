@@ -413,6 +413,11 @@ def build(xlsx):
                 if op[0] in FACE and (op[0], a1(op[1], op[2])) in tix:
                     mod, nm, co, why = tix[(op[0], a1(op[1], op[2]))]
                     tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
+            elif cls == "constant" and not fin and (csh, a1(c, r)) in tix:
+                # 段 A：常數格本身已在文字模組：(1) 名稱直接定義在計算頁的常數格、該格已是某模組的輸入（RNG_ 區間端點）；
+                # (2) L1 的文字常數格（外部低／高欄的「—」）已就地寫成文字常值（對照表 status=face）
+                mod, nm, co, why = tix[(csh, a1(c, r))]
+                tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")
             if role == "value" or role.startswith(("by_name", "record:")) or role in ("range_lo", "range_hi", "ext_lo", "ext_hi"):
                 if cls != "empty":  # 空白格照抄空白，不擋
                     n_val += 1

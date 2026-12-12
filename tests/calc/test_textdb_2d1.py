@@ -173,6 +173,9 @@ def test_cap_in_no_cell_frozen_only_for_ln_exp(wbf):
     rest = [r for r in has if r["status"] != "ok"]
     assert len(ok) == 23 and len(rest) == 11
     for r in rest:
+        if r["status"] == "moved":      # 段 A：只等 Price_Frontier 的格已改由 cap_in_px 算出
+            assert "cap_in_px." in r["note_zh"], r
+            continue
         assert r["status"] == "bridge" and "計算器" not in r["note_zh"], r
         assert "Alloc" in r["note_zh"] or "讀到凍結格" in r["note_zh"], r
     assert not [r for r in rows if "計算器沒有對應的函式 LN" in r["note_zh"] or "函式 EXP" in r["note_zh"]]
@@ -183,7 +186,7 @@ def test_cap_in_bridge_has_no_unfrozen_rows():
     import re
     cells = {re.search(r"Cap_In!([A-Z]+\d+)", r["source"]).group(1)
              for r in _rows(os.path.join(REPO, "data", "inputs", "cap_in_bridge.csv"))}
-    assert cells == frozen and len(frozen) == 254
+    assert cells == frozen and len(frozen) == 211      # 段 2D-1 時 254；段 A 把 43 格搬到 cap_in_px
 
 
 def test_range_functions_use_over():

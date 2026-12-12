@@ -1,0 +1,240 @@
+name,chip,gen,value,unit
+al_d_api,,,2365200000.0,M tok/年
+al_d_chat,,,3650000000.0,M tok/年
+al_d_chat_free,,,2190000000.0,M tok/年
+al_d_chat_paid,,,1460000000.0,M tok/年
+al_d_paid,,,3825200000.0,M tok/年
+al_d_free,,,2190000000.0,M tok/年
+al_d_total,,,6015200000.0,M tok/年
+al_d_daily_ttok,,,16.48,T tok/日
+al_gen_share_ok,,,1.0,%
+al_unserved_gen,,,0.0,%
+al_blend_cap_paid,,,40089496394.39004,M tok/GW/年
+al_blend_cap_free,,,157989341034.63953,M tok/GW/年
+al_serve_gw_paid,,,0.0954165141504567,GW
+al_serve_gw_free,,,0.013861694628625848,GW
+al_serve_gw,,,0.10927820877908255,GW
+al_train_gen,,,4.0,索引
+al_train_col,,,11.0,索引
+al_rd_gw,,,0.09997036762654726,GW·年
+al_rd_gw_growth,,,0.09997036762654726,GW·年
+al_hold_train,,,9.39428350677871,$B/GW/年
+al_rd_cost,,,0.9391499757606772,$B/年
+al_q1,,,0.1001640309094229,%
+al_q1_r2,,,0.5179450165586194,%
+al_q2,,,0.10056054118396178,%
+al_q1_growth,,,0.1001640309094229,%
+al_q2_growth,,,0.10056054118396178,%
+al_spend_ratio,,,0.5882352941176471,%
+al_implied_rd_gw,,,1.2829945300270564,GW
+al_implied_nk,,,16.50035174089608,個
+al_j8_gap,,,12.833748244478352,x
+al_serve_gw_spend,,,0.8980961710189395,GW
+al_serve_gw_spend_msft,,,1.347144256528409,GW
+al_free_serve_share,,,0.12684774744659963,%
+al_free_spend_share,,,0.46428571428571425,%
+al_price_fleet,,,1.6785422222222224,$/M
+al_price_full_mix_ref,,,1.5609422222222222,$/M
+al_unavail_txt,,,SLO 不可達,
+al_rd_share_ok,,,1.0,%
+al_rd_share_excl,,,0.0,%
+al_hold_rd,,,9.39428350677871,$B/GW/年
+al_fam_gwyr_single_gen,,,0.03254159490289323,GW·年
+al_ref_gwyr_single_gen,,,0.004923525164127021,GW·年
+al_rd_gw_single_gen,,,0.04238864523114727,GW·年
+al_fleet_rev25,,,12.065427201055323,$B/GW/年
+al_q1_tok,,,0.47775889013817713,%
+al_q2_tok,,,0.4788547078394413,%
+al_dem004_hold_denom,,,9.353118598055861,$B/GW/年
+al_dem004_serve_gw_at_lo,,,0.8018715812669103,GW
+al_dem004_serve_gw_at_hi,,,0.9408626553531747,GW
+al_dem004_q1_at_lo,,,0.11085131685126086,%
+al_dem004_q1_at_hi,,,0.09604842027431995,%
+al_dem004_q2_at_lo,,,0.11128490173277494,%
+al_dem004_q2_at_hi,,,0.09643038438653108,%
+al_dem004_rng_serve_gw_lo,,,0.8018715812669103,GW
+al_dem004_rng_serve_gw_hi,,,0.9408626553531747,GW
+al_dem004_rng_q1_lo,,,0.09604842027431995,%
+al_dem004_rng_q1_hi,,,0.11085131685126086,%
+al_dem004_rng_q2_lo,,,0.09643038438653108,%
+al_dem004_rng_q2_hi,,,0.11128490173277494,%
+al_dem004_out_count,,,0.0,
+al_gen_share,H100,,0.6,%
+al_gen_share,GB200,,0.4,%
+al_gen_share,GB300,,0.0,%
+al_gen_share,VR200,,0.0,%
+al_reach_luna,H100,,1.0,旗標
+al_reach_luna,GB200,,1.0,旗標
+al_reach_luna,GB300,,1.0,旗標
+al_reach_luna,VR200,,1.0,旗標
+al_reach_sol,H100,,1.0,旗標
+al_reach_sol,GB200,,1.0,旗標
+al_reach_sol,GB300,,1.0,旗標
+al_reach_sol,VR200,,1.0,旗標
+al_reach_astra,H100,,1.0,旗標
+al_reach_astra,GB200,,1.0,旗標
+al_reach_astra,GB300,,1.0,旗標
+al_reach_astra,VR200,,1.0,旗標
+al_paid_w_kept,H100,,1.0,%
+al_paid_w_kept,GB200,,1.0,%
+al_paid_w_kept,GB300,,1.0,%
+al_paid_w_kept,VR200,,1.0,%
+al_free_w_kept,H100,,1.0,%
+al_free_w_kept,GB200,,1.0,%
+al_free_w_kept,GB300,,1.0,%
+al_free_w_kept,VR200,,1.0,%
+al_unserved_paid,H100,,0.0,%
+al_unserved_paid,GB200,,0.0,%
+al_unserved_paid,GB300,,0.0,%
+al_unserved_paid,VR200,,0.0,%
+al_unserved_free,H100,,0.0,%
+al_unserved_free,GB200,,0.0,%
+al_unserved_free,GB300,,0.0,%
+al_unserved_free,VR200,,0.0,%
+al_gen_ok,H100,,1.0,旗標
+al_gen_ok,GB200,,1.0,旗標
+al_gen_ok,GB300,,1.0,旗標
+al_gen_ok,VR200,,1.0,旗標
+al_paid_inv_cap,H100,,3.843590977620193e-11,GW·年／M tok
+al_paid_inv_cap,GB200,,7.811672237687582e-12,GW·年／M tok
+al_paid_inv_cap,GB300,,6.4095939475764644e-12,GW·年／M tok
+al_paid_inv_cap,VR200,,3.890513749889464e-12,GW·年／M tok
+al_free_inv_cap,H100,,9.784688521916591e-12,GW·年／M tok
+al_free_inv_cap,GB200,,1.9802443690253695e-12,GW·年／M tok
+al_free_inv_cap,GB300,,1.5271066547574718e-12,GW·年／M tok
+al_free_inv_cap,VR200,,1.0456356513710102e-12,GW·年／M tok
+al_cap_paid,H100,,15610401926.052427,M tok/GW/年
+al_cap_paid,GB200,,76808138096.89645,M tok/GW/年
+al_cap_paid,GB300,,93609674014.8206,M tok/GW/年
+al_cap_paid,VR200,,154221277335.6853,M tok/GW/年
+al_cap_free,H100,,61320296364.67918,M tok/GW/年
+al_cap_free,GB200,,302992908039.58,M tok/GW/年
+al_cap_free,GB300,,392899865985.6467,M tok/GW/年
+al_cap_free,VR200,,573813640739.2916,M tok/GW/年
+al_serve_gw_gen,H100,,0.06556692526744953,GW
+al_serve_gw_gen,GB200,,0.043711283511633024,GW
+al_serve_gw_gen,GB300,,0.0,GW
+al_serve_gw_gen,VR200,,0.0,GW
+al_hold_gen,H100,,9.703087286114691,$B/GW/年
+al_hold_gen,GB200,,8.828165565967614,$B/GW/年
+al_hold_gen,GB300,,10.886411002110055,$B/GW/年
+al_hold_gen,VR200,,12.225471004584104,$B/GW/年
+al_price_gen,H100,,1.6785422222222222,$/M
+al_price_gen,GB200,,1.6785422222222222,$/M
+al_price_gen,GB300,,1.6785422222222222,$/M
+al_price_gen,VR200,,1.6785422222222222,$/M
+al_rd_gen_share,H100,,0.6,%
+al_rd_gen_share,GB200,,0.38,%
+al_rd_gen_share,GB300,,0.02,%
+al_rd_gen_share,VR200,,0.0,%
+al_fam_gwyr_gen_luna,H100,,0.008694433478737454,GW·年
+al_fam_gwyr_gen_luna,GB200,,0.0026211370896867124,GW·年
+al_fam_gwyr_gen_luna,GB300,,0.003146522191400732,GW·年
+al_fam_gwyr_gen_luna,VR200,,0.0020676908634295063,GW·年
+al_fam_gwyr_gen_sol,H100,,0.024212850920704285,GW·年
+al_fam_gwyr_gen_sol,GB200,,0.008592914362103623,GW·年
+al_fam_gwyr_gen_sol,GB300,,0.009829799425419042,GW·年
+al_fam_gwyr_gen_sol,VR200,,0.006097651054747105,GW·年
+al_fam_gwyr_gen_astra,H100,,0.08803154856515821,GW·年
+al_fam_gwyr_gen_astra,GB200,,0.0394818834785849,GW·年
+al_fam_gwyr_gen_astra,GB300,,0.04267989634118848,GW·年
+al_fam_gwyr_gen_astra,VR200,,0.024376252984716622,GW·年
+al_ref_gwyr_gen_luna,H100,,0.0009064498724401778,GW·年
+al_ref_gwyr_gen_luna,GB200,,0.000322317414505059,GW·年
+al_ref_gwyr_gen_luna,GB300,,0.0003666062084107637,GW·年
+al_ref_gwyr_gen_luna,VR200,,0.00023481147917175425,GW·年
+al_ref_gwyr_gen_sol,H100,,0.003877839409868652,GW·年
+al_ref_gwyr_gen_sol,GB200,,0.0013195011051115213,GW·年
+al_ref_gwyr_gen_sol,GB300,,0.0015096152974115697,GW·年
+al_ref_gwyr_gen_sol,VR200,,0.0009653832399397015,GW·年
+al_ref_gwyr_gen_astra,H100,,0.015483697343120963,GW·年
+al_ref_gwyr_gen_astra,GB200,,0.0049322549953028285,GW·年
+al_ref_gwyr_gen_astra,GB300,,0.005808956090616691,GW·年
+al_ref_gwyr_gen_astra,VR200,,0.003723330445015565,GW·年
+al_rd_gen_ok,H100,,1.0,旗標
+al_rd_gen_ok,GB200,,1.0,旗標
+al_rd_gen_ok,GB300,,1.0,旗標
+al_rd_gen_ok,VR200,,1.0,旗標
+al_rd_weight,H100,,0.6,%
+al_rd_weight,GB200,,0.38,%
+al_rd_weight,GB300,,0.02,%
+al_rd_weight,VR200,,0.0,%
+al_price_gen25,H100,,1.3593600000000003,$/M
+al_price_gen25,GB200,,1.3593600000000003,$/M
+al_price_gen25,GB300,,1.3593600000000003,$/M
+al_price_gen25,VR200,,1.3593600000000003,$/M
+al_price_gen25_lo,H100,,1.019328,$/M
+al_price_gen25_lo,GB200,,1.019328,$/M
+al_price_gen25_lo,GB300,,1.019328,$/M
+al_price_gen25_lo,VR200,,1.019328,$/M
+al_price_gen25_hi,H100,,1.646512,$/M
+al_price_gen25_hi,GB200,,1.646512,$/M
+al_price_gen25_hi,GB300,,1.646512,$/M
+al_price_gen25_hi,VR200,,1.646512,$/M
+al_rev_gw25,H100,,4.698142530030778,$B/GW/年
+al_rev_gw25,GB200,,23.11635420759214,$B/GW/年
+al_rev_gw25,GB300,,28.172983168189347,$B/GW/年
+al_rev_gw25,VR200,,46.41479095277084,$B/GW/年
+al_hold_gen_lo,H100,,6.791074653264437,$B/GW/年
+al_hold_gen_lo,GB200,,6.611816276214403,$B/GW/年
+al_hold_gen_lo,GB300,,8.428899120854954,$B/GW/年
+al_hold_gen_lo,VR200,,9.219071462815956,$B/GW/年
+al_hold_gen_hi,H100,,15.06078325312862,$B/GW/年
+al_hold_gen_hi,GB200,,13.019573157388693,$B/GW/年
+al_hold_gen_hi,GB300,,16.689155614136933,$B/GW/年
+al_hold_gen_hi,VR200,,17.74752125963454,$B/GW/年
+al_fam_gwyr_luna,,,0.004538417030758686,GW·年
+al_fam_gwyr_sol,,,0.014077103513032544,GW·年
+al_fam_gwyr_astra,,,0.059140066135440456,GW·年
+al_fam_gwyr_total,,,0.07775558667923169,GW·年
+al_post_gpu_hr_luna,,,75012.79999653528,GPU-hr
+al_post_gpu_hr_sol,,,308401.02090850024,GPU-hr
+al_post_gpu_hr_astra,,,1189453.95249893,GPU-hr
+al_post_gpu_hr_total,,,1572867.7734039656,GPU-hr
+al_train_gpus_per_gw_luna,,,291744.0,顆
+al_train_gpus_per_gw_sol,,,291744.0,顆
+al_train_gpus_per_gw_astra,,,291744.0,顆
+al_ref_gwyr_luna,,,0.0005275821310597276,GW·年
+al_ref_gwyr_sol,,,0.0021931682215711947,GW·年
+al_ref_gwyr_astra,,,0.008386640121026865,GW·年
+al_ref_gwyr_total,,,0.011107390473657787,GW·年
+al_fam_gwyr_mix_luna,,,0.004538417030758686,GW·年
+al_fam_gwyr_mix_sol,,,0.014077103513032544,GW·年
+al_fam_gwyr_mix_astra,,,0.059140066135440456,GW·年
+al_fam_gwyr_mix_total,,,0.07775558667923169,GW·年
+al_ref_gwyr_mix_luna,,,0.0005275821310597276,GW·年
+al_ref_gwyr_mix_sol,,,0.0021931682215711947,GW·年
+al_ref_gwyr_mix_astra,,,0.008386640121026865,GW·年
+al_ref_gwyr_mix_total,,,0.011107390473657787,GW·年
+al_price_fleet25,,,1.3593600000000003,$/M
+al_price_fleet25_lo,,,1.0193280000000002,$/M
+al_price_fleet25_hi,,,1.646512,$/M
+al_fleet_hold,,,9.353118598055861,$B/GW/年
+al_fleet_hold_lo,,,6.719371302444424,$B/GW/年
+al_fleet_hold_hi,,,14.24429921483265,$B/GW/年
+al_fleet_be25,,,0.46511997174394826,x
+al_fleet_be25_lo,,,0.3341467081342981,x
+al_fleet_be25_hi,,,0.7083528321443976,x
+al_rng_live_eta_gb200,,,2.04991072821079,
+al_rng_live_eta_hopper,,,1.0,
+al_rng_live_c68,,,1.5,
+al_rng_live_rd_gw,,,0.09997036762654726,
+al_rng_live_q1,,,0.1001640309094229,
+al_dem004_serve_gw_base,,,0.8980961710189395,GW
+al_dem004_serve_gw_out,,,0.0,GW
+al_dem004_q1_base,,,0.1001640309094229,%
+al_dem004_q1_out,,,0.0,%
+al_dem004_q2_base,,,0.10056054118396178,%
+al_dem004_q2_out,,,0.0,%
+if_alloc_serve_gw,,,0.8980961710189395,GW
+l1_scale_serve,,,8.218437884853474,x
+l1_tok_gen_ratio_gb200,,,4.867437424058443,x
+l1_tok_gen_ratio_gb300,,,1.2969686246297492,x
+l1_tok_gen_ratio_gb300_ext,,,1.0122477467200508,x
+l1_m_2026q2_lo,,,1.017660715920472,x
+l1_m_2026q2_hi,,,2.0035195344684293,x
+if_tok_gw_paid_mix,,H100,27152794524.652046,M tok/GW/年
+if_tok_gw_paid_mix,,GB200,133957296442.32578,M tok/GW/年
+if_tok_gw_paid_mix,,GB300,162787275874.48032,M tok/GW/年
+if_tok_gw_paid_mix,,VR200,269258186436.05417,M tok/GW/年
+if_tok_gw_paid_mix,,RubinUltra,374392527884.07526,M tok/GW/年

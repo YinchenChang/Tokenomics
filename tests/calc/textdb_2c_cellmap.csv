@@ -412,9 +412,9 @@ cap_in,Cap_In,E87,ci_r87_hi,,ok,
 cap_in,Cap_In,C88,ci_r88,,ok,
 cap_in,Cap_In,D88,ci_r88_lo,,ok,
 cap_in,Cap_In,E88,ci_r88_hi,,ok,
-cap_in,Cap_In,C90,ci_r90,,bridge,frozen｜Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（C45）
-cap_in,Cap_In,D90,ci_r90_lo,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,E90,ci_r90_hi,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C90,,,moved,段 A：改由 cap_in_px.px_eff_mix_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,D90,,,moved,段 A：改由 cap_in_px.px_eff_mix_2026_lo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E90,,,moved,段 A：改由 cap_in_px.px_eff_mix_2026_hi 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,C92,ci_r92,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
 cap_in,Cap_In,D92,ci_r92_lo,,ok,
 cap_in,Cap_In,E92,ci_r92_hi,,ok,
@@ -454,12 +454,12 @@ cap_in,Cap_In,E104,ci_r104_hi,,ok,
 cap_in,Cap_In,C105,ci_r105,,ok,
 cap_in,Cap_In,D105,ci_r105_lo,,ok,
 cap_in,Cap_In,E105,ci_r105_hi,,ok,
-cap_in,Cap_In,C106,ci_r106,,bridge,frozen｜Interface!C104 轉接到 Price_Frontier!D41：讀尚未搬家的頁 Price_Frontier（D41）
-cap_in,Cap_In,D106,ci_r106_lo,,bridge,frozen｜Interface!C104 轉接到 Price_Frontier!D41：讀尚未搬家的頁 Price_Frontier（D41）
-cap_in,Cap_In,E106,ci_r106_hi,,bridge,frozen｜Interface!C104 轉接到 Price_Frontier!D41：讀尚未搬家的頁 Price_Frontier（D41）
-cap_in,Cap_In,C107,ci_r107,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
-cap_in,Cap_In,D107,ci_r107_lo,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
-cap_in,Cap_In,E107,ci_r107_hi,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
+cap_in,Cap_In,C106,,,moved,段 A：改由 cap_in_px.px_agent_sol_eff_price 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,D106,,,moved,段 A：改由 cap_in_px.px_agent_sol_eff_price_lo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E106,,,moved,段 A：改由 cap_in_px.px_agent_sol_eff_price_hi 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,C107,,,moved,段 A：改由 cap_in_px.px_agent_price_struct_mult 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,D107,,,moved,段 A：改由 cap_in_px.px_agent_price_struct_mult_lo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E107,,,moved,段 A：改由 cap_in_px.px_agent_price_struct_mult_hi 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,C109,ci_r109,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
 cap_in,Cap_In,D109,ci_r109_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
 cap_in,Cap_In,E109,ci_r109_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
@@ -565,9 +565,9 @@ cap_in,Cap_In,E150,ci_r150_hi,,ok,
 cap_in,Cap_In,C151,ci_r151,,bridge,B｜讀到凍結格 C144（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
 cap_in,Cap_In,D151,ci_r151_lo,,ok,
 cap_in,Cap_In,E151,ci_r151_hi,,ok,
-cap_in,Cap_In,C152,ci_r152,,bridge,frozen｜讀到凍結格 C107（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
-cap_in,Cap_In,D152,ci_r152_lo,,bridge,frozen｜讀到凍結格 D107（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
-cap_in,Cap_In,E152,ci_r152_hi,,bridge,frozen｜讀到凍結格 E107（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,C152,,,moved,段 A：改由 cap_in_px.px_agent_extreme_mix_factor 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,D152,,,moved,段 A：改由 cap_in_px.px_agent_extreme_mix_factor_lo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E152,,,moved,段 A：改由 cap_in_px.px_agent_extreme_mix_factor_hi 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,C154,ci_r154,,ok,
 cap_in,Cap_In,D154,ci_r154_lo,,ok,
 cap_in,Cap_In,E154,ci_r154_hi,,ok,
@@ -647,7 +647,7 @@ cap_in,Cap_In,C227,ci_r227,,ok,
 cap_in,Cap_In,D227,ci_r227_lo,,ok,
 cap_in,Cap_In,E227,ci_r227_hi,,ok,
 cap_in,Cap_In,C228,ci_r228,,ok,
-cap_in,Cap_In,D228,ci_r228_lo,,bridge,frozen｜Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（C45）
+cap_in,Cap_In,D228,,,moved,段 A：改由 cap_in_px.px_demote_value_ratio_lo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E228,ci_r228_hi,,ok,
 cap_in,Cap_In,C229,ci_r229,,ok,
 cap_in,Cap_In,D229,ci_r229_lo,,ok,
@@ -656,10 +656,10 @@ cap_in,Cap_In,C232,ci_r232,,ok,
 cap_in,Cap_In,D232,ci_r232_lo,,ok,
 cap_in,Cap_In,E232,ci_r232_hi,,ok,
 cap_in,Cap_In,C233,ci_r233,,ok,
-cap_in,Cap_In,D233,ci_r233_lo,,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,D233,,,moved,段 A：改由 cap_in_px.px_l_total_lo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E233,ci_r233_hi,,ok,
 cap_in,Cap_In,C234,ci_r234,,ok,
-cap_in,Cap_In,D234,ci_r234_lo,,bridge,frozen｜讀到凍結格 D233（讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Pric）
+cap_in,Cap_In,D234,,,moved,段 A：改由 cap_in_px.px_l_demote_lo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E234,ci_r234_hi,,ok,
 cap_in,Cap_In,C236,ci_r236,,ok,
 cap_in,Cap_In,D236,ci_r236_lo,,ok,
@@ -718,15 +718,15 @@ cap_in,Cap_In,E259,,,text,meta
 cap_in,Cap_In,C260,ci_r260,,ok,
 cap_in,Cap_In,D260,ci_r260_lo,,ok,
 cap_in,Cap_In,E260,,,text,meta
-cap_in,Cap_In,C261,ci_r261,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
+cap_in,Cap_In,C261,,,moved,段 A：改由 cap_in_px.px_sol_ref_price_undisc 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,D261,,,text,meta
 cap_in,Cap_In,E261,,,text,meta
 cap_in,Cap_In,C262,ci_r262,,ok,
 cap_in,Cap_In,D262,,,text,meta
 cap_in,Cap_In,E262,,,text,meta
-cap_in,Cap_In,C263,ci_r263,,bridge,frozen｜讀到凍結格 C261（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
-cap_in,Cap_In,D263,ci_r263_lo,,bridge,frozen｜讀到凍結格 C261（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
-cap_in,Cap_In,E263,ci_r263_hi,,bridge,frozen｜讀到凍結格 C261（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,C263,,,moved,段 A：改由 cap_in_px.px_price_time_rho 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,D263,,,moved,段 A：改由 cap_in_px.px_price_time_rho_lo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E263,,,moved,段 A：改由 cap_in_px.px_price_time_rho_hi 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,C272,cap_gengap_gb200,,ok,
 cap_in,Cap_In,D272,cap_gengap_gb200_lo,,ok,
 cap_in,Cap_In,E272,cap_gengap_gb200_hi,,ok,
@@ -783,7 +783,7 @@ cap_in,Cap_In,C312,ci_r312,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D312,ci_r312_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,E312,ci_r312_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,C314,ci_r314,,ok,
-cap_in,Cap_In,D314,ci_r314_lo,,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,D314,,,moved,段 A：改由 cap_in_px.px_l_total_disc_lo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,E314,ci_r314_hi,,ok,
 cap_in,Cap_In,C315,ci_r315,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D315,ci_r315_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
@@ -912,10 +912,10 @@ cap_in,Cap_In,C308,ci_r308,chip=H100,ok,
 cap_in,Cap_In,D308,ci_r308,chip=GB200,ok,
 cap_in,Cap_In,E308,ci_r308,chip=GB300,ok,
 cap_in,Cap_In,F308,ci_r308,chip=VR200,ok,
-cap_in,Cap_In,C309,ci_r309,chip=H100,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,D309,ci_r309,chip=GB200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,E309,ci_r309,chip=GB300,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,F309,ci_r309,chip=VR200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C309,,,moved,段 A：改由 cap_in_px.px_l_rel_lo_combo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,D309,,,moved,段 A：改由 cap_in_px.px_l_rel_lo_combo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E309,,,moved,段 A：改由 cap_in_px.px_l_rel_lo_combo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,F309,,,moved,段 A：改由 cap_in_px.px_l_rel_lo_combo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,C310,ci_r310,chip=H100,ok,
 cap_in,Cap_In,D310,ci_r310,chip=GB200,ok,
 cap_in,Cap_In,E310,ci_r310,chip=GB300,ok,
@@ -932,10 +932,10 @@ cap_in,Cap_In,C322,l1_ldiscgen,chip=H100,ok,
 cap_in,Cap_In,D322,l1_ldiscgen,chip=GB200,ok,
 cap_in,Cap_In,E322,l1_ldiscgen,chip=GB300,ok,
 cap_in,Cap_In,F322,l1_ldiscgen,chip=VR200,ok,
-cap_in,Cap_In,C323,ci_r323,chip=H100,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,D323,ci_r323,chip=GB200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,E323,ci_r323,chip=GB300,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,F323,ci_r323,chip=VR200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C323,,,moved,段 A：改由 cap_in_px.px_l_rel_disc_lo_combo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,D323,,,moved,段 A：改由 cap_in_px.px_l_rel_disc_lo_combo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E323,,,moved,段 A：改由 cap_in_px.px_l_rel_disc_lo_combo 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,F323,,,moved,段 A：改由 cap_in_px.px_l_rel_disc_lo_combo 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,C324,ci_r324,chip=H100,ok,
 cap_in,Cap_In,D324,ci_r324,chip=GB200,ok,
 cap_in,Cap_In,E324,ci_r324,chip=GB300,ok,
@@ -997,25 +997,25 @@ cap_in,Cap_In,F201,ci_r201_fy2026,,ok,
 cap_in,Cap_In,D202,ci_r202_q1_2026,,ok,
 cap_in,Cap_In,E202,ci_r202_q2_2026,,ok,
 cap_in,Cap_In,F202,ci_r202_fy2026,,ok,
-cap_in,Cap_In,D205,ci_r205_q1_2026,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,E205,ci_r205_q2_2026,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,F205,ci_r205_fy2026,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
-cap_in,Cap_In,C206,l1_mapi_ser,mper=y2025,bridge,B｜讀到凍結格 C144（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
-cap_in,Cap_In,D206,l1_mapi_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,E206,l1_mapi_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,F206,l1_mapi_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,C207,l1_msub_ser,mper=y2025,bridge,B｜讀到凍結格 C145（讀到凍結格 C141（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
-cap_in,Cap_In,D207,l1_msub_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,E207,l1_msub_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,F207,l1_msub_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,C208,l1_mseat_ser,mper=y2025,bridge,B｜讀到凍結格 C146（讀到凍結格 C142（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
-cap_in,Cap_In,D208,l1_mseat_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,E208,l1_mseat_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,F208,l1_mseat_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,C209,l1_mimplied_ser,mper=y2025,bridge,B｜讀到凍結格 C94（讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
-cap_in,Cap_In,D209,l1_mimplied_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,E209,l1_mimplied_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
-cap_in,Cap_In,F209,l1_mimplied_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,D205,,,moved,段 A：改由 cap_in_px.px_eff_mix_q1_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E205,,,moved,段 A：改由 cap_in_px.px_eff_mix_q2_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,F205,,,moved,段 A：改由 cap_in_px.px_eff_mix_fy2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,C206,l1_mapi_ser_y2025,,bridge,B｜讀到凍結格 C144（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
+cap_in,Cap_In,D206,,,moved,段 A：改由 cap_in_px.px_m_api_q1_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E206,,,moved,段 A：改由 cap_in_px.px_m_api_q2_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,F206,,,moved,段 A：改由 cap_in_px.px_m_api_fy2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,C207,l1_msub_ser_y2025,,bridge,B｜讀到凍結格 C145（讀到凍結格 C141（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,D207,,,moved,段 A：改由 cap_in_px.px_m_sub_q1_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E207,,,moved,段 A：改由 cap_in_px.px_m_sub_q2_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,F207,,,moved,段 A：改由 cap_in_px.px_m_sub_fy2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,C208,l1_mseat_ser_y2025,,bridge,B｜讀到凍結格 C146（讀到凍結格 C142（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,D208,,,moved,段 A：改由 cap_in_px.px_m_seat_q1_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E208,,,moved,段 A：改由 cap_in_px.px_m_seat_q2_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,F208,,,moved,段 A：改由 cap_in_px.px_m_seat_fy2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,C209,l1_mimplied_ser_y2025,,bridge,B｜讀到凍結格 C94（讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,D209,,,moved,段 A：改由 cap_in_px.px_m_overall_q1_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,E209,,,moved,段 A：改由 cap_in_px.px_m_overall_q2_2026 算出（見 textdb_alloca_cellmap.csv）
+cap_in,Cap_In,F209,,,moved,段 A：改由 cap_in_px.px_m_overall_fy2026 算出（見 textdb_alloca_cellmap.csv）
 cap_in,Cap_In,C211,ci_r211_y2025,,ok,
 cap_in,Cap_In,D211,ci_r211_q1_2026,,ok,
 cap_in,Cap_In,E211,ci_r211_q2_2026,,ok,

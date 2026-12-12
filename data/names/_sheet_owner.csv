@@ -23,3 +23,4 @@ Cache_Store,cache_store,段 2D-2；段 2F：Unit_Cost 第 8 列改讀 unit_cost�
 Amortize,amortize,段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除
 Harness,harness,段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除
 Theory_Rev,theory_rev,段 2F（D、E 節與自我檢查列讀 _Prod 複本頁與 Interface 的 IFW_* 列，為凍結值，在 theory_rev_bridge）
+Sens_Perf,sens_perf,段 E（C:AH 共 32 欄＝16 情境 × VR200、GB300；沒有凍結格）

@@ -373,3 +373,19 @@ hprof,cur,2,現行（Workload）,v22.6 Harness 的 harness 檔案：現行（依
 hprof,sel,3,選定檔案全採用,v22.6 Harness 的 harness 檔案：選定檔案全採用,
 hgen,VR200,1,VR200 NVL72,v22.6 Harness D、E、G、H 節列出的世代（只有 VR200 與 GB300；基準成本情境）,gen=VR200;chip=VR200
 hgen,GB300,2,GB300 NVL72,v22.6 Harness D、E、G、H 節列出的世代（只有 VR200 與 GB300；基準成本情境）,gen=GB300;chip=GB300
+spscn,base,1,基準,v22.6 Sens_Perf 第 3 列 C 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,vr_etad_x05,2,VR η_d × 0.5（新世代軟體未成熟）,v22.6 Sens_Perf 第 3 列 E 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,vr_etad_x15,3,VR η_d × 1.5,v22.6 Sens_Perf 第 3 列 G 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,vr_tl_x07,4,VR 每層延遲 × 0.7,v22.6 Sens_Perf 第 3 列 I 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,vr_tl_x15,5,VR 每層延遲 × 1.5,v22.6 Sens_Perf 第 3 列 K 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,vr_peak50,6,VR 峰值 50 PF（J2 高情境）,v22.6 Sens_Perf 第 3 列 M 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,slo40,7,SLO 40 tok/s,v22.6 Sens_Perf 第 3 列 O 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,slo100,8,SLO 100 tok/s,v22.6 Sens_Perf 第 3 列 Q 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,mtp060,9,MTP 接受率 0.60,v22.6 Sens_Perf 第 3 列 S 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,mtp080,10,MTP 接受率 0.80,v22.6 Sens_Perf 第 3 列 U 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,isl4k,11,ISL 4K,v22.6 Sens_Perf 第 3 列 W 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,isl64k,12,ISL 64K,v22.6 Sens_Perf 第 3 列 Y 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,derate07,13,生產折減 0.7（兩世代）,v22.6 Sens_Perf 第 3 列 AA 欄起兩欄（左 VR200、右 GB300）；層級索引 2（Sol）,tier=Sol
+spscn,astra_kv1,14,Astra KV 情境 1（混合）,v22.6 Sens_Perf 第 3 列 AC 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
+spscn,astra_kv2,15,Astra KV 情境 2（全層 MLA，基準）,v22.6 Sens_Perf 第 3 列 AE 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
+spscn,astra_kv3,16,Astra KV 情境 3（GQA-8）,v22.6 Sens_Perf 第 3 列 AG 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra

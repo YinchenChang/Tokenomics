@@ -1,0 +1,119 @@
+name,dims,expr,unit,note_zh
+spec_expert_bpp,gen,spec_rack.sr_expert_bpp,B,上游值（Spec_Rack 第 30 列（供第 19 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+spec_nonexp_bpp,gen,spec_rack.sr_nonexp_bpp,B,上游值（Spec_Rack 第 31 列（供第 20 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+dc_racks,gen,dc_cost.dcc_racks,架,上游值（DC_Cost 第 12 列（活頁簿讀基準成本情境欄；本名稱只隨世代變；供第 25 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+ctl_gw,,inputs_global.ig_ctl_gw,GW,上游值（Inputs!E5（CTL_GW；供第 25 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+arch_active_params,tier,arch.ar_active_params,B,上游值（Arch 第 7 列（供第 28 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+arch_nonexp_params,tier,arch.ar_nonexp_params,B,上游值（Arch 第 28 列（供第 32 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+arch_exp_params,tier,arch.ar_exp_params,B,上游值（Arch 第 29 列（供第 33 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+arch_scale_gen,gen,spec_rack.sr_scale_gen,x,上游值（Spec_Rack 第 44 列（ARCH_ScaleGen；供第 28、32、33 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+arch_kv_bpt,tier,arch.ar_kv_bpt,B,上游值（Arch 第 25 列（供第 34 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+calib_eta_p,gen,calib_v22.ce_eta_p,%,上游值（Calib 第 72 列（v22.6 舊校準；供第 51 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+calib_eta_d,gen,calib_v22.ce_eta_d,%,上游值（Calib 第 70 列（v22.6 舊校準；供第 53 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+calib_layer_lat_us,gen,calib_v22.ce_tl_us,µs,上游值（Calib 第 71 列（v22.6 舊校準；供第 55 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+cache_hit,,cap_in.b4_cachehit,%,上游值（Cap_In!C13（B4_CacheHit；供第 76、93、94 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+energy_compute_frac,,perf.energy_compute_frac,%,上游值（Energy!C5（Energy 頁未另成模組，值在 perf 的輸入表；供第 107 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+ep_pj_nvlink,,perf.ep_pj_nvlink,pJ/B,上游值（Energy!C6（同上；供第 108 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+ep_pj_ib,,perf.ep_pj_ib,pJ/B,上游值（Energy!C7（同上；供第 108 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+power_util,,inputs_global.ig_avg_draw_frac[cost=Base],%,上游值（Inputs!E10（供第 115 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+h_flop,"spscn,hgen",tech_registry.tr_hook_mult[hook=H_FLOP],x,FLOPs/token 倍數。v22.6 Sens_Perf 第 10 列；連結上游（與 Perf 同列同一條公式）
+h_kv,"spscn,hgen",tech_registry.tr_hook_mult[hook=H_KV],x,KV bytes/token 倍數。v22.6 Sens_Perf 第 11 列；連結上游（與 Perf 同列同一條公式）
+h_wb,"spscn,hgen",tech_registry.tr_hook_mult[hook=H_WB],x,權重 bytes/param 倍數。v22.6 Sens_Perf 第 12 列；連結上游（與 Perf 同列同一條公式）
+peak_pf,"spscn,hgen","where(and(spscn == ""vr_peak50"", hgen == ""VR200""), ov_peak_pf_vr_peak50, spec_rack.sr_peak_pf)",PF/GPU,計算用峰值。v22.6 Sens_Perf 第 14 列；連結上游（與 Perf 同列同一條公式）；情境常數：VR 峰值 50 PF（J2 高情境）
+hbm_gb,"spscn,hgen",spec_rack.sr_hbm_gb,GB/GPU,HBM 容量。v22.6 Sens_Perf 第 15 列；連結上游（與 Perf 同列同一條公式）
+hbm_bw_tbs,"spscn,hgen",spec_rack.sr_hbm_bw_tbs,TB/s/GPU,HBM 頻寬。v22.6 Sens_Perf 第 16 列；連結上游（與 Perf 同列同一條公式）
+ep_bw_tbs,"spscn,hgen",spec_rack.sr_ep_bw_tbs,TB/s/GPU,EP 通訊頻寬。v22.6 Sens_Perf 第 17 列；連結上游（與 Perf 同列同一條公式）
+ep_width_base,"spscn,hgen",spec_rack.sr_ep_width_base,GPU,decode EP 基準寬度。v22.6 Sens_Perf 第 18 列；連結上游（與 Perf 同列同一條公式）
+expert_bpp,"spscn,hgen",@perf.expert_bpp,B,專家權重 bytes/param。v22.6 Sens_Perf 第 19 列；算式沿用 perf.expert_bpp（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+nonexp_bpp,"spscn,hgen",@perf.nonexp_bpp,B,非專家權重 bytes/param。v22.6 Sens_Perf 第 20 列；算式沿用 perf.nonexp_bpp（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+prefill_gpus,"spscn,hgen",spec_rack.sr_prefill_gpus,GPU,每 prefill 實例 GPU 數。v22.6 Sens_Perf 第 21 列；連結上游（與 Perf 同列同一條公式）
+gpus_per_rack,"spscn,hgen",spec_rack.sr_gpus_per_rack,顆,GPU 封裝／架。v22.6 Sens_Perf 第 22 列；連結上游（與 Perf 同列同一條公式）
+gpu_power_w,"spscn,hgen",spec_rack.sr_gpu_power_w,W,GPU 功率。v22.6 Sens_Perf 第 23 列；連結上游（與 Perf 同列同一條公式）
+hbm_pj_per_b,"spscn,hgen",spec_rack.sr_hbm_pj_per_b,pJ/B,HBM 存取能量。v22.6 Sens_Perf 第 24 列；連結上游（與 Perf 同列同一條公式）
+racks_per_gw,"spscn,hgen",@perf.racks_per_gw,架,每 GW 機架數。v22.6 Sens_Perf 第 25 列；算式沿用 perf.racks_per_gw（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+rack_design_kw,"spscn,hgen",dc_cost.dcc_rack_design_kw,kW,每架配電設計功率。v22.6 Sens_Perf 第 26 列；連結上游（與 Perf 同列同一條公式）
+active_params,"spscn,hgen",@perf.active_params,B,啟用參數。v22.6 Sens_Perf 第 28 列；算式沿用 perf.active_params（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+layers,"spscn,hgen",arch.ar_layers,層,層數。v22.6 Sens_Perf 第 29 列；連結上游（與 Perf 同列同一條公式）
+d_model,"spscn,hgen",arch.ar_d_model,,d_model。v22.6 Sens_Perf 第 30 列；連結上游（與 Perf 同列同一條公式）
+routed_experts,"spscn,hgen",arch.ar_active_experts,,啟用 routed experts。v22.6 Sens_Perf 第 31 列；連結上游（與 Perf 同列同一條公式）
+nonexp_params,"spscn,hgen",@perf.nonexp_params,B,非專家參數。v22.6 Sens_Perf 第 32 列；算式沿用 perf.nonexp_params（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+exp_params,"spscn,hgen",@perf.exp_params,B,專家參數。v22.6 Sens_Perf 第 33 列；算式沿用 perf.exp_params（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+kv_bpt,"spscn,hgen","where(spscn == ""astra_kv1"", arch.ar_kv_bpt_s1, where(spscn == ""astra_kv2"", arch.ar_kv_bpt_s2, where(spscn == ""astra_kv3"", arch.ar_kv_bpt_s3, arch_kv_bpt * h_kv)))",B,KV bytes/token。v22.6 Sens_Perf 第 34 列；Astra KV 情境 1–3 改讀 Arch!E21、E22、E23（該 KV 方案的 bytes/token，不乘 H_KV），其餘情境同 perf.kv_bpt（arch_kv_bpt * h_kv）
+attn_flops_per_tok,"spscn,hgen",arch.ar_attn_flops_per_tok,FLOP,注意力 FLOPs／被注意 token。v22.6 Sens_Perf 第 35 列；連結上游（與 Perf 同列同一條公式）
+full_attn_frac,"spscn,hgen",arch.ar_full_attn_frac,%,全注意力層比例。v22.6 Sens_Perf 第 36 列；連結上游（與 Perf 同列同一條公式）
+full_attn_span,"spscn,hgen",arch.ar_full_attn_span,tok,全注意力跨度上限。v22.6 Sens_Perf 第 37 列；連結上游（與 Perf 同列同一條公式）
+other_compress,"spscn,hgen",arch.ar_other_compress,x,其他層壓縮比。v22.6 Sens_Perf 第 38 列；連結上游（與 Perf 同列同一條公式）
+other_window,"spscn,hgen",arch.ar_other_window,tok,其他層滑動窗。v22.6 Sens_Perf 第 39 列；連結上游（與 Perf 同列同一條公式）
+slo_tps,"spscn,hgen","where(spscn == ""slo40"", ov_slo_tps_slo40, where(spscn == ""slo100"", ov_slo_tps_slo100, serving.sv_slo_tps))",tok/s,SLO：每用戶 decode 速度下限。v22.6 Sens_Perf 第 41 列；連結上游（與 Perf 同列同一條公式）；情境常數：SLO 40 tok/s、SLO 100 tok/s
+ttft_max_s,"spscn,hgen",serving.sv_ttft_max_s,s,TTFT 上限。v22.6 Sens_Perf 第 42 列；連結上游（與 Perf 同列同一條公式）
+isl,"spscn,hgen","where(spscn == ""isl4k"", ov_isl_isl4k, where(spscn == ""isl64k"", ov_isl_isl64k, serving.sv_isl))",tok,參考 ISL。v22.6 Sens_Perf 第 43 列；連結上游（與 Perf 同列同一條公式）；情境常數：ISL 4K、ISL 64K
+osl,"spscn,hgen",serving.sv_osl,tok,參考 OSL。v22.6 Sens_Perf 第 44 列；連結上游（與 Perf 同列同一條公式）
+ctx_decode,"spscn,hgen",@perf.ctx_decode,tok,decode 平均上下文。v22.6 Sens_Perf 第 45 列；算式沿用 perf.ctx_decode（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+ctx_prefill,"spscn,hgen",@perf.ctx_prefill,tok,prefill 平均位置。v22.6 Sens_Perf 第 46 列；算式沿用 perf.ctx_prefill（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+mtp_drafts,"spscn,hgen",serving.sv_mtp_drafts,tok,MTP 草稿數。v22.6 Sens_Perf 第 47 列；連結上游（與 Perf 同列同一條公式）
+draft_accept,"spscn,hgen","where(spscn == ""mtp060"", ov_draft_accept_mtp060, where(spscn == ""mtp080"", ov_draft_accept_mtp080, serving.sv_draft_accept))",%,草稿接受率。v22.6 Sens_Perf 第 48 列；連結上游（與 Perf 同列同一條公式）；情境常數：MTP 接受率 0.60、MTP 接受率 0.80
+accepted_per_step,"spscn,hgen",@perf.accepted_per_step,tok,每步期望接受 token。v22.6 Sens_Perf 第 49 列；算式沿用 perf.accepted_per_step（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+prod_derate,"spscn,hgen","where(spscn == ""derate07"", ov_prod_derate_derate07, serving.sv_prod_derate)",x,實測→生產效率折減。v22.6 Sens_Perf 第 50 列；連結上游（與 Perf 同列同一條公式）；情境常數：生產折減 0.7（兩世代）
+eta_p,"spscn,hgen",@perf.eta_p,%,η_p。v22.6 Sens_Perf 第 51 列；算式沿用 perf.eta_p（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+h_etad,"spscn,hgen","where(and(spscn == ""vr_etad_x05"", hgen == ""VR200""), ov_h_etad_vr_etad_x05, where(and(spscn == ""vr_etad_x15"", hgen == ""VR200""), ov_h_etad_vr_etad_x15, tech_registry.tr_hook_mult[hook=H_ETAD]))",x,η_d 倍數。v22.6 Sens_Perf 第 52 列；連結上游（與 Perf 同列同一條公式）；情境常數：VR η_d × 0.5（新世代軟體未成熟）、VR η_d × 1.5
+eta_d,"spscn,hgen",@perf.eta_d,%,η_d。v22.6 Sens_Perf 第 53 列；算式沿用 perf.eta_d（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+h_tl,"spscn,hgen","where(and(spscn == ""vr_tl_x07"", hgen == ""VR200""), ov_h_tl_vr_tl_x07, where(and(spscn == ""vr_tl_x15"", hgen == ""VR200""), ov_h_tl_vr_tl_x15, tech_registry.tr_hook_mult[hook=H_TL]))",x,每層延遲倍數。v22.6 Sens_Perf 第 54 列；連結上游（與 Perf 同列同一條公式）；情境常數：VR 每層延遲 × 0.7、VR 每層延遲 × 1.5
+layer_lat_us,"spscn,hgen",@perf.layer_lat_us,µs,每層每次前向固定延遲。v22.6 Sens_Perf 第 55 列；算式沿用 perf.layer_lat_us（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+hbm_reserve,"spscn,hgen",serving.sv_hbm_reserve,%,HBM 保留比例。v22.6 Sens_Perf 第 56 列；連結上游（與 Perf 同列同一條公式）
+nonexp_hbm_cap,"spscn,hgen",serving.sv_nonexp_hbm_cap,%,非專家權重占 HBM 上限。v22.6 Sens_Perf 第 57 列；連結上游（與 Perf 同列同一條公式）
+exp_hbm_cap,"spscn,hgen",serving.sv_exp_hbm_cap,%,專家權重占 HBM 上限。v22.6 Sens_Perf 第 58 列；連結上游（與 Perf 同列同一條公式）
+ep_bytes_per_elem,"spscn,hgen",serving.sv_ep_bytes_per_elem,B,EP 啟用值 bytes/元素。v22.6 Sens_Perf 第 59 列；連結上游（與 Perf 同列同一條公式）
+kv_read_eff,"spscn,hgen",serving.sv_kv_read_eff,%,KV 讀取效率。v22.6 Sens_Perf 第 60 列；連結上游（與 Perf 同列同一條公式）
+ep_link_eff,"spscn,hgen",serving.sv_ep_link_eff,%,EP 通訊效率。v22.6 Sens_Perf 第 61 列；連結上游（與 Perf 同列同一條公式）
+cache_load_tbs,"spscn,hgen",serving.sv_cache_load_tbs,TB/s,快取載入頻寬。v22.6 Sens_Perf 第 62 列；連結上游（與 Perf 同列同一條公式）
+attended_decode,"spscn,hgen",@perf.attended_decode,tok,decode 被注意 token 數。v22.6 Sens_Perf 第 64 列；算式沿用 perf.attended_decode（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+flops_decode_g,"spscn,hgen",@perf.flops_decode_g,GFLOP,decode FLOPs/token。v22.6 Sens_Perf 第 65 列；算式沿用 perf.flops_decode_g（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+attended_prefill,"spscn,hgen",@perf.attended_prefill,tok,prefill 被注意 token 數。v22.6 Sens_Perf 第 66 列；算式沿用 perf.attended_prefill（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+flops_prefill_g,"spscn,hgen",@perf.flops_prefill_g,GFLOP,prefill FLOPs/token。v22.6 Sens_Perf 第 67 列；算式沿用 perf.flops_prefill_g（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+hbm_avail_gb,"spscn,hgen",@perf.hbm_avail_gb,GB,可用 HBM。v22.6 Sens_Perf 第 69 列；算式沿用 perf.hbm_avail_gb（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+attn_tp,"spscn,hgen",@perf.attn_tp,,注意力 TP 度。v22.6 Sens_Perf 第 70 列；算式沿用 perf.attn_tp（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+ep_width,"spscn,hgen",@perf.ep_width,GPU,decode EP 寬度。v22.6 Sens_Perf 第 71 列；算式沿用 perf.ep_width（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+weight_gb,"spscn,hgen",@perf.weight_gb,GB,每 GPU 權重。v22.6 Sens_Perf 第 72 列；算式沿用 perf.weight_gb（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+weight_frac,"spscn,hgen",@perf.weight_frac,%,權重占可用 HBM。v22.6 Sens_Perf 第 73 列；算式沿用 perf.weight_frac（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+prefill_tps_gpu,"spscn,hgen",@perf.prefill_tps_gpu,tok/s,prefill tok/s。v22.6 Sens_Perf 第 75 列；算式沿用 perf.prefill_tps_gpu（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+ttft_s,"spscn,hgen",@perf.ttft_s,s,TTFT。v22.6 Sens_Perf 第 76 列；算式沿用 perf.ttft_s（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+ttft_ok,"spscn,hgen",@perf.ttft_ok,,TTFT 符合上限。v22.6 Sens_Perf 第 77 列；算式沿用 perf.ttft_ok（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+t_fixed_ms,"spscn,hgen",@perf.t_fixed_ms,ms,每步固定延遲。v22.6 Sens_Perf 第 79 列；算式沿用 perf.t_fixed_ms（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+t_seq_compute_ms,"spscn,hgen",@perf.t_seq_compute_ms,ms,每序列每步 — 算力項。v22.6 Sens_Perf 第 80 列；算式沿用 perf.t_seq_compute_ms（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+t_seq_kv_ms,"spscn,hgen",@perf.t_seq_kv_ms,ms,每序列每步 — KV 讀取項。v22.6 Sens_Perf 第 81 列；算式沿用 perf.t_seq_kv_ms（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+t_seq_ep_ms,"spscn,hgen",@perf.t_seq_ep_ms,ms,每序列每步 — EP 通訊項。v22.6 Sens_Perf 第 82 列；算式沿用 perf.t_seq_ep_ms（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+t_seq_ms,"spscn,hgen",@perf.t_seq_ms,ms,每序列每步。v22.6 Sens_Perf 第 83 列；算式沿用 perf.t_seq_ms（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+seq_bind,"spscn,hgen",@perf.seq_bind,,每序列綁定項。v22.6 Sens_Perf 第 84 列；算式沿用 perf.seq_bind（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+batch_slo,"spscn,hgen",@perf.batch_slo,序列/GPU,SLO 允許的批次上限。v22.6 Sens_Perf 第 85 列；算式沿用 perf.batch_slo（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+batch_hbm,"spscn,hgen",@perf.batch_hbm,序列/GPU,HBM 容量允許的批次上限。v22.6 Sens_Perf 第 86 列；算式沿用 perf.batch_hbm（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+batch,"spscn,hgen",@perf.batch,序列/GPU,採用批次 B*。v22.6 Sens_Perf 第 87 列；算式沿用 perf.batch（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+decode_tps_gpu,"spscn,hgen",@perf.decode_tps_gpu,tok/s,decode tok/s。v22.6 Sens_Perf 第 88 列；算式沿用 perf.decode_tps_gpu（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+user_tps,"spscn,hgen",@perf.user_tps,tok/s,實際每用戶速度。v22.6 Sens_Perf 第 89 列；算式沿用 perf.user_tps（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+binding,"spscn,hgen",@perf.binding,,綁定約束。v22.6 Sens_Perf 第 90 列；算式沿用 perf.binding（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+kv_frac_hbm,"spscn,hgen",@perf.kv_frac_hbm,%,KV 占可用 HBM。v22.6 Sens_Perf 第 91 列；算式沿用 perf.kv_frac_hbm（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+gpu_s_per_req,"spscn,hgen",@perf.gpu_s_per_req,GPU-s,每請求 GPU 秒。v22.6 Sens_Perf 第 93 列；算式沿用 perf.gpu_s_per_req（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+prefill_share,"spscn,hgen",@perf.prefill_share,%,prefill GPU 占比。v22.6 Sens_Perf 第 94 列；算式沿用 perf.prefill_share（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+rack_tps,"spscn,hgen",@perf.rack_tps,tok/s,每架總 tok/s。v22.6 Sens_Perf 第 95 列；算式沿用 perf.rack_tps（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+rack_decode_tps,"spscn,hgen",@perf.rack_decode_tps,tok/s,每架 decode tok/s。v22.6 Sens_Perf 第 96 列；算式沿用 perf.rack_decode_tps（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+rack_prefill_tps,"spscn,hgen",@perf.rack_prefill_tps,tok/s,每架 prefill tok/s。v22.6 Sens_Perf 第 97 列；算式沿用 perf.rack_prefill_tps（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+tok_gw_year,"spscn,hgen",@perf.tok_gw_year,M tok/年,每 GW 總產出。v22.6 Sens_Perf 第 98 列；算式沿用 perf.tok_gw_year（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+tok_gw_year_decode,"spscn,hgen",@perf.tok_gw_year_decode,M tok/年,每 GW decode 產出。v22.6 Sens_Perf 第 99 列；算式沿用 perf.tok_gw_year_decode（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+gpu_s_per_m_prefill,"spscn,hgen",@perf.gpu_s_per_m_prefill,GPU-s/M,新鮮 prefill。v22.6 Sens_Perf 第 101 列；算式沿用 perf.gpu_s_per_m_prefill（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+gpu_s_per_m_cached,"spscn,hgen",@perf.gpu_s_per_m_cached,GPU-s/M,快取命中 prefill。v22.6 Sens_Perf 第 102 列；算式沿用 perf.gpu_s_per_m_cached（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+gpu_s_per_m_decode,"spscn,hgen",@perf.gpu_s_per_m_decode,GPU-s/M,decode。v22.6 Sens_Perf 第 103 列；算式沿用 perf.gpu_s_per_m_decode（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+quick_prefill_usd_m,"spscn,hgen",dc_cost.dcc_gpu_hr_econ[cost=Base] / 3600 * gpu_s_per_m_prefill,$/M,速覽：新鮮 prefill $/M。v22.6 Sens_Perf 第 104 列；Perf 頁 v10.1 已刪此列，只留在 Sens_Perf；每 GPU 小時持有成本讀 DC_Cost 第 58 列基準成本情境欄
+quick_decode_usd_m,"spscn,hgen","where(isnum(gpu_s_per_m_decode), dc_cost.dcc_gpu_hr_econ[cost=Base] / 3600 * gpu_s_per_m_decode, gpu_s_per_m_decode)",$/M,速覽：decode $/M。v22.6 Sens_Perf 第 105 列；Perf 頁 v10.1 已刪此列，只留在 Sens_Perf；每 GPU 小時持有成本讀 DC_Cost 第 58 列基準成本情境欄
+compute_pj_per_flop,"spscn,hgen",@perf.compute_pj_per_flop,pJ/FLOP,運算能量。v22.6 Sens_Perf 第 107 列；算式沿用 perf.compute_pj_per_flop（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+ep_pj_per_b,"spscn,hgen",@perf.ep_pj_per_b,pJ/B,EP 通訊能量。v22.6 Sens_Perf 第 108 列；算式沿用 perf.ep_pj_per_b（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+decode_gflop_per_tok,"spscn,hgen",@perf.decode_gflop_per_tok,GFLOP,decode FLOPs/接受 token。v22.6 Sens_Perf 第 109 列；算式沿用 perf.decode_gflop_per_tok（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+decode_hbm_gb_per_tok,"spscn,hgen",@perf.decode_hbm_gb_per_tok,GB,decode HBM 讀取/接受 token。v22.6 Sens_Perf 第 110 列；算式沿用 perf.decode_hbm_gb_per_tok（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+decode_ep_gb_per_tok,"spscn,hgen",@perf.decode_ep_gb_per_tok,GB,decode EP 傳輸/接受 token。v22.6 Sens_Perf 第 111 列；算式沿用 perf.decode_ep_gb_per_tok（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+decode_j_per_tok_floor,"spscn,hgen",@perf.decode_j_per_tok_floor,J/tok,decode 物理下限能量。v22.6 Sens_Perf 第 112 列；算式沿用 perf.decode_j_per_tok_floor（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+prefill_j_per_tok_floor,"spscn,hgen",@perf.prefill_j_per_tok_floor,J/tok,prefill 物理下限能量。v22.6 Sens_Perf 第 113 列；算式沿用 perf.prefill_j_per_tok_floor（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+rack_power_floor_kw,"spscn,hgen",@perf.rack_power_floor_kw,kW,物理下限功率。v22.6 Sens_Perf 第 114 列；算式沿用 perf.rack_power_floor_kw（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+rack_avg_kw,"spscn,hgen",@perf.rack_avg_kw,kW,機架平均用電。v22.6 Sens_Perf 第 115 列；算式沿用 perf.rack_avg_kw（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+energy_closure,"spscn,hgen",@perf.energy_closure,%,閉合比。v22.6 Sens_Perf 第 116 列；算式沿用 perf.energy_closure（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+tok_per_j,"spscn,hgen",@perf.tok_per_j,tok/J,tokens／焦耳。v22.6 Sens_Perf 第 117 列；算式沿用 perf.tok_per_j（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+decode_j_per_tok_actual,"spscn,hgen",@perf.decode_j_per_tok_actual,J/tok,每 decode token 實際能量。v22.6 Sens_Perf 第 118 列；算式沿用 perf.decode_j_per_tok_actual（32 欄公式與 Perf 同列逐字相同，僅欄名不同）
+vr_gb_tok_ratio,spscn,"where(and(isnum(tok_gw_year[hgen=GB300]), isnum(tok_gw_year[hgen=VR200])), where(tok_gw_year[hgen=GB300] > 0, tok_gw_year[hgen=VR200] / tok_gw_year[hgen=GB300], 0), ""SLO 不可達"")",x,VR200 ÷ GB300：每 GW 總產出（同一情境的左欄 ÷ 右欄）。v22.6 Sens_Perf 第 120 列
+vr_gb_decode_cost_ratio,spscn,"where(and(isnum(quick_decode_usd_m[hgen=GB300]), isnum(quick_decode_usd_m[hgen=VR200])), where(and(quick_decode_usd_m[hgen=GB300] > 0, quick_decode_usd_m[hgen=VR200] > 0), quick_decode_usd_m[hgen=VR200] / quick_decode_usd_m[hgen=GB300], 0), ""SLO 不可達"")",x,VR200 ÷ GB300：decode $/M（經濟、基準）（同一情境的左欄 ÷ 右欄）。v22.6 Sens_Perf 第 121 列

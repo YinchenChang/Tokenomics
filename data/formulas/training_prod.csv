@@ -1,0 +1,31 @@
+name,dims,expr,unit,note_zh
+rl_rollout_out_tokens,tier,training.rl_rollout_out_tokens,T,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+rl_prefill_fresh_t,tier,training.rl_prefill_fresh_t,T,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+rollout_eff,"tier,gen",training.rollout_eff,%,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+rl_trainer_gpuh,"tier,gen",training.rl_trainer_gpuh,GPU-hr,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+ref_fwd_gpuh,"tier,gen",training.ref_fwd_gpuh,GPU-hr,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+teacher_tier_sel,tier,training.teacher_tier_sel,,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+distill_out_tokens,tier,training.distill_out_tokens,T,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+teacher_tokens_t,tier,training.teacher_tokens_t,T,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+student_update_gpuh,"tier,gen",training.student_update_gpuh,GPU-hr,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+synth_tier_sel,,training.synth_tier_sel,,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+synth_tokens,tier,training.synth_tokens,T,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+eval_tokens,tier,training.eval_tokens,T,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+sft_gpuh,"tier,gen",training.sft_gpuh,GPU-hr,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+pre_side_gpuh,"tier,gen",training.pre_side_gpuh,GPU-hr,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+rd_mult,,training.rd_mult,x,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Training_Prod 的公式寫成「Training!格」
+pb_gpu_s_per_m_decode,"tier,gen",perf_batch_prod.gpu_s_per_m_decode,GPU-s/M,rollout decode GPU 秒／M。v22.6 Training_Prod 第 59 列；覆寫（與主頁不同）：連結列：本頁讀 Perf_Batch_Prod 第 103 列，主頁讀 Perf_Batch 第 103 列（training 模組目前讀橋接檔的凍結值）
+pb_gpu_s_per_m_prefill,"tier,gen",perf_batch_prod.gpu_s_per_m_prefill,GPU-s/M,rollout prefill GPU 秒／M。v22.6 Training_Prod 第 60 列；覆寫（與主頁不同）：連結列：本頁讀 Perf_Batch_Prod 第 101 列，主頁讀 Perf_Batch 第 101 列（training 模組目前讀橋接檔的凍結值）
+rl_rollout_gpuh,"tier,gen",@training.rl_rollout_gpuh,GPU-hr,rollout GPU 小時。v22.6 Training_Prod 第 65 列；算式沿用 training.rl_rollout_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+rl_gpuh,"tier,gen",@training.rl_gpuh,GPU-hr,RL GPU 小時合計。v22.6 Training_Prod 第 75 列；算式沿用 training.rl_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+teacher_gpu_s_per_m_prefill,"tier,gen",@training.teacher_gpu_s_per_m_prefill,GPU-s/M,教師 prefill GPU 秒／M。v22.6 Training_Prod 第 84 列；算式沿用 training.teacher_gpu_s_per_m_prefill（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）；活頁簿此列直接讀 _Prod 上游頁，在這裡是經由被覆寫的連結名稱讀到
+distill_student_gpuh,"tier,gen",@training.distill_student_gpuh,GPU-hr,學生 rollout GPU 小時。v22.6 Training_Prod 第 86 列；算式沿用 training.distill_student_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+teacher_gpuh,"tier,gen",@training.teacher_gpuh,GPU-hr,教師評分 GPU 小時。v22.6 Training_Prod 第 87 列；算式沿用 training.teacher_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+distill_gpuh,"tier,gen",@training.distill_gpuh,GPU-hr,蒸餾 GPU 小時合計。v22.6 Training_Prod 第 90 列；算式沿用 training.distill_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+synth_gpu_s_per_m_decode,gen,@training.synth_gpu_s_per_m_decode,GPU-s/M,生成層級 decode GPU 秒／M。v22.6 Training_Prod 第 95 列；算式沿用 training.synth_gpu_s_per_m_decode（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）；活頁簿此列直接讀 _Prod 上游頁，在這裡是經由被覆寫的連結名稱讀到
+synth_gpuh,"tier,gen",@training.synth_gpuh,GPU-hr,合成資料 GPU 小時。v22.6 Training_Prod 第 97 列；算式沿用 training.synth_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+eval_gpuh,"tier,gen",@training.eval_gpuh,GPU-hr,評測 GPU 小時。v22.6 Training_Prod 第 100 列；算式沿用 training.eval_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+post_gpuh,"tier,gen",@training.post_gpuh,GPU-hr,後訓練 GPU 小時。v22.6 Training_Prod 第 104 列；算式沿用 training.post_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+synth_eval_gpuh,"tier,gen",@training.synth_eval_gpuh,GPU-hr,合成資料與評測 GPU 小時。v22.6 Training_Prod 第 105 列；算式沿用 training.synth_eval_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+final_gpuh,"tier,gen",@training.final_gpuh,GPU-hr,最終訓練 GPU 小時。v22.6 Training_Prod 第 106 列；算式沿用 training.final_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）
+prog_gpuh,"tier,gen",@training.prog_gpuh,GPU-hr,研發計畫 GPU 小時。v22.6 Training_Prod 第 120 列；算式沿用 training.prog_gpuh（各欄公式與 Training 同列逐字相同，只有引用的頁名換成本頁或 Training）

@@ -1,0 +1,37 @@
+name,dims,expr,unit,note_zh
+calib_eta_p,gen,perf_batch.calib_eta_p,%,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+calib_eta_d,gen,perf_batch.calib_eta_d,%,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+h_etad,,perf_batch.h_etad,x,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+pbc_cal_batch_eta_d,gen,perf_batch.pbc_cal_batch_eta_d,x,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+calib_layer_lat_us,gen,perf_batch.calib_layer_lat_us,µs,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+h_tl,,perf_batch.h_tl,x,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+peak_pf,gen,perf_batch.peak_pf,PF/GPU,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+flops_prefill_g,"tier,gen",perf_batch.flops_prefill_g,GFLOP,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+isl,tier,perf_batch.isl,tok,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+prefill_gpus,gen,perf_batch.prefill_gpus,GPU,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+ttft_max_s,tier,perf_batch.ttft_max_s,s,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+weight_gb,"tier,gen",perf_batch.weight_gb,GB,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+hbm_bw_tbs,gen,perf_batch.hbm_bw_tbs,TB/s/GPU,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+layers,tier,perf_batch.layers,層,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+mtp_drafts,,perf_batch.mtp_drafts,tok,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+flops_decode_g,"tier,gen",perf_batch.flops_decode_g,GFLOP,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+t_seq_kv_ms,"tier,gen",perf_batch.t_seq_kv_ms,ms,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+t_seq_ep_ms,"tier,gen",perf_batch.t_seq_ep_ms,ms,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+accepted_per_step,,perf_batch.accepted_per_step,tok,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+slo_tps,tier,perf_batch.slo_tps,tok/s,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+batch_hbm,"tier,gen",perf_batch.batch_hbm,序列/GPU,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Batch_Prod 的公式寫成「Perf_Batch!格」
+prod_derate,,serving.sv_prod_derate_x1,x,實測→生產效率折減。v22.6 Perf_Batch_Prod 第 50 列；覆寫（與主頁不同）：折減開關：本頁讀 CTL_ProdDerate（Serving!C28），主頁讀 Serving!C18
+eta_p,gen,@perf_batch.eta_p,%,η_p。v22.6 Perf_Batch_Prod 第 51 列；算式沿用 perf_batch.eta_p（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+eta_d,gen,@perf_batch.eta_d,%,η_d。v22.6 Perf_Batch_Prod 第 53 列；算式沿用 perf_batch.eta_d（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+layer_lat_us,gen,@perf_batch.layer_lat_us,µs,每層每次前向固定延遲。v22.6 Perf_Batch_Prod 第 55 列；算式沿用 perf_batch.layer_lat_us（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+prefill_tps_gpu,"tier,gen",@perf_batch.prefill_tps_gpu,tok/s,prefill tok/s。v22.6 Perf_Batch_Prod 第 75 列；算式沿用 perf_batch.prefill_tps_gpu（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+ttft_s,"tier,gen",@perf_batch.ttft_s,s,TTFT。v22.6 Perf_Batch_Prod 第 76 列；算式沿用 perf_batch.ttft_s（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+ttft_ok,"tier,gen",@perf_batch.ttft_ok,,TTFT 符合上限。v22.6 Perf_Batch_Prod 第 77 列；算式沿用 perf_batch.ttft_ok（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+t_fixed_ms,"tier,gen",@perf_batch.t_fixed_ms,ms,每步固定延遲。v22.6 Perf_Batch_Prod 第 79 列；算式沿用 perf_batch.t_fixed_ms（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+t_seq_compute_ms,"tier,gen",@perf_batch.t_seq_compute_ms,ms,每序列每步 — 算力項。v22.6 Perf_Batch_Prod 第 80 列；算式沿用 perf_batch.t_seq_compute_ms（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+t_seq_ms,"tier,gen",@perf_batch.t_seq_ms,ms,每序列每步。v22.6 Perf_Batch_Prod 第 83 列；算式沿用 perf_batch.t_seq_ms（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+batch_slo,"tier,gen",@perf_batch.batch_slo,序列/GPU,SLO 允許的批次上限。v22.6 Perf_Batch_Prod 第 85 列；算式沿用 perf_batch.batch_slo（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+batch,"tier,gen",@perf_batch.batch,序列/GPU,採用批次 B*。v22.6 Perf_Batch_Prod 第 87 列；算式沿用 perf_batch.batch（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+decode_tps_gpu,"tier,gen",@perf_batch.decode_tps_gpu,tok/s,decode tok/s。v22.6 Perf_Batch_Prod 第 88 列；算式沿用 perf_batch.decode_tps_gpu（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+gpu_s_per_m_prefill,"tier,gen",@perf_batch.gpu_s_per_m_prefill,GPU-s/M,新鮮 prefill。v22.6 Perf_Batch_Prod 第 101 列；算式沿用 perf_batch.gpu_s_per_m_prefill（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）
+gpu_s_per_m_decode,"tier,gen",@perf_batch.gpu_s_per_m_decode,GPU-s/M,decode。v22.6 Perf_Batch_Prod 第 103 列；算式沿用 perf_batch.gpu_s_per_m_decode（各欄公式與 Perf_Batch 同列逐字相同，只有引用的頁名換成本頁或 Perf_Batch）

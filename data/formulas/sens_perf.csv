@@ -11,7 +11,7 @@ arch_kv_bpt,tier,arch.ar_kv_bpt,B,上游值（Arch 第 25 列（供第 34 列）
 calib_eta_p,gen,calib_v22.ce_eta_p,%,上游值（Calib 第 72 列（v22.6 舊校準；供第 51 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
 calib_eta_d,gen,calib_v22.ce_eta_d,%,上游值（Calib 第 70 列（v22.6 舊校準；供第 53 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
 calib_layer_lat_us,gen,calib_v22.ce_tl_us,µs,上游值（Calib 第 71 列（v22.6 舊校準；供第 55 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
-cache_hit,,cap_in.b4_cachehit,%,上游值（Cap_In!C13（B4_CacheHit；供第 76、93、94 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
+cache_hit,,perf.cache_hit,%,上游值（Cap_In!C13（B4_CacheHit；值取 perf 輸入表的同一格，避免與 cap_in 互相引用；供第 76、93、94 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
 energy_compute_frac,,perf.energy_compute_frac,%,上游值（Energy!C5（Energy 頁未另成模組，值在 perf 的輸入表；供第 107 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
 ep_pj_nvlink,,perf.ep_pj_nvlink,pJ/B,上游值（Energy!C6（同上；供第 108 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列
 ep_pj_ib,,perf.ep_pj_ib,pJ/B,上游值（Energy!C7（同上；供第 108 列）），供沿用的 perf 算式以同名讀取；不是 Sens_Perf 的一列

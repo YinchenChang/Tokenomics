@@ -219,7 +219,24 @@ def test_nothing_frozen(base):
     owner = [r for r in _rows(os.path.join(REPO, "data", "names", "_sheet_owner.csv")) if r["sheet"] == PAGE]
     assert [r["module"] for r in owner] == [MOD]
     assert set(base.ext) == {"perf", "spec_rack", "dc_cost", "arch", "serving", "calib_v22", "tech_registry",
-                             "inputs_global", "cap_in"}
+                             "inputs_global"}
+
+
+def test_no_path_back_to_cap_in_or_alloc_in(base):
+    """sens_perf 的整棵上游不含 cap_in、alloc_in：這兩個模組凍結的「讀 Sens_Perf」的格之後才能改成讀 sens_perf 而不循環。
+    快取命中率因此讀 perf 的那一份（來源同為 Cap_In!C13）；兩份的現值必須相同。"""
+    seen = set()
+
+    def walk(m):
+        for n, c in m.ext.items():
+            if n not in seen:
+                seen.add(n)
+                walk(c)
+    walk(base)
+    assert not seen & {"cap_in", "alloc_in", "alloc", "price_frontier", "theory_rev"}, seen
+    cap, perf = load("cap_in", REPO), load("perf", REPO)
+    assert perf.inputs["cache_hit"]["cells"][()]["_value"] == cap.inputs["b4_cachehit"]["cells"][()]["_value"]
+    assert "Cap_In!C13" in perf.inputs["cache_hit"]["cells"][()]["source"]
 
 
 def test_results_file_up_to_date(live):

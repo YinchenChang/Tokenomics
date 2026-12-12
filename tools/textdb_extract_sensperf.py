@@ -7,7 +7,7 @@ Sens_Perf 的版面：C:AH 共 32 欄＝16 個情境 × 2 個世代（左 VR200�
 折法：兩個維度 spscn（情境，16 鍵；對應到層級 tier）× hgen（VR200、GB300；對應到 gen 與 chip，段 2E 已定義），
 每一列折成一條算式：
   - 與 Perf 同一條公式的計算列 → `@perf.名稱`（沿用 perf 的算式文字，名稱在本模組解析）；
-  - 連結上游頁的列 → 跨模組引用（spec_rack、dc_cost、arch、serving、calib_v22、tech_registry、inputs_global、cap_in、perf）；
+  - 連結上游頁的列 → 跨模組引用（spec_rack、dc_cost、arch、serving、calib_v22、tech_registry、inputs_global、perf）；
     該列有情境常數時，包一層 where(情境, 情境常數, 上游值)，情境常數放 data/inputs/sens_perf.csv；
   - 第 104、105 列（速覽 $/M；Perf 頁已刪）與第 120、121 列（VR200 ÷ GB300）另寫。
 
@@ -81,7 +81,9 @@ HELPERS = [
     ("calib_eta_p", "gen", "calib_v22.ce_eta_p", "%", "Calib 第 72 列（v22.6 舊校準；供第 51 列）"),
     ("calib_eta_d", "gen", "calib_v22.ce_eta_d", "%", "Calib 第 70 列（v22.6 舊校準；供第 53 列）"),
     ("calib_layer_lat_us", "gen", "calib_v22.ce_tl_us", "µs", "Calib 第 71 列（v22.6 舊校準；供第 55 列）"),
-    ("cache_hit", "", "cap_in.b4_cachehit", "%", "Cap_In!C13（B4_CacheHit；供第 76、93、94 列）"),
+    # 快取命中率讀 perf 的那一份（來源同為 Cap_In!C13），不直接讀 cap_in：cap_in 第 246 列與 alloc_in 的 κ 推導表
+    # 之後要回頭讀 sens_perf，sens_perf 若讀 cap_in 會形成模組循環（cap_in → sens_perf → cap_in）。
+    ("cache_hit", "", "perf.cache_hit", "%", "Cap_In!C13（B4_CacheHit；值取 perf 輸入表的同一格，避免與 cap_in 互相引用；供第 76、93、94 列）"),
     ("energy_compute_frac", "", "perf.energy_compute_frac", "%", "Energy!C5（Energy 頁未另成模組，值在 perf 的輸入表；供第 107 列）"),
     ("ep_pj_nvlink", "", "perf.ep_pj_nvlink", "pJ/B", "Energy!C6（同上；供第 108 列）"),
     ("ep_pj_ib", "", "perf.ep_pj_ib", "pJ/B", "Energy!C7（同上；供第 108 列）"),
@@ -114,7 +116,7 @@ RATIO = {  # 每個情境一格（左欄）：VR200 ÷ GB300
 }
 MOD_NOTE = ("v22.6 Sens_Perf 頁搬家（段 E）：效能敏感度，16 個情境 × VR200、GB300（維度 spscn × hgen）；"
             "與 Perf 同一條公式的列以 @perf.名稱 沿用算式，上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、"
-            "calib_v22、tech_registry、inputs_global、cap_in、perf（Energy）；情境改動的常數在 sens_perf.csv；不讀橋接檔")
+            "calib_v22、tech_registry、inputs_global、perf（Energy 與快取命中率）；情境改動的常數在 sens_perf.csv；不讀橋接檔")
 OWNER_NOTE = "段 E（C:AH 共 32 欄＝16 情境 × VR200、GB300；沒有凍結格）"
 INPUT_HDR = ["name", "hgen", "value", "unit", "tag", "low", "high", "source", "date", "note_zh"]
 FORMULA_HDR = ["name", "dims", "expr", "unit", "note_zh"]

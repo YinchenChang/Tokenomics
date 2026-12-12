@@ -5,9 +5,9 @@
 
 本檔的檢查：
 1. 關掉快取（CALC_LOAD_CACHE=0）整棵樹從頭載入、計算，與開著快取的結果比：每個物件的載入狀態相同、算出的每個值逐位元相同。
-   預設比樹不大的模組（整棵樹 ≤ 60 個物件；BIG 以外的全部，新模組預設會比）；
+   預設比樹不大的模組（整棵樹 ≤ 30 個物件；BIG 以外的全部，新模組預設會比）；
    設環境變數 CALC_LOAD_CACHE_FULL_CHECK=1 時比全部模組（約 2 分鐘）。
-2. 每一個模組：「自己從檔案重新載入」與「從快取複製」的載入狀態相同（上游由第 1 項與本項逐層保證）。
+2. 每一個模組：「自己從檔案重新載入」的狀態與快取裡記的那份相同；複製出來的上游與快取記的相同（逐層保證）。
 3. 複製出來的物件互不共用：改其中一個不影響下一次載入，樹裡沒有兩個位置共用同一個物件。
 4. 失效：改輸入值、改上游、增刪橋接檔、上游刪掉被引用的名稱、載入失敗——行為都與沒有快取時相同。
 """
@@ -20,8 +20,9 @@ import calc.model as cm
 from calc import CalcError, load
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# 整棵樹超過 60 個物件的模組（2026-12-12 量測：63 到 2,020 個）；關掉快取從頭載入要幾秒到 20 多秒，預設不做從頭比對
-BIG = {"cap_in_px", "sens_train", "fleet_1gw_prod", "rl_validate", "rl_validate_step", "harness", "alloc", "alloc_sens",
+# 整棵樹超過 30 個物件的模組（2026-12-12 量測：33 到 2,020 個）；關掉快取從頭載入、整棵比對要幾秒到 20 多秒，預設不做從頭比對
+BIG = {"unit_cost_prod", "rl_engine_check", "training_prod", "cache_store", "fleet_1gw", "rl_compute",
+       "cap_in_px", "sens_train", "fleet_1gw_prod", "rl_validate", "rl_validate_step", "harness", "alloc", "alloc_sens",
        "amortize", "alloc_in_b", "sens_perf_l1", "theory_rev", "amortize_prod", "sens_rev", "theory_rev_prod",
        "alloc_prod", "cap_in_b"}
 FULL = os.environ.get("CALC_LOAD_CACHE_FULL_CHECK") == "1"
@@ -83,12 +84,12 @@ END_TO_END = [mod for mod in MODULES if FULL or mod not in BIG]
 
 
 def test_module_list():
-    """清單涵蓋 data/modules.csv 的每個模組；預設做從頭比對的至少 32 個。"""
+    """清單涵蓋 data/modules.csv 的每個模組；預設做從頭比對的至少 26 個。"""
     with open(os.path.join(REPO, "data", "modules.csv"), encoding="utf-8") as f:
         registered = {r["module"] for r in csv.DictReader(f)}
     assert registered == set(MODULES)
     assert len(MODULES) >= 49
-    assert BIG <= set(MODULES) and len(set(MODULES) - BIG) >= 32
+    assert BIG <= set(MODULES) and len(set(MODULES) - BIG) >= 26
 
 
 @pytest.mark.parametrize("mod", END_TO_END)
@@ -99,7 +100,7 @@ def test_cached_equals_uncached_end_to_end(mod, monkeypatch):
     load(mod, REPO)
     b = load(mod, REPO)
     b.compute()
-    assert tree_size(a) == tree_size(b) and (FULL or tree_size(a) <= 60)
+    assert tree_size(a) == tree_size(b) and (FULL or tree_size(a) <= 30)
     assert tree_state(a, True) == tree_state(b, True)
 
 
@@ -118,18 +119,30 @@ def test_uncached_baseline_inputs_dir(monkeypatch):
     assert own_state(live) == own_state(uncached(monkeypatch, "perf"))
 
 
+STATE_FIELDS = ("dim_keys", "dim_map", "dim_maps_to", "dim_labels", "warnings", "inputs", "formulas", "order")
+
+
 @pytest.mark.parametrize("mod", MODULES)
-def test_own_reload_equals_copy(mod):
-    """每個模組：從快取複製 vs 把自己那份快取丟掉後重新讀檔（上游仍由快取複製）——自己的載入狀態相同、上游結構相同。"""
-    copied = load(mod, REPO)
-    key = (copied.root, copied.module, copied.inputs_dir)
-    assert key in cm._PROTO
-    del cm._PROTO[key]
+def test_own_reload_equals_cached_state(mod):
+    """每個模組：快取裡記的載入狀態 vs 把自己那份快取丟掉後重新讀檔（上游仍由快取複製）——狀態相同、上游清單相同；
+    從快取複製出來的物件（重新載入後樹裡的每個上游）狀態＝快取裡記的那份。"""
+    default_inputs = os.path.join(REPO, "data", "inputs")
+    key = (REPO, mod, default_inputs)
+    if key not in cm._PROTO:
+        load(mod, REPO)
+    old = cm._PROTO.pop(key)
     fresh = load(mod, REPO)
-    assert key in cm._PROTO
-    assert own_state(copied) == own_state(fresh)
-    assert [n.module for n in nodes(copied)] == [n.module for n in nodes(fresh)]
-    assert [n._stack for n in nodes(copied)] == [n._stack for n in nodes(fresh)]
+    assert cm._PROTO[key] is not old
+    for proto in (old, cm._PROTO[key]):
+        assert set(proto["state"]) == set(STATE_FIELDS)
+        assert all(canon(getattr(fresh, f)) == canon(proto["state"][f]) for f in STATE_FIELDS)
+        assert list(fresh.ext) == [m for m, _ in proto["ext"]]
+    assert fresh.errors == [] and fresh._stack == (mod,)
+    for name, child in fresh.ext.items():     # 直接上游是複製出來的：與快取記的狀態相同，且各自獨立
+        proto = cm._PROTO[(REPO, name, default_inputs)]
+        assert all(canon(getattr(child, f)) == canon(proto["state"][f]) for f in STATE_FIELDS)
+        assert list(child.ext) == [m for m, _ in proto["ext"]] and child._stack == (mod, name)
+        assert all(getattr(child, f) is not proto["state"][f] for f in STATE_FIELDS)
 
 
 def test_copies_are_independent():

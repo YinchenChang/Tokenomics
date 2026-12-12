@@ -3,3 +3,4 @@ perf,*,,v22.6 Perf 頁搬家（段 1A）；讀全部橋接檔
 calib_bench,,evidence_inferencex;chip_specs_candidates;calib_fit_settings,校準台（段 1B-1）；perf 的值以跨模組引用 perf.名稱 讀取，不讀橋接檔
 spec_rack,,,v22.6 Spec_Rack 頁搬家（段 1D）；不讀橋接檔
 dc_cost,Inputs,,v22.6 DC_Cost 頁搬家（段 1D）；Spec_Rack 的值以跨模組引用 spec_rack.名稱 讀取；Inputs 頁算式格讀 _bridge_Inputs.csv
+arch,,,v22.6 Arch 頁搬家（段 1D）；不讀橋接檔

@@ -1,0 +1,553 @@
+input,cell,end,rlv,name,value,base
+rv_isl,olmo3_32b,low,olmo3_32b,r_total,0.2911609834614387,0.29407187570047955
+rv_isl,olmo3_32b,low,olmo3_32b,r_roll,0.3101701865336451,0.3118114480358969
+rv_isl,olmo3_32b,low,olmo3_32b,r_trainer,1.3782245186340334,1.4126463018379953
+rv_isl,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,7846.754013804839,7888.2750104693605
+rv_isl,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,2465.4429695380995,2527.018527258755
+rv_isl,olmo3_32b,low,olmo3_32b,pred_ratio_eff,3.1826954063654234,3.1215738726800546
+rv_isl,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.689829813466355,0.6881885519641031
+rv_isl,olmo3_32b,low,olmo3_32b,need_trainer_util,0.1860603100155945,0.19070725074812936
+rv_isl,olmo3_32b,low,olmo3_32b,f_speed_act_min,13.19534244238101,13.390632907089202
+rv_isl,olmo3_32b,low,olmo3_32b,f_speed_act_max,42.54226555378388,42.94464809241905
+rv_isl,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,4.3864688443967355,4.409679787155589
+rv_isl,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_isl,olmo3_32b,high,olmo3_32b,r_total,0.30699489478594266,0.29407187570047955
+rv_isl,olmo3_32b,high,olmo3_32b,r_roll,0.318840486821552,0.3118114480358969
+rv_isl,olmo3_32b,high,olmo3_32b,r_trainer,1.569103406031351,1.4126463018379953
+rv_isl,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,8066.097189064035,7888.2750104693605
+rv_isl,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2806.8975036900433,2527.018527258755
+rv_isl,olmo3_32b,high,olmo3_32b,pred_ratio_eff,2.873670014120597,3.1215738726800546
+rv_isl,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.681159513178448,0.6881885519641031
+rv_isl,olmo3_32b,high,olmo3_32b,need_trainer_util,0.21182895981423233,0.19070725074812936
+rv_isl,olmo3_32b,high,olmo3_32b,f_speed_act_min,14.238709004175139,13.390632907089202
+rv_isl,olmo3_32b,high,olmo3_32b,f_speed_act_max,44.65778215971747,42.94464809241905
+rv_isl,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,4.509085406966789,4.409679787155589
+rv_isl,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_isl,olmo31_32b,low,olmo31_32b,r_total,0.1664026659213511,0.16822402529851424
+rv_isl,olmo31_32b,low,olmo31_32b,r_roll,0.16977860327560496,0.17075042911416544
+rv_isl,olmo31_32b,low,olmo31_32b,r_trainer,0.8935726639229787,0.9158900469753629
+rv_isl,olmo31_32b,low,olmo31_32b,pred_roll_eff_gpuh,13690.946568144784,13769.314603766301
+rv_isl,olmo31_32b,low,olmo31_32b,pred_trainer_eff_gpuh,5095.248803712073,5222.504956334761
+rv_isl,olmo31_32b,low,olmo31_32b,pred_ratio_eff,2.6870025577888237,2.636534521056698
+rv_isl,olmo31_32b,low,olmo31_32b,implied_roll_wait,0.830221396724395,0.8292495708858345
+rv_isl,olmo31_32b,low,olmo31_32b,need_trainer_util,0.12063230962960213,0.123645156341674
+rv_isl,olmo31_32b,low,olmo31_32b,f_speed_act_min,7.222766425901307,7.332817089937381
+rv_isl,olmo31_32b,low,olmo31_32b,f_speed_act_max,42.54226555378388,42.94464809241906
+rv_isl,olmo31_32b,low,olmo31_32b,act_ratio_eff_min,2.4010320335312167,2.414775726342785
+rv_isl,olmo31_32b,low,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_isl,olmo31_32b,high,olmo31_32b,r_total,0.176337769711246,0.16822402529851424
+rv_isl,olmo31_32b,high,olmo31_32b,r_roll,0.1749368469952225,0.17075042911416544
+rv_isl,olmo31_32b,high,olmo31_32b,r_trainer,1.0173291009854408,0.9158900469753629
+rv_isl,olmo31_32b,high,olmo31_32b,pred_roll_eff_gpuh,14106.907341694743,13769.314603766301
+rv_isl,olmo31_32b,high,olmo31_32b,pred_trainer_eff_gpuh,5800.921507626089,5222.504956334761
+rv_isl,olmo31_32b,high,olmo31_32b,pred_ratio_eff,2.431839031634771,2.636534521056698
+rv_isl,olmo31_32b,high,olmo31_32b,implied_roll_wait,0.8250631530047775,0.8292495708858345
+rv_isl,olmo31_32b,high,olmo31_32b,need_trainer_util,0.13733942863303453,0.123645156341674
+rv_isl,olmo31_32b,high,olmo31_32b,f_speed_act_min,7.812291604820473,7.332817089937381
+rv_isl,olmo31_32b,high,olmo31_32b,f_speed_act_max,44.65778215971748,42.94464809241906
+rv_isl,olmo31_32b,high,olmo31_32b,act_ratio_eff_min,2.4739806157943063,2.414775726342785
+rv_isl,olmo31_32b,high,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_isl,r1zero,low,r1zero,r_total,0.2615861191871181,0.27312517540569065
+rv_isl,r1zero,low,r1zero,r_roll,共用 GPU,共用 GPU
+rv_isl,r1zero,low,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_isl,r1zero,low,r1zero,pred_roll_eff_gpuh,13210.709285915227,13537.037754128112
+rv_isl,r1zero,low,r1zero,pred_trainer_eff_gpuh,13307.84513279806,14151.30002779918
+rv_isl,r1zero,low,r1zero,pred_ratio_eff,0.9927008583348002,0.9565932265965392
+rv_isl,r1zero,low,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_isl,r1zero,low,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_isl,r1zero,low,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_isl,r1zero,low,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_isl,r1zero,low,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_isl,r1zero,low,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,r_total,0.3272441715030794,0.27312517540569065
+rv_isl,r1zero,high,r1zero,r_roll,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,pred_roll_eff_gpuh,15034.397571252695,13537.037754128112
+rv_isl,r1zero,high,r1zero,pred_trainer_eff_gpuh,18140.30755904348,14151.30002779918
+rv_isl,r1zero,high,r1zero,pred_ratio_eff,0.828784050232798,0.9565932265965392
+rv_isl,r1zero,high,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_isl,r1zero,high,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_osl,olmo3_32b,low,olmo3_32b,r_total,0.17780088225362467,0.29407187570047955
+rv_osl,olmo3_32b,low,olmo3_32b,r_roll,0.18067671213336098,0.3118114480358969
+rv_osl,olmo3_32b,low,olmo3_32b,r_trainer,0.9651233001499026,1.4126463018379953
+rv_osl,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,4570.7994439360045,7888.2750104693605
+rv_osl,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,1726.465044643292,2527.018527258755
+rv_osl,olmo3_32b,low,olmo3_32b,pred_ratio_eff,2.6474902912849796,3.1215738726800546
+rv_osl,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.819323287866639,0.6881885519641031
+rv_osl,olmo3_32b,low,olmo3_32b,need_trainer_util,0.13029164552023684,0.19070725074812936
+rv_osl,olmo3_32b,low,olmo3_32b,f_speed_act_min,7.803296201458467,13.390632907089202
+rv_osl,olmo3_32b,low,olmo3_32b,f_speed_act_max,43.18927497251944,42.94464809241905
+rv_osl,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,2.555154567039786,4.409679787155589
+rv_osl,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_osl,olmo3_32b,high,olmo3_32b,r_total,0.3048746813204231,0.29407187570047955
+rv_osl,olmo3_32b,high,olmo3_32b,r_roll,0.32436291276492757,0.3118114480358969
+rv_osl,olmo3_32b,high,olmo3_32b,r_trainer,1.4490264244352298,1.4126463018379953
+rv_osl,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,8205.804742589402,7888.2750104693605
+rv_osl,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2592.097268984509,2527.018527258755
+rv_osl,olmo3_32b,high,olmo3_32b,pred_ratio_eff,3.165700932899074,3.1215738726800546
+rv_osl,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.6756370872350724,0.6881885519641031
+rv_osl,olmo3_32b,high,olmo3_32b,need_trainer_util,0.195618567298756,0.19070725074812936
+rv_osl,olmo3_32b,high,olmo3_32b,f_speed_act_min,13.925380525907126,13.390632907089202
+rv_osl,olmo3_32b,high,olmo3_32b,f_speed_act_max,42.93148192314802,42.94464809241905
+rv_osl,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,4.587184303630017,4.409679787155589
+rv_osl,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_osl,olmo31_32b,low,olmo31_32b,r_total,0.10714779136589145,0.16822402529851424
+rv_osl,olmo31_32b,low,olmo31_32b,r_roll,0.10576053193345995,0.17075042911416544
+rv_osl,olmo31_32b,low,olmo31_32b,r_trainer,0.625738249950612,0.9158900469753629
+rv_osl,olmo31_32b,low,olmo31_32b,pred_roll_eff_gpuh,8528.529295114211,13769.314603766301
+rv_osl,olmo31_32b,low,olmo31_32b,pred_trainer_eff_gpuh,3568.0277589294697,5222.504956334761
+rv_osl,olmo31_32b,low,olmo31_32b,pred_ratio_eff,2.3902642780091656,2.636534521056698
+rv_osl,olmo31_32b,low,olmo31_32b,implied_roll_wait,0.8942394680665401,0.8292495708858345
+rv_osl,olmo31_32b,low,olmo31_32b,need_trainer_util,0.08447466374333265,0.123645156341674
+rv_osl,olmo31_32b,low,olmo31_32b,f_speed_act_min,4.567720694914126,7.332817089937381
+rv_osl,olmo31_32b,low,olmo31_32b,f_speed_act_max,43.18927497251945,42.94464809241906
+rv_osl,olmo31_32b,low,olmo31_32b,act_ratio_eff_min,1.4956797862409188,2.414775726342785
+rv_osl,olmo31_32b,low,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_osl,olmo31_32b,high,olmo31_32b,r_total,0.5494725961301833,0.16822402529851424
+rv_osl,olmo31_32b,high,olmo31_32b,r_roll,0.6199259120557765,0.17075042911416544
+rv_osl,olmo31_32b,high,olmo31_32b,r_trainer,2.1119260414373353,0.9158900469753629
+rv_osl,olmo31_32b,high,olmo31_32b,pred_roll_eff_gpuh,49990.82554817782,13769.314603766301
+rv_osl,olmo31_32b,high,olmo31_32b,pred_trainer_eff_gpuh,12042.43266453536,5222.504956334761
+rv_osl,olmo31_32b,high,olmo31_32b,pred_ratio_eff,4.15122317398539,2.636534521056698
+rv_osl,olmo31_32b,high,olmo31_32b,implied_roll_wait,0.3800740879442235,0.8292495708858345
+rv_osl,olmo31_32b,high,olmo31_32b,need_trainer_util,0.2851100155940402,0.123645156341674
+rv_osl,olmo31_32b,high,olmo31_32b,f_speed_act_min,26.4395991230668,7.332817089937381
+rv_osl,olmo31_32b,high,olmo31_32b,f_speed_act_max,42.64961120174624,42.94464809241906
+rv_osl,olmo31_32b,high,olmo31_32b,act_ratio_eff_min,8.767076324957896,2.414775726342785
+rv_osl,olmo31_32b,high,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_osl,r1zero,low,r1zero,r_total,0.2519338149056077,0.27312517540569065
+rv_osl,r1zero,low,r1zero,r_roll,共用 GPU,共用 GPU
+rv_osl,r1zero,low,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_osl,r1zero,low,r1zero,pred_roll_eff_gpuh,12426.348469077682,13537.037754128112
+rv_osl,r1zero,low,r1zero,pred_trainer_eff_gpuh,13113.693950793204,14151.30002779918
+rv_osl,r1zero,low,r1zero,pred_ratio_eff,0.9475856700412056,0.9565932265965392
+rv_osl,r1zero,low,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_osl,r1zero,low,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_osl,r1zero,low,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_osl,r1zero,low,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_osl,r1zero,low,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_osl,r1zero,low,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,r_total,0.2964230280027092,0.27312517540569065
+rv_osl,r1zero,high,r1zero,r_roll,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,pred_roll_eff_gpuh,14764.182704709667,13537.037754128112
+rv_osl,r1zero,high,r1zero,pred_trainer_eff_gpuh,15285.998182092979,14151.30002779918
+rv_osl,r1zero,high,r1zero,pred_ratio_eff,0.9658631728744674,0.9565932265965392
+rv_osl,r1zero,high,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_osl,r1zero,high,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,r_total,0.2945871291298027,0.29407187570047955
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,r_roll,0.3125328028369493,0.3118114480358969
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,7906.524003848746,7888.2750104693605
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,pred_ratio_eff,3.1287954237619067,3.1215738726800546
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.6874671971630507,0.6881885519641031
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,f_speed_act_min,13.259643853754698,13.390632907089202
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,f_speed_act_max,42.426406871192825,42.94464809241905
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,4.419881284584902,4.409679787155589
+rv_prefix_shared,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,r_total,0.2935566222711564,0.29407187570047955
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,r_roll,0.31109009323484443,0.3118114480358969
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,7870.026017089974,7888.2750104693605
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,pred_ratio_eff,3.114352321598202,3.1215738726800546
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.6889099067651556,0.6881885519641031
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,f_speed_act_min,13.524861611976778,13.390632907089202
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,f_speed_act_max,43.47570657535131,42.94464809241905
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,4.399478289726276,4.409679787155589
+rv_prefix_shared,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,r_total,0.16855809015747644,0.16822402529851424
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,r_roll,0.17121811991671254,0.17075042911416544
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,pred_roll_eff_gpuh,13807.0291900837,13769.314603766301
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,pred_ratio_eff,2.643756072138551,2.636534521056698
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,implied_roll_wait,0.8287818800832875,0.8292495708858345
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,f_speed_act_min,7.2641696193071335,7.332817089937381
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,f_speed_act_max,42.426406871192846,42.94464809241906
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,act_ratio_eff_min,2.421389873102378,2.414775726342785
+rv_prefix_shared,olmo31_32b,low,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,r_total,0.16788996043955198,0.16822402529851424
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,r_roll,0.17028273831161833,0.17075042911416544
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,pred_roll_eff_gpuh,13731.600017448902,13769.314603766301
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,pred_ratio_eff,2.629312969974846,2.636534521056698
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,implied_roll_wait,0.8297172616883817,0.8292495708858345
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,f_speed_act_min,7.403162365683253,7.332817089937381
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,f_speed_act_max,43.47570657535132,42.94464809241906
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,act_ratio_eff_min,2.4081615795831923,2.414775726342785
+rv_prefix_shared,olmo31_32b,high,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_prefix_shared,r1zero,low,r1zero,r_total,0.2739078277240824,0.27312517540569065
+rv_prefix_shared,r1zero,low,r1zero,r_roll,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,low,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,low,r1zero,pred_roll_eff_gpuh,13616.379915557398,13537.037754128112
+rv_prefix_shared,r1zero,low,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_prefix_shared,r1zero,low,r1zero,pred_ratio_eff,0.962199931370901,0.9565932265965392
+rv_prefix_shared,r1zero,low,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,low,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,low,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,low,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,low,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,low,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,r_total,0.27234252308729884,0.27312517540569065
+rv_prefix_shared,r1zero,high,r1zero,r_roll,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,pred_roll_eff_gpuh,13457.695592698825,13537.037754128112
+rv_prefix_shared,r1zero,high,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_prefix_shared,r1zero,high,r1zero,pred_ratio_eff,0.9509865218221776,0.9565932265965392
+rv_prefix_shared,r1zero,high,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_prefix_shared,r1zero,high,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,r_total,0.260119131820916,0.27312517540569065
+rv_mtp,r1zero,low,r1zero,r_roll,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,pred_roll_eff_gpuh,12218.537079677997,13537.037754128112
+rv_mtp,r1zero,low,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_mtp,r1zero,low,r1zero,pred_ratio_eff,0.86342152704526,0.9565932265965392
+rv_mtp,r1zero,low,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_mtp,r1zero,low,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,r_total,0.31392044450841305,0.27312517540569065
+rv_mtp,r1zero,high,r1zero,r_roll,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,pred_roll_eff_gpuh,17672.698954685704,13537.037754128112
+rv_mtp,r1zero,high,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_mtp,r1zero,high,r1zero,pred_ratio_eff,1.2488392529286354,0.9565932265965392
+rv_mtp,r1zero,high,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_mtp,r1zero,high,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,r_total,0.17889264558193396,0.29407187570047955
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,r_roll,0.15056052586993302,0.3118114480358969
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,3808.91349969354,7888.2750104693605
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,pred_ratio_eff,1.5072756525554054,3.1215738726800546
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.849439474130067,0.6881885519641031
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,f_speed_act_min,6.465768800093828,13.390632907089202
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,f_speed_act_max,42.94464809241905,42.94464809241905
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,2.129247376432845,4.409679787155589
+rv_infer_bpp,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,r_total,0.29407187570047955,0.29407187570047955
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,r_roll,0.3118114480358969,0.3118114480358969
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,7888.2750104693605,7888.2750104693605
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,pred_ratio_eff,3.1215738726800546,3.1215738726800546
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.6881885519641031,0.6881885519641031
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,f_speed_act_min,13.390632907089202,13.390632907089202
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,f_speed_act_max,42.94464809241905,42.94464809241905
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,4.409679787155589,4.409679787155589
+rv_infer_bpp,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,r_total,0.11080912901739905,0.16822402529851424
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,r_roll,0.09036957432060418,0.17075042911416544
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,pred_roll_eff_gpuh,7287.40247321352,13769.314603766301
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,pred_ratio_eff,1.3953845011432864,2.636534521056698
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,implied_roll_wait,0.9096304256793958,0.8292495708858345
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,f_speed_act_min,3.8808895674600565,7.332817089937381
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,f_speed_act_max,42.94464809241906,42.94464809241906
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,act_ratio_eff_min,1.2780187763008177,2.414775726342785
+rv_infer_bpp,olmo31_32b,low,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,r_total,0.16822402529851424,0.16822402529851424
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,r_roll,0.17075042911416544,0.17075042911416544
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,pred_roll_eff_gpuh,13769.314603766301,13769.314603766301
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,pred_ratio_eff,2.636534521056698,2.636534521056698
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,implied_roll_wait,0.8292495708858345,0.8292495708858345
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,f_speed_act_min,7.332817089937381,7.332817089937381
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,f_speed_act_max,42.94464809241906,42.94464809241906
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,act_ratio_eff_min,2.414775726342785,2.414775726342785
+rv_infer_bpp,olmo31_32b,high,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_infer_bpp,r1zero,low,r1zero,r_total,0.27312517540569065,0.27312517540569065
+rv_infer_bpp,r1zero,low,r1zero,r_roll,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,low,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,low,r1zero,pred_roll_eff_gpuh,13537.037754128112,13537.037754128112
+rv_infer_bpp,r1zero,low,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_infer_bpp,r1zero,low,r1zero,pred_ratio_eff,0.9565932265965392,0.9565932265965392
+rv_infer_bpp,r1zero,low,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,low,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,low,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,low,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,low,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,low,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,r_total,0.4099204168681158,0.27312517540569065
+rv_infer_bpp,r1zero,high,r1zero,r_roll,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,pred_roll_eff_gpuh,27404.79215262293,13537.037754128112
+rv_infer_bpp,r1zero,high,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_infer_bpp,r1zero,high,r1zero,pred_ratio_eff,1.936556507090391,0.9565932265965392
+rv_infer_bpp,r1zero,high,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_infer_bpp,r1zero,high,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,r_total,0.294070935128671,0.29407187570047955
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,r_roll,0.31181013123536494,0.3118114480358969
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,7888.24169775812,7888.2750104693605
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,pred_ratio_eff,3.1215606900654906,3.1215738726800546
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.6881898687646351,0.6881885519641031
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,f_speed_act_min,13.39057635755375,13.390632907089202
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,f_speed_act_max,42.94464809241905,42.94464809241905
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,4.409661164783877,4.409679787155589
+rv_kv_bytes_elem,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,r_total,0.29407187570047955,0.29407187570047955
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,r_roll,0.3118114480358969,0.3118114480358969
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,7888.2750104693605,7888.2750104693605
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,pred_ratio_eff,3.1215738726800546,3.1215738726800546
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.6881885519641031,0.6881885519641031
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,f_speed_act_min,13.390632907089202,13.390632907089202
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,f_speed_act_max,42.94464809241905,42.94464809241905
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,4.409679787155589,4.409679787155589
+rv_kv_bytes_elem,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,r_total,0.16822341547823808,0.16822402529851424
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,r_roll,0.17074957536577884,0.17075042911416544
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,pred_roll_eff_gpuh,13769.245757496405,13769.314603766301
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,pred_ratio_eff,2.6365213384421344,2.636534521056698
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,implied_roll_wait,0.8292504246342212,0.8292495708858345
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,f_speed_act_min,7.332780426013358,7.332817089937381
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,f_speed_act_max,42.94464809241906,42.94464809241906
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,act_ratio_eff_min,2.4147636525173137,2.414775726342785
+rv_kv_bytes_elem,olmo31_32b,low,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,r_total,0.16822402529851424,0.16822402529851424
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,r_roll,0.17075042911416544,0.17075042911416544
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,pred_roll_eff_gpuh,13769.314603766301,13769.314603766301
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,pred_ratio_eff,2.636534521056698,2.636534521056698
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,implied_roll_wait,0.8292495708858345,0.8292495708858345
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,f_speed_act_min,7.332817089937381,7.332817089937381
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,f_speed_act_max,42.94464809241906,42.94464809241906
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,act_ratio_eff_min,2.414775726342785,2.414775726342785
+rv_kv_bytes_elem,olmo31_32b,high,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_step_s,olmo3_32b,low,olmo3_32b,r_total,0.44602755284919243,0.29407187570047955
+rv_step_s,olmo3_32b,low,olmo3_32b,r_roll,0.4928230256941426,0.3118114480358969
+rv_step_s,olmo3_32b,low,olmo3_32b,r_trainer,1.8613249341757376,1.4126463018379953
+rv_step_s,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,9462.202093327538,7888.2750104693605
+rv_step_s,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_step_s,olmo3_32b,low,olmo3_32b,pred_ratio_eff,3.74441342287739,3.1215738726800546
+rv_step_s,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.5071769743058574,0.6881885519641031
+rv_step_s,olmo3_32b,low,olmo3_32b,need_trainer_util,0.25127886611372463,0.19070725074812936
+rv_step_s,olmo3_32b,low,olmo3_32b,f_speed_act_min,21.16411141027615,13.390632907089202
+rv_step_s,olmo3_32b,low,olmo3_32b,f_speed_act_max,42.94464809241906,42.94464809241905
+rv_step_s,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,6.969570067864008,4.409679787155589
+rv_step_s,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_step_s,olmo3_32b,high,olmo3_32b,r_total,0.20425233570951,0.29407187570047955
+rv_step_s,olmo3_32b,high,olmo3_32b,r_roll,0.2101427141755514,0.3118114480358969
+rv_step_s,olmo3_32b,high,olmo3_32b,r_trainer,1.0721231620852247,1.4126463018379953
+rv_step_s,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,7004.757139185047,7888.2750104693605
+rv_step_s,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_step_s,olmo3_32b,high,olmo3_32b,pred_ratio_eff,2.7719453037740993,3.1215738726800546
+rv_step_s,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.7898572858244486,0.6881885519641031
+rv_step_s,olmo3_32b,high,olmo3_32b,need_trainer_util,0.14473662688150535,0.19070725074812936
+rv_step_s,olmo3_32b,high,olmo3_32b,f_speed_act_min,9.024504909454857,13.390632907089202
+rv_step_s,olmo3_32b,high,olmo3_32b,f_speed_act_max,42.94464809241906,42.94464809241905
+rv_step_s,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,2.9718667642095764,4.409679787155589
+rv_step_s,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,14.142135623730951,14.14213562373095
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,r_total,0.29407187570047955,0.29407187570047955
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,r_roll,0.3118114480358969,0.3118114480358969
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,r_trainer,1.9977835588954902,1.4126463018379953
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,7888.2750104693605,7888.2750104693605
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,pred_ratio_eff,3.1215738726800546,3.1215738726800546
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.6881885519641031,0.6881885519641031
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,need_trainer_util,0.2697007804508912,0.19070725074812936
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,f_speed_act_min,18.937214665965012,13.390632907089202
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,f_speed_act_max,60.73290376363889,42.94464809241905
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,6.236228960717938,4.409679787155589
+rv_trainer_busy,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,20.0,14.14213562373095
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,r_total,0.29407187570047955,0.29407187570047955
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,r_roll,0.3118114480358969,0.3118114480358969
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,r_trainer,0.9988917794477451,1.4126463018379953
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,7888.2750104693605,7888.2750104693605
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,pred_ratio_eff,3.1215738726800546,3.1215738726800546
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.6881885519641031,0.6881885519641031
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,need_trainer_util,0.1348503902254456,0.19070725074812936
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,f_speed_act_min,9.468607332982506,13.390632907089202
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,f_speed_act_max,30.366451881819444,42.94464809241905
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,3.118114480358969,4.409679787155589
+rv_trainer_busy,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,10.0,14.14213562373095
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,r_total,0.16822402529851424,0.16822402529851424
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,r_roll,0.17075042911416544,0.17075042911416544
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,r_trainer,1.2952641260750897,0.9158900469753629
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,pred_roll_eff_gpuh,13769.314603766301,13769.314603766301
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,pred_ratio_eff,2.636534521056698,2.636534521056698
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,implied_roll_wait,0.8292495708858345,0.8292495708858345
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,need_trainer_util,0.1748606570201371,0.123645156341674
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,f_speed_act_min,10.370169378990656,7.332817089937381
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,f_speed_act_max,60.7329037636389,42.94464809241906
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,act_ratio_eff_min,3.415008582283309,2.414775726342785
+rv_trainer_busy,olmo31_32b,low,olmo31_32b,act_ratio_eff_max,20.0,14.14213562373095
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,r_total,0.16822402529851424,0.16822402529851424
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,r_roll,0.17075042911416544,0.17075042911416544
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,r_trainer,0.6476320630375448,0.9158900469753629
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,pred_roll_eff_gpuh,13769.314603766301,13769.314603766301
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,pred_ratio_eff,2.636534521056698,2.636534521056698
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,implied_roll_wait,0.8292495708858345,0.8292495708858345
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,need_trainer_util,0.08743032851006854,0.123645156341674
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,f_speed_act_min,5.185084689495328,7.332817089937381
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,f_speed_act_max,30.36645188181945,42.94464809241906
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,act_ratio_eff_min,1.7075042911416545,2.414775726342785
+rv_trainer_busy,olmo31_32b,high,olmo31_32b,act_ratio_eff_max,10.0,14.14213562373095
+rv_lost_h,olmo3_32b,low,olmo3_32b,r_total,0.29407187570047955,0.29407187570047955
+rv_lost_h,olmo3_32b,low,olmo3_32b,r_roll,0.3118114480358969,0.3118114480358969
+rv_lost_h,olmo3_32b,low,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+rv_lost_h,olmo3_32b,low,olmo3_32b,pred_roll_eff_gpuh,7888.2750104693605,7888.2750104693605
+rv_lost_h,olmo3_32b,low,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_lost_h,olmo3_32b,low,olmo3_32b,pred_ratio_eff,3.1215738726800546,3.1215738726800546
+rv_lost_h,olmo3_32b,low,olmo3_32b,implied_roll_wait,0.6881885519641031,0.6881885519641031
+rv_lost_h,olmo3_32b,low,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+rv_lost_h,olmo3_32b,low,olmo3_32b,f_speed_act_min,13.390632907089202,13.390632907089202
+rv_lost_h,olmo3_32b,low,olmo3_32b,f_speed_act_max,42.94464809241905,42.94464809241905
+rv_lost_h,olmo3_32b,low,olmo3_32b,act_ratio_eff_min,4.409679787155589,4.409679787155589
+rv_lost_h,olmo3_32b,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+rv_lost_h,olmo3_32b,high,olmo3_32b,r_total,0.346696740915727,0.29407187570047955
+rv_lost_h,olmo3_32b,high,olmo3_32b,r_roll,0.3676108521318304,0.3118114480358969
+rv_lost_h,olmo3_32b,high,olmo3_32b,r_trainer,1.6654427348663616,1.4126463018379953
+rv_lost_h,olmo3_32b,high,olmo3_32b,pred_roll_eff_gpuh,7888.2750104693605,7888.2750104693605
+rv_lost_h,olmo3_32b,high,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+rv_lost_h,olmo3_32b,high,olmo3_32b,pred_ratio_eff,3.1215738726800546,3.1215738726800546
+rv_lost_h,olmo3_32b,high,olmo3_32b,implied_roll_wait,0.6323891478681696,0.6881885519641031
+rv_lost_h,olmo3_32b,high,olmo3_32b,need_trainer_util,0.22483476920695883,0.19070725074812936
+rv_lost_h,olmo3_32b,high,olmo3_32b,f_speed_act_min,15.786918679755756,13.390632907089202
+rv_lost_h,olmo3_32b,high,olmo3_32b,f_speed_act_max,42.94464809241906,42.94464809241905
+rv_lost_h,olmo3_32b,high,olmo3_32b,act_ratio_eff_min,5.198802527603649,4.409679787155589
+rv_lost_h,olmo3_32b,high,olmo3_32b,act_ratio_eff_max,14.142135623730951,14.14213562373095
+rv_train_bpp,r1zero,low,r1zero,r_total,0.27312517540569065,0.27312517540569065
+rv_train_bpp,r1zero,low,r1zero,r_roll,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,low,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,low,r1zero,pred_roll_eff_gpuh,13537.037754128112,13537.037754128112
+rv_train_bpp,r1zero,low,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_train_bpp,r1zero,low,r1zero,pred_ratio_eff,0.9565932265965392,0.9565932265965392
+rv_train_bpp,r1zero,low,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,low,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,low,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,low,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,low,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,low,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,r_total,0.27312517540569065,0.27312517540569065
+rv_train_bpp,r1zero,high,r1zero,r_roll,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,r_trainer,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,pred_roll_eff_gpuh,13537.037754128112,13537.037754128112
+rv_train_bpp,r1zero,high,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+rv_train_bpp,r1zero,high,r1zero,pred_ratio_eff,0.9565932265965392,0.9565932265965392
+rv_train_bpp,r1zero,high,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,need_trainer_util,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+rv_train_bpp,r1zero,high,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,r_total,1.5108869392704039,0.29407187570047955
+eta_pair,,low,olmo31_32b,r_total,0.9002818456297202,0.16822402529851424
+eta_pair,,low,r1zero,r_total,1.1511849077958367,0.27312517540569065
+eta_pair,,low,olmo3_32b,r_roll,2.015352537033791,0.3118114480358969
+eta_pair,,low,olmo31_32b,r_roll,1.195631377577854,0.17075042911416544
+eta_pair,,low,r1zero,r_roll,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+eta_pair,,low,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+eta_pair,,low,r1zero,r_trainer,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,pred_roll_eff_gpuh,50984.83444180498,7888.2750104693605
+eta_pair,,low,olmo31_32b,pred_roll_eff_gpuh,96415.71428787815,13769.314603766301
+eta_pair,,low,r1zero,pred_roll_eff_gpuh,102551.22118491156,13537.037754128112
+eta_pair,,low,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+eta_pair,,low,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+eta_pair,,low,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+eta_pair,,low,olmo3_32b,pred_ratio_eff,20.17588470042284,3.1215738726800546
+eta_pair,,low,olmo31_32b,pred_ratio_eff,18.46158406626851,2.636534521056698
+eta_pair,,low,r1zero,pred_ratio_eff,7.24677033088531,0.9565932265965392
+eta_pair,,low,olmo3_32b,implied_roll_wait,-1.0153525370337908,0.6881885519641031
+eta_pair,,low,olmo31_32b,implied_roll_wait,-0.19563137757785398,0.8292495708858345
+eta_pair,,low,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+eta_pair,,low,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+eta_pair,,low,r1zero,need_trainer_util,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,f_speed_act_min,42.94464809241905,13.390632907089202
+eta_pair,,low,olmo31_32b,f_speed_act_min,42.94464809241906,7.332817089937381
+eta_pair,,low,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,f_speed_act_max,42.94464809241905,42.94464809241905
+eta_pair,,low,olmo31_32b,f_speed_act_max,42.94464809241906,42.94464809241906
+eta_pair,,low,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,act_ratio_eff_min,14.14213562373095,4.409679787155589
+eta_pair,,low,olmo31_32b,act_ratio_eff_min,14.14213562373095,2.414775726342785
+eta_pair,,low,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+eta_pair,,low,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+eta_pair,,low,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+eta_pair,,low,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,r_total,0.14817282922681835,0.29407187570047955
+eta_pair,,high,olmo31_32b,r_total,0.09606793954328881,0.16822402529851424
+eta_pair,,high,r1zero,r_total,0.1804560621760667,0.27312517540569065
+eta_pair,,high,olmo3_32b,r_roll,0.10755278297277117,0.3118114480358969
+eta_pair,,high,olmo31_32b,r_roll,0.06973190905684987,0.17075042911416544
+eta_pair,,high,r1zero,r_roll,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,r_trainer,1.4126463018379953,1.4126463018379953
+eta_pair,,high,olmo31_32b,r_trainer,0.9158900469753629,0.9158900469753629
+eta_pair,,high,r1zero,r_trainer,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,pred_roll_eff_gpuh,2720.8941030698584,7888.2750104693605
+eta_pair,,high,olmo31_32b,pred_roll_eff_gpuh,5623.181146344374,13769.314603766301
+eta_pair,,high,r1zero,pred_roll_eff_gpuh,4142.6137313617555,13537.037754128112
+eta_pair,,high,olmo3_32b,pred_trainer_eff_gpuh,2527.018527258755,2527.018527258755
+eta_pair,,high,olmo31_32b,pred_trainer_eff_gpuh,5222.504956334761,5222.504956334761
+eta_pair,,high,r1zero,pred_trainer_eff_gpuh,14151.30002779918,14151.30002779918
+eta_pair,,high,olmo3_32b,pred_ratio_eff,1.076721074151132,3.1215738726800546
+eta_pair,,high,olmo31_32b,pred_ratio_eff,1.076721074151132,2.636534521056698
+eta_pair,,high,r1zero,pred_ratio_eff,0.2927373261272037,0.9565932265965392
+eta_pair,,high,olmo3_32b,implied_roll_wait,0.8924472170272288,0.6881885519641031
+eta_pair,,high,olmo31_32b,implied_roll_wait,0.9302680909431501,0.8292495708858345
+eta_pair,,high,r1zero,implied_roll_wait,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,need_trainer_util,0.19070725074812936,0.19070725074812936
+eta_pair,,high,olmo31_32b,need_trainer_util,0.123645156341674,0.123645156341674
+eta_pair,,high,r1zero,need_trainer_util,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,f_speed_act_min,4.618816416125978,13.390632907089202
+eta_pair,,high,olmo31_32b,f_speed_act_min,2.994612295258987,7.332817089937381
+eta_pair,,high,r1zero,f_speed_act_min,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,f_speed_act_max,42.94464809241905,42.94464809241905
+eta_pair,,high,olmo31_32b,f_speed_act_max,42.94464809241906,42.94464809241906
+eta_pair,,high,r1zero,f_speed_act_max,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,act_ratio_eff_min,1.5210260435106306,4.409679787155589
+eta_pair,,high,olmo31_32b,act_ratio_eff_min,0.9861581151836434,2.414775726342785
+eta_pair,,high,r1zero,act_ratio_eff_min,共用 GPU,共用 GPU
+eta_pair,,high,olmo3_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+eta_pair,,high,olmo31_32b,act_ratio_eff_max,14.14213562373095,14.14213562373095
+eta_pair,,high,r1zero,act_ratio_eff_max,共用 GPU,共用 GPU

@@ -325,3 +325,10 @@ lpt,l_v21,2,V21：GB300 NVL72 — MLPerf v6.0 offline（同上）,v22.6 Calib L 
 lpt,l_v22,3,"V22：Hopper H200 8 GPU — TensorRT-LLM（輸入 1K／輸出 2K；並行 1,024＝每 rank 128；EP8；無 SLO）",v22.6 Calib L 節大批次驗證點,
 pbx,VR200_Sol_fp8,1,VR200 NVL72 · Sol（FP8 rollout 情境）,v22.6 Perf_Batch W 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Sol
 pbx,VR200_Astra_fp8,2,VR200 NVL72 · Astra（FP8 rollout 情境）,v22.6 Perf_Batch X 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Astra
+rlv,olmo3_32b,1,V1 Olmo 3 Think 32B（750 步；H100）,段 3A rl_validate；P5-R A1、(c) V1,gen=H100;chip=H100
+rlv,olmo31_32b,2,V2 Olmo 3.1 Think 32B（延長段 1 550 步；H100）,段 3A rl_validate；P5-R A1、(c) V2（750 → 2 300 步；再 21 天 × 224 顆）,gen=H100;chip=H100
+rlv,r1zero,3,V3 DeepSeek R1-Zero（10 400 步；H800，規格比照 H100）,段 3A rl_validate；P5-R A2、(c) V3；H800 互連較慢，P0／P5-R 沒有 H800 的數字，沿用 H100,gen=H100;chip=H100
+rxp,r1z4_GB300_029p8,1,DeepSeek-R1 8K/1K FP4 原始點｜GB300 NVL72｜29.8 tok/s/user,段 3A rl_engine_check：低互動度實測點（最接近 rollout 條件）,pt=r1z4_GB300_029p8;ixpt=r1z4_GB300_029p8;bchip=GB300;bset=r1_fp4;chip=GB300;gen=GB300
+rxp,r1z4_GB200_027p1,2,DeepSeek-R1 8K/1K FP4 原始點｜GB200 NVL72｜27.1 tok/s/user,段 3A rl_engine_check：低互動度實測點,pt=r1z4_GB200_027p1;ixpt=r1z4_GB200_027p1;bchip=GB200;bset=r1_fp4;chip=GB200;gen=GB200
+rxp,r1z_GB300_036p6,3,DeepSeek-R1 8K/1K FP8 原始點｜GB300 NVL72｜36.6 tok/s/user,段 3A rl_engine_check：低互動度實測點,pt=r1z_GB300_036p6;ixpt=r1z_GB300_036p6;bchip=GB300;bset=r1_fp8;chip=GB300;gen=GB300
+rxp,r1z_H100_039p9,4,DeepSeek-R1 8K/1K FP8 原始點｜H100｜39.9 tok/s/user,段 3A rl_engine_check：低互動度實測點,pt=r1z_H100_039p9;ixpt=r1z_H100_039p9;bchip=H100;bset=r1_fp8;chip=H100;gen=H100

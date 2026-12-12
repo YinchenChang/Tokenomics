@@ -15,3 +15,7 @@ calib_v22,,calib_v22_bridge,v22.6 舊校準（Calib 頁原樣搬家，段 2A）�
 perf_batch,Calib_perf_batch,,v22.6 Perf_Batch 頁 C:V 欄搬家（段 1F）；與 Perf 相同的列以 @perf.名稱 沿用算式；上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、inputs_global、perf（Tech_Registry、Energy）；Calib 第 70–72、156 列讀 _bridge_Calib_perf_batch.csv；Train_In 三列抄在 perf_batch.csv
 inputs_global,,,v22.6 Inputs 頁（全域輸入）搬家（段 1F）；第 30 列 IT 維護等值費率為算式；不讀橋接檔
 perf_batch_fp8,,,v22.6 Perf_Batch 頁 W、X 欄（VR200 FP8 rollout 敏感度情境，段 1F）；算式列以 @perf_batch.名稱 沿用、連結列讀 perf_batch.名稱，只有第 14、19、20、53 列不同；不讀橋接檔
+rl_inputs,,,強化學習形狀與等待比例的共用輸入（段 3A）；題數、樣本數、長度、輪數、參考模型前向以跨模組引用讀 training，不另存；不讀橋接檔
+rl_compute,,,強化學習算力（段 3A）：rollout 用 perf_batch 批次引擎以強化學習長度重算（@perf_batch.名稱 沿用算式），trainer 沿用 training 的每 token 訓練 FLOPs；形狀與等待讀 rl_inputs；不讀橋接檔
+rl_validate,,,強化學習算力驗證（段 3A）：公開訓練（Olmo 3、Olmo 3.1、DeepSeek R1-Zero）代入 rl_compute 與 perf_batch 的同一組算式（@ 沿用），預測 GPU 小時並與公布值比；R1 架構讀 calib_bench；不讀橋接檔
+rl_engine_check,,,批次引擎對低互動度實測點的檢驗（段 3A 第二輪）：InferenceX DeepSeek-R1 原始點（calib_bench 的點）代入 perf_batch 的批次引擎（含批次口徑 η_d 倍數），算模型÷實測；不讀橋接檔

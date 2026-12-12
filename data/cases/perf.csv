@@ -1,3 +1,3 @@
 name,low_case,note_zh
-calib_eta_d,low,解碼效率：low（悲觀）情境取區間下緣、high（樂觀）取上緣（段 1B-2）
-calib_layer_lat_us,high,每層延遲：越長越慢，所以 low（悲觀）情境取區間上緣、high（樂觀）取下緣（段 1B-2）
+calib_eta_d,low,解碼效率：low（悲觀）情境取 low 欄、high（樂觀）取 high 欄（段 1B-2）
+calib_layer_lat_us,low,每層延遲：與解碼效率成對（段 1B-2 第三輪）：low 欄是「與效率 low 同一組假設的延遲」、high 欄同理，不混搭不同假設的效率與延遲；所以悲觀情境也取 low 欄

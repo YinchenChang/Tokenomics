@@ -8,3 +8,4 @@ dc_cost,Inputs,,v22.6 DC_Cost 頁搬家（段 1D）；Spec_Rack 的值以跨模�
 arch,,,v22.6 Arch 頁搬家（段 1D）；不讀橋接檔
 serving,,,v22.6 Serving 頁搬家（段 1D）；不讀橋接檔
 training_cards,,,預訓練規格卡（段 1E）：OpenAI、Anthropic 各家一級模型訓練算力外部錨點，與 training 模組現值以跨模組引用 training.名稱 並列；不讀橋接檔
+calib_vp,,,樣本外驗證點（段 1B-2 第三輪）：v22.6 Checks V 節服務口徑的效能驗證點；沿用 perf 的算式，perf 與校準台的值以跨模組引用讀取

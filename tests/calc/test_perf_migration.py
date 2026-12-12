@@ -175,12 +175,13 @@ def test_fmt_roundtrip():
 
 
 def test_baseline_differs_only_in_calibrated_inputs(model, live):
-    """現行輸入與凍結基線的差別，只能是段 1B-2 寫回的兩個名稱（其他輸入一格不差）。"""
+    """現行輸入與凍結基線的差別（值、low、high、tag），只能出現在段 1B-2 寫回的兩個名稱（其他輸入一格不差）。"""
     diff = set()
     for name, ent in model.inputs.items():
         assert name in live.inputs, name
         for c, row in ent["cells"].items():
-            if live.inputs[name]["cells"][c]["_value"] != row["_value"]:
+            new = live.inputs[name]["cells"][c]
+            if any(new.get(k) != row.get(k) for k in ("_value", "low", "high", "tag")):
                 diff.add(name)
     # perf 登記讀全部橋接檔：其他模組新增的橋接檔（段 1C、1D）會讓現行多出名稱，但不得來自 perf.csv 或基線已有的檔
     base_files = {os.path.basename(f) for f in _input_files()}

@@ -31,6 +31,31 @@ current,r1fp4,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,3320.2006983529145,tok/s/顆
 current,r1fp4,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.615535909965316,x,SLO（算力）
 current,r1fp4,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
 current,r1fp4,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
+current,r1z4,GB300,r1_fp4,,n_points,9.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,,n_reachable,5.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,,gmean_ratio,0.7523319403706599,x,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,,gsd_ratio,1.1779357601307443,x,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,,monotonic_vs_interactivity,0.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,,rms_log_resid,4.611668132184287,ln,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_029p8,pred_tps,15536.970732272328,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_029p8,ratio,0.8569001484850939,x,SLO（算力）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_068p7,pred_tps,12606.223882573793,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_068p7,ratio,0.8663535508163615,x,SLO（算力）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_096p9,pred_tps,10182.671581778202,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_096p9,ratio,0.8360157292100331,x,SLO（算力）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_150p0,pred_tps,4743.676848553763,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_150p0,ratio,0.6798436208085535,x,SLO（算力）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_167p0,pred_tps,2702.2979779179204,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_167p0,ratio,0.5712137435355374,x,SLO（算力）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_197p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_197p0,ratio,0.0,x,SLO 不可達
+current,r1z4,GB300,r1_fp4,r1z4_GB300_237p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_237p0,ratio,0.0,x,SLO 不可達
+current,r1z4,GB300,r1_fp4,r1z4_GB300_263p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_263p0,ratio,0.0,x,SLO 不可達
+current,r1z4,GB300,r1_fp4,r1z4_GB300_312p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB300,r1_fp4,r1z4_GB300_312p0,ratio,0.0,x,SLO 不可達
 current,r1z,GB200,r1_fp8,,n_points,7.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
 current,r1z,GB200,r1_fp8,,n_reachable,5.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
 current,r1z,GB200,r1_fp8,,gmean_ratio,0.7490531258427072,x,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
@@ -65,6 +90,31 @@ current,r1fp4,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,2522.0487090130296,tok/s/顆
 current,r1fp4,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.6016337569210471,x,SLO（算力）
 current,r1fp4,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
 current,r1fp4,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
+current,r1z4,GB200,r1_fp4,,n_points,9.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,,n_reachable,4.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,,gmean_ratio,0.6816758861222943,x,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,,gsd_ratio,1.1105528087667713,x,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,,monotonic_vs_interactivity,-1.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,,rms_log_resid,5.155544670545152,ln,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_027p1,pred_tps,11547.502263090853,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_027p1,ratio,0.7723048597572801,x,SLO（算力）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_066p5,pred_tps,9462.444354282288,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_066p5,ratio,0.7371629172177566,x,SLO（算力）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_125p0,pred_tps,5605.844554016033,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_125p0,ratio,0.6338298306291024,x,SLO（算力）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_162p0,pred_tps,2522.0487090130296,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_162p0,ratio,0.5983934109220181,x,SLO（算力）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_198p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_198p0,ratio,0.0,x,SLO 不可達
+current,r1z4,GB200,r1_fp4,r1z4_GB200_222p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_222p0,ratio,0.0,x,SLO 不可達
+current,r1z4,GB200,r1_fp4,r1z4_GB200_253p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_253p0,ratio,0.0,x,SLO 不可達
+current,r1z4,GB200,r1_fp4,r1z4_GB200_268p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_268p0,ratio,0.0,x,SLO 不可達
+current,r1z4,GB200,r1_fp4,r1z4_GB200_300p0,pred_tps,0.0,tok/s/顆,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
+current,r1z4,GB200,r1_fp4,r1z4_GB200_300p0,ratio,0.0,x,SLO 不可達
 current,r1z,H100,r1_fp8,,n_points,5.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
 current,r1z,H100,r1_fp8,,n_reachable,3.0,,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
 current,r1z,H100,r1_fp8,,gmean_ratio,2.8914655499637316,x,改前（v22.6 的 η_d、每層延遲；草稿數＝perf 現值）
@@ -93,27 +143,257 @@ current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,17392.583933221307,tok/s/
 current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,1.8573882884687427,x,SLO（算力）
 current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,0.0,tok/s/顆,改前（TPU 借 v22.6 的 GB300 值；無 MTP）
 current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.0,x,SLO 不可達
-fit_b1z,現值,GB300,r1_fp8,,eta_d_current,0.039766434262292844,%,
-fit_b1z,現值,GB300,r1_fp8,,layer_lat_us_current,100.01653454551305,µs,
+fit_b1z4,mtp=3,GB300,r1_fp4,,mtp_drafts,3.0,tok,base
+fit_b1z4,mtp=3,GB300,r1_fp4,,eta_d_fit,0.04407141955752339,%,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3,GB300,r1_fp4,,layer_lat_us_fit,159.47540337017264,µs,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3,GB300,r1_fp4,,eff_pf_fit,0.6610712933628509,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,,n_points,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,,n_reachable,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,,gmean_ratio,0.9998901441504601,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,,gsd_ratio,1.0113628292459327,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,,monotonic_vs_interactivity,0.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,,rms_log_resid,0.01129929130535214,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,,max_abs_log_resid,0.015774515662144,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,r1z4_GB300_029p8,pred_tps,17959.184031474328,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,r1z4_GB300_029p8,ratio,0.9904908574794463,x,SLO（算力）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,r1z4_GB300_068p7,pred_tps,14782.253346051113,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,r1z4_GB300_068p7,ratio,1.0158995901319583,x,SLO（算力）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,r1z4_GB300_096p9,pred_tps,12100.488262494719,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB300,r1_fp4,r1z4_GB300_096p9,ratio,0.9934719427335565,x,SLO（算力）
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,,n_points,6.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,,gmean_ratio,0.7900056707904806,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,,gsd_ratio,1.0692817982687572,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,,rms_log_resid,5.641932733526204,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_150p0,pred_tps,5894.248643609087,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_150p0,ratio,0.8447386843053609,x,SLO（算力）
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_167p0,pred_tps,3495.204756525972,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_167p0,ratio,0.7388189643455593,x,SLO（算力）
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_197p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_197p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_237p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_237p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_263p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_263p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_312p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB300,r1_fp4,r1z4_GB300_312p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1,GB300,r1_fp4,,mtp_drafts,1.0,tok,low
+fit_b1z4,mtp=1,GB300,r1_fp4,,eta_d_fit,0.032833206791418414,%,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1,GB300,r1_fp4,,layer_lat_us_fit,93.54887291780545,µs,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1,GB300,r1_fp4,,eff_pf_fit,0.4924981018712762,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,,n_points,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,,n_reachable,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,,gmean_ratio,0.9998901432470517,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,,gsd_ratio,1.0113628292370451,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,,monotonic_vs_interactivity,0.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,,rms_log_resid,0.011299291305349506,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,,max_abs_log_resid,0.01577451334574419,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,r1z4_GB300_029p8,pred_tps,17959.18382853562,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,r1z4_GB300_029p8,ratio,0.9904908462869036,x,SLO（算力）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,r1z4_GB300_068p7,pred_tps,14782.253311809502,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,r1z4_GB300_068p7,ratio,1.0158995877787287,x,SLO（算力）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,r1z4_GB300_096p9,pred_tps,12100.488394461107,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB300,r1_fp4,r1z4_GB300_096p9,ratio,0.9934719535682354,x,SLO（算力）
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,,n_points,6.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,,gmean_ratio,0.7900058028296195,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,,gsd_ratio,1.0692817284324523,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,,rms_log_resid,5.641932730940108,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_150p0,pred_tps,5894.249243794061,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_150p0,ratio,0.8447387703213226,x,SLO（算力）
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_167p0,pred_tps,3495.2055689806525,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_167p0,ratio,0.73881913608283,x,SLO（算力）
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_197p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_197p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_237p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_237p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_263p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_263p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_312p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB300,r1_fp4,r1z4_GB300_312p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5,GB300,r1_fp4,,mtp_drafts,5.0,tok,high
+fit_b1z4,mtp=5,GB300,r1_fp4,,eta_d_fit,0.05693290581749985,%,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5,GB300,r1_fp4,,layer_lat_us_fit,187.356954250986,µs,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5,GB300,r1_fp4,,eff_pf_fit,0.8539935872624977,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,,n_points,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,,n_reachable,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,,gmean_ratio,0.9998901433296005,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,,gsd_ratio,1.011362829237857,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,,monotonic_vs_interactivity,0.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,,rms_log_resid,0.011299291305349509,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,,max_abs_log_resid,0.015774513409126268,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,r1z4_GB300_029p8,pred_tps,17959.183827297482,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,r1z4_GB300_029p8,ratio,0.9904908462186174,x,SLO（算力）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,r1z4_GB300_068p7,pred_tps,14782.253312746432,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,r1z4_GB300_068p7,ratio,1.0158995878431185,x,SLO（算力）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,r1z4_GB300_096p9,pred_tps,12100.48839752535,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB300,r1_fp4,r1z4_GB300_096p9,ratio,0.9934719538198153,x,SLO（算力）
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,,n_points,6.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,,gmean_ratio,0.7900058047546419,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,,gsd_ratio,1.0692817274614088,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,,rms_log_resid,5.641932730902579,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_150p0,pred_tps,5894.249252803966,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_150p0,ratio,0.8447387716125839,x,SLO（算力）
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_167p0,pred_tps,3495.205580671576,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_167p0,ratio,0.7388191385540661,x,SLO（算力）
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_197p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_197p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_237p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_237p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_263p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_263p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_312p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB300,r1_fp4,r1z4_GB300_312p0,ratio,0.0,x,SLO 不可達
+recommend,r1z4,GB300,r1_fp4,,n_fit_points,3.0,點,
+recommend,r1z4,GB300,r1_fp4,,resid_widen,1.0113633694156747,x,e^(三次擬合中最大的對數均方根殘差)
+recommend,r1z4,GB300,r1_fp4,,eta_d_base,0.04407141955752339,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB300,r1_fp4,,layer_lat_us_base,159.47540337017264,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB300,r1_fp4,,eta_d_low,0.032464302924465345,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB300,r1_fp4,,layer_lat_us_lowpair,94.61190331919049,µs,與 eta_d_low 同一組的延遲
+recommend,r1z4,GB300,r1_fp4,,eta_d_high,0.05757985545821192,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB300,r1_fp4,,layer_lat_us_highpair,185.2518688305207,µs,與 eta_d_high 同一組的延遲
+fit_b1z4,mtp=3,GB200,r1_fp4,,mtp_drafts,3.0,tok,base
+fit_b1z4,mtp=3,GB200,r1_fp4,,eta_d_fit,0.060869901557697545,%,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3,GB200,r1_fp4,,layer_lat_us_fit,140.72846819321092,µs,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3,GB200,r1_fp4,,eff_pf_fit,0.6086990155769755,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,,n_points,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,,n_reachable,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,,gmean_ratio,0.9999845675883516,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,,gsd_ratio,1.000849227462311,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,,rms_log_resid,0.0008490073439628184,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,,max_abs_log_resid,0.001112349429101893,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,r1z4_GB200_027p1,pred_tps,14938.01722209946,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,r1z4_GB200_027p1,ratio,0.9990648222377916,x,SLO（算力）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,r1z4_GB200_066p5,pred_tps,12850.5863952355,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,r1z4_GB200_066p5,ratio,1.0011129683191808,x,SLO（算力）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,r1z4_GB200_125p0,pred_tps,8842.427638323568,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z4,mtp=3（擬合內）,GB200,r1_fp4,r1z4_GB200_125p0,ratio,0.9997769931621782,x,SLO（算力）
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,,n_points,6.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,,gmean_ratio,1.0462952228029494,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,,gsd_ratio,1.2453711503178522,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,,monotonic_vs_interactivity,-1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,,rms_log_resid,5.641641757468748,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_162p0,pred_tps,5491.863198327921,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_162p0,ratio,1.3030258851941825,x,SLO（算力）
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_198p0,pred_tps,1319.6193809669903,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_198p0,ratio,0.8401473107321514,x,SLO（算力）
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_222p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_222p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_253p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_253p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_268p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_268p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_300p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=3（排除點）,GB200,r1_fp4,r1z4_GB200_300p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1,GB200,r1_fp4,,mtp_drafts,1.0,tok,low
+fit_b1z4,mtp=1,GB200,r1_fp4,,eta_d_fit,0.04534807677605952,%,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1,GB200,r1_fp4,,layer_lat_us_fit,80.56117716120914,µs,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1,GB200,r1_fp4,,eff_pf_fit,0.4534807677605952,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,,n_points,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,,n_reachable,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,,gmean_ratio,0.9999845677813436,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,,gsd_ratio,1.0008492274658218,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,,rms_log_resid,0.0008490073439618524,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,,max_abs_log_resid,0.0011123501812307088,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,r1z4_GB200_027p1,pred_tps,14938.017240447505,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,r1z4_GB200_027p1,ratio,0.9990648234649214,x,SLO（算力）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,r1z4_GB200_066p5,pred_tps,12850.586404900798,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,r1z4_GB200_066p5,ratio,1.0011129690721468,x,SLO（算力）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,r1z4_GB200_125p0,pred_tps,8842.427625931592,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z4,mtp=1（擬合內）,GB200,r1_fp4,r1z4_GB200_125p0,ratio,0.9997769917610683,x,SLO（算力）
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,,n_points,6.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,,gmean_ratio,1.0462951904438258,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,,gsd_ratio,1.2453711806101802,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,,monotonic_vs_interactivity,-1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,,rms_log_resid,5.641641757701414,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_162p0,pred_tps,5491.8631620629485,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_162p0,ratio,1.3030258765897806,x,SLO（算力）
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_198p0,pred_tps,1319.6193080563432,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_198p0,ratio,0.8401472643129453,x,SLO（算力）
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_222p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_222p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_253p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_253p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_268p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_268p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_300p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=1（排除點）,GB200,r1_fp4,r1z4_GB200_300p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5,GB200,r1_fp4,,mtp_drafts,5.0,tok,high
+fit_b1z4,mtp=5,GB200,r1_fp4,,eta_d_fit,0.07863373812482367,%,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5,GB200,r1_fp4,,layer_lat_us_fit,166.24876087711039,µs,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5,GB200,r1_fp4,,eff_pf_fit,0.7863373812482367,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,,n_points,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,,n_reachable,3.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,,gmean_ratio,0.9999845677840357,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,,gsd_ratio,1.000849227465871,x,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,,rms_log_resid,0.0008490073439619176,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,,max_abs_log_resid,0.0011123501857303198,ln,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,r1z4_GB200_027p1,pred_tps,14938.017240535703,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,r1z4_GB200_027p1,ratio,0.9990648234708202,x,SLO（算力）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,r1z4_GB200_066p5,pred_tps,12850.58640495862,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,r1z4_GB200_066p5,ratio,1.0011129690766514,x,SLO（算力）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,r1z4_GB200_125p0,pred_tps,8842.42762591101,tok/s/顆,r1z4 原始點擬合（4 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z4,mtp=5（擬合內）,GB200,r1_fp4,r1z4_GB200_125p0,ratio,0.9997769917587412,x,SLO（算力）
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,,n_points,6.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,,gmean_ratio,1.0462951903389381,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,,gsd_ratio,1.2453711807109002,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,,monotonic_vs_interactivity,-1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,,rms_log_resid,5.641641757702194,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_162p0,pred_tps,5491.863161956564,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_162p0,ratio,1.3030258765645395,x,SLO（算力）
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_198p0,pred_tps,1319.6193078173308,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_198p0,ratio,0.8401472641607759,x,SLO（算力）
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_222p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_222p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_253p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_253p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_268p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_268p0,ratio,0.0,x,SLO 不可達
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_300p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z4,mtp=5（排除點）,GB200,r1_fp4,r1z4_GB200_300p0,ratio,0.0,x,SLO 不可達
+recommend,r1z4,GB200,r1_fp4,,n_fit_points,3.0,點,
+recommend,r1z4,GB200,r1_fp4,,resid_widen,1.0008493678527155,x,e^(三次擬合中最大的對數均方根殘差)
+recommend,r1z4,GB200,r1_fp4,,eta_d_base,0.060869901557697545,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB200,r1_fp4,,layer_lat_us_base,140.72846819321092,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB200,r1_fp4,,eta_d_low,0.045309592264970014,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB200,r1_fp4,,layer_lat_us_lowpair,80.6296032352668,µs,與 eta_d_low 同一組的延遲
+recommend,r1z4,GB200,r1_fp4,,eta_d_high,0.07870052709412576,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend,r1z4,GB200,r1_fp4,,layer_lat_us_highpair,166.107674358421,µs,與 eta_d_high 同一組的延遲
 fit_b1z,mtp=3,GB300,r1_fp8,,mtp_drafts,3.0,tok,base
-fit_b1z,mtp=3,GB300,r1_fp8,,eta_d_fit,0.09544350998542774,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3,GB300,r1_fp8,,layer_lat_us_fit,185.44651984796283,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3,GB300,r1_fp8,,eff_pf_fit,0.47721754992713866,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,gmean_ratio,0.999592485163398,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,gsd_ratio,1.039044190745196,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,rms_log_resid,0.03830341195597337,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.05665459782175699,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,8899.415236955758,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,1.0099544057282654,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,8104.7711739834585,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.9449203905684207,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,7265.976543830367,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,1.0516226743418822,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,4569.20770528691,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.9947982202187868,x,SLO（算力）
+fit_b1z,mtp=3,GB300,r1_fp8,,eta_d_fit,0.09544351253704071,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3,GB300,r1_fp8,,layer_lat_us_fit,185.44652435266246,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3,GB300,r1_fp8,,eff_pf_fit,0.47721756268520354,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9995924875284476,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,gsd_ratio,1.0390441907713501,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,rms_log_resid,0.03830341195596586,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.05665458866926911,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,8899.4153320627,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,1.0099544165215224,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,8104.771248162279,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.9449203992167932,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,7265.976590730827,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,1.0516226811299014,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,4569.207628386629,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.9947982034762206,x,SLO（算力）
 fit_b1z,mtp=3（排除點）,GB300,r1_fp8,,n_points,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,GB300,r1_fp8,,n_reachable,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,GB300,r1_fp8,,rms_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
@@ -122,51 +402,25 @@ fit_b1z,mtp=3（排除點）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,0.0,tok/s/顆
 fit_b1z,mtp=3（排除點）,GB300,r1_fp8,r1z_GB300_169p0,ratio,0.0,x,SLO 不可達
 fit_b1z,mtp=3（排除點）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_reachable,2.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,gmean_ratio,0.8415821157395186,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,gsd_ratio,1.863465901896493,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,rms_log_resid,4.0229108218328715,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,19656.56552967636,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.5682595763265008,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,2436.048831201587,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.4516219560996639,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_reachable,2.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gmean_ratio,0.3277553996755271,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gsd_ratio,2.1112087910817285,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,rms_log_resid,4.136121595083096,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,8673.027656751541,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.6919600811194783,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,837.3935507079624,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.15524537462142424,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
 fit_b1z,mtp=1,GB300,r1_fp8,,mtp_drafts,1.0,tok,low
-fit_b1z,mtp=1,GB300,r1_fp8,,eta_d_fit,0.07110541993723733,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1,GB300,r1_fp8,,layer_lat_us_fit,105.58581375198631,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1,GB300,r1_fp8,,eff_pf_fit,0.3555270996861867,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9995924917114247,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,gsd_ratio,1.0390441908176158,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,rms_log_resid,0.03830341195596065,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.05665457362505756,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,8899.415487606337,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,1.0099544341734665,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,8104.771370092173,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.9449204134323756,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,7265.976668803855,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,1.0516226924296028,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,4569.207507172598,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.9947981770857585,x,SLO（算力）
+fit_b1z,mtp=1,GB300,r1_fp8,,eta_d_fit,0.07110542132204814,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1,GB300,r1_fp8,,layer_lat_us_fit,105.58581596495246,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1,GB300,r1_fp8,,eff_pf_fit,0.3555271066102407,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9995924936974054,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,gsd_ratio,1.0390441908395849,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,rms_log_resid,0.03830341195596128,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.05665456685194579,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,8899.41555736077,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,1.0099544420895818,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,8104.771424986696,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.9449204198324272,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,7265.976704294668,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,1.0516226975662755,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,4569.20745440482,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.9947981655972697,x,SLO（算力）
 fit_b1z,mtp=1（排除點）,GB300,r1_fp8,,n_points,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,GB300,r1_fp8,,n_reachable,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,GB300,r1_fp8,,rms_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
@@ -175,51 +429,25 @@ fit_b1z,mtp=1（排除點）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,0.0,tok/s/顆
 fit_b1z,mtp=1（排除點）,GB300,r1_fp8,r1z_GB300_169p0,ratio,0.0,x,SLO 不可達
 fit_b1z,mtp=1（排除點）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_reachable,2.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,gmean_ratio,1.1687490680338877,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,gsd_ratio,1.3795952442539914,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,rms_log_resid,3.9988669907531826,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,20209.82982212647,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.6124006559858362,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,4569.62467740585,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.8471680899899611,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_reachable,2.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gmean_ratio,0.4636482209783758,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gsd_ratio,1.5485394466606512,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,rms_log_resid,4.053029668122613,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,8999.130731513125,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.7179775595590494,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,1615.0176279658012,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.2994100163080833,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
 fit_b1z,mtp=5,GB300,r1_fp8,,mtp_drafts,5.0,tok,high
-fit_b1z,mtp=5,GB300,r1_fp8,,eta_d_fit,0.12329707073655795,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5,GB300,r1_fp8,,layer_lat_us_fit,219.34067217801575,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5,GB300,r1_fp8,,eff_pf_fit,0.6164853536827898,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9995924926284978,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,gsd_ratio,1.0390441908277606,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,rms_log_resid,0.0383034119559609,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.0566545699922814,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,8899.41552541351,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,1.0099544384640318,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,8104.771399534993,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.94492041686506,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,7265.976687347516,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,1.0516226951134726,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,4569.20747626928,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.9947981703575537,x,SLO（算力）
+fit_b1z,mtp=5,GB300,r1_fp8,,eta_d_fit,0.12329707230298878,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5,GB300,r1_fp8,,layer_lat_us_fit,219.34067455081527,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5,GB300,r1_fp8,,eff_pf_fit,0.6164853615149439,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9995924938528368,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,gsd_ratio,1.0390441908413046,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,rms_log_resid,0.03830341195596171,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.056654565602538676,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,8899.415570789424,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,1.0099544436135393,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,8104.771435112854,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.9449204210130175,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,7265.976710140993,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,1.0516226984124286,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,4569.207440966865,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.9947981626715866,x,SLO（算力）
 fit_b1z,mtp=5（排除點）,GB300,r1_fp8,,n_points,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,GB300,r1_fp8,,n_reachable,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,GB300,r1_fp8,,rms_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
@@ -228,831 +456,525 @@ fit_b1z,mtp=5（排除點）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,0.0,tok/s/顆
 fit_b1z,mtp=5（排除點）,GB300,r1_fp8,r1z_GB300_169p0,ratio,0.0,x,SLO 不可達
 fit_b1z,mtp=5（排除點）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_reachable,2.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,gmean_ratio,0.7199873900666901,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,gsd_ratio,2.160441683429696,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,rms_log_resid,4.046385181632455,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,19496.521299195403,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.555490769043833,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,1797.6009312385152,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.3332593495065842,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_reachable,2.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gmean_ratio,0.2788915673628478,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gsd_ratio,2.4544381621293643,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,rms_log_resid,4.186909599840834,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,8579.800076998145,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.684522106031446,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,612.9065044564417,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.11362745725925874,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
-recommend,B1z,GB300,r1_fp8,,n_fit_points,4.0,點,
-recommend,B1z,GB300,r1_fp8,,resid_widen,1.0390464441706153,x,e^(三次擬合中最大的對數均方根殘差)
-recommend,B1z,GB300,r1_fp8,,eta_d_fp8_base,0.09544350998542774,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB300,r1_fp8,,eta_d_fp8_low,0.06843334129688004,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB300,r1_fp8,,eta_d_fp8_high,0.12811138292547336,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB300,r1_fp8,,layer_lat_us_fp8_base,185.44651984796283,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB300,r1_fp8,,layer_lat_us_fp8_low,101.61799248181511,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB300,r1_fp8,,layer_lat_us_fp8_high,227.90514548855987,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB300,r1_fp8,,perf_eta_d_same_eff_base,0.031814503328475914,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 15
-recommend,B1z,GB300,r1_fp8,,perf_eta_d_same_frac_base,0.09544350998542774,%,perf 口徑（同比例）：η_d 直接沿用
-recommend,B1z,GB300,r1_fp8,,perf_eta_d_same_eff_low,0.02281111376562668,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 15
-recommend,B1z,GB300,r1_fp8,,perf_eta_d_same_frac_low,0.06843334129688004,%,perf 口徑（同比例）：η_d 直接沿用
-recommend,B1z,GB300,r1_fp8,,perf_eta_d_same_eff_high,0.042703794308491125,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 15
-recommend,B1z,GB300,r1_fp8,,perf_eta_d_same_frac_high,0.12811138292547336,%,perf 口徑（同比例）：η_d 直接沿用
-fit_b1z,現值,GB200,r1_fp8,,eta_d_current,0.03305500703105014,%,
-fit_b1z,現值,GB200,r1_fp8,,layer_lat_us_current,116.77648054374741,µs,
+recommend8,r1z,GB300,r1_fp8,,n_fit_points,4.0,點,
+recommend8,r1z,GB300,r1_fp8,,resid_widen,1.0390464441706073,x,e^(三次擬合中最大的對數均方根殘差)
+recommend8,r1z,GB300,r1_fp8,,eta_d_base,0.09544351253704071,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB300,r1_fp8,,layer_lat_us_base,185.44652435266246,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB300,r1_fp8,,eta_d_low,0.06843334262965141,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB300,r1_fp8,,layer_lat_us_lowpair,109.70856663323599,µs,與 eta_d_low 同一組的延遲
+recommend8,r1z,GB300,r1_fp8,,eta_d_high,0.12811138455306675,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB300,r1_fp8,,layer_lat_us_highpair,211.09804646499555,µs,與 eta_d_high 同一組的延遲
 fit_b1z,mtp=3,GB200,r1_fp8,,mtp_drafts,3.0,tok,base
-fit_b1z,mtp=3,GB200,r1_fp8,,eta_d_fit,0.05531045788306079,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3,GB200,r1_fp8,,layer_lat_us_fit,136.60746921204094,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3,GB200,r1_fp8,,eff_pf_fit,0.27655228941530396,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,gmean_ratio,1.0001117426066433,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,gsd_ratio,1.0172374719838955,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,rms_log_resid,0.017090957507313008,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.027949289852090987,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,6480.9431102330755,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,1.017224872901977,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,5649.37669039579,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.9724376780094312,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,5034.748477662892,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,1.009675820247246,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,3976.9102181630237,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,1.00169014612942,x,SLO（算力）
+fit_b1z,mtp=3,GB200,r1_fp8,,eta_d_fit,0.05531045821913589,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3,GB200,r1_fp8,,layer_lat_us_fit,136.60747049760408,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3,GB200,r1_fp8,,eff_pf_fit,0.27655229109567947,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,gmean_ratio,1.0001117428737727,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,gsd_ratio,1.0172374719821193,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,rms_log_resid,0.017090957507313126,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.027949288383863884,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,6480.94312702805,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,1.0172248755380542,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,5649.376698690358,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.9724376794371905,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,5034.748478823315,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,1.009675820479959,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,3976.910205350409,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,1.0016901429022238,x,SLO（算力）
 fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,n_points,3.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,gmean_ratio,1.9575410117446599,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,gsd_ratio,1.2255448724578337,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,gmean_ratio,1.9575409561084556,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,gsd_ratio,1.2255448517703669,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,monotonic_vs_interactivity,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,rms_log_resid,4.029149903831986,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,rms_log_resid,4.029149900105213,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,GB200,r1_fp8,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2748.7629403200744,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.5972822013597967,x,SLO（算力）
-fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1282.2945498449446,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.3990543495695875,x,SLO（算力）
+fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2748.7629085958974,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.5972821829251538,x,SLO（算力）
+fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1282.2944917548282,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.3990542408883595,x,SLO（算力）
 fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_reachable,2.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,gmean_ratio,1.0872626321861651,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,gsd_ratio,1.182840538125537,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,rms_log_resid,3.9911349884312863,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,10600.171595607033,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.919196288207339,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,5391.156464607749,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.2860583169388713,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_reachable,2.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gmean_ratio,0.612645864053486,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gsd_ratio,1.135249008336325,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,rms_log_resid,4.009547088939254,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,6223.332548529071,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.5396576958488615,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,2915.559515560873,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.6955056096280708,x,SLO（算力）
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
 fit_b1z,mtp=1,GB200,r1_fp8,,mtp_drafts,1.0,tok,low
-fit_b1z,mtp=1,GB200,r1_fp8,,eta_d_fit,0.04120629251841831,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1,GB200,r1_fp8,,layer_lat_us_fit,71.75057309456881,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1,GB200,r1_fp8,,eff_pf_fit,0.20603146259209154,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,gmean_ratio,1.0001117440373979,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,gsd_ratio,1.0172374719743857,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,rms_log_resid,0.017090957507317407,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.027949281707478135,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,6480.943203724114,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,1.0172248875759848,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,5649.376736407777,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.9724376859295596,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,5034.748483829121,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,1.0096758214838306,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,3976.910146290324,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,1.0016901280263775,x,SLO（算力）
+fit_b1z,mtp=1,GB200,r1_fp8,,eta_d_fit,0.04120629037018053,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1,GB200,r1_fp8,,layer_lat_us_fit,71.75056545947595,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1,GB200,r1_fp8,,eff_pf_fit,0.20603145185090266,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,gmean_ratio,1.0001117417160343,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,gsd_ratio,1.0172374719898192,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,rms_log_resid,0.01709095750731416,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.027949294324611223,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,6480.943059561644,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,1.0172248649487765,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,5649.376665128839,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.972437673660184,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,5034.748473720232,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,1.0096758194565791,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,3976.910255991793,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,1.0016901556575974,x,SLO（算力）
 fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,n_points,3.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,gmean_ratio,1.9575407006815668,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,gsd_ratio,1.2255447568462559,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,gmean_ratio,1.957541177558188,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,gsd_ratio,1.2255449341919935,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,monotonic_vs_interactivity,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,rms_log_resid,4.02914988299697,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,rms_log_resid,4.029149914941118,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,GB200,r1_fp8,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2748.7627628319365,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.5972820982229858,x,SLO（算力）
-fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1282.2942251168736,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.39905374203344,x,SLO（算力）
+fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2748.763034691098,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.5972822561979765,x,SLO（算力）
+fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1282.2947230545224,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.3990546736286666,x,SLO（算力）
 fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_reachable,2.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,gmean_ratio,1.1667642896682495,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,gsd_ratio,1.2383457697402642,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,rms_log_resid,3.993998004995865,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,10865.402957104936,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.9421958859785757,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,6056.843153078504,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.4448576223946812,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_reachable,2.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gmean_ratio,0.6622255651877679,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gsd_ratio,1.1919487258952564,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,rms_log_resid,4.004933626251268,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,6406.974605396262,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.5555822585324542,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,3308.9087471100224,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.789338918680826,x,SLO（算力）
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
 fit_b1z,mtp=5,GB200,r1_fp8,,mtp_drafts,5.0,tok,high
-fit_b1z,mtp=5,GB200,r1_fp8,,eta_d_fit,0.07145186609570331,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5,GB200,r1_fp8,,layer_lat_us_fit,164.35009130012924,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5,GB200,r1_fp8,,eff_pf_fit,0.35725933047851655,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,gmean_ratio,1.000111742649744,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,gsd_ratio,1.0172374719836088,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,rms_log_resid,0.017090957507312928,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.027949289542512426,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,6480.943113858529,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,1.0172248734710148,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,5649.376692144716,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.972437678310477,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,5034.748477837426,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,1.0096758202822473,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,3976.9102152548558,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,1.0016901453969211,x,SLO（算力）
+fit_b1z,mtp=5,GB200,r1_fp8,,eta_d_fit,0.07145186749284581,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5,GB200,r1_fp8,,layer_lat_us_fit,164.35009595778382,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5,GB200,r1_fp8,,eff_pf_fit,0.35725933746422905,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,gmean_ratio,1.000111743510733,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,gsd_ratio,1.0172374719778852,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,rms_log_resid,0.017090957507314774,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.027949284816728117,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,6480.943167909033,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,1.0172248819545822,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,5649.376718842452,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.9724376829060077,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,5034.7484815787375,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,1.0096758210325354,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,3976.910174033289,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,1.0016901350141778,x,SLO（算力）
 fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,n_points,3.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,n_reachable,2.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,gmean_ratio,1.9575409993831003,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,gsd_ratio,1.2255448678749592,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,gmean_ratio,1.9575408203629816,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,gsd_ratio,1.225544801307868,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,monotonic_vs_interactivity,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,rms_log_resid,4.029149903004324,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,rms_log_resid,4.029149891012688,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,GB200,r1_fp8,,max_abs_log_resid,6.907755278982137,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2748.76293324096,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.597282197246185,x,SLO（算力）
-fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1282.2945369523713,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.3990543254487773,x,SLO（算力）
+fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2748.7628311650756,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.5972821379307778,x,SLO（算力）
+fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1282.2943500350566,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.3990539757437914,x,SLO（算力）
 fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,0.0,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_reachable,2.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,gmean_ratio,1.0636795965476054,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,gsd_ratio,1.1655576308438351,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,rms_log_resid,3.9904738846134347,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,10524.021106109052,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.9125928812095953,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,5197.157217257372,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.2397798705289533,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_reachable,2.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gmean_ratio,0.5981051676244491,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gsd_ratio,1.1177212294526226,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,rms_log_resid,4.011243511554003,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,6170.902557181417,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.5351112172373758,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,2802.414223110105,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.6685148432991662,x,SLO（算力）
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
-recommend,B1z,GB200,r1_fp8,,n_fit_points,4.0,點,
-recommend,B1z,GB200,r1_fp8,,resid_widen,1.0172378435360245,x,e^(三次擬合中最大的對數均方根殘差)
-recommend,B1z,GB200,r1_fp8,,eta_d_fp8_base,0.05531045788306079,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB200,r1_fp8,,eta_d_fp8_low,0.04050802158046043,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB200,r1_fp8,,eta_d_fp8_high,0.07268354218381802,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB200,r1_fp8,,layer_lat_us_fp8_base,136.60746921204094,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB200,r1_fp8,,layer_lat_us_fp8_low,70.53470685396087,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB200,r1_fp8,,layer_lat_us_fp8_high,167.1831324590922,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,GB200,r1_fp8,,perf_eta_d_same_eff_base,0.027655228941530396,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 10
-recommend,B1z,GB200,r1_fp8,,perf_eta_d_same_frac_base,0.05531045788306079,%,perf 口徑（同比例）：η_d 直接沿用
-recommend,B1z,GB200,r1_fp8,,perf_eta_d_same_eff_low,0.020254010790230214,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 10
-recommend,B1z,GB200,r1_fp8,,perf_eta_d_same_frac_low,0.04050802158046043,%,perf 口徑（同比例）：η_d 直接沿用
-recommend,B1z,GB200,r1_fp8,,perf_eta_d_same_eff_high,0.03634177109190901,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 10
-recommend,B1z,GB200,r1_fp8,,perf_eta_d_same_frac_high,0.07268354218381802,%,perf 口徑（同比例）：η_d 直接沿用
-fit_b1z,現值,H100,r1_fp8,,eta_d_current,0.010058867588805913,%,
-fit_b1z,現值,H100,r1_fp8,,layer_lat_us_current,195.11135416416323,µs,
+recommend8,r1z,GB200,r1_fp8,,n_fit_points,4.0,點,
+recommend8,r1z,GB200,r1_fp8,,resid_widen,1.0172378435360219,x,e^(三次擬合中最大的對數均方根殘差)
+recommend8,r1z,GB200,r1_fp8,,eta_d_base,0.05531045821913589,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB200,r1_fp8,,layer_lat_us_base,136.60747049760408,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB200,r1_fp8,,eta_d_low,0.04050801946862623,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB200,r1_fp8,,layer_lat_us_lowpair,72.98739048048749,µs,與 eta_d_low 同一組的延遲
+recommend8,r1z,GB200,r1_fp8,,eta_d_high,0.07268354360504405,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,GB200,r1_fp8,,layer_lat_us_highpair,161.56506268630966,µs,與 eta_d_high 同一組的延遲
 fit_b1z,mtp=3,H100,r1_fp8,,mtp_drafts,3.0,tok,base
-fit_b1z,mtp=3,H100,r1_fp8,,eta_d_fit,0.010058867951858667,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3,H100,r1_fp8,,layer_lat_us_fit,195.11135504720082,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3,H100,r1_fp8,,eff_pf_fit,0.019906499676728303,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004615985057,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583761949426,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,rms_log_resid,0.3113266822196331,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.45526937244559096,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0375199401916,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587901657924851,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.2794296866877,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765980179027532,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472156191483,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254947075433057,x,SLO（算力）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445601739894734,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
-fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159657760148764,x,SLO（算力）
+fit_b1z,mtp=3,H100,r1_fp8,,eta_d_fit,0.010058867588805913,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3,H100,r1_fp8,,layer_lat_us_fit,195.11135416416323,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3,H100,r1_fp8,,eff_pf_fit,0.019906498958246904,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004501446107,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583758959134,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,rms_log_resid,0.3113266822196115,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.455269343853487,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0375035393959,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.658790146499701,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.27941990019883,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765979728244994,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472101636364,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254947015084474,x,SLO（算力）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445602608646766,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 3（base）
+fit_b1z,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159657946177036,x,SLO（算力）
 fit_b1z,mtp=3（排除點）,H100,r1_fp8,,n_points,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,H100,r1_fp8,,n_reachable,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,H100,r1_fp8,,gmean_ratio,1.2136632055890555,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,H100,r1_fp8,,gmean_ratio,1.213663170275698,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,H100,r1_fp8,,gsd_ratio,1.0,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=3（排除點）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,H100,r1_fp8,,rms_log_resid,0.19364322876807635,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364322876807635,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.997304285947,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136632055890555,x,SLO（算力）
+fit_b1z,mtp=3（排除點）,H100,r1_fp8,,rms_log_resid,0.1936431996715709,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,H100,r1_fp8,,max_abs_log_resid,0.1936431996715709,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9972863043854,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.213663170275698,x,SLO（算力）
 fit_b1z,mtp=1,H100,r1_fp8,,mtp_drafts,1.0,tok,low
-fit_b1z,mtp=1,H100,r1_fp8,,eta_d_fit,0.007493856172443606,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1,H100,r1_fp8,,layer_lat_us_fit,96.76323240839028,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1,H100,r1_fp8,,eff_pf_fit,0.014830341365265898,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004426755867,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583757009185,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,rms_log_resid,0.3113266822195979,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.45526932473454007,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0374925566468,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587901335803398,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.2794133561768,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765979426816068,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472067344232,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254946977150699,x,SLO（算力）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445603214766464,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
-fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159658075967122,x,SLO（算力）
+fit_b1z,mtp=1,H100,r1_fp8,,eta_d_fit,0.007493855643307661,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1,H100,r1_fp8,,layer_lat_us_fit,96.76323119541215,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1,H100,r1_fp8,,eff_pf_fit,0.014830340318105862,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004208445055,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583751309755,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,rms_log_resid,0.31132668221956256,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.45526926890493336,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0374604874349,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587900958562933,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.27939424685235,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765978546607662,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66471966969414,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254946866116608,x,SLO（算力）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.44560498196981,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 1（low）
+fit_b1z,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159658454383256,x,SLO（算力）
 fit_b1z,mtp=1（排除點）,H100,r1_fp8,,n_points,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,H100,r1_fp8,,n_reachable,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,H100,r1_fp8,,gmean_ratio,1.2136631466236782,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,H100,r1_fp8,,gmean_ratio,1.2136630775611654,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,H100,r1_fp8,,gsd_ratio,1.0,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=1（排除點）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,H100,r1_fp8,,rms_log_resid,0.19364318018344562,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364318018344562,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.997274260777,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136631466236782,x,SLO（算力）
+fit_b1z,mtp=1（排除點）,H100,r1_fp8,,rms_log_resid,0.1936431232792585,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,H100,r1_fp8,,max_abs_log_resid,0.1936431232792585,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9972390941455,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136630775611654,x,SLO（算力）
 fit_b1z,mtp=5,H100,r1_fp8,,mtp_drafts,5.0,tok,high
-fit_b1z,mtp=5,H100,r1_fp8,,eta_d_fit,0.012994369581978268,%,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5,H100,r1_fp8,,layer_lat_us_fit,237.36592235119778,µs,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5,H100,r1_fp8,,eff_pf_fit,0.025715857402734993,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,n_points,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941003108170172,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583722585965,x,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,rms_log_resid,0.31132668221948373,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.4552689837499563,ln,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0372965674975,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587899030319933,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.27929664419344,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765974050861051,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.6647147130424,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254946317814424,x,SLO（算力）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445614204067574,tok/s/顆,B1z 原始點擬合（運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
-fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159660429136526,x,SLO（算力）
+fit_b1z,mtp=5,H100,r1_fp8,,eta_d_fit,0.012994376526834299,%,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5,H100,r1_fp8,,layer_lat_us_fit,237.36593730963645,µs,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5,H100,r1_fp8,,eff_pf_fit,0.025715871146605077,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004752534705,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,gsd_ratio,1.365158376551437,x,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,rms_log_resid,0.31132668221966053,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.4552694061835213,ln,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0375392810256,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587901885437308,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.2794412344875,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765980710939083,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472222173667,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254947148422197,x,SLO（算力）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.44560073332128,tok/s/顆,r1z 原始點擬合（8 位元、運作範圍內：每用戶 ≤ 125 tok/s）；草稿數 5（high）
+fit_b1z,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.015965754460841,x,SLO（算力）
 fit_b1z,mtp=5（排除點）,H100,r1_fp8,,n_points,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,H100,r1_fp8,,n_reachable,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,H100,r1_fp8,,gmean_ratio,1.2136627245169667,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,H100,r1_fp8,,gmean_ratio,1.213663247229426,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,H100,r1_fp8,,gsd_ratio,1.0,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z,mtp=5（排除點）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,H100,r1_fp8,,rms_log_resid,0.19364283238777746,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364283238777746,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9970593240394,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136627245169667,x,SLO（算力）
-recommend,B1z,H100,r1_fp8,,n_fit_points,4.0,點,
-recommend,B1z,H100,r1_fp8,,resid_widen,1.365235146392222,x,e^(三次擬合中最大的對數均方根殘差)
-recommend,B1z,H100,r1_fp8,,eta_d_fp8_base,0.010058867951858667,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,H100,r1_fp8,,eta_d_fp8_low,0.00548905893043181,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,H100,r1_fp8,,eta_d_fp8_high,0.017740370058526737,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,H100,r1_fp8,,layer_lat_us_fp8_base,195.11135504720082,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,H100,r1_fp8,,layer_lat_us_fp8_low,70.87660515047341,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,H100,r1_fp8,,layer_lat_us_fp8_high,324.0602997496623,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend,B1z,H100,r1_fp8,,perf_eta_d_same_eff_base,0.010058867951858667,%,perf 口徑（同有效算力）：η_d × FP8 峰值 1.979 ÷ perf 峰值 1.979
-recommend,B1z,H100,r1_fp8,,perf_eta_d_same_frac_base,0.010058867951858667,%,perf 口徑（同比例）：η_d 直接沿用
-recommend,B1z,H100,r1_fp8,,perf_eta_d_same_eff_low,0.00548905893043181,%,perf 口徑（同有效算力）：η_d × FP8 峰值 1.979 ÷ perf 峰值 1.979
-recommend,B1z,H100,r1_fp8,,perf_eta_d_same_frac_low,0.00548905893043181,%,perf 口徑（同比例）：η_d 直接沿用
-recommend,B1z,H100,r1_fp8,,perf_eta_d_same_eff_high,0.017740370058526737,%,perf 口徑（同有效算力）：η_d × FP8 峰值 1.979 ÷ perf 峰值 1.979
-recommend,B1z,H100,r1_fp8,,perf_eta_d_same_frac_high,0.017740370058526737,%,perf 口徑（同比例）：η_d 直接沿用
-fit_b1z_all,現值,GB300,r1_fp8,,eta_d_current,0.039766434262292844,%,
-fit_b1z_all,現值,GB300,r1_fp8,,layer_lat_us_current,100.01653454551305,µs,
+fit_b1z,mtp=5（排除點）,H100,r1_fp8,,rms_log_resid,0.19364326307773458,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364326307773458,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9973254892237,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.213663247229426,x,SLO（算力）
+recommend8,r1z,H100,r1_fp8,,n_fit_points,4.0,點,
+recommend8,r1z,H100,r1_fp8,,resid_widen,1.3652351463922594,x,e^(三次擬合中最大的對數均方根殘差)
+recommend8,r1z,H100,r1_fp8,,eta_d_base,0.010058867588805913,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,H100,r1_fp8,,layer_lat_us_base,195.11135416416323,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,H100,r1_fp8,,eta_d_low,0.005489058542853047,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,H100,r1_fp8,,layer_lat_us_lowpair,132.10456410645654,µs,與 eta_d_low 同一組的延遲
+recommend8,r1z,H100,r1_fp8,,eta_d_high,0.017740379539888763,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8,r1z,H100,r1_fp8,,layer_lat_us_highpair,173.86450820350947,µs,與 eta_d_high 同一組的延遲
 fit_b1z_all,mtp=3,GB300,r1_fp8,,mtp_drafts,3.0,tok,base
-fit_b1z_all,mtp=3,GB300,r1_fp8,,eta_d_fit,0.039766594613570155,%,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3,GB300,r1_fp8,,layer_lat_us_fit,100.01656910053873,µs,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3,GB300,r1_fp8,,eff_pf_fit,0.19883297306785078,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,n_points,6.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9591314195371968,x,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,gsd_ratio,1.845126119178232,x,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,rms_log_resid,0.6139672297174257,ln,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,max_abs_log_resid,1.2838391771139146,ln,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,5597.1598701526,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,0.6351963718865372,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,5208.105134020088,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.6072034153360173,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,4839.271600825026,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,0.7003996932865886,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,3877.287352911202,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.8441547871614382,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,2382.191010693772,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,ratio,3.6104744023852264,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,216.25210960768928,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.9455710957922575,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_reachable,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,gmean_ratio,1.8220264079322226,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,gsd_ratio,1.5419525752407672,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,rms_log_resid,0.7399128596918967,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,,max_abs_log_resid,1.1579895976013155,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,13885.938925464387,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.1078617301311942,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,9250.834066894635,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,ratio,1.715023000907422,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,3390.4559021585887,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,ratio,3.1835266686935104,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_reachable,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gmean_ratio,0.6836352023470466,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gsd_ratio,1.4524517252114826,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,rms_log_resid,0.5328877228738467,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,max_abs_log_resid,0.8065386324886676,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,5595.184512434212,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.44640055149467145,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,3484.632461573486,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.6460201078185922,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,1179.9187498908843,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,ratio,1.1079049294750087,x,SLO（算力）
+fit_b1z_all,mtp=3,GB300,r1_fp8,,eta_d_fit,0.039766434262292844,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3,GB300,r1_fp8,,layer_lat_us_fit,100.01653454551305,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3,GB300,r1_fp8,,eff_pf_fit,0.19883217131146422,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,n_points,6.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9591298720189949,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,gsd_ratio,1.845125916383155,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,rms_log_resid,0.6139672297210059,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,,max_abs_log_resid,1.2838361312111142,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,5597.144517781362,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,0.6351946296153252,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,5208.090493692144,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.6072017084470624,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,4839.25770360496,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,0.7003976819077128,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,3877.2757056148894,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.8441522513367636,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,2382.183754782552,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,ratio,3.6104634052478817,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,216.25314650771404,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.9455756296795542,x,SLO（算力）
 fit_b1z_all,mtp=1,GB300,r1_fp8,,mtp_drafts,1.0,tok,low
-fit_b1z_all,mtp=1,GB300,r1_fp8,,eta_d_fit,0.02962596876966255,%,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1,GB300,r1_fp8,,layer_lat_us_fit,46.400704356094856,µs,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1,GB300,r1_fp8,,eff_pf_fit,0.14812984384831276,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,n_points,6.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9591296458295699,x,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,gsd_ratio,1.8451258867476248,x,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,rms_log_resid,0.6139672297248976,ln,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,max_abs_log_resid,1.2838355278768498,ln,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,5597.141345367421,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,0.6351942695924079,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,5208.08747455907,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.6072013564518806,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,4839.254844201373,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,0.7003972680591917,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,3877.2733288349627,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.844151733869274,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,2382.1823175299023,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,ratio,3.610461226932256,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,216.25347926522954,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.9455770846752495,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_reachable,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,gmean_ratio,2.086346394531309,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,gsd_ratio,1.7439229859401764,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,rms_log_resid,0.9220210873604369,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,,max_abs_log_resid,1.4701811854337783,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,14204.137211983103,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.1332485409273259,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,9936.957773336693,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,ratio,1.842224281300833,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,4632.774740494626,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,ratio,4.350023230511386,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_reachable,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gmean_ratio,0.790876253679244,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gsd_ratio,1.6509484705359758,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,rms_log_resid,0.5535299405788128,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,max_abs_log_resid,0.7790855498353494,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,5750.91746934565,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.4588253924801061,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,3779.539553856482,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.7006932802848502,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,1638.7013749885284,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,ratio,1.5386867370784305,x,SLO（算力）
+fit_b1z_all,mtp=1,GB300,r1_fp8,,eta_d_fit,0.029626004517074003,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1,GB300,r1_fp8,,layer_lat_us_fit,46.40071163986794,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1,GB300,r1_fp8,,eff_pf_fit,0.14813002258537,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,n_points,6.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9591301012677846,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,gsd_ratio,1.845125946425343,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,rms_log_resid,0.6139672297203036,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,,max_abs_log_resid,1.2838364370745967,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,5597.145938648316,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,0.6351947908630928,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,5208.091854306366,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.6072018670785765,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,4839.259001118537,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,0.7003978697000472,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,3877.2768111651717,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.8441524920348287,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,2382.184483405683,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,ratio,3.6104645095569614,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,216.2531594563461,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.9455756862979717,x,SLO（算力）
 fit_b1z_all,mtp=5,GB300,r1_fp8,,mtp_drafts,5.0,tok,high
-fit_b1z_all,mtp=5,GB300,r1_fp8,,eta_d_fit,0.05137160202405573,%,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5,GB300,r1_fp8,,layer_lat_us_fit,123.1503536033516,µs,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5,GB300,r1_fp8,,eff_pf_fit,0.25685801012027865,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,n_points,6.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9591299953466548,x,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,gsd_ratio,1.8451259325436955,x,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,rms_log_resid,0.6139672297200301,ln,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,max_abs_log_resid,1.2838363705152755,ln,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,5597.145721099277,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,0.6351947661744358,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,5208.091641333505,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.6072018422484616,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,4839.258793135583,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,0.7003978395981623,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,3877.2766191809123,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.8441524502364225,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,2382.1843248491064,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,ratio,3.610464269246903,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,216.25306780953983,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.9455752855686045,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,n_reachable,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,gmean_ratio,1.7380099672892122,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,gsd_ratio,1.4742087107995963,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,rms_log_resid,0.6753965903169213,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,,max_abs_log_resid,1.044615474209849,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,13794.831062210633,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.1005928723640206,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,9052.53678582608,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_162,ratio,1.6782604348954542,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,3027.055223068647,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB300,r1_fp4,r1fp4_GB300_231,ratio,2.8423053737733777,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,n_reachable,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gmean_ratio,0.6501882973183648,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,gsd_ratio,1.3866226973378784,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,rms_log_resid,0.5405267394099049,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,,max_abs_log_resid,0.8144905526318327,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,5550.868484283018,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.4428648862520359,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,3400.4578352746416,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.6304148749118728,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,1048.5022181826957,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.9845091250541744,x,SLO（算力）
-recommend_all,B1z,GB300,r1_fp8,,n_fit_points,6.0,點,
-recommend_all,B1z,GB300,r1_fp8,,resid_widen,1.847747315298877,x,e^(三次擬合中最大的對數均方根殘差)
-recommend_all,B1z,GB300,r1_fp8,,eta_d_fp8_base,0.039766594613570155,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB300,r1_fp8,,eta_d_fp8_low,0.016033560717078076,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB300,r1_fp8,,eta_d_fp8_high,0.09492173972255134,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB300,r1_fp8,,layer_lat_us_fp8_base,100.01656910053873,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB300,r1_fp8,,layer_lat_us_fp8_low,25.112039926622458,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB300,r1_fp8,,layer_lat_us_fp8_high,227.5507352487003,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB300,r1_fp8,,perf_eta_d_same_eff_base,0.013255531537856718,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 15
-recommend_all,B1z,GB300,r1_fp8,,perf_eta_d_same_frac_base,0.039766594613570155,%,perf 口徑（同比例）：η_d 直接沿用
-recommend_all,B1z,GB300,r1_fp8,,perf_eta_d_same_eff_low,0.005344520239026026,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 15
-recommend_all,B1z,GB300,r1_fp8,,perf_eta_d_same_frac_low,0.016033560717078076,%,perf 口徑（同比例）：η_d 直接沿用
-recommend_all,B1z,GB300,r1_fp8,,perf_eta_d_same_eff_high,0.03164057990751711,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 15
-recommend_all,B1z,GB300,r1_fp8,,perf_eta_d_same_frac_high,0.09492173972255134,%,perf 口徑（同比例）：η_d 直接沿用
-fit_b1z_all,現值,GB200,r1_fp8,,eta_d_current,0.03305500703105014,%,
-fit_b1z_all,現值,GB200,r1_fp8,,layer_lat_us_current,116.77648054374741,µs,
+fit_b1z_all,mtp=5,GB300,r1_fp8,,eta_d_fit,0.05137177358585637,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5,GB300,r1_fp8,,layer_lat_us_fit,123.1503858666796,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5,GB300,r1_fp8,,eff_pf_fit,0.25685886792928186,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,n_points,6.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9591312754670143,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,gsd_ratio,1.8451261002973205,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,rms_log_resid,0.6139672297169324,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,,max_abs_log_resid,1.2838388927124036,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,pred_tps,5597.158435978946,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_036p6,ratio,0.6351962091286523,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,pred_tps,5208.103766395755,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_056p2,ratio,0.6072032558872074,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,pred_tps,4839.27030265215,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_073p7,ratio,0.700399505398832,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,pred_tps,3877.2862650128664,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_115p0,ratio,0.8441545503065176,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,pred_tps,2382.1903331951457,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_169p0,ratio,3.6104733755609972,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,pred_tps,216.25220709751991,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB300,r1_fp8,r1z_GB300_231p0,ratio,0.945571522070485,x,SLO（算力）
+recommend8_all,r1z,GB300,r1_fp8,,n_fit_points,6.0,點,
+recommend8_all,r1z,GB300,r1_fp8,,resid_widen,1.8477473152916861,x,e^(三次擬合中最大的對數均方根殘差)
+recommend8_all,r1z,GB300,r1_fp8,,eta_d_base,0.039766434262292844,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB300,r1_fp8,,layer_lat_us_base,100.01653454551305,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB300,r1_fp8,,eta_d_low,0.016033580063623164,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB300,r1_fp8,,layer_lat_us_lowpair,85.73679036018969,µs,與 eta_d_low 同一組的延遲
+recommend8_all,r1z,GB300,r1_fp8,,eta_d_high,0.09492205672503846,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB300,r1_fp8,,layer_lat_us_highpair,66.6489323770112,µs,與 eta_d_high 同一組的延遲
 fit_b1z_all,mtp=3,GB200,r1_fp8,,mtp_drafts,3.0,tok,base
-fit_b1z_all,mtp=3,GB200,r1_fp8,,eta_d_fit,0.03305504785957029,%,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3,GB200,r1_fp8,,layer_lat_us_fit,116.77650254307707,µs,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3,GB200,r1_fp8,,eff_pf_fit,0.16527523929785143,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,n_points,7.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,n_reachable,7.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,gmean_ratio,0.9758383262767133,x,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,gsd_ratio,1.569494719626182,x,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,rms_log_resid,0.4514168128309314,ln,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.9662218769359583,ln,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,4639.328048864495,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,0.7281717806479934,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,4049.8037432834494,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.6971002226152766,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,3633.7979961690003,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,0.7287271625727465,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,2954.089514692252,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,0.7440656678989099,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2217.644444183414,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.2886538695934766,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1404.6642811303627,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.627996784154093,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,215.97070517904027,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.9040213695229814,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_reachable,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,gmean_ratio,0.6707437853424713,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,gsd_ratio,1.4518907280573554,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,rms_log_resid,0.546373853262467,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,,max_abs_log_resid,0.8512530743896961,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,7662.515894237819,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.6644568066456659,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,4459.837189492174,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.063892459325423,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,432.0022408820891,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.42687968466609594,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_reachable,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gmean_ratio,0.3565793843933337,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gsd_ratio,1.4885322535616958,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,rms_log_resid,1.105263520751792,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,max_abs_log_resid,1.5383359075221414,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,4291.4716195064675,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.37213593648165694,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,2378.3685393485357,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.5673589072873415,x,SLO（算力）
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,217.31500618328553,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=3→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.21473814840245606,x,SLO（算力）
+fit_b1z_all,mtp=3,GB200,r1_fp8,,eta_d_fit,0.03305500703105014,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3,GB200,r1_fp8,,layer_lat_us_fit,116.77648054374741,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3,GB200,r1_fp8,,eff_pf_fit,0.1652750351552507,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,n_points,7.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,n_reachable,7.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,gmean_ratio,0.9758380267360887,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,gsd_ratio,1.5694946934715828,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,rms_log_resid,0.4514168128225185,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.9662212074932965,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,4639.323921305981,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,0.728171132801667,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,4049.800073672844,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.6970995909584033,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,3633.7946826915477,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,0.7287264980831339,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,2954.086841809572,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,0.7440649946626297,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2217.6425475829265,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.2886527674954538,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1404.6633407884824,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.62799502486152,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,215.97135059603644,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.9040240711428901,x,SLO（算力）
 fit_b1z_all,mtp=1,GB200,r1_fp8,,mtp_drafts,1.0,tok,low
-fit_b1z_all,mtp=1,GB200,r1_fp8,,eta_d_fit,0.02462583735668754,%,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1,GB200,r1_fp8,,layer_lat_us_fit,58.011772021654224,µs,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1,GB200,r1_fp8,,eff_pf_fit,0.1231291867834377,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,n_points,7.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,n_reachable,7.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,gmean_ratio,0.975836668234173,x,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,gsd_ratio,1.5694945749493077,x,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,rms_log_resid,0.4514168128482997,ln,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.9662180944110998,ln,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,4639.304540262618,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,0.7281680908247454,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,4049.782849449412,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.6970966261209075,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,3633.7791356305697,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,0.7287233802527965,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,2954.0743113267313,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,0.7440618385287219,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2217.6336723549884,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.288647610177807,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1404.6589679628503,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.627986843709729,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,215.9744435698333,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.9040370178728895,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_reachable,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,gmean_ratio,0.9803390475394776,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,gsd_ratio,1.2930905531282224,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,rms_log_resid,0.2578009909354194,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,,max_abs_log_resid,0.38322300915502905,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,7860.913103488823,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.6816608657205014,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,4886.041181088768,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.1655632588475116,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,1200.066203714639,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,ratio,1.185836169678497,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_reachable,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gmean_ratio,0.5247166614694259,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gsd_ratio,1.2500523886095642,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,rms_log_resid,0.6824248699387949,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,max_abs_log_resid,0.9598186722764042,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,4416.321489988069,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.3829623213655973,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,2622.340313051525,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.625558280785192,x,SLO（算力）
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,610.2829714786711,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=1→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.6030464145046157,x,SLO（算力）
+fit_b1z_all,mtp=1,GB200,r1_fp8,,eta_d_fit,0.024626058246601395,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1,GB200,r1_fp8,,layer_lat_us_fit,58.01188367056895,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1,GB200,r1_fp8,,eff_pf_fit,0.12313029123300698,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,n_points,7.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,n_reachable,7.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,gmean_ratio,0.9758387976516024,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,gsd_ratio,1.569494760798866,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,rms_log_resid,0.451416812853674,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.9662229261161722,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,4639.334507321926,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,0.7281727943435972,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,4049.8094855467675,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.697101211041702,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,3633.8031814607207,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,0.7287282024387287,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,2954.0936981184777,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,0.7440667216055811,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2217.647413518411,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.2886555950481788,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1404.665754877107,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.627999541397768,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,215.96969876999955,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.9040171568438659,x,SLO（算力）
 fit_b1z_all,mtp=5,GB200,r1_fp8,,mtp_drafts,5.0,tok,high
-fit_b1z_all,mtp=5,GB200,r1_fp8,,eta_d_fit,0.042701547106511306,%,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5,GB200,r1_fp8,,layer_lat_us_fit,142.02129466847833,µs,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5,GB200,r1_fp8,,eff_pf_fit,0.21350773553255653,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,n_points,7.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,n_reachable,7.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,gmean_ratio,0.9758380473926871,x,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,gsd_ratio,1.569494695274943,x,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,rms_log_resid,0.45141681282291035,ln,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.9662212517943286,ln,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,4639.324189929432,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,0.7281711749638109,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,4049.8003126503945,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.6970996320940519,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,3633.794898611068,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,0.7287265413839503,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,2954.087016248193,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,0.7440650385996154,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2217.6426717477066,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.288652839646526,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1404.6634030165194,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.6279951412844142,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,215.97131010248054,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.9040239016428654,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_points,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,n_reachable,3.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,gmean_ratio,0.5197387962854927,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,gsd_ratio,1.9749119587227455,x,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,rms_log_resid,0.9441344528781702,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,,max_abs_log_resid,1.5810687446966636,ln,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,7605.793264546005,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.659538090924905,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,4336.9681350629535,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.0345820932879184,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,208.2241419751203,tok/s/顆,用擬合 η_d（同一比例）× NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同比例,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.2057550810030833,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_points,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,n_reachable,3.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gmean_ratio,0.27576259370574313,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,gsd_ratio,2.042335198428612,x,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,rms_log_resid,1.472897755728199,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,,max_abs_log_resid,2.2712975137041718,ln,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,4255.919126558949,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.36905299397840347,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,2308.610059046562,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.5507180484366799,x,SLO（算力）
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,104.41635665771597,tok/s/顆,用擬合有效算力（η_d × FP8 峰值）÷ NVFP4 峰值預測 B2；未參與擬合
-fit_b1z_all,mtp=5→樣本外 r1fp4 同有效算力,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.1031782180412213,x,SLO（算力）
-recommend_all,B1z,GB200,r1_fp8,,n_fit_points,7.0,點,
-recommend_all,B1z,GB200,r1_fp8,,resid_widen,1.5705357651708867,x,e^(三次擬合中最大的對數均方根殘差)
-recommend_all,B1z,GB200,r1_fp8,,eta_d_fp8_base,0.03305504785957029,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB200,r1_fp8,,eta_d_fp8_low,0.015679895932843056,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB200,r1_fp8,,eta_d_fp8_high,0.06706430695890539,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB200,r1_fp8,,layer_lat_us_fp8_base,116.77650254307707,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB200,r1_fp8,,layer_lat_us_fp8_low,36.93756825419514,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB200,r1_fp8,,layer_lat_us_fp8_high,223.0495226927186,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,GB200,r1_fp8,,perf_eta_d_same_eff_base,0.016527523929785144,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 10
-recommend_all,B1z,GB200,r1_fp8,,perf_eta_d_same_frac_base,0.03305504785957029,%,perf 口徑（同比例）：η_d 直接沿用
-recommend_all,B1z,GB200,r1_fp8,,perf_eta_d_same_eff_low,0.007839947966421528,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 10
-recommend_all,B1z,GB200,r1_fp8,,perf_eta_d_same_frac_low,0.015679895932843056,%,perf 口徑（同比例）：η_d 直接沿用
-recommend_all,B1z,GB200,r1_fp8,,perf_eta_d_same_eff_high,0.033532153479452695,%,perf 口徑（同有效算力）：η_d × FP8 峰值 5 ÷ perf 峰值 10
-recommend_all,B1z,GB200,r1_fp8,,perf_eta_d_same_frac_high,0.06706430695890539,%,perf 口徑（同比例）：η_d 直接沿用
-fit_b1z_all,現值,H100,r1_fp8,,eta_d_current,0.010058867588805913,%,
-fit_b1z_all,現值,H100,r1_fp8,,layer_lat_us_current,195.11135416416323,µs,
+fit_b1z_all,mtp=5,GB200,r1_fp8,,eta_d_fit,0.042701507119851455,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5,GB200,r1_fp8,,layer_lat_us_fit,142.0212758765826,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5,GB200,r1_fp8,,eff_pf_fit,0.21350753559925728,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,n_points,7.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,n_reachable,7.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,gmean_ratio,0.9758378206704745,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,gsd_ratio,1.5694946754829795,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,rms_log_resid,0.4514168128195018,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.9662207445083876,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,pred_tps,4639.321060750026,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_046p9,ratio,0.7281706838193788,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,pred_tps,4049.7975306997505,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_074p5,ratio,0.6970991532317325,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,pred_tps,3633.792386689346,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_092p6,ratio,0.7287260376394958,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,pred_tps,2954.0849900394487,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_120p0,ratio,0.7440645282452896,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,pred_tps,2217.6412341308755,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_147p0,ratio,1.288652004259908,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,pred_tps,1404.6626904507038,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_174p0,ratio,2.627993808139764,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,pred_tps,215.9717998809717,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,GB200,r1_fp8,r1z_GB200_209p0,ratio,0.9040259517830544,x,SLO（算力）
+recommend8_all,r1z,GB200,r1_fp8,,n_fit_points,7.0,點,
+recommend8_all,r1z,GB200,r1_fp8,,resid_widen,1.570535765179327,x,e^(三次擬合中最大的對數均方根殘差)
+recommend8_all,r1z,GB200,r1_fp8,,eta_d_base,0.03305500703105014,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB200,r1_fp8,,layer_lat_us_base,116.77648054374741,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB200,r1_fp8,,eta_d_low,0.01568003657897567,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB200,r1_fp8,,layer_lat_us_lowpair,91.10973811005111,µs,與 eta_d_low 同一組的延遲
+recommend8_all,r1z,GB200,r1_fp8,,eta_d_high,0.06706424415878638,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,GB200,r1_fp8,,layer_lat_us_highpair,90.42855248849828,µs,與 eta_d_high 同一組的延遲
 fit_b1z_all,mtp=3,H100,r1_fp8,,mtp_drafts,3.0,tok,base
-fit_b1z_all,mtp=3,H100,r1_fp8,,eta_d_fit,0.010058867951858667,%,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3,H100,r1_fp8,,layer_lat_us_fit,195.11135504720082,µs,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3,H100,r1_fp8,,eff_pf_fit,0.019906499676728303,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,n_points,4.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004615985057,x,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583761949426,x,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,rms_log_resid,0.3113266822196331,ln,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.45526937244559096,ln,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0375199401916,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587901657924851,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.2794296866877,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765980179027532,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472156191483,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254947075433057,x,SLO（算力）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445601739894734,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 3（base）
-fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159657760148764,x,SLO（算力）
+fit_b1z_all,mtp=3,H100,r1_fp8,,eta_d_fit,0.010058867588805913,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3,H100,r1_fp8,,layer_lat_us_fit,195.11135416416323,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3,H100,r1_fp8,,eff_pf_fit,0.019906498958246904,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004501446107,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583758959134,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,rms_log_resid,0.3113266822196115,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.455269343853487,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0375035393959,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.658790146499701,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.27941990019883,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765979728244994,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472101636364,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254947015084474,x,SLO（算力）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445602608646766,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 3（base）
+fit_b1z_all,mtp=3（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159657946177036,x,SLO（算力）
 fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,n_points,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,n_reachable,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,gmean_ratio,1.2136632055890555,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,gmean_ratio,1.213663170275698,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,gsd_ratio,1.0,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,rms_log_resid,0.19364322876807635,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364322876807635,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.997304285947,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136632055890555,x,SLO（算力）
+fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,rms_log_resid,0.1936431996715709,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,,max_abs_log_resid,0.1936431996715709,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9972863043854,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=3（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.213663170275698,x,SLO（算力）
 fit_b1z_all,mtp=1,H100,r1_fp8,,mtp_drafts,1.0,tok,low
-fit_b1z_all,mtp=1,H100,r1_fp8,,eta_d_fit,0.007493856172443606,%,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1,H100,r1_fp8,,layer_lat_us_fit,96.76323240839028,µs,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1,H100,r1_fp8,,eff_pf_fit,0.014830341365265898,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,n_points,4.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004426755867,x,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583757009185,x,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,rms_log_resid,0.3113266822195979,ln,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.45526932473454007,ln,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0374925566468,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587901335803398,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.2794133561768,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765979426816068,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472067344232,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254946977150699,x,SLO（算力）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445603214766464,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 1（low）
-fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159658075967122,x,SLO（算力）
+fit_b1z_all,mtp=1,H100,r1_fp8,,eta_d_fit,0.007493855643307661,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1,H100,r1_fp8,,layer_lat_us_fit,96.76323119541215,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1,H100,r1_fp8,,eff_pf_fit,0.014830340318105862,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004208445055,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583751309755,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,rms_log_resid,0.31132668221956256,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.45526926890493336,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0374604874349,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587900958562933,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.27939424685235,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765978546607662,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66471966969414,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254946866116608,x,SLO（算力）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.44560498196981,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 1（low）
+fit_b1z_all,mtp=1（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159658454383256,x,SLO（算力）
 fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,n_points,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,n_reachable,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,gmean_ratio,1.2136631466236782,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,gmean_ratio,1.2136630775611654,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,gsd_ratio,1.0,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,rms_log_resid,0.19364318018344562,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364318018344562,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.997274260777,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136631466236782,x,SLO（算力）
+fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,rms_log_resid,0.1936431232792585,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,,max_abs_log_resid,0.1936431232792585,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9972390941455,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=1（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136630775611654,x,SLO（算力）
 fit_b1z_all,mtp=5,H100,r1_fp8,,mtp_drafts,5.0,tok,high
-fit_b1z_all,mtp=5,H100,r1_fp8,,eta_d_fit,0.012994369581978268,%,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5,H100,r1_fp8,,layer_lat_us_fit,237.36592235119778,µs,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5,H100,r1_fp8,,eff_pf_fit,0.025715857402734993,PF/顆,有效算力＝η_d × FP8 峰值
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,n_points,4.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,n_reachable,4.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941003108170172,x,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,gsd_ratio,1.3651583722585965,x,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,rms_log_resid,0.31132668221948373,ln,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.4552689837499563,ln,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0372965674975,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587899030319933,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.27929664419344,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765974050861051,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.6647147130424,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254946317814424,x,SLO（算力）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.445614204067574,tok/s/顆,B1z 原始點擬合（全部點（對照））；草稿數 5（high）
-fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.0159660429136526,x,SLO（算力）
+fit_b1z_all,mtp=5,H100,r1_fp8,,eta_d_fit,0.012994376526834299,%,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5,H100,r1_fp8,,layer_lat_us_fit,237.36593730963645,µs,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5,H100,r1_fp8,,eff_pf_fit,0.025715871146605077,PF/顆,有效算力＝η_d × 該資料集的計算峰值
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,n_points,4.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,n_reachable,4.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,gmean_ratio,0.9941004752534705,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,gsd_ratio,1.365158376551437,x,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,rms_log_resid,0.31132668221966053,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.4552694061835213,ln,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,pred_tps,560.0375392810256,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_039p9,ratio,0.6587901885437308,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,pred_tps,342.2794412344875,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_078p0,ratio,1.5765980710939083,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,pred_tps,83.66472222173667,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_117p0,ratio,0.9254947148422197,x,SLO（算力）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,pred_tps,47.44560073332128,tok/s/顆,r1z 原始點擬合（8 位元、全部點（對照））；草稿數 5（high）
+fit_b1z_all,mtp=5（擬合內）,H100,r1_fp8,r1z_H100_122p0,ratio,1.015965754460841,x,SLO（算力）
 fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,n_points,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,n_reachable,1.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,gmean_ratio,1.2136627245169667,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,gmean_ratio,1.213663247229426,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,gsd_ratio,1.0,x,未用於擬合的點（排除或超出運作範圍）：只看模型值
 fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,rms_log_resid,0.19364283238777746,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364283238777746,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9970593240394,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
-fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.2136627245169667,x,SLO（算力）
-recommend_all,B1z,H100,r1_fp8,,n_fit_points,4.0,點,
-recommend_all,B1z,H100,r1_fp8,,resid_widen,1.365235146392222,x,e^(三次擬合中最大的對數均方根殘差)
-recommend_all,B1z,H100,r1_fp8,,eta_d_fp8_base,0.010058867951858667,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,H100,r1_fp8,,eta_d_fp8_low,0.00548905893043181,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,H100,r1_fp8,,eta_d_fp8_high,0.017740370058526737,%,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,H100,r1_fp8,,layer_lat_us_fp8_base,195.11135504720082,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,H100,r1_fp8,,layer_lat_us_fp8_low,70.87660515047341,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,H100,r1_fp8,,layer_lat_us_fp8_high,324.0602997496623,µs,base＝草稿數 base 的擬合值；low／high＝三種草稿數假設的包絡 ÷／× e^(最大對數均方根殘差)
-recommend_all,B1z,H100,r1_fp8,,perf_eta_d_same_eff_base,0.010058867951858667,%,perf 口徑（同有效算力）：η_d × FP8 峰值 1.979 ÷ perf 峰值 1.979
-recommend_all,B1z,H100,r1_fp8,,perf_eta_d_same_frac_base,0.010058867951858667,%,perf 口徑（同比例）：η_d 直接沿用
-recommend_all,B1z,H100,r1_fp8,,perf_eta_d_same_eff_low,0.00548905893043181,%,perf 口徑（同有效算力）：η_d × FP8 峰值 1.979 ÷ perf 峰值 1.979
-recommend_all,B1z,H100,r1_fp8,,perf_eta_d_same_frac_low,0.00548905893043181,%,perf 口徑（同比例）：η_d 直接沿用
-recommend_all,B1z,H100,r1_fp8,,perf_eta_d_same_eff_high,0.017740370058526737,%,perf 口徑（同有效算力）：η_d × FP8 峰值 1.979 ÷ perf 峰值 1.979
-recommend_all,B1z,H100,r1_fp8,,perf_eta_d_same_frac_high,0.017740370058526737,%,perf 口徑（同比例）：η_d 直接沿用
-fit_tpu,T-A＋T-B,TPUv7,q35_fp8,,eta_d_fit,0.013324805361970636,%,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B,TPUv7,q35_fp8,,layer_lat_us_fit,97.23839257427133,µs,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B,TPUv7,q35_fp8,,eff_pf_fit,0.06148065194013251,PF/顆,有效算力＝η_d × FP8 峰值
+fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,rms_log_resid,0.19364326307773458,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,,max_abs_log_resid,0.19364326307773458,ln,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,pred_tps,617.9973254892237,tok/s/顆,未用於擬合的點（排除或超出運作範圍）：只看模型值
+fit_b1z_all,mtp=5（排除點）,H100,r1_fp8,r1z_H100_028p8,ratio,1.213663247229426,x,SLO（算力）
+recommend8_all,r1z,H100,r1_fp8,,n_fit_points,4.0,點,
+recommend8_all,r1z,H100,r1_fp8,,resid_widen,1.3652351463922594,x,e^(三次擬合中最大的對數均方根殘差)
+recommend8_all,r1z,H100,r1_fp8,,eta_d_base,0.010058867588805913,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,H100,r1_fp8,,layer_lat_us_base,195.11135416416323,µs,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,H100,r1_fp8,,eta_d_low,0.005489058542853047,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,H100,r1_fp8,,layer_lat_us_lowpair,132.10456410645654,µs,與 eta_d_low 同一組的延遲
+recommend8_all,r1z,H100,r1_fp8,,eta_d_high,0.017740379539888763,%,base＝草稿數 base 的擬合值；low＝效率最低的草稿數假設那一組（η ÷ e^r、延遲 × e^r）；high＝效率最高那一組（η × e^r、延遲 ÷ e^r）；同一組假設的參數對，不混搭
+recommend8_all,r1z,H100,r1_fp8,,layer_lat_us_highpair,173.86450820350947,µs,與 eta_d_high 同一組的延遲
+fit_tpu,T-A＋T-B,TPUv7,q35_fp8,,eta_d_fit,0.0133248053619704,%,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B,TPUv7,q35_fp8,,layer_lat_us_fit,97.23839257425777,µs,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B,TPUv7,q35_fp8,,eff_pf_fit,0.06148065194013142,PF/顆,有效算力＝η_d × FP8 峰值
 fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,n_points,2.0,,兩點兩參數恰好解：粗校準，不是擬合
 fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,n_reachable,2.0,,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,gmean_ratio,0.9999999999995417,x,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,gsd_ratio,1.0000000000004545,x,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,gmean_ratio,0.9999999999998248,x,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,gsd_ratio,1.0000000000001734,x,兩點兩參數恰好解：粗校準，不是擬合
 fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,monotonic_vs_interactivity,-1.0,,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,rms_log_resid,6.453923540491651e-13,ln,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,max_abs_log_resid,9.127143485447578e-13,ln,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,9363.999999999964,tok/s/顆,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,0.9999999999999961,x,SLO（算力）
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,1856.9999999983052,tok/s/顆,兩點兩參數恰好解：粗校準，不是擬合
-fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.9999999999990873,x,SLO（算力）
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,rms_log_resid,2.464296252276183e-13,ln,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,max_abs_log_resid,3.4849900742989737e-13,ln,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,9363.999999999982,tok/s/顆,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,0.9999999999999981,x,SLO（算力）
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,1856.999999999353,tok/s/顆,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.9999999999996515,x,SLO（算力）
 fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,n_points,6.0,,用擬合參數預測、未參與擬合
 fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,n_reachable,6.0,,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,gmean_ratio,2.280290657154308,x,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,gsd_ratio,1.1860770326787344,x,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,gmean_ratio,2.2802906571547537,x,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,gsd_ratio,1.186077032678425,x,用擬合參數預測、未參與擬合
 fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,monotonic_vs_interactivity,0.0,,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,rms_log_resid,0.8417821253625986,ln,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,max_abs_log_resid,0.9611613451958788,ln,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,pred_tps,1393.3349326356422,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,ratio,1.5797448215823608,x,SLO（算力）
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,pred_tps,3507.884375354662,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,ratio,2.429282808417356,x,SLO（算力）
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,pred_tps,5609.544699755828,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,ratio,2.5731856420898294,x,SLO（算力）
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,pred_tps,7585.3355491222,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,ratio,2.6147313164847295,x,SLO（算力）
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,pred_tps,8335.071544800348,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,ratio,2.2680466788572375,x,SLO（算力）
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,pred_tps,8896.751669514055,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,ratio,2.400634557343242,x,SLO（算力）
-fit_tpu,T-F,TPUv7,q35_fp8,,eta_d_fit,0.004518218086979636,%,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F,TPUv7,q35_fp8,,layer_lat_us_fit,84.84145339892162,µs,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F,TPUv7,q35_fp8,,eff_pf_fit,0.02084705825332404,PF/顆,有效算力＝η_d × FP8 峰值
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,rms_log_resid,0.8417821253627371,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,max_abs_log_resid,0.9611613451959086,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,pred_tps,1393.3349326367666,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,ratio,1.5797448215836356,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,pred_tps,3507.884375355452,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,ratio,2.429282808417903,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,pred_tps,5609.544699756313,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,ratio,2.573185642090052,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,pred_tps,7585.335549122426,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,ratio,2.614731316484807,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,pred_tps,8335.071544800485,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,ratio,2.268046678857275,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,pred_tps,8896.751669514126,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,ratio,2.400634557343261,x,SLO（算力）
+fit_tpu,T-F,TPUv7,q35_fp8,,eta_d_fit,0.004518218146541571,%,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F,TPUv7,q35_fp8,,layer_lat_us_fit,84.84145450149235,µs,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F,TPUv7,q35_fp8,,eff_pf_fit,0.020847058528142805,PF/顆,有效算力＝η_d × FP8 峰值
 fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,n_points,6.0,,測試夾具（非發布值）擬合：只當下緣
 fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,n_reachable,6.0,,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,gmean_ratio,0.9995519707012933,x,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,gsd_ratio,1.06125972044301,x,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,gmean_ratio,0.999551971241779,x,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,gsd_ratio,1.0612597204473035,x,測試夾具（非發布值）擬合：只當下緣
 fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,monotonic_vs_interactivity,0.0,,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,rms_log_resid,0.05945830680174262,ln,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,max_abs_log_resid,0.09509755031067411,ln,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_104,pred_tps,850.302039417511,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_104,ratio,0.9640612691808514,x,SLO（算力）
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_085,pred_tps,1546.9803127642601,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_085,ratio,1.0713160060694322,x,SLO（算力）
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_064,pred_tps,2290.826082309997,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_064,ratio,1.0508376524357785,x,SLO（算力）
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_042,pred_tps,3042.1477345713515,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_042,ratio,1.0486548550745782,x,SLO（算力）
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_033,pred_tps,3341.6195422462015,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_033,ratio,0.9092842291826398,x,SLO（算力）
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_026,pred_tps,3571.4749487520858,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
-fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_026,ratio,0.9637007417032072,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,rms_log_resid,0.059458306801712796,ln,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,max_abs_log_resid,0.09509754087321746,ln,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_104,pred_tps,850.3020179964917,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_104,ratio,0.9640612448939815,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_085,pred_tps,1546.9803068026622,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_085,ratio,1.0713160019409018,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_064,pred_tps,2290.8260922971704,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_064,ratio,1.0508376570170506,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_042,pred_tps,3042.147760083327,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_042,ratio,1.0486548638687787,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_033,pred_tps,3341.619573782591,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_033,ratio,0.9092842377639704,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_026,pred_tps,3571.4749848491524,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_026,ratio,0.9637007514433763,x,SLO（算力）
 fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,n_points,2.0,,用擬合參數預測、未參與擬合
 fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,n_reachable,2.0,,用擬合參數預測、未參與擬合
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,gmean_ratio,0.465143745647307,x,用擬合參數預測、未參與擬合
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,gsd_ratio,1.1564385828862518,x,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,gmean_ratio,0.46514374390260177,x,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,gsd_ratio,1.15643856629102,x,用擬合參數預測、未參與擬合
 fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,monotonic_vs_interactivity,1.0,,用擬合參數預測、未參與擬合
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,rms_log_resid,0.7790865251432292,ln,用擬合參數預測、未參與擬合
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,max_abs_log_resid,0.9107538859992125,ln,用擬合參數預測、未參與擬合
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,3766.3963298168537,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,0.40222088101418774,x,SLO（算力）
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,998.899193219717,tok/s/顆,用擬合參數預測、未參與擬合
-fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.5379101740547749,x,SLO（算力）
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,rms_log_resid,0.7790865261511061,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,max_abs_log_resid,0.9107538753998147,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,3766.3963697383874,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,0.4022208852774869,x,SLO（算力）
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,998.8991751384556,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.5379101643179621,x,SLO（算力）

@@ -29,15 +29,15 @@ def test_cases_file_up_to_date_and_base_equals_results(module):
 
 
 def test_perf_case_direction():
-    """悲觀（low）＝效率取下緣、延遲取上緣；樂觀（high）相反；每 GW 產出 low ≤ base ≤ high。"""
+    """效率與延遲成對：悲觀（low）兩者都取 low 欄、樂觀（high）都取 high 欄；每 GW 產出 low ≤ base ≤ high。"""
     m = load("perf", REPO)
-    assert dict(m.case_table()) == {"calib_eta_d": "low", "calib_layer_lat_us": "high"}
+    assert dict(m.case_table()) == {"calib_eta_d": "low", "calib_layer_lat_us": "low"}
     lo, _ = m.case_overrides("low")
     hi, _ = m.case_overrides("high")
     for c, row in m.inputs["calib_eta_d"]["cells"].items():
         assert lo["calib_eta_d"][c] == float(row["low"]) and hi["calib_eta_d"][c] == float(row["high"])
     for c, row in m.inputs["calib_layer_lat_us"]["cells"].items():
-        assert lo["calib_layer_lat_us"][c] == float(row["high"]) and hi["calib_layer_lat_us"][c] == float(row["low"])
+        assert lo["calib_layer_lat_us"][c] == float(row["low"]) and hi["calib_layer_lat_us"][c] == float(row["high"])
     v = {k: m.compute(overrides=m.case_overrides(k)[0])["tok_gw_year"] for k in ("low", "base", "high")}
     for c in v["base"]:
         assert v["low"][c] <= v["base"][c] <= v["high"][c], c

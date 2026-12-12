@@ -1,0 +1,81 @@
+ext_name,name,select,note_zh
+AL_FleetGW25,al_fleetgw25,,Cap_In!C331（1 格；就在本模組的格）
+AL_FleetGW25_Hi,al_fleetgw25_hi,,Cap_In!E331（1 格；就在本模組的格）
+AL_FleetGW25_Lo,al_fleetgw25_lo,,Cap_In!D331（1 格；就在本模組的格）
+B4_PriceFleet,b4_pricefleet,,Cap_In!C267:F267（4 格；就在本模組的格）
+CAP_TokGWPaidMix25,cap_tokgwpaidmix25,,Cap_In!C356:F356（4 格；就在本模組的格）
+IF_LTotalFleetVDisc,ci_r325,,Interface!C360（1 格；經轉接到 Cap_In!C325）
+IF_LTotalFleetVDisc_Hi,ci_r325_hi,,Interface!E360（1 格；經轉接到 Cap_In!E325）
+IF_LTotalFleetVDisc_Lo,ci_r325_lo,,Interface!D360（1 格；經轉接到 Cap_In!D325）
+L1_DPaid_T12k,ci_r341_lo,,L1!D142（1 格；經轉接到 Cap_In!D341）
+L1_DPaid_T30k,ci_r341_hi,,L1!D143（1 格；經轉接到 Cap_In!E341）
+L1_DPaid_T4k,ci_r341,,L1!D141（1 格；經轉接到 Cap_In!C341）
+L1_DPaid_wCodex,ci_r342,,L1!D144（1 格；經轉接到 Cap_In!C342）
+L1_GapProduct,l1_gap_product,,L1!D74（1 格；就在本模組的格）
+L1_GapProduct_Hi,l1_gap_product_hi,,L1!F74（1 格；就在本模組的格）
+L1_GapProduct_Lo,l1_gap_product_lo,,L1!E74（1 格；就在本模組的格）
+L1_GapPrompt,ci_r251,,L1!D70（1 格；經轉接到 Cap_In!C251）
+L1_GapPrompt_Hi,ci_r251_hi,,L1!F70（1 格；經轉接到 Cap_In!E251）
+L1_GapPrompt_Lo,ci_r251_lo,,L1!E70（1 格；經轉接到 Cap_In!D251）
+L1_GapUnexplained,l1_gap_unexplained,,L1!D111（1 格；就在本模組的格）
+L1_GapUnexplained_Hi,l1_gap_unexplained_hi,,L1!F111（1 格；就在本模組的格）
+L1_GapUnexplained_Lo,l1_gap_unexplained_lo,,L1!E111（1 格；就在本模組的格）
+L1_HoldFleet25,ci_r336,,L1!D137（1 格；經轉接到 Cap_In!C336）
+L1_HoldFleet25_Hi,ci_r336_hi,,L1!F137（1 格；經轉接到 Cap_In!E336）
+L1_HoldFleet25_Lo,ci_r336_lo,,L1!E137（1 格；經轉接到 Cap_In!D336）
+L1_LReqFleet_Full,ci_r339,,L1!D140（1 格；經轉接到 Cap_In!C339）
+L1_LReqFleet_Full_Hi,ci_r339_hi,,L1!F140（1 格；經轉接到 Cap_In!E339）
+L1_LReqFleet_Full_Lo,ci_r339_lo,,L1!E140（1 格；經轉接到 Cap_In!D339）
+L1_LReqFleet_Id,ci_r289,,L1!D107（1 格；經轉接到 Cap_In!C289）
+L1_LReqFleet_IdNoK,ci_r315,,L1!D115（1 格；經轉接到 Cap_In!C315）
+L1_LReqFleet_IdNoK_Hi,ci_r315_hi,,L1!F115（1 格；經轉接到 Cap_In!E315）
+L1_LReqFleet_IdNoK_Lo,ci_r315_lo,,L1!E115（1 格；經轉接到 Cap_In!D315）
+L1_LReqFleet_Id_Hi,ci_r289_hi,,L1!F107（1 格；經轉接到 Cap_In!E289）
+L1_LReqFleet_Id_Lo,ci_r289_lo,,L1!E107（1 格；經轉接到 Cap_In!D289）
+L1_LReqFleet_VR200,ci_r288,,L1!D106（1 格；經轉接到 Cap_In!C288）
+L1_LReqFleet_VR200_Hi,ci_r288_hi,,L1!F106（1 格；經轉接到 Cap_In!E288）
+L1_LReqFleet_VR200_Lo,ci_r288_lo,,L1!E106（1 格；經轉接到 Cap_In!D288）
+L1_LTotalFleetV,ci_r312,,L1!D112（1 格；經轉接到 Cap_In!C312）
+L1_LTotalFleetVDisc,ci_r325,,L1!D116（1 格；經轉接到 Cap_In!C325）
+L1_LTotalFleetVDisc_Hi,ci_r325_hi,,L1!F116（1 格；經轉接到 Cap_In!E325）
+L1_LTotalFleetVDisc_Lo,ci_r325_lo,,L1!E116（1 格；經轉接到 Cap_In!D325）
+L1_LTotalFleetV_Hi,ci_r312_hi,,L1!F112（1 格；經轉接到 Cap_In!E312）
+L1_LTotalFleetV_Lo,ci_r312_lo,,L1!E112（1 格；經轉接到 Cap_In!D312）
+L1_MAPI,ci_r144,,L1!D80（1 格；經轉接到 Cap_In!C144）
+L1_MAPI_Hi,l1_mapi_hi,,L1!F80（1 格；就在本模組的格）
+L1_MAPI_Lo,l1_mapi_lo,,L1!E80（1 格；就在本模組的格）
+L1_MFleet_Px2026,ci_r284,,L1!D102（1 格；經轉接到 Cap_In!C284）
+L1_MFleet_Px2026_Hi,ci_r284_hi,,L1!F102（1 格；經轉接到 Cap_In!E284）
+L1_MFleet_Px2026_Lo,ci_r284_lo,,L1!E102（1 格；經轉接到 Cap_In!D284）
+L1_MImplied,ci_r94,,L1!D76（1 格；經轉接到 Cap_In!C94）
+L1_MSeat,ci_r146,,L1!D82（1 格；經轉接到 Cap_In!C146）
+L1_MSub,ci_r145,,L1!D81（1 格；經轉接到 Cap_In!C145）
+L1_M_2025,ci_r94,,L1!D117（1 格；經轉接到 Cap_In!C94）
+L1_MixFactorAPI,ci_r151,,L1!D83（1 格；經轉接到 Cap_In!C151）
+L1_PayRatio25,ci_r337,,L1!D138（1 格；經轉接到 Cap_In!C337）
+L1_PayRatio25_Hi,ci_r337_hi,,L1!F138（1 格；經轉接到 Cap_In!E337）
+L1_PayRatio25_Lo,ci_r337_lo,,L1!E138（1 格；經轉接到 Cap_In!D337）
+L1_PriceReqBE,l1_price_req_be,,L1!D93（1 格；就在本模組的格）
+L1_PriceReqBE_Hi,l1_price_req_be_hi,,L1!F93（1 格；就在本模組的格）
+L1_PriceReqBE_Lo,l1_price_req_be_lo,,L1!E93（1 格；就在本模組的格）
+L1_RevPerGW25,ci_r338,,L1!D139（1 格；經轉接到 Cap_In!C338）
+L1_RevPerGW25_Hi,ci_r338_hi,,L1!F139（1 格；經轉接到 Cap_In!E338）
+L1_RevPerGW25_Lo,ci_r338_lo,,L1!E139（1 格；經轉接到 Cap_In!D338）
+L1_ScaleServe2000,ci_r253,,L1!D90（1 格；經轉接到 Cap_In!C253）
+L1_ScaleServe2000_Hi,ci_r253_hi,,L1!F90（1 格；經轉接到 Cap_In!E253）
+L1_ScaleServe2000_Lo,ci_r253_lo,,L1!E90（1 格；經轉接到 Cap_In!D253）
+L1_ServeGW_GW25,ci_r332,,L1!D134（1 格；經轉接到 Cap_In!C332）
+L1_ServeGW_GW25_Hi,ci_r332_hi,,L1!F134（1 格；經轉接到 Cap_In!E332）
+L1_ServeGW_GW25_Lo,ci_r332_lo,,L1!E134（1 格；經轉接到 Cap_In!D332）
+L1_TokLedger_2026Q2,l1_tok_ledger_2026q2,,L1!D133（1 格；就在本模組的格）
+L1_TokLedger_2026Q2_Hi,l1_tok_ledger_2026q2_hi,,L1!F133（1 格；就在本模組的格）
+L1_TokLedger_2026Q2_Lo,l1_tok_ledger_2026q2_lo,,L1!E133（1 格；就在本模組的格）
+L1_TokLedger_GW25,ci_r335,,L1!D136（1 格；經轉接到 Cap_In!C335）
+L1_TokLedger_GW25_Hi,ci_r335_hi,,L1!F136（1 格；經轉接到 Cap_In!E335）
+L1_TokLedger_GW25_Lo,ci_r335_lo,,L1!E136（1 格；經轉接到 Cap_In!D335）
+L1_TokPaid_GW25,ci_r334,,L1!D135（1 格；經轉接到 Cap_In!C334）
+L1_TokPaid_GW25_Hi,ci_r334_hi,,L1!F135（1 格；經轉接到 Cap_In!E334）
+L1_TokPaid_GW25_Lo,ci_r334_lo,,L1!E135（1 格；經轉接到 Cap_In!D334）
+L1_TokPerPromptClose,ci_r179,,L1!D84（1 格；經轉接到 Cap_In!C179）
+L1_TokPerPromptClose_Hi,ci_r179_lo,,L1!F84（1 格；經轉接到 Cap_In!D179）
+L1_TokPerPromptClose_Lo,ci_r179_hi,,L1!E84（1 格；經轉接到 Cap_In!E179）

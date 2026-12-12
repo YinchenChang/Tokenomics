@@ -1,0 +1,73 @@
+name,dims,expr,unit,note_zh
+slo_tps,pt,ix_user_tps,tok/s,SLO＝該點實測的每用戶速度（evidence_inferencex.csv）
+meas_tps,pt,ix_chip_tps,tok/s/顆,實測每顆總 tok/s（evidence_inferencex.csv）
+peak_pf,pt,"where(bchip == ""TPUv7"", cand_peak_fp8_pf[cand_chip=TPUv7], where(bs_fp4 == 1, perf.peak_pf, b_peak_fp8_pf))",PF/GPU,計算用峰值：FP4 資料集用 perf 的 NVFP4 峰值；FP8 資料集用 FP8 dense 峰值；TPU v7 取 chip_specs_candidates（P0-B）
+hbm_gb,pt,"where(bchip == ""TPUv7"", cand_hbm_gb[cand_chip=TPUv7], perf.hbm_gb)",GB/GPU,HBM 容量（perf）；TPU v7 取 chip_specs_candidates（P0-B）
+hbm_bw_tbs,pt,"where(bchip == ""TPUv7"", cand_hbm_bw_tbs[cand_chip=TPUv7], perf.hbm_bw_tbs)",TB/s/GPU,HBM 頻寬（perf）；TPU v7 取 chip_specs_candidates（P0-B）
+ep_bw_tbs,pt,"where(bchip == ""TPUv7"", cand_interconnect_bidir_tbs[cand_chip=TPUv7] / 2, perf.ep_bw_tbs)",TB/s/GPU,EP 通訊頻寬（單向；perf）；TPU 取 ICI 雙向 ÷ 2（P0-B 3b，比照 NVLink 1.8 雙向記 0.9）
+ep_width_base,pt,"where(bchip == ""TPUv7"", tpu_ep_width_base, perf.ep_width_base)",GPU,decode EP 基準寬度（perf）；TPU 借 GB300（Analogy）
+spec_expert_bpp,pt,"where(bchip == ""TPUv7"", tpu_expert_bpp, where(bs_fp4 == 1, perf.spec_expert_bpp, bs_fp8_bpp))",B,專家權重 bytes/param：FP4 資料集用 perf（NVFP4 0.5625）；FP8 資料集 1 B
+spec_nonexp_bpp,pt,"where(bchip == ""TPUv7"", tpu_nonexp_bpp, perf.spec_nonexp_bpp)",B,非專家權重 bytes/param（perf）
+calib_eta_p,pt,"where(bchip == ""TPUv7"", perf.calib_eta_p[chip=GB300], perf.calib_eta_p)",%,η_p 現值（perf 的 Calib 橋接）；TPU 借 GB300（Analogy）
+calib_eta_d,pt,"where(bchip == ""TPUv7"", perf.calib_eta_d[chip=GB300], perf.calib_eta_d)",%,η_d 現值（perf 的 Calib 橋接）；TPU 借 GB300（Analogy）。tools/calib_fit.py 擬合時替換這一列
+calib_layer_lat_us,pt,"where(bchip == ""TPUv7"", perf.calib_layer_lat_us[chip=GB300], perf.calib_layer_lat_us)",µs,每層延遲現值（perf）；TPU 借 GB300（Analogy）。tools/calib_fit.py 擬合時替換這一列
+h_wb,,perf.h_wb,x,沿用 perf 的值
+h_kv,,perf.h_kv,x,沿用 perf 的值
+h_flop,,perf.h_flop,x,沿用 perf 的值
+h_etad,,perf.h_etad,x,沿用 perf 的值
+h_tl,,perf.h_tl,x,沿用 perf 的值
+prod_derate,,perf.prod_derate,x,沿用 perf 的值
+draft_accept,,perf.draft_accept,%,沿用 perf 的值
+hbm_reserve,,perf.hbm_reserve,%,沿用 perf 的值
+nonexp_hbm_cap,,perf.nonexp_hbm_cap,%,沿用 perf 的值
+exp_hbm_cap,,perf.exp_hbm_cap,%,沿用 perf 的值
+kv_read_eff,,perf.kv_read_eff,%,沿用 perf 的值
+ep_link_eff,,perf.ep_link_eff,%,沿用 perf 的值
+ep_bytes_per_elem,,perf.ep_bytes_per_elem,B,沿用 perf 的值
+bm_per_expert_params,bset,(bm_total_params - arch_active_params) / (layers * (bm_routed_total - routed_experts)),B,每個 routed expert 參數（Calib 第 112 列同法）
+arch_nonexp_params,bset,arch_active_params - layers * (routed_experts + bm_shared_experts) * bm_per_expert_params,B,非專家參數（Calib 第 113 列同法）
+arch_exp_params,bset,bm_total_params - arch_nonexp_params,B,專家參數（Calib 第 114 列同法）
+arch_kv_bpt,bset,bm_kv_bytes_layer * bm_kv_layers,B,KV bytes/token（Calib 第 108 列同法）
+attn_flops_per_tok,bset,(2 * bm_attn_heads * bm_qk_dim + 2 * bm_attn_heads * bm_v_dim) * bm_kv_layers,FLOP,注意力 FLOPs／被注意 token（Calib 第 109 列同法）
+expert_bpp,pt,@perf.expert_bpp,B,沿用 perf 的 expert_bpp 算式（同一份文字）
+nonexp_bpp,pt,@perf.nonexp_bpp,B,沿用 perf 的 nonexp_bpp 算式（同一份文字）
+active_params,pt,@perf.active_params,B,沿用 perf 的 active_params 算式（同一份文字）
+nonexp_params,pt,@perf.nonexp_params,B,沿用 perf 的 nonexp_params 算式（同一份文字）
+exp_params,pt,@perf.exp_params,B,沿用 perf 的 exp_params 算式（同一份文字）
+kv_bpt,pt,@perf.kv_bpt,B,沿用 perf 的 kv_bpt 算式（同一份文字）
+ctx_decode,pt,@perf.ctx_decode,tok,沿用 perf 的 ctx_decode 算式（同一份文字）
+ctx_prefill,pt,@perf.ctx_prefill,tok,沿用 perf 的 ctx_prefill 算式（同一份文字）
+accepted_per_step,,@perf.accepted_per_step,tok,沿用 perf 的 accepted_per_step 算式（同一份文字）
+eta_p,pt,@perf.eta_p,%,沿用 perf 的 eta_p 算式（同一份文字）
+eta_d,pt,@perf.eta_d,%,沿用 perf 的 eta_d 算式（同一份文字）
+layer_lat_us,pt,@perf.layer_lat_us,µs,沿用 perf 的 layer_lat_us 算式（同一份文字）
+attended_decode,pt,@perf.attended_decode,tok,沿用 perf 的 attended_decode 算式（同一份文字）
+flops_decode_g,pt,@perf.flops_decode_g,GFLOP,沿用 perf 的 flops_decode_g 算式（同一份文字）
+attended_prefill,pt,@perf.attended_prefill,tok,沿用 perf 的 attended_prefill 算式（同一份文字）
+flops_prefill_g,pt,@perf.flops_prefill_g,GFLOP,沿用 perf 的 flops_prefill_g 算式（同一份文字）
+hbm_avail_gb,pt,@perf.hbm_avail_gb,GB,沿用 perf 的 hbm_avail_gb 算式（同一份文字）
+attn_tp,pt,@perf.attn_tp,,沿用 perf 的 attn_tp 算式（同一份文字）
+ep_width,pt,@perf.ep_width,GPU,沿用 perf 的 ep_width 算式（同一份文字）
+weight_gb,pt,@perf.weight_gb,GB,沿用 perf 的 weight_gb 算式（同一份文字）
+weight_frac,pt,@perf.weight_frac,%,沿用 perf 的 weight_frac 算式（同一份文字）
+prefill_tps_gpu,pt,@perf.prefill_tps_gpu,tok/s,沿用 perf 的 prefill_tps_gpu 算式（同一份文字）
+t_fixed_ms,pt,@perf.t_fixed_ms,ms,沿用 perf 的 t_fixed_ms 算式（同一份文字）
+t_seq_compute_ms,pt,@perf.t_seq_compute_ms,ms,沿用 perf 的 t_seq_compute_ms 算式（同一份文字）
+t_seq_kv_ms,pt,@perf.t_seq_kv_ms,ms,沿用 perf 的 t_seq_kv_ms 算式（同一份文字）
+t_seq_ep_ms,pt,@perf.t_seq_ep_ms,ms,沿用 perf 的 t_seq_ep_ms 算式（同一份文字）
+t_seq_ms,pt,@perf.t_seq_ms,ms,沿用 perf 的 t_seq_ms 算式（同一份文字）
+seq_bind,pt,@perf.seq_bind,,沿用 perf 的 seq_bind 算式（同一份文字）
+batch_slo,pt,@perf.batch_slo,序列/GPU,沿用 perf 的 batch_slo 算式（同一份文字）
+batch_hbm,pt,@perf.batch_hbm,序列/GPU,沿用 perf 的 batch_hbm 算式（同一份文字）
+batch,pt,@perf.batch,序列/GPU,沿用 perf 的 batch 算式（同一份文字）
+decode_tps_gpu,pt,@perf.decode_tps_gpu,tok/s,沿用 perf 的 decode_tps_gpu 算式（同一份文字）
+user_tps,pt,@perf.user_tps,tok/s,沿用 perf 的 user_tps 算式（同一份文字）
+bench_binding,pt,"where(batch <= 0, ""SLO 不可達"", where(batch_slo <= batch_hbm, concat(""SLO（"", seq_bind, ""）""), ""HBM 容量""))",,綁定約束（perf binding 去掉 TTFT 判斷：InferenceX 不設 TTFT 上限）
+pred_tps,pt,"where(batch > 0, (isl + osl) / ((isl * (1 - cache_hit)) / prefill_tps_gpu + osl / decode_tps_gpu), 0)",tok/s/顆,模型預測每顆總 tok/s＝（ISL＋OSL）÷ 每請求 GPU 秒，P:D 依工作量配比（＝perf rack_tps÷每架顆數，但不設 TTFT 上限；同 Calib 第 85 列）
+ratio,pt,"where(pred_tps > 0, pred_tps / meas_tps, 0)",x,模型 ÷ 實測（Calib 第 86 列同法；1＝模型正好重現實測）
+user_gap,pt,user_tps / slo_tps,x,模型實際每用戶速度 ÷ SLO（＞1 表示 HBM 容量綁定、批次比 SLO 允許的小）
+agx_vr_over_gb300_meas,,ix_chip_tps[ixpt=agx_VR200_203] / ix_chip_tps[ixpt=agx_GB300_199],x,AgentX GLM-5.3 FP4 同表實測：VR200（203 tok/s/user）÷ GB300（199）每顆比
+agx_trn3_over_gb300_meas_hi,,ix_chip_tps[ixpt=agx_Trn3_144] / ix_chip_tps[ixpt=agx_GB300_168],x,同表實測：Trainium3（144 tok/s/user）÷ GB300（168）每顆比；Trainium3 互動度較低，對它有利，所以是上緣
+agx_trn3_over_gb300_meas_lo,,ix_chip_tps[ixpt=agx_Trn3_188] / ix_chip_tps[ixpt=agx_GB300_168],x,同表實測：Trainium3（188）÷ GB300（168）每顆比；Trainium3 互動度較高，是下緣
+perf_vr_over_gb300,tier,(perf.rack_tps[chip=VR200] / perf.gpus_per_rack[chip=VR200]) / (perf.rack_tps[chip=GB300] / perf.gpus_per_rack[chip=GB300]),x,perf 模型預測的每顆比 VR200÷GB300（各層級自己的 SLO、ISL/OSL、快取 55%、NVFP4）；與 AgentX 條件不同，只作並列
+p0c_trn3_over_gb300,,p0c_engine_trn3_over_gb300,x,P0-C 引擎每顆比 Trainium3÷GB300（Sol）；只作並列

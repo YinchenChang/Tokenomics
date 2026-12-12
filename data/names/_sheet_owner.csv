@@ -34,3 +34,4 @@ Unit_Cost_Prod,unit_cost_prod,段 F1（Unit_Cost 的生產折減鏡像；左半 
 Cap_In,cap_in_b,段 B（B 段：讀 Alloc 核心的凍結格改成算式；第 268 列整列由 cap_in 移來）
 Alloc_In,alloc_in_b,段 B（κ 推導表中讀 Alloc、Sens_Perf 的格改成算式）
 Sens_Train,sens_train,段 E2（C:AH 共 32 欄＝16 情境 × Sol、Astra，VR200；沒有凍結格）
+Sens_Rev,sens_rev,段 E3（第 5–17 列 13 個情境、第 20–21 列商業壽命；沒有凍結格；A 欄 5 個 TEXT 標籤只供顯示，放維度標籤）

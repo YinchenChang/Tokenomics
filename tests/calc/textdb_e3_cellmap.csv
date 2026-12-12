@@ -1,0 +1,97 @@
+module,sheet,cell,name,coords,status,note_zh
+sens_rev,Sens_Rev,B5,scn_value,srscn=base,const_text,文字常數「—」（這個情境沒有情境值）
+sens_rev,Sens_Rev,C5,sol_rev_over_hold,srscn=base,ok,
+sens_rev,Sens_Rev,D5,sol_rev_vs_base,srscn=base,ok,
+sens_rev,Sens_Rev,E5,fleet_rev_over_hold,srscn=base,ok,
+sens_rev,Sens_Rev,F5,fleet_rev_vs_base,srscn=base,ok,
+sens_rev,Sens_Rev,B6,scn_util_40,,input,
+sens_rev,Sens_Rev,B6,scn_value,srscn=util_40,input_echo,算式在這一格取到的就是輸入 scn_util_40
+sens_rev,Sens_Rev,C6,sol_rev_over_hold,srscn=util_40,ok,
+sens_rev,Sens_Rev,D6,sol_rev_vs_base,srscn=util_40,ok,
+sens_rev,Sens_Rev,E6,fleet_rev_over_hold,srscn=util_40,ok,
+sens_rev,Sens_Rev,F6,fleet_rev_vs_base,srscn=util_40,ok,
+sens_rev,Sens_Rev,B7,scn_util_80,,input,
+sens_rev,Sens_Rev,B7,scn_value,srscn=util_80,input_echo,算式在這一格取到的就是輸入 scn_util_80
+sens_rev,Sens_Rev,C7,sol_rev_over_hold,srscn=util_80,ok,
+sens_rev,Sens_Rev,D7,sol_rev_vs_base,srscn=util_80,ok,
+sens_rev,Sens_Rev,E7,fleet_rev_over_hold,srscn=util_80,ok,
+sens_rev,Sens_Rev,F7,fleet_rev_vs_base,srscn=util_80,ok,
+sens_rev,Sens_Rev,A8,,srscn=disc_lo,label,dims:srscn:disc_lo
+sens_rev,Sens_Rev,B8,scn_value,srscn=disc_lo,ok,
+sens_rev,Sens_Rev,C8,sol_rev_over_hold,srscn=disc_lo,ok,
+sens_rev,Sens_Rev,D8,sol_rev_vs_base,srscn=disc_lo,ok,
+sens_rev,Sens_Rev,E8,fleet_rev_over_hold,srscn=disc_lo,ok,
+sens_rev,Sens_Rev,F8,fleet_rev_vs_base,srscn=disc_lo,ok,
+sens_rev,Sens_Rev,A9,,srscn=disc_hi,label,dims:srscn:disc_hi
+sens_rev,Sens_Rev,B9,scn_value,srscn=disc_hi,ok,
+sens_rev,Sens_Rev,C9,sol_rev_over_hold,srscn=disc_hi,ok,
+sens_rev,Sens_Rev,D9,sol_rev_vs_base,srscn=disc_hi,ok,
+sens_rev,Sens_Rev,E9,fleet_rev_over_hold,srscn=disc_hi,ok,
+sens_rev,Sens_Rev,F9,fleet_rev_vs_base,srscn=disc_hi,ok,
+sens_rev,Sens_Rev,B10,scn_cachehit_30,,input,
+sens_rev,Sens_Rev,B10,scn_value,srscn=cachehit_30,input_echo,算式在這一格取到的就是輸入 scn_cachehit_30
+sens_rev,Sens_Rev,C10,sol_rev_over_hold,srscn=cachehit_30,ok,
+sens_rev,Sens_Rev,D10,sol_rev_vs_base,srscn=cachehit_30,ok,
+sens_rev,Sens_Rev,E10,fleet_rev_over_hold,srscn=cachehit_30,const_text,文字常數「—」（這個情境不算機隊）
+sens_rev,Sens_Rev,F10,fleet_rev_vs_base,srscn=cachehit_30,const_text,文字常數「—」（這個情境不算機隊）
+sens_rev,Sens_Rev,B11,scn_cachehit_75,,input,
+sens_rev,Sens_Rev,B11,scn_value,srscn=cachehit_75,input_echo,算式在這一格取到的就是輸入 scn_cachehit_75
+sens_rev,Sens_Rev,C11,sol_rev_over_hold,srscn=cachehit_75,ok,
+sens_rev,Sens_Rev,D11,sol_rev_vs_base,srscn=cachehit_75,ok,
+sens_rev,Sens_Rev,E11,fleet_rev_over_hold,srscn=cachehit_75,const_text,文字常數「—」（這個情境不算機隊）
+sens_rev,Sens_Rev,F11,fleet_rev_vs_base,srscn=cachehit_75,const_text,文字常數「—」（這個情境不算機隊）
+sens_rev,Sens_Rev,B12,scn_serve_30,,input,
+sens_rev,Sens_Rev,B12,scn_value,srscn=serve_30,input_echo,算式在這一格取到的就是輸入 scn_serve_30
+sens_rev,Sens_Rev,C12,sol_rev_over_hold,srscn=serve_30,ok,
+sens_rev,Sens_Rev,D12,sol_rev_vs_base,srscn=serve_30,ok,
+sens_rev,Sens_Rev,E12,fleet_rev_over_hold,srscn=serve_30,ok,
+sens_rev,Sens_Rev,F12,fleet_rev_vs_base,srscn=serve_30,ok,
+sens_rev,Sens_Rev,B13,scn_serve_60,,input,
+sens_rev,Sens_Rev,B13,scn_value,srscn=serve_60,input_echo,算式在這一格取到的就是輸入 scn_serve_60
+sens_rev,Sens_Rev,C13,sol_rev_over_hold,srscn=serve_60,ok,
+sens_rev,Sens_Rev,D13,sol_rev_vs_base,srscn=serve_60,ok,
+sens_rev,Sens_Rev,E13,fleet_rev_over_hold,srscn=serve_60,ok,
+sens_rev,Sens_Rev,F13,fleet_rev_vs_base,srscn=serve_60,ok,
+sens_rev,Sens_Rev,B14,scn_free_35,,input,
+sens_rev,Sens_Rev,B14,scn_value,srscn=free_35,input_echo,算式在這一格取到的就是輸入 scn_free_35
+sens_rev,Sens_Rev,C14,sol_rev_over_hold,srscn=free_35,ok,
+sens_rev,Sens_Rev,D14,sol_rev_vs_base,srscn=free_35,ok,
+sens_rev,Sens_Rev,E14,fleet_rev_over_hold,srscn=free_35,ok,
+sens_rev,Sens_Rev,F14,fleet_rev_vs_base,srscn=free_35,ok,
+sens_rev,Sens_Rev,B15,scn_free_60,,input,
+sens_rev,Sens_Rev,B15,scn_value,srscn=free_60,input_echo,算式在這一格取到的就是輸入 scn_free_60
+sens_rev,Sens_Rev,C15,sol_rev_over_hold,srscn=free_60,ok,
+sens_rev,Sens_Rev,D15,sol_rev_vs_base,srscn=free_60,ok,
+sens_rev,Sens_Rev,E15,fleet_rev_over_hold,srscn=free_60,ok,
+sens_rev,Sens_Rev,F15,fleet_rev_vs_base,srscn=free_60,ok,
+sens_rev,Sens_Rev,B16,scn_value,srscn=frontier_px,const_text,文字常數「—」（這個情境沒有情境值）
+sens_rev,Sens_Rev,C16,sol_rev_over_hold,srscn=frontier_px,ok,
+sens_rev,Sens_Rev,D16,sol_rev_vs_base,srscn=frontier_px,ok,
+sens_rev,Sens_Rev,E16,fleet_rev_over_hold,srscn=frontier_px,const_text,文字常數「—」（這個情境不算機隊）
+sens_rev,Sens_Rev,F16,fleet_rev_vs_base,srscn=frontier_px,const_text,文字常數「—」（這個情境不算機隊）
+sens_rev,Sens_Rev,A17,,srscn=cap_x7,label,dims:srscn:cap_x7
+sens_rev,Sens_Rev,B17,scn_cap_compute_mult,,input,
+sens_rev,Sens_Rev,B17,scn_value,srscn=cap_x7,input_echo,算式在這一格取到的就是輸入 scn_cap_compute_mult
+sens_rev,Sens_Rev,C17,sol_rev_over_hold,srscn=cap_x7,ok,
+sens_rev,Sens_Rev,D17,sol_rev_vs_base,srscn=cap_x7,ok,
+sens_rev,Sens_Rev,E17,fleet_rev_over_hold,srscn=cap_x7,ok,
+sens_rev,Sens_Rev,F17,fleet_rev_vs_base,srscn=cap_x7,ok,
+sens_rev,Sens_Rev,B18,scn_cap_eps,,input,
+sens_rev,Sens_Rev,A20,,srlife=life_lo,label,dims:srlife:life_lo
+sens_rev,Sens_Rev,B20,life_scn_months,srlife=life_lo,ok,
+sens_rev,Sens_Rev,C20,sol_amort_bu_at_life,srlife=life_lo,ok,
+sens_rev,Sens_Rev,D20,sol_amort_bu_vs_base,srlife=life_lo,ok,
+sens_rev,Sens_Rev,A21,,srlife=life_hi,label,dims:srlife:life_hi
+sens_rev,Sens_Rev,B21,life_scn_months,srlife=life_hi,ok,
+sens_rev,Sens_Rev,C21,sol_amort_bu_at_life,srlife=life_hi,ok,
+sens_rev,Sens_Rev,D21,sol_amort_bu_vs_base,srlife=life_hi,ok,
+sens_rev,L1,E26,l1_rev_gw_vr200_util_lo,tier=Luna,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_lo，算出的值須等於此格
+sens_rev,L1,E27,l1_rev_gw_vr200_util_lo,tier=Sol,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_lo，算出的值須等於此格
+sens_rev,L1,E28,l1_rev_gw_vr200_util_lo,tier=Astra,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_lo，算出的值須等於此格
+sens_rev,L1,E151,l1_rev_gw_vr200_util_lo,tier=Terra,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_lo，算出的值須等於此格
+sens_rev,L1,E29,l1_rev_gw_fleet_vr200_util_lo,,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_fleet_vr200_util_lo，算出的值須等於此格
+sens_rev,L1,F26,l1_rev_gw_vr200_util_hi,tier=Luna,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_hi，算出的值須等於此格
+sens_rev,L1,F27,l1_rev_gw_vr200_util_hi,tier=Sol,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_hi，算出的值須等於此格
+sens_rev,L1,F28,l1_rev_gw_vr200_util_hi,tier=Astra,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_hi，算出的值須等於此格
+sens_rev,L1,F151,l1_rev_gw_vr200_util_hi,tier=Terra,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_vr200_util_hi，算出的值須等於此格
+sens_rev,L1,F29,l1_rev_gw_fleet_vr200_util_hi,,face,L1 上另有運算的格：公式已就地翻成 sens_rev.l1_rev_gw_fleet_vr200_util_hi，算出的值須等於此格

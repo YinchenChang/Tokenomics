@@ -429,3 +429,26 @@ alscn,mix_all_gb200,14,服務世代組合：全 GB200,v22.6 Alloc G 節第 94 �
 alscn,mix_all_vr200,15,服務世代組合：全 VR200,v22.6 Alloc G 節第 95 列（情境列）與第 111 列（檢查列）,
 alrow,scn,1,情境列,v22.6 Alloc G 節第 81–95 列：該情境的輸入取區間端點（或指定的世代組合），其餘輸入為基準,
 alrow,chk,2,檢查列（輸入全為基準）,v22.6 Alloc G 節第 97–111 列：同一套公式、輸入全部改回基準；供 X 欄自我檢查,
+srkind,base,1,基準,v22.6 Sens_Rev 的情境類別（段 E3）：Cap_In 基準；兩個倍數都是 1,
+srkind,util,2,利用率,v22.6 Sens_Rev 的情境類別（段 E3）：營收與服務 token 同比；持有成本不變。倍數＝情境利用率 ÷ 基準利用率,
+srkind,disc,3,折扣,v22.6 Sens_Rev 的情境類別（段 E3）：倍數＝（1 − 情境折扣）÷（1 − 基準折扣）,
+srkind,cachehit,4,快取命中 χ,v22.6 Sens_Rev 的情境類別（段 E3）：只算 Sol 混合牌價：倍數＝情境命中率下的混合牌價 ÷ 基準命中率下的混合牌價；機隊欄不算（文字「—」）,
+srkind,serve_share,5,對外服務占機隊,v22.6 Sens_Rev 的情境類別（段 E3）：單一層級滿載不受影響（Sol 倍數 1）；機隊倍數＝情境占比 ÷ 基準占比,
+srkind,free_share,6,免費占服務,v22.6 Sens_Rev 的情境類別（段 E3）：單一層級滿載不受影響（Sol 倍數 1）；機隊倍數＝（1 − 情境免費占比）÷（1 − 基準免費占比）,
+srkind,frontier,7,前緣單價取代 OpenAI,v22.6 Sens_Rev 的情境類別（段 E3）：Sol 倍數＝前緣有效單價 ÷ OpenAI 有效單價；機隊欄不算（文字「—」）,
+srkind,cap_mult,8,有效算力量級（能力 ∝ 有效算力^ε）,v22.6 Sens_Rev 的情境類別（段 E3）：倍數＝情境有效算力倍數^ε ÷ Sol 現行的能力單價倍數；不入基準,
+srscn,base,1,基準,v22.6 Sens_Rev 第 5 列（類別：基準）,srkind=base
+srscn,util_40,2,利用率 40%,v22.6 Sens_Rev 第 6 列（類別：利用率）,srkind=util
+srscn,util_80,3,利用率 80%,v22.6 Sens_Rev 第 7 列（類別：利用率）,srkind=util
+srscn,disc_lo,4,折扣 10%,v22.6 Sens_Rev 第 8 列（類別：折扣）；標籤是活頁簿用 TEXT 組出的文字，這裡取 v22.6 算出的結果，不隨情境值更新,srkind=disc
+srscn,disc_hi,5,折扣 40%,v22.6 Sens_Rev 第 9 列（類別：折扣）；標籤是活頁簿用 TEXT 組出的文字，這裡取 v22.6 算出的結果，不隨情境值更新,srkind=disc
+srscn,cachehit_30,6,快取命中 χ 30%,v22.6 Sens_Rev 第 10 列（類別：快取命中 χ）,srkind=cachehit
+srscn,cachehit_75,7,快取命中 χ 75%,v22.6 Sens_Rev 第 11 列（類別：快取命中 χ）,srkind=cachehit
+srscn,serve_30,8,對外服務占機隊 30%,v22.6 Sens_Rev 第 12 列（類別：對外服務占機隊）,srkind=serve_share
+srscn,serve_60,9,對外服務占機隊 60%,v22.6 Sens_Rev 第 13 列（類別：對外服務占機隊）,srkind=serve_share
+srscn,free_35,10,免費占服務 35%,v22.6 Sens_Rev 第 14 列（類別：免費占服務）,srkind=free_share
+srscn,free_60,11,免費占服務 60%,v22.6 Sens_Rev 第 15 列（類別：免費占服務）,srkind=free_share
+srscn,frontier_px,12,前緣單價取代 OpenAI（Sol）,v22.6 Sens_Rev 第 16 列（類別：前緣單價取代 OpenAI）,srkind=frontier
+srscn,cap_x7,13,ε＝0.5、有效算力 ×7（J8 缺口全數轉為能力）,v22.6 Sens_Rev 第 17 列（類別：有效算力量級（能力 ∝ 有效算力^ε））；標籤是活頁簿用 TEXT 組出的文字，這裡取 v22.6 算出的結果，不隨情境值更新,srkind=cap_mult
+srlife,life_lo,1,壽命 6 個月,v22.6 Sens_Rev 第 20 列（Sol 攤提對商業壽命）；標籤是活頁簿用 TEXT 組出的文字，這裡取 v22.6 算出的結果，不隨情境值更新,
+srlife,life_hi,2,壽命 24 個月,v22.6 Sens_Rev 第 21 列（Sol 攤提對商業壽命）；標籤是活頁簿用 TEXT 組出的文字，這裡取 v22.6 算出的結果，不隨情境值更新,

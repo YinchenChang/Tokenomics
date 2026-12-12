@@ -214,7 +214,7 @@ L1_PayRatio25,L1,L1,L1!D138,5,轉接,轉接=1,Cap_In,5/5,yes,cap_in_b.ci_r337;ca
 L1_PayRatio25_Hi,L1,L1,L1!F138,5,轉接,轉接=1,Cap_In,5/5,yes,cap_in_b.ci_r337_hi;cap_in_b.ci_r337_lo;cap_in_b.l1_ext_none,cap_in_b.ci_r337_hi,,
 L1_PayRatio25_Lo,L1,L1,L1!E138,5,轉接,轉接=1,Cap_In,5/5,yes,cap_in_b.ci_r337_lo;cap_in_b.ci_r337_hi;cap_in_b.l1_ext_none,cap_in_b.ci_r337_lo,,
 L1_PriceReqBE,L1,L1,L1!D93,5,另有運算,另有運算=1,L1,3/5,no,cap_in_b.l1_price_req_be;cap_in_b.l1_price_req_be_lo;cap_in_b.l1_price_req_be_hi,cap_in_b.l1_price_req_be,L1,
-L1_RevGW_Fleet_VR200,L1,L1,L1!D29,3,轉接,轉接=1,Theory_Rev,1/3,no,theory_rev.tr_fleet_rev_total,theory_rev.tr_fleet_rev_total[gen=VR200],L1,
+L1_RevGW_Fleet_VR200,L1,L1,L1!D29,3,轉接,轉接=1,Theory_Rev,3/3,yes,theory_rev.tr_fleet_rev_total;sens_rev.l1_rev_gw_fleet_vr200_util_lo;sens_rev.l1_rev_gw_fleet_vr200_util_hi,theory_rev.tr_fleet_rev_total[gen=VR200],,
 L1_RevGW_PQ_VR200,L1,L1,L1!D129,5,另有運算,另有運算=1,,0/5,no,,,L1,
 L1_RevGW_PQ_VR200_FY,L1,L1,L1!D130,5,另有運算,另有運算=1,,0/5,no,,,L1,
 L1_RevGW_PQ_VR200_FY_Hi,L1,L1,L1!F130,5,另有運算,另有運算=1,,0/5,no,,,L1,

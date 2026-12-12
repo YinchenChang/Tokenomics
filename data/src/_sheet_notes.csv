@@ -1,0 +1,25 @@
+sheet,xlsx_row,text
+SRC_HW,1,SRC_HW — 第 0 層 Source：晶片與機架的規格、功率、價格
+SRC_HW,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_HW,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。
+SRC_DC,1,SRC_DC — 第 0 層 Source：廠房資本支出、電價、折舊慣例、外部成本參照
+SRC_DC,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_DC,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。
+SRC_Model,1,SRC_Model — 第 0 層 Source：模型架構與訓練揭露
+SRC_Model,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_Model,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。
+SRC_Perf,1,SRC_Perf — 第 0 層 Source：推論與訓練量測（InferenceX、MLPerf、自揭）及量測條件
+SRC_Perf,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_Perf,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。
+SRC_Price,1,SRC_Price — 第 0 層 Source：API 牌價與算力租金（廠商牌價、新雲價目、第三方推算）
+SRC_Price,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_Price,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。 ｜v5.29：X–AB 為價格分層欄（價格層、合約期、客戶規模、可中斷性、計價單位；既有紀錄留空，待 chat 端填）；檢查公式欄移至 AC–AE、鍵欄 AM
+SRC_Cap,1,SRC_Cap — 第 0 層 Source：能力評測（Artificial Analysis 指數、METR 時間範圍）
+SRC_Cap,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_Cap,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。
+SRC_Harness,1,SRC_Harness — 第 0 層 Source：harness 與代理的 token 倍數、成功率、成本（ARC-AGI-3、廠商揭露）
+SRC_Harness,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_Harness,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。
+SRC_Demand,1,SRC_Demand — 第 0 層 Source：需求與支出揭露（實驗室推論／訓練支出、營收、算力規模）
+SRC_Demand,2,只存已取得的原始訊息（非計算、非假設；G1）。藍字＝原始值，由本活頁簿擁有；模型頁以公式連結 SRC_ID 具名範圍。新訊息先登錄 DB_Evidence，比較後擇優寫入（G2–G6）。X–Z 欄為檢查公式（builder 每次重建）。
+SRC_Demand,3,來源等級：A＝Andy、1＝一手且已讀原文、2＝二手已讀或一手文件轉載、3＝模型內建知識、只見摘錄或待查核（G0-7）。狀態：Active／Alt（口徑不同或多家獨立估計並列，G13）／Superseded。

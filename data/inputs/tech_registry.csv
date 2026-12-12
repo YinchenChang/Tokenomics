@@ -1,0 +1,305 @@
+name,tech,hook,trstat,value,unit,tag,low,high,source,date,note_zh
+tr_mult_lo,T01,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!E5；來源欄：證據標記 Q5：Verified｜DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T02,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!E6；來源欄：證據標記 Q6：Verified｜DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T03,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!E7；來源欄：證據標記 Q7：Verified｜DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T04,,,1.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!E8；來源欄：證據標記 Q8：Interested-party｜DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T05,,,1.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!E9；來源欄：證據標記 Q9：Interested-party｜DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T06,,,0.7,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!E10；來源欄：證據標記 Q10：Interested-party｜Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T07,,,1.5,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!E11；來源欄：證據標記 Q11：Interested-party｜倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T08,,,1.5,x,Assumed,,,v22.6 活頁簿 Tech_Registry!E12；來源欄：證據標記 Q12：Assumed｜同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_lo,T09,,,1.5,x,Assumed,,,v22.6 活頁簿 Tech_Registry!E13；來源欄：證據標記 Q13：Assumed｜迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_lo,T10,,,1.2,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!E14；來源欄：證據標記 Q14：Interested-party｜旗艦模型公開採用：DeepSeek V4.1（幾乎全部 RL 與 OPD，S45）、Zhipu GLM-5（slime，S46）、Moonshot Kimi-Researcher（完全非同步 rollout，S47）、Meta Llama 3（LlamaRL，S48）。閉源四家未找到披露。v5.6 起併入基準：Train_In rollout 效率 0.85（Andy 2026-10-01 決定 (a)）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_lo,T11,,,0.5,x,Assumed,,,v22.6 活頁簿 Tech_Registry!E15；來源欄：證據標記 Q15：Assumed｜FP8 → FP4 KV：bytes × 0.5；準確率損失待查,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_lo,T12,,,1.0,x,Assumed,,,"v22.6 活頁簿 Tech_Registry!E16；來源欄：證據標記 Q16：Assumed｜v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估",,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_base,T01,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!F5；來源欄：證據標記 Q5：Verified｜DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_base,T02,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!F6；來源欄：證據標記 Q6：Verified｜DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_base,T03,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!F7；來源欄：證據標記 Q7：Verified｜DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_base,T04,,,1.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!F8；來源欄：證據標記 Q8：Interested-party｜DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_base,T05,,,1.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!F9；來源欄：證據標記 Q9：Interested-party｜DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_base,T06,,,0.85,x,Interested-party,0.7,1.0,v22.6 活頁簿 Tech_Registry!F10；來源欄：證據標記 Q10：Interested-party｜Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數,,tag 取自同列 Q 欄「證據標記」（整列共用）；low／high 取自同列 E、G 欄（倍數 低／高）
+tr_mult_base,T07,,,2.0,x,Interested-party,1.5,3.0,v22.6 活頁簿 Tech_Registry!F11；來源欄：證據標記 Q11：Interested-party｜倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計,,tag 取自同列 Q 欄「證據標記」（整列共用）；low／high 取自同列 E、G 欄（倍數 低／高）
+tr_mult_base,T08,,,2.0,x,Assumed,1.5,4.0,v22.6 活頁簿 Tech_Registry!F12；來源欄：證據標記 Q12：Assumed｜同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理,,tag 取自同列 Q 欄「證據標記」（整列共用）；low／high 取自同列 E、G 欄（倍數 低／高）
+tr_mult_base,T09,,,2.0,x,Assumed,1.5,4.0,v22.6 活頁簿 Tech_Registry!F13；來源欄：證據標記 Q13：Assumed｜迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關,,tag 取自同列 Q 欄「證據標記」（整列共用）；low／high 取自同列 E、G 欄（倍數 低／高）
+tr_mult_base,T10,,,1.4,x,Interested-party,1.2,1.6,v22.6 活頁簿 Tech_Registry!F14；來源欄：證據標記 Q14：Interested-party｜旗艦模型公開採用：DeepSeek V4.1（幾乎全部 RL 與 OPD，S45）、Zhipu GLM-5（slime，S46）、Moonshot Kimi-Researcher（完全非同步 rollout，S47）、Meta Llama 3（LlamaRL，S48）。閉源四家未找到披露。v5.6 起併入基準：Train_In rollout 效率 0.85（Andy 2026-10-01 決定 (a)）,,tag 取自同列 Q 欄「證據標記」（整列共用）；low／high 取自同列 E、G 欄（倍數 低／高）
+tr_mult_base,T11,,,0.5,x,Assumed,0.5,0.75,v22.6 活頁簿 Tech_Registry!F15；來源欄：證據標記 Q15：Assumed｜FP8 → FP4 KV：bytes × 0.5；準確率損失待查,,tag 取自同列 Q 欄「證據標記」（整列共用）；low／high 取自同列 E、G 欄（倍數 低／高）
+tr_mult_base,T12,,,1.0,x,Assumed,,,"v22.6 活頁簿 Tech_Registry!F16；來源欄：證據標記 Q16：Assumed｜v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估",,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_hi,T01,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!G5；來源欄：證據標記 Q5：Verified｜DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T02,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!G6；來源欄：證據標記 Q6：Verified｜DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T03,,,1.0,x,Verified,,,v22.6 活頁簿 Tech_Registry!G7；來源欄：證據標記 Q7：Verified｜DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T04,,,1.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!G8；來源欄：證據標記 Q8：Interested-party｜DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T05,,,1.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!G9；來源欄：證據標記 Q9：Interested-party｜DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T06,,,1.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!G10；來源欄：證據標記 Q10：Interested-party｜Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T07,,,3.0,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!G11；來源欄：證據標記 Q11：Interested-party｜倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T08,,,4.0,x,Assumed,,,v22.6 活頁簿 Tech_Registry!G12；來源欄：證據標記 Q12：Assumed｜同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_hi,T09,,,4.0,x,Assumed,,,v22.6 活頁簿 Tech_Registry!G13；來源欄：證據標記 Q13：Assumed｜迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_hi,T10,,,1.6,x,Interested-party,,,v22.6 活頁簿 Tech_Registry!G14；來源欄：證據標記 Q14：Interested-party｜旗艦模型公開採用：DeepSeek V4.1（幾乎全部 RL 與 OPD，S45）、Zhipu GLM-5（slime，S46）、Moonshot Kimi-Researcher（完全非同步 rollout，S47）、Meta Llama 3（LlamaRL，S48）。閉源四家未找到披露。v5.6 起併入基準：Train_In rollout 效率 0.85（Andy 2026-10-01 決定 (a)）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_mult_hi,T11,,,0.75,x,Assumed,,,v22.6 活頁簿 Tech_Registry!G15；來源欄：證據標記 Q15：Assumed｜FP8 → FP4 KV：bytes × 0.5；準確率損失待查,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_mult_hi,T12,,,1.0,x,Assumed,,,"v22.6 活頁簿 Tech_Registry!G16；來源欄：證據標記 Q16：Assumed｜v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估",,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_case,T01,,,2.0,選擇,Verified,,,v22.6 活頁簿 Tech_Registry!H5；來源欄：證據標記 Q5：Verified｜DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T02,,,2.0,選擇,Verified,,,v22.6 活頁簿 Tech_Registry!H6；來源欄：證據標記 Q6：Verified｜DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T03,,,2.0,選擇,Verified,,,v22.6 活頁簿 Tech_Registry!H7；來源欄：證據標記 Q7：Verified｜DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T04,,,2.0,選擇,Interested-party,,,v22.6 活頁簿 Tech_Registry!H8；來源欄：證據標記 Q8：Interested-party｜DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T05,,,2.0,選擇,Interested-party,,,v22.6 活頁簿 Tech_Registry!H9；來源欄：證據標記 Q9：Interested-party｜DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T06,,,2.0,選擇,Interested-party,,,v22.6 活頁簿 Tech_Registry!H10；來源欄：證據標記 Q10：Interested-party｜Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T07,,,2.0,選擇,Interested-party,,,v22.6 活頁簿 Tech_Registry!H11；來源欄：證據標記 Q11：Interested-party｜倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T08,,,2.0,選擇,Assumed,,,v22.6 活頁簿 Tech_Registry!H12；來源欄：證據標記 Q12：Assumed｜同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_case,T09,,,2.0,選擇,Assumed,,,v22.6 活頁簿 Tech_Registry!H13；來源欄：證據標記 Q13：Assumed｜迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_case,T10,,,2.0,選擇,Interested-party,,,v22.6 活頁簿 Tech_Registry!H14；來源欄：證據標記 Q14：Interested-party｜旗艦模型公開採用：DeepSeek V4.1（幾乎全部 RL 與 OPD，S45）、Zhipu GLM-5（slime，S46）、Moonshot Kimi-Researcher（完全非同步 rollout，S47）、Meta Llama 3（LlamaRL，S48）。閉源四家未找到披露。v5.6 起併入基準：Train_In rollout 效率 0.85（Andy 2026-10-01 決定 (a)）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_case,T11,,,2.0,選擇,Assumed,,,v22.6 活頁簿 Tech_Registry!H15；來源欄：證據標記 Q15：Assumed｜FP8 → FP4 KV：bytes × 0.5；準確率損失待查,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_case,T12,,,2.0,選擇,Assumed,,,"v22.6 活頁簿 Tech_Registry!H16；來源欄：證據標記 Q16：Assumed｜v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估",,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_labs_t01,,,,3.0,家,Verified,,,v22.6 活頁簿 Tech_Registry!J5；來源欄：證據標記 Q5：Verified｜DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t01 表示
+tr_labs_t02,,,,3.0,家,Verified,,,v22.6 活頁簿 Tech_Registry!J6；來源欄：證據標記 Q6：Verified｜DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t02 表示
+tr_labs_t03,,,,2.0,家,Verified,,,v22.6 活頁簿 Tech_Registry!J7；來源欄：證據標記 Q7：Verified｜DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準,,tag 取自同列 Q 欄「證據標記」（整列共用）；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t03 表示
+tr_labs_t04,,,,2.0,家,Interested-party,,,v22.6 活頁簿 Tech_Registry!J8；來源欄：證據標記 Q8：Interested-party｜DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t04 表示
+tr_labs_t05,,,,2.0,家,Interested-party,,,v22.6 活頁簿 Tech_Registry!J9；來源欄：證據標記 Q9：Interested-party｜DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t05 表示
+tr_labs_t06,,,,2.0,家,Interested-party,,,v22.6 活頁簿 Tech_Registry!J10；來源欄：證據標記 Q10：Interested-party｜Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數,,tag 取自同列 Q 欄「證據標記」（整列共用）；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t06 表示
+tr_labs_t07,,,,1.0,家,Interested-party,,,v22.6 活頁簿 Tech_Registry!J11；來源欄：證據標記 Q11：Interested-party｜倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計,,tag 取自同列 Q 欄「證據標記」（整列共用）；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t07 表示
+tr_labs_t08,,,,0.0,家,Assumed,,,v22.6 活頁簿 Tech_Registry!J12；來源欄：證據標記 Q12：Assumed｜同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t08 表示
+tr_labs_t09,,,,0.0,家,Assumed,,,v22.6 活頁簿 Tech_Registry!J13；來源欄：證據標記 Q13：Assumed｜迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t09 表示
+tr_labs_t11,,,,1.0,家,Assumed,,,v22.6 活頁簿 Tech_Registry!J15；來源欄：證據標記 Q15：Assumed｜FP8 → FP4 KV：bytes × 0.5；準確率損失待查,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t11 表示
+tr_labs_t12,,,,0.0,家,Assumed,,,"v22.6 活頁簿 Tech_Registry!J16；來源欄：證據標記 Q16：Assumed｜v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估",,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補；混合列：tr_labs 為算式，本格在活頁簿為常數，以純量輸入 tr_labs_t12 表示
+tr_adopt,T01,,,1.0,%,Verified,,,v22.6 活頁簿 Tech_Registry!N5；來源欄：證據標記 Q5：Verified｜DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T02,,,1.0,%,Verified,,,v22.6 活頁簿 Tech_Registry!N6；來源欄：證據標記 Q6：Verified｜DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T03,,,1.0,%,Verified,,,v22.6 活頁簿 Tech_Registry!N7；來源欄：證據標記 Q7：Verified｜DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T04,,,1.0,%,Interested-party,,,v22.6 活頁簿 Tech_Registry!N8；來源欄：證據標記 Q8：Interested-party｜DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T05,,,1.0,%,Interested-party,,,v22.6 活頁簿 Tech_Registry!N9；來源欄：證據標記 Q9：Interested-party｜DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T06,,,1.0,%,Interested-party,,,v22.6 活頁簿 Tech_Registry!N10；來源欄：證據標記 Q10：Interested-party｜Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T07,,,1.0,%,Interested-party,,,v22.6 活頁簿 Tech_Registry!N11；來源欄：證據標記 Q11：Interested-party｜倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T08,,,1.0,%,Assumed,,,v22.6 活頁簿 Tech_Registry!N12；來源欄：證據標記 Q12：Assumed｜同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_adopt,T09,,,1.0,%,Assumed,,,v22.6 活頁簿 Tech_Registry!N13；來源欄：證據標記 Q13：Assumed｜迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_adopt,T10,,,1.0,%,Interested-party,,,v22.6 活頁簿 Tech_Registry!N14；來源欄：證據標記 Q14：Interested-party｜旗艦模型公開採用：DeepSeek V4.1（幾乎全部 RL 與 OPD，S45）、Zhipu GLM-5（slime，S46）、Moonshot Kimi-Researcher（完全非同步 rollout，S47）、Meta Llama 3（LlamaRL，S48）。閉源四家未找到披露。v5.6 起併入基準：Train_In rollout 效率 0.85（Andy 2026-10-01 決定 (a)）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_adopt,T11,,,1.0,%,Assumed,,,v22.6 活頁簿 Tech_Registry!N15；來源欄：證據標記 Q15：Assumed｜FP8 → FP4 KV：bytes × 0.5；準確率損失待查,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_adopt,T12,,,1.0,%,Assumed,,,"v22.6 活頁簿 Tech_Registry!N16；來源欄：證據標記 Q16：Assumed｜v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估",,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_switch,T01,,,1.0,0／1,Verified,,,v22.6 活頁簿 Tech_Registry!O5；來源欄：證據標記 Q5：Verified｜DeepSeek V3／V4、GLM-4.5、MiMo 公開採用；已在 Serving 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T02,,,1.0,0／1,Verified,,,v22.6 活頁簿 Tech_Registry!O6；來源欄：證據標記 Q6：Verified｜DeepSeek V4 CSA/HCA、DeepSeek／GLM 稀疏注意力、Qwen3-Next 混合注意力；Luna／Sol 基準已含（S27、S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T03,,,1.0,0／1,Verified,,,v22.6 活頁簿 Tech_Registry!O7；來源欄：證據標記 Q7：Verified｜DeepSeek V4 原生 FP4 專家權重、OpenAI gpt-oss MXFP4；已在基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T04,,,1.0,0／1,Interested-party,,,v22.6 活頁簿 Tech_Registry!O8；來源欄：證據標記 Q8：Interested-party｜DeepSeek V4：主權重量化到 FP4 再反量化到 FP8 計算，沿用 FP8 訓練框架（S35）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T05,,,1.0,0／1,Interested-party,,,v22.6 活頁簿 Tech_Registry!O9；來源欄：證據標記 Q9：Interested-party｜DeepSeek V4（專家 SFT＋GRPO 後以 on-policy 蒸餾整合，S35）、Qwen3；已在 Training 基準,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T06,,,0.0,0／1,Interested-party,,,v22.6 活頁簿 Tech_Registry!O10；來源欄：證據標記 Q10：Interested-party｜Moonshot Kimi K2、DeepSeek V4 採用；Luna／Sol 的 token 數為實際值，已隱含其效果，故不套倍數,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T07,,,0.0,0／1,Interested-party,,,v22.6 活頁簿 Tech_Registry!O11；來源欄：證據標記 Q11：Interested-party｜倍數＝NVFP4 訓練峰值 ÷ FP8（VR 35/17.5＝2；GB300 15/5＝3 [Assumed]）。NVIDIA 公開 12B 模型 10T token NVFP4 預訓練；前沿實驗室未見公開採用。MFU 可能同步下降，未計,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T08,,,0.0,0／1,Assumed,,,v22.6 活頁簿 Tech_Registry!O12；來源欄：證據標記 Q12：Assumed｜同一組權重迴圈 k 次：FLOPs × k、權重 bytes × 1；能力增量於 Block 4（H_CAP）處理,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_switch,T09,,,0.0,0／1,Assumed,,,v22.6 活頁簿 Tech_Registry!O13；來源欄：證據標記 Q13：Assumed｜迴圈使有效層數 × k，逐層延遲同比增加；與 T08 同時開關,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_switch,T10,,,0.0,0／1,Interested-party,,,v22.6 活頁簿 Tech_Registry!O14；來源欄：證據標記 Q14：Interested-party｜旗艦模型公開採用：DeepSeek V4.1（幾乎全部 RL 與 OPD，S45）、Zhipu GLM-5（slime，S46）、Moonshot Kimi-Researcher（完全非同步 rollout，S47）、Meta Llama 3（LlamaRL，S48）。閉源四家未找到披露。v5.6 起併入基準：Train_In rollout 效率 0.85（Andy 2026-10-01 決定 (a)）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_switch,T11,,,0.0,0／1,Assumed,,,v22.6 活頁簿 Tech_Registry!O15；來源欄：證據標記 Q15：Assumed｜FP8 → FP4 KV：bytes × 0.5；準確率損失待查,,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_switch,T12,,,0.0,0／1,Assumed,,,"v22.6 活頁簿 Tech_Registry!O16；來源欄：證據標記 Q16：Assumed｜v5.9：harness 以參數組表達（輪數、思考保留、思考量、歷史壓縮、快取命中、子代理、狀態保留）加成功率（L1、L2）；倍數欄不使用。基準不開（L3）。ARC-AGI-3（ARC Prize 自測）：GPT-6 Astra 標準 harness 最高推理 62.7%、$26,098 → OpenAI Provider Adapter 同檔 98.6%、$17,332（S58）。主流判定（J14）尚未評估",,tag 取自同列 Q 欄「證據標記」（整列共用）；區間待補
+tr_main_min,,,,2.0,家,Decision,,,v22.6 活頁簿 Tech_Registry!J17；來源欄：證據標記 Q17：Decision｜J14：至少兩家實驗室公開採用即為主流（CST_MainMin）,,tag 取自同列 Q 欄「證據標記」（整列共用）
+tr_src_mod_043,,,,1.0,1＝採用,Interested-party,,,SRC_MOD_043（SRC 表 v22.6 活頁簿 SRC_Model!C47）：arxiv.org/pdf/2609.19969,2026-09,SRC_MOD_043（非同步 RL 公開採用：DeepSeek（V4.1））為 Tech_Registry 頁算式的運算元；SRC 來源等級 1、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+tr_src_mod_044,,,,1.0,1＝採用,Interested-party,,,SRC_MOD_044（SRC 表 v22.6 活頁簿 SRC_Model!C48）：arxiv.org/abs/2602.15763,2026-02,SRC_MOD_044（非同步 RL 公開採用：Zhipu（GLM-5））為 Tech_Registry 頁算式的運算元；SRC 來源等級 1、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+tr_src_mod_045,,,,1.0,1＝採用,Interested-party,,,SRC_MOD_045（SRC 表 v22.6 活頁簿 SRC_Model!C49）：Moonshot 技術部落格（經 Medium 轉述）,2025,SRC_MOD_045（非同步 RL 公開採用：Moonshot（Kimi-Researcher））為 Tech_Registry 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+tr_src_mod_047,,,,1.0,1＝採用,Interested-party,,,SRC_MOD_047（SRC 表 v22.6 活頁簿 SRC_Model!C51）：arxiv.org/pdf/2505.24034,2025-07,SRC_MOD_047（非同步 RL 公開採用：Meta（Llama 3 後訓練））為 Tech_Registry 頁算式的運算元；SRC 來源等級 1、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+tr_hook_is,T01,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T01,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C5；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T01,,main,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I5；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T01,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I5；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T01,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I5；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T01,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I5；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_in_base,T01,,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M5；來源欄：已在基準「是」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「是」；活頁簿無標記，tag 留空
+tr_override_main,T01,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L5；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T01,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L5；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T02,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T02,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C6；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T02,,main,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I6；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T02,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I6；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T02,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I6；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T02,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I6；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_in_base,T02,,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M6；來源欄：已在基準「是」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「是」；活頁簿無標記，tag 留空
+tr_override_main,T02,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L6；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T02,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L6；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T03,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T03,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C7；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T03,,main,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I7；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T03,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I7；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T03,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I7；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T03,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I7；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_in_base,T03,,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M7；來源欄：已在基準「是」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「是」；活頁簿無標記，tag 留空
+tr_override_main,T03,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L7；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T03,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L7；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T04,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T04,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C8；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T04,,main,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I8；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T04,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I8；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T04,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I8；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T04,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I8；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_in_base,T04,,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M8；來源欄：已在基準「是」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「是」；活頁簿無標記，tag 留空
+tr_override_main,T04,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L8；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T04,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L8；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T05,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T05,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C9；來源欄：掛鉤代碼「—」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「—」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T05,,main,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I9；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T05,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I9；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T05,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I9；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T05,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I9；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_in_base,T05,,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M9；來源欄：已在基準「是」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「是」；活頁簿無標記，tag 留空
+tr_override_main,T05,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L9；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T05,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L9；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T06,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_TOK,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T06,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C10；來源欄：掛鉤代碼「H_TOK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「H_TOK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T06,,main,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I10；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T06,,early,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I10；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T06,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I10；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T06,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I10；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_in_base,T06,,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M10；來源欄：已在基準「是」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「是」；活頁簿無標記，tag 留空
+tr_override_main,T06,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L10；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T06,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L10；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T07,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_TPK,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T07,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C11；來源欄：掛鉤代碼「H_TPK」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「H_TPK」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T07,,main,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I11；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T07,,early,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I11；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T07,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I11；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T07,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I11；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_in_base,T07,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M11；來源欄：已在基準「否」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「否」；活頁簿無標記，tag 留空
+tr_override_main,T07,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L11；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T07,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L11；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T08,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_FLOP,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T08,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C12；來源欄：掛鉤代碼「H_FLOP」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「H_FLOP」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T08,,main,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I12；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_status_is,T08,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I12；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_status_is,T08,,research,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I12；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_status_is,T08,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I12；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_in_base,T08,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M12；來源欄：已在基準「否」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「否」；活頁簿無標記，tag 留空
+tr_override_main,T08,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L12；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T08,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L12；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T09,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_TL,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T09,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C13；來源欄：掛鉤代碼「H_TL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「H_TL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T09,,main,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I13；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_status_is,T09,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I13；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_status_is,T09,,research,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I13；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_status_is,T09,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I13；來源欄：狀態「研究」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「研究」；活頁簿無標記，tag 留空
+tr_in_base,T09,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M13；來源欄：已在基準「否」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「否」；活頁簿無標記，tag 留空
+tr_override_main,T09,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L13；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T09,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L13；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T10,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_ROLL,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T10,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C14；來源欄：掛鉤代碼「H_ROLL」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「H_ROLL」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T10,,main,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I14；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T10,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I14；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T10,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I14；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_status_is,T10,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I14；來源欄：狀態「主流」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「主流」；活頁簿無標記，tag 留空
+tr_in_base,T10,,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M14；來源欄：已在基準「是」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「是」；活頁簿無標記，tag 留空
+tr_override_main,T10,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L14；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T10,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L14；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T11,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_KV,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T11,H_HAR,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C15；來源欄：掛鉤代碼「H_KV」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「H_KV」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T11,,main,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I15；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T11,,early,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I15；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T11,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I15；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_status_is,T11,,tracking,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I15；來源欄：狀態「早期採用」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「早期採用」；活頁簿無標記，tag 留空
+tr_in_base,T11,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M15；來源欄：已在基準「否」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「否」；活頁簿無標記，tag 留空
+tr_override_main,T11,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L15；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T11,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L15；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_hook_is,T12,H_ETAD,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ETAD；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_TL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TL；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_FLOP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_FLOP；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_KV,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_KV；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_WB,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_WB；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_TPK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TPK；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_MFU,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_MFU；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_TOK,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_TOK；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_ROLL,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_ROLL；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_CAP,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_CAP；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_hook_is,T12,H_HAR,,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!C16；來源欄：掛鉤代碼「H_HAR」,,文字欄 C（掛鉤代碼）改以 0／1 表示歸屬（規格 3.8）：1＝本條目掛在 H_HAR；活頁簿原文「H_HAR」；掛鉤歸屬是模型設計，活頁簿無標記，tag 留空
+tr_status_is,T12,,main,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I16；來源欄：狀態「追蹤中」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「追蹤中」；活頁簿無標記，tag 留空
+tr_status_is,T12,,early,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I16；來源欄：狀態「追蹤中」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「追蹤中」；活頁簿無標記，tag 留空
+tr_status_is,T12,,research,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I16；來源欄：狀態「追蹤中」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「追蹤中」；活頁簿無標記，tag 留空
+tr_status_is,T12,,tracking,1.0,0／1,,,,v22.6 活頁簿 Tech_Registry!I16；來源欄：狀態「追蹤中」,,文字欄 I（狀態）改以 0／1 表示（規格 3.8）；活頁簿原文「追蹤中」；活頁簿無標記，tag 留空
+tr_in_base,T12,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!M16；來源欄：已在基準「否」,,文字欄 M（已在基準）改以 0／1 表示（1＝是、0＝否；規格 3.8）；活頁簿原文「否」；活頁簿無標記，tag 留空
+tr_override_main,T12,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L16；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空
+tr_override_nonmain,T12,,,0.0,0／1,,,,v22.6 活頁簿 Tech_Registry!L16；來源欄：Andy 覆寫（空白）,,文字欄 L（Andy 覆寫）為空白；以 0／1 表示「覆寫為非主流」，0＝未覆寫（空白）。活頁簿此格無值，本列只是讓 T 欄公式的覆寫機制保留；tag 留空

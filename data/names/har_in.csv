@@ -1,0 +1,22 @@
+ext_name,name,select,note_zh
+B5_Beta,hi_beta,,Har_In!$C$51（1 格；對應到 1 格）
+B5_H50,hi_h50_hr,,Har_In!$C$48:$F$48（4 格；對應到 4 格）
+B5_H50Hi,hi_h50_hi_hr,,Har_In!$C$50:$F$50（4 格；對應到 4 格）
+B5_H50Lo,hi_h50_lo_hr,,Har_In!$C$49:$F$49（4 格；對應到 4 格）
+B5_PFloor,hi_p_min,,Har_In!$C$8（1 格；對應到 1 格）
+B5_Profile,hi_profile,,Har_In!$C$5（1 格；對應到 1 格）
+B5_ProfileName,hi_profile_name,,Har_In!$C$6（1 格；對應到 1 格）
+B5_SelC,hi_sel_hist,,Har_In!$C$39:$G$39（5 格；對應到 5 格）
+B5_SelDChi,hi_sel_cache_dpp,,Har_In!$C$40:$G$40（5 格；對應到 5 格）
+B5_SelDM,hi_sel_subagents,,Har_In!$C$41:$G$41（5 格；對應到 5 格）
+B5_SelH,hi_sel_think,,Har_In!$C$38:$G$38（5 格；對應到 5 格）
+B5_SelHz,hi_sel_horizon,,Har_In!$C$43:$G$43（5 格；對應到 5 格）
+B5_SelRet,hi_sel_ret_hr,,Har_In!$C$42:$G$42（5 格；對應到 5 格）
+B5_SelT,hi_sel_turns,,Har_In!$C$36:$G$36（5 格；對應到 5 格）
+B5_Selrho,hi_sel_rho,,Har_In!$C$37:$G$37（5 格；對應到 5 格）
+B5_SuccOvr_Astra,,,Har_In!$C$57:$G$57；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+B5_SuccOvr_Luna,,,Har_In!$C$55:$G$55；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+B5_SuccOvr_Sol,,,Har_In!$C$56:$G$56；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+B5_SuccOvr_Terra,,,Har_In!$C$58:$G$58；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+B5_TaskLen,hi_task_len_hr,,Har_In!$C$53:$G$53（5 格；對應到 5 格）
+B5_W,hi_w,,Har_In!$C$7（1 格；對應到 1 格）

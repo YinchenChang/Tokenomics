@@ -133,3 +133,46 @@ pt,q35fix_TPUv7_064,35,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值
 pt,q35fix_TPUv7_042,36,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜42 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_042;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_033,37,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜33 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_033;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_026,38,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜26 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_026;bchip=TPUv7;bset=q35_fp8
+ixpt,r1z_GB300_036p6,80,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜36.6 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_036p6,39,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜36.6 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_036p6;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_056p2,81,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜56.2 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_056p2,40,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜56.2 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_056p2;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_073p7,82,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜73.7 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_073p7,41,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜73.7 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_073p7;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_115p0,83,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜115 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_115p0,42,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜115 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_115p0;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_169p0,84,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜169 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_169p0,43,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜169 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_169p0;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB300_231p0,85,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜231 tok/s/user,擬合（B1z）,
+pt,r1z_GB300_231p0,44,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB300 NVL72｜231 tok/s/user,擬合（B1z）,ixpt=r1z_GB300_231p0;bchip=GB300;bset=r1_fp8;chip=GB300
+ixpt,r1z_GB200_046p9,86,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜46.9 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_046p9,45,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜46.9 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_046p9;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_074p5,87,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜74.5 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_074p5,46,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜74.5 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_074p5;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_092p6,88,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜92.6 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_092p6,47,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜92.6 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_092p6;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_120p0,89,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜120 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_120p0,48,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜120 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_120p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_147p0,90,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜147 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_147p0,49,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜147 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_147p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_174p0,91,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜174 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_174p0,50,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜174 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_174p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_GB200_209p0,92,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜209 tok/s/user,擬合（B1z）,
+pt,r1z_GB200_209p0,51,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜GB200 NVL72｜209 tok/s/user,擬合（B1z）,ixpt=r1z_GB200_209p0;bchip=GB200;bset=r1_fp8;chip=GB200
+ixpt,r1z_H100_028p8,93,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜28.8 tok/s/user,排除於擬合：不單調（28.8 的 509 低於 39.9 的 850，可能是不同並行設定，表上分不出來）,
+pt,r1z_H100_028p8,52,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜28.8 tok/s/user,排除於擬合：不單調（28.8 的 509 低於 39.9 的 850，可能是不同並行設定，表上分不出來）,ixpt=r1z_H100_028p8;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_039p9,94,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜39.9 tok/s/user,擬合（B1z）,
+pt,r1z_H100_039p9,53,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜39.9 tok/s/user,擬合（B1z）,ixpt=r1z_H100_039p9;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_078p0,95,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜78 tok/s/user,擬合（B1z）,
+pt,r1z_H100_078p0,54,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜78 tok/s/user,擬合（B1z）,ixpt=r1z_H100_078p0;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_117p0,96,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜117 tok/s/user,擬合（B1z）,
+pt,r1z_H100_117p0,55,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜117 tok/s/user,擬合（B1z）,ixpt=r1z_H100_117p0;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H100_122p0,97,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜122 tok/s/user,擬合（B1z）,
+pt,r1z_H100_122p0,56,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H100｜122 tok/s/user,擬合（B1z）,ixpt=r1z_H100_122p0;bchip=H100;bset=r1_fp8;chip=H100
+ixpt,r1z_H200_012p9,98,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜12.9 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_021p3,99,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜21.3 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_031p8,100,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜31.8 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_043p0,101,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜43 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_061p0,102,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜61 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_086p0,103,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜86 tok/s/user,只作對照（模型沒有 H200）,
+ixpt,r1z_H200_118p0,104,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜118 tok/s/user,只作對照（模型沒有 H200）,

@@ -117,7 +117,7 @@ def run():
     # 用模組自己的算式算「1 輪（或 1 題）時的 rollout token」，再以 v22.6 倒推值相除，不在本檔另寫算式。
     s = read_settings()
     nt, ns, nl = float(s["need_tasks"]), float(s["need_samples"]), float(s["need_osl"])
-    one = 1  # 1 輪／1 題（計數，不是參數）
+    one = float(1)  # 1 輪／1 題（計數，不是參數；計算器只收 float）
 
     def tok(t, tasks, samples, osl, epochs):
         ov = {"rl_tasks": {(t,): tasks}, "grpo_group": {(): samples},

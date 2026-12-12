@@ -492,7 +492,7 @@ def main(argv):
         st = out["stats"][cfg["page"]]
         set_rows(os.path.join(REPO, "data", "names", "_sheet_owner.csv"),
                  [(cfg["page"], mod, f"{SEG}（{cfg['main']} 的生產折減鏡像；左半 {st['n_switch'] + st['n_chain'] + st['n_retarget']} 格由算式算出，"
-                                     f"右半自我檢查副本 {st['n_selfcheck'] - 4 * cfg['ncol']} 格以折減改回 Serving!C18 重算比對；沒有凍結格）")],
+                                     f"右半自我檢查副本 {st['n_selfcheck']} 格以折減改回 Serving!C18 重算比對；沒有凍結格）")],
                  lambda r: (r[0], r[1]))
     write_csv(CELLMAP, CELLMAP_HDR, out["cellmap"])
     for page, st in out["stats"].items():

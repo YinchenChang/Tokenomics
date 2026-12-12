@@ -1,4 +1,4 @@
-"""核對段 3A 頁面上的每個數字都能在結果檔或輸入表找到（依頁面顯示的位數比對）。
+"""核對強化學習算力頁（v2）上的每個數字都能在結果檔或輸入表找到（依頁面顯示的位數比對）。
 
 數字池：data/results/rl_*.csv、data/inputs 下所有 CSV 的 value／low／high、四個 rl 模組重算的全部值（含 ×100 的百分比），
 以及這些值兩兩相除、相乘（頁面上的比值與乘積，例如 160 ÷ 64）。比對不到的數字列出，交人工判讀（多半是章節號、年份、標籤）。
@@ -17,7 +17,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 from calc import load  # noqa: E402
 
-PAGE = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v1.html")
+PAGE = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v2.html")
+EVID_DIR = os.path.join(REPO, "docs", "evidence", "20261212_RL算力補證")
+EVID = os.path.join(EVID_DIR, "v2頁_證據摘錄.csv")
+NUM_RE = r"(?<![A-Za-z_])[−-]?\d[\d,]*\.?\d*(?:e-?\d+)?"
 
 
 def pool():
@@ -31,18 +34,36 @@ def pool():
         xs.add(x)
         xs.add(x * 100)
         xs.add(x / 10 ** 15)
-    for p in glob.glob(os.path.join(REPO, "data", "results", "rl_*.csv")) + glob.glob(os.path.join(REPO, "data", "inputs", "*.csv")):
+    for p in (glob.glob(os.path.join(REPO, "data", "results", "rl_*.csv")) + glob.glob(os.path.join(REPO, "data", "inputs", "*.csv"))
+              + glob.glob(os.path.join(REPO, "data", "cases", "rl_*.csv"))):
         with open(p, encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
-                for k in ("value", "low", "high", "base"):
+                for k in ("value", "low", "high", "base", "osl_needed_or_cap", "input_value"):
                     add(r.get(k))
-    for mod in ("rl_compute", "rl_validate", "rl_engine_check", "rl_inputs"):
+    for mod in ("rl_compute", "rl_validate", "rl_validate_step", "rl_engine_check", "rl_inputs"):
         m = load(mod, REPO)
         v = m.compute()
         for n, cells in v.items():
             for x in cells.values():
                 add(x)
+    for tok in evidence_numbers()[0]:
+        add(tok.replace(",", ""))
     return xs
+
+
+def evidence_numbers():
+    """證據摘錄 CSV（頁面第 2 節）的每個數字，必須逐字出現在它標明的證據筆記裡。回傳（全部數字, 對不到的數字）。"""
+    allx, miss = [], []
+    with open(EVID, encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            md = open(os.path.join(EVID_DIR, r["file"]), encoding="utf-8").read()
+            for fld in ("number", "basis"):
+                for tok in re.findall(NUM_RE, r[fld]):
+                    tok = tok.rstrip(".,")
+                    allx.append(tok)
+                    if tok not in md:
+                        miss.append((r["id"], tok))
+    return allx, miss
 
 
 def parse(tok):
@@ -67,7 +88,7 @@ def main():
     body = html.unescape(body)
     arr = sorted(pool())
     base = [x for x in arr if 10 ** -4 < abs(x) < 10 ** 7]
-    toks = re.findall(r"(?<![A-Za-z_])[−-]?\d[\d,]*\.?\d*(?:e-?\d+)?", body)
+    toks = re.findall(NUM_RE, body)
     direct, pair, bad, pairs = 0, 0, [], []
     for tok in toks:
         tok = tok.rstrip(".,")
@@ -129,13 +150,79 @@ def key_numbers():
         ("建議3 時間倍數", f"模型的 {f(cv('must_target', 'need_roll_time_mult'))} 倍"),
         ("建議3 步長", f"短於約 {f(cv('must_target', 'need_step_s'))} 秒"),
     ]
+    checks += v2_checks(f)
     bad = 0
     for lab, s_ in checks:
         ok = s_ in text
         bad += not ok
         print(f"  {'OK ' if ok else '缺 '}{lab}：{s_}")
     print(f"重點數字 {len(checks)} 項，缺 {bad} 項")
-    return bad
+    _, miss = evidence_numbers()
+    print(f"證據摘錄的數字對證據筆記：對不到 {len(miss)} 個 {miss}")
+    banned = [w_ for w_ in ("全範圍", "P5-V", "P1-V", "PR #", "換算係數", "反推係數", "京") if w_ in text]
+    print(f"不該出現的詞：{banned}")
+    return bad + len(miss) + len(banned)
+
+
+def v2_checks(f):
+    """v2 新增的數字：從結果檔取值、照頁面格式化，確認出現在頁面對應的句子裡。"""
+    P = {}
+    with open(os.path.join(REPO, "data", "results", "rl_3b_proposal.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            try:
+                P[(r["scenario"], r["tier"], r["gen"], r["name"])] = float(r["value"])
+            except ValueError:
+                pass
+    with open(os.path.join(REPO, "data", "cases", "rl_3b_proposal.csv"), encoding="utf-8") as fh:
+        K = {r["scenario"]: r for r in csv.DictReader(fh)}
+    X = {}
+    with open(os.path.join(REPO, "data", "results", "rl_page_v2_extra.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            X[(r["case"], r["gen"], r["tier"], r["name"])] = r["value"]
+    ST = {}
+    with open(os.path.join(REPO, "data", "results", "rl_validate_step.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            ST[(r["name"], r["rls"])] = r["value"]
+    VA = {}
+    with open(os.path.join(REPO, "data", "results", "rl_validate.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            VA[(r["name"], r["rlv"])] = r["value"]
+    VI = {}
+    with open(os.path.join(REPO, "data", "inputs", "rl_validate.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            VI[(r["name"], r["rlv"])] = float(r["value"])
+    NE = {}
+    with open(os.path.join(REPO, "data", "results", "rl_validate_step_need.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            NE[(r["rls"], r["target"])] = float(r["osl_needed_or_cap"])
+
+    def p(sc, g="VR200"):
+        return P[(sc, "Astra", g, "ratio_occ")]
+
+    def d2(x):
+        return f"{x:.2f}"
+    out = [
+        ("v2 結論列", f"現行中心 {d2(p('base'))}　｜　若採用補證建議 {d2(p('roll_r_mid'))}（{d2(p('roll_r_high'))}–{d2(p('roll_r_low'))}）；再加併發上限 {d2(p('conc_8_r_mid'))}　｜　公開案例的顆數比：1 到 5"),
+        ("v2 結論措辭", "新證據一致指向現行中心偏低，但還不能確定是多少"),
+        ("v2 尚未採用", "建議值尚未採用，等判斷"),
+        ("v2 只加併發", f"時是 {d2(p('conc_8'))}；兩者同時是 {d2(p('conc_8_r_mid'))}"),
+        ("v2 待判斷1", f"乙 {d2(p('roll_r_mid'))}（{d2(p('roll_r_high'))}–{d2(p('roll_r_low'))}）；H100 {d2(p('base', 'H100'))} → {d2(p('roll_r_mid', 'H100'))}、GB300 {d2(p('base', 'GB300'))} → {d2(p('roll_r_mid', 'GB300'))}"),
+        ("v2 待判斷3", f"乙中心 {d2(p('step_2272'))}；步長 {f(float(K['step_430']['value']))} 秒時 {d2(p('step_430'))}、{f(float(K['step_12000']['value']))} 秒時 {d2(p('step_12000'))}"),
+        ("v2 待判斷4", f"乙 {d2(p('conc_8'))}；丙 {d2(p('conc_8_r_mid'))}"),
+        ("v2 舉例不是外框 16.3", f"tok 為 {f(float(X[('effstep_isl_max', 'VR200', 'Astra', 'ratio_occ')]))}。"),
+        ("v2 舉例不是外框", "舉例，不是外框"),
+        ("v2 並列最敏感", "並列最敏感"),
+        ("v2 記帳規則", "全算 rollout 占用"),
+    ]
+    for k in ("intellect3", "llamarl405", "rollart8b"):
+        out.append((f"v2 總表 {k} rollout", f"{d2(float(ST[('r_roll_step', k)]))}"))
+        out.append((f"v2 總表 {k} trainer", f"{d2(float(ST[('r_tr_step', k)]))}"))
+        out.append((f"v2 總表 {k} 全忙長度", f"須平均輸出約 {f(NE[(k, 'r_roll_step')])} tok"))
+    for k in ("olmo3_32b", "olmo31_32b"):
+        occ = float(VA[("pred_trainer_eff_gpuh", k)]) / (VI[("rv_gpus_trainer", k)] * float(VA[("hours", k)]))
+        out.append((f"v2 總表 {k} trainer 占用基準", f"{d2(occ)}（對 learner × 忙碌比例"))
+    out.append(("v2 總表 R1-Zero 合計", f"合計 {d2(float(VA[('r_total', 'r1zero')]))}"))
+    return [x for x in out if x[1]]
 
 
 if __name__ == "__main__":

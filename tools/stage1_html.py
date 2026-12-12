@@ -3,7 +3,7 @@
 數字全部讀自 calc 算出的結果（perf、perf_nonnv、calib_bench 模組與它們的情境重算）、
 data/results/calib_fit.csv（tools/calib_fit.py）與凍結基線 tests/calc/baseline_v22_6/（改前）。
 本檔不寫死任何參數；只有文字、顯示格式與下列顯示用的位數換算：
-- 每 GW 每年 token 在結果表的單位是「百萬 token」，顯示時換成「京 token」（1 京＝10^16 token；1 京＝10^10 百萬），
+- 每 GW 每年 token 在結果表的單位是「百萬 token」，顯示時換成「萬兆 token」（1 萬兆＝10^16 token＝10^10 百萬 token），
 每個數字旁的連結指向 perf／perf_nonnv 檢視頁的算式與輸入追溯（tools/calc_html.py 產生）。
 """
 import csv
@@ -22,7 +22,7 @@ OUT = os.path.join(REPO, "docs", "reports", "20261212_第1階段_各晶片產出
 VP = "20261212_perf_文字資料庫_檢視.html"
 VX = "20261212_perf_nonnv_文字資料庫_檢視.html"
 VB = "20261212_calib_bench_文字資料庫_檢視.html"
-# 顯示用位數換算：1 京＝10^16 token＝10^10 百萬 token
+# 顯示用位數換算：1 萬兆＝10^16 token＝10^10 百萬 token
 JING_PER_MTOK = 10 ** 10
 TIERS = [("Astra", "一級"), ("Sol", "二級"), ("Terra", "三級"), ("Luna", "四級")]
 NV = ["VR200", "GB300", "GB200", "H100"]
@@ -34,13 +34,16 @@ def esc(x):
     return html.escape(str(x))
 
 
+UNREACH = {"TTFT 不可達": "達不到首 token 時間", "SLO 不可達": "達不到每用戶速度要求"}
+
+
 def jing(v):
-    return esc(v) if isinstance(v, str) else f"{v / JING_PER_MTOK:,.2f}"
+    return esc(UNREACH.get(v, v)) if isinstance(v, str) else f"{v / JING_PER_MTOK:,.2f}"
 
 
 def num(v):
     if isinstance(v, str):
-        return esc(v)
+        return esc(UNREACH.get(v, v))
     return f"{v:,.0f}" if abs(v) >= 100 else f"{v:,.3g}"
 
 
@@ -103,12 +106,13 @@ def build():
     def nxcell(metric, key, tier):
         if key == "TPUv7":
             return tuple(X(xc[c], metric, chip_x="TPUv7", tier=tier) for c in ("base", "low", "high"))
-        return (None, X(xc["low"], f"nx_{metric}_lo", nx_chip=key, tier=tier), X(xc["high"], f"nx_{metric}_hi", nx_chip=key, tier=tier))
+        return (X(xc["base"], f"nx_{metric}_mid", nx_chip=key, tier=tier),
+                X(xc["low"], f"nx_{metric}_lo", nx_chip=key, tier=tier), X(xc["high"], f"nx_{metric}_hi", nx_chip=key, tier=tier))
 
     analogy = {"VR200", "Trn3", "Trn2"}
 
     h = ["<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>第 1 階段：各晶片產出 v1</title>"
-         f"<style>{CSS} .big td{{font-size:13px}} .note{{font-size:12px;color:#555}}</style></head><body>"]
+         f"<style>{CSS} .big td{{font-size:13px}} .note{{font-size:12px;color:#555}} td.an{{background:#e8eefc}}</style></head><body>"]
     h.append("<h1>第 1 階段：七種晶片的每 GW 產出（v1，2026-12-12）</h1>")
     h.append("<p class=muted>數字由 repo 的文字資料庫程式算出：perf（NVIDIA 四顆）、perf_nonnv（TPU v7、Trainium3、Trainium2）。"
              f"每個數字的算式與輸入來源：<a href='{VP}'>perf 檢視頁</a>、<a href='{VX}'>perf_nonnv 檢視頁</a>、"
@@ -120,23 +124,30 @@ def build():
     h.append("<h2>結論</h2><ol>")
     h.append("<li><b>解碼效率改用各晶片自己的實測校準</b>（InferenceX DeepSeek-R1 8K/1K FP8 原始跑測點，全部是 MTP 配置）。"
              "改後二級（Sol 參考規格）每 GW 每年："
-             + "、".join(f"{LABEL[c]} {jing(g[c][0])} 京 token（{rng(g[c][1], g[c][2], jing)}）" for c in ("GB300", "GB200", "H100"))
-             + f"；VR200 沒有實測點，沿用 GB300 的校準值，只給區間 {rng(g['VR200'][1], g['VR200'][2], jing)} 京。</li>")
+             + "、".join(f"{LABEL[c]} {jing(g[c][0])} 萬兆 token（{rng(g[c][1], g[c][2], jing)}）" for c in ("GB300", "GB200", "H100"))
+             + f"；VR200 沒有實測點，沿用 GB300 的校準值，區間 {rng(g['VR200'][1], g['VR200'][2], jing)} 萬兆 token（中心值 {jing(g['VR200'][0])}，Analogy）。</li>")
     chg = {c: (before["tok_gw_year"][(c, "Sol")], S["tok_gw_year"][(c, "Sol")]) for c in NV}
+    eo = {c: (base_m.inputs["calib_eta_d"]["cells"][(c,)]["_value"], P["calib_eta_d"]["cells"][(c,)]["_value"]) for c in NV}
     h.append("<li><b>改前對改後（二級）：</b>" + "、".join(f"{LABEL[c]} {pct(*chg[c])}" for c in NV)
-             + "。H100 掉最多：校準後的解碼效率約為改前的四分之一。GB300、VR200 上升，因為每層延遲由 161 µs 降到 "
-             f"{P['calib_layer_lat_us']['cells'][('GB300',)]['_value']:.0f} µs。</li>")
+             + "。解碼效率（占 perf 峰值）改前→改後：" + "、".join(f"{LABEL[c]} {eo[c][0] * 100:.2f}%→{eo[c][1] * 100:.2f}%" for c in ("GB300", "GB200", "H100"))
+             + "。擬合只用模型實際運作的互動度範圍（每用戶 ≤ "
+             f"{cb.inputs['fit_max_user_tps']['cells'][()]['_value']:g} tok/s）的點。</li>")
     t = nxcell("tok_gw_year", "TPUv7", "Sol")
     t3 = nxcell("tok_gw_year", "Trn3", "Sol")
     t2 = nxcell("tok_gw_year", "Trn2", "Sol")
-    h.append(f"<li><b>TPU v7（粗校準）：</b>二級每 GW 每年 {jing(t[0])} 京（{rng(t[1], t[2], jing)}）；只有兩個發布點，上緣沒有資料。</li>")
-    h.append(f"<li><b>Trainium3（沒有同口徑實測）：</b>兩條算法的包絡 {rng(t3[1], t3[2], jing)} 京。"
-             f"甲法（借 GB300 校準效率）{jing(X(xc['base'], 'tok_gw_year', chip_x='Trn3', tier='Sol'))} 京；"
-             f"乙法（AgentX 同表每顆 0.18–0.26 倍 × GB300 模型值）{rng(xc['base']['trn3_b_tok_gw_year_lo'][('Sol',)], xc['base']['trn3_b_tok_gw_year_hi'][('Sol',)], jing)} 京。"
+    h.append(f"<li><b>TPU v7（粗校準）：</b>二級每 GW 每年 {jing(t[0])} 萬兆 token（{rng(t[1], t[2], jing)}）；只有兩個發布點，上緣沒有資料。</li>")
+    h.append(f"<li><b>Trainium3（沒有同口徑實測）：</b>兩條算法的包絡 {rng(t3[1], t3[2], jing)} 萬兆 token（中心值 {jing(t3[0])}，Analogy，只是讓下游能算）。"
+             f"甲法（借 GB300 校準效率）{jing(X(xc['base'], 'tok_gw_year', chip_x='Trn3', tier='Sol'))} 萬兆；"
+             f"乙法（AgentX 同表每顆 0.18–0.26 倍 × GB300 模型值）{rng(xc['base']['trn3_b_tok_gw_year_lo'][('Sol',)], xc['base']['trn3_b_tok_gw_year_hi'][('Sol',)], jing)} 萬兆。"
              "缺：Trainium3 在 8K/1K 口徑的實測點、每顆功耗。</li>")
-    h.append(f"<li><b>Trainium2（沒有任何推論實測）：</b>借 GB300 與借 H100 兩個值的包絡 {rng(t2[1], t2[2], jing)} 京；"
+    h.append(f"<li><b>Trainium2（沒有任何推論實測）：</b>借 GB300 與借 H100 兩個值的包絡 {rng(t2[1], t2[2], jing)} 萬兆 token（中心值 {jing(t2[0])}，Analogy）；"
              "兩值差很多，所以區間很寬。缺：Trainium2 的推論實測點；精度只有 FP8，沒有 4 位元。</li>")
     h.append("</ol>")
+    h.append("<h2>這一版最不確定的三件事</h2><ol>")
+    h.append("<li><b>草稿數未知。</b>InferenceX 的點全是 MTP 配置，但頁面沒寫草稿數。草稿 1、3、5 三種假設擬合得一樣好，參數的絕對值卻不同；區間已包住這三種假設。</li>")
+    h.append(f"<li><b>H100 的校準值比舊值低約四分之三</b>（{eo['H100'][0] * 100:.2f}% → {eo['H100'][1] * 100:.2f}%），依據只有 4 個點（另 1 點不單調排除），而且點本身不規則；"
+             "可能有一部分是跨節點通訊等其他項被效率吸收。</li>")
+    h.append("<li><b>非 NVIDIA 晶片借用 NVIDIA 的效率。</b>TPU v7 只有兩點粗校準；Trainium3、Trainium2 沒有同口徑實測，效率借 GB300 或 H100，區間因此很寬。</li></ol>")
 
     # ---------------------------------------------------------------- 總表
     pt = perf.inputs
@@ -146,26 +157,28 @@ def build():
     h.append("<h2>總表：每 GW 每年 token（七種晶片 × 四個等級）</h2>")
     h.append(f"<p class=note>測試條件（perf 的參考任務）：{esc(cond)}；快取命中 {pt['cache_hit']['cells'][()]['_value'] * 100:.0f}%；"
              f"MTP 草稿 {pt['mtp_drafts']['cells'][()]['_value']:.0f} 個；1 GW＝IT 電力；100% 利用率。等級對應的是參考規格（Astra／Sol／Terra／Luna），不是特定公司的模型。"
-             "Analogy（沒有自己的實測、沿用別顆晶片）只給區間。</p>")
+             "Analogy 的格用淡藍底（見表下說明）。</p>")
     h.append("<table class=big><tr><th class=l>晶片</th><th class=l>等級</th>"
-             f"<th>{link(VP, 'tok_gw_year', '每 GW 每年（京 token）')}<br>base</th><th>low–high</th>"
-             f"<th>{link(VP, 'tok_per_chip_s', '每顆每秒 token')}<br>base（low–high）</th>"
-             f"<th>{link(VP, 'tok_per_mw_s', '每 MW 每秒 token')}<br>base（low–high）</th>"
-             f"<th>{link(VP, 'tok_per_kwh', '每度電 token')}<br>base（low–high）</th><th class=l>證據</th></tr>")
+             f"<th>{link(VP, 'tok_gw_year', '每 GW 每年')}<br>萬兆 token（10 的 16 次方）<br>中心值（low–high）</th>"
+             f"<th>{link(VP, 'tok_per_chip_s', '每顆每秒')}<br>token／秒／顆<br>中心值（low–high）</th>"
+             f"<th>{link(VP, 'tok_per_mw_s', '每 MW 每秒')}<br>token／秒／MW<br>中心值（low–high）</th>"
+             f"<th>{link(VP, 'tok_per_kwh', '每度電')}<br>token／kWh<br>中心值（low–high）</th><th class=l>證據</th></tr>")
 
     def row(label, cells, ev, is_an):
         first = True
         for (t_, lab) in TIERS:
             gw, cs, mw, kw = cells(t_)
-            b = "—（只給區間）" if is_an else jing(gw[0])
+            cl = " class=an" if is_an else ""
 
-            def br(x):
-                return f"{rng(x[1], x[2], num)}" if is_an else f"{num(x[0])}（{rng(x[1], x[2], num)}）"
-            h.append(f"<tr><td class=l>{label if first else ''}</td><td class=l>{lab}</td><td>{b}</td><td>{rng(gw[1], gw[2], jing)}</td>"
-                     f"<td>{br(cs)}</td><td>{br(mw)}</td><td>{br(kw)}</td><td class=l>{ev if first else ''}</td></tr>")
+            def br(x, f=num):
+                if isinstance(x[0], str):
+                    return f"{f(x[0])}（上緣 {f(x[2])}）"
+                return f"{f(x[0])}（{rng(x[1], x[2], f)}）"
+            h.append(f"<tr><td class=l>{label if first else ''}</td><td class=l>{lab}</td><td{cl}>{br(gw, jing)}</td>"
+                     f"<td{cl}>{br(cs)}</td><td{cl}>{br(mw)}</td><td{cl}>{br(kw)}</td><td class=l>{ev if first else ''}</td></tr>")
             first = False
 
-    ev = {"GB300": "有實測校準（6 點）", "GB200": "有實測校準（7 點）", "H100": "有實測校準（4 點；1 點不單調排除）",
+    ev = {"GB300": "有實測校準（運作範圍內 4 點）", "GB200": "有實測校準（運作範圍內 4 點）", "H100": "有實測校準（4 點；1 點不單調排除）",
           "VR200": "Analogy：沿用 GB300 校準值；缺 VR200 的 8K/1K 實測點",
           "TPUv7": "粗校準（2 點恰好解；Qwen3.5 架構 Assumed）",
           "Trn3": "沒有同口徑資料：甲、乙兩法包絡；缺 8K/1K 實測點、每顆功耗",
@@ -185,10 +198,13 @@ def build():
              f"{nx.values['power_kw_per_chip'][('TPUv7',)]:.3g} kW、Trainium3 {nx.values['power_kw_per_chip'][('Trn3',)]:.3g} kW、"
              f"Trainium2 {nx.values['power_kw_per_chip'][('Trn2g',)]:.3g} kW＝每櫃 27 kW ÷ 32 顆）。"
              "每度電＝1 kWh 的 IT 電力額度（與每 GW 同口徑），不是實際平均用電。"
-             "「TTFT 不可達」＝首 token 時間超過該等級上限（Trainium2 借 H100 的 prefill 效率時，一級做不到）。</p>")
+             "「達不到首 token 時間」＝首 token 時間超過該等級上限（Trainium2 借 H100 時連 prefill 效率一起借，代表「軟體成熟度與 H100 同級」，一級做不到）。</p>")
+    h.append("<p class=note><span style='background:#e8eefc'>　淡藍底　</span>＝Analogy：這顆晶片沒有自己的同口徑實測，效率沿用別顆晶片；"
+             "中心值只是讓下游模型能算的數，請以區間為主。VR200 的中心值＝沿用 GB300 校準值算出；Trainium3＝甲、乙兩法的幾何平均（乙法先取下緣與上緣的幾何平均）；"
+             "Trainium2＝借 GB300、借 H100 兩值的幾何平均（一級借 H100 做不到，所以中心值也寫做不到）。TPU v7 的中心值＝粗校準值。</p>")
 
     # ---------------------------------------------------------------- 附：Trainium3、Trainium2 各法
-    h.append("<h3>附表：Trainium3、Trainium2 各算法的 base 值（每 GW 每年，京 token）</h3>")
+    h.append("<h3>附表：Trainium3、Trainium2 各算法的值（每 GW 每年，萬兆 token＝10 的 16 次方；base 情境）</h3>")
     h.append("<table><tr><th class=l>算法</th>" + "".join(f"<th>{lab}</th>" for _, lab in TIERS) + "<th class=l>做法</th></tr>")
     B = xc["base"]
     h.append("<tr><td class=l>Trainium3 甲法</td>" + "".join(f"<td>{jing(X(B, 'tok_gw_year', chip_x='Trn3', tier=t_))}</td>" for t_, _ in TIERS)
@@ -204,7 +220,7 @@ def build():
     # ---------------------------------------------------------------- 改前對改後
     h.append("<h2>改前對改後（NVIDIA 四顆；base）</h2>")
     h.append("<p class=note>改前＝v22.6 活頁簿的校準值（凍結在 tests/calc/baseline_v22_6/）；改後＝本段寫回的實測擬合值。其他輸入一格不變。</p>")
-    h.append("<table><tr><th class=l>晶片</th><th class=l>等級</th><th>每 GW 每年 改前（京）</th><th>改後（京）</th><th>變動</th>"
+    h.append("<table><tr><th class=l>晶片</th><th class=l>等級</th><th>每 GW 每年 改前（萬兆）</th><th>改後（萬兆）</th><th>變動</th>"
              "<th>每顆每秒 改前</th><th>改後</th><th>變動</th></tr>")
     for c in NV:
         for i, (t_, lab) in enumerate(TIERS):
@@ -223,13 +239,15 @@ def build():
         h.append(f"<tr><td class=l>{link(VP, name.replace('calib_', ''), lab)}</td>{''.join(cells)}</tr>")
     h.append("</table>")
     h.append("<p class=note>perf 的峰值：GB300 15 PF、GB200 10 PF（NVFP4）、H100 1.979 PF（FP8）、VR200 35 PF。校準用的是 FP8 跑測點、以 FP8 峰值擬合；"
-             "寫回時沿用同一比例乘 perf 的峰值（另一種讀法「有效算力相同」見報告待判斷）。</p>")
+             "寫回時沿用同一比例乘 perf 的峰值。理由：InferenceX 同一顆晶片、同一模型，4 位元的每顆吞吐約為 8 位元的兩倍（GB300 內插點：FP8 97 tok/s/user 5,528、FP4 93 tok/s/user 12,534），"
+             "支持「效率比例不隨精度變、有效算力隨峰值加倍」。另一讀法「有效算力相同」的樣本外誤差見下；只有少數點，仍屬未解的不確定。</p>")
 
     # ---------------------------------------------------------------- 模型對實測
     h.append("<h2>模型對實測（每個實測點的 模型 ÷ 實測）</h2>")
     h.append("<p class=note>測試條件（InferenceX）：輸入 8,192、輸出 1,024 token；沒有快取命中；速度要求＝該點的實測每用戶速度（Median 互動度）；"
              "不設首 token 時間上限；NVIDIA 點全是 MTP 配置、分離式部署（模型用 3 個草稿）。1＝模型正好重現實測。"
              "改前＝v22.6 校準值；改後＝本段寫回值（TPU v7 改後＝它自己的粗校準）。B2（FP4）沒有參與擬合，是樣本外檢查。</p>")
+    umax = cb.inputs["fit_max_user_tps"]["cells"][()]["_value"]
     h.append("<table><tr><th class=l>資料集</th><th class=l>晶片</th><th>實測每用戶 tok/s</th><th>實測每顆 tok/s</th>"
              "<th>改前 模型÷實測</th><th>改後 模型÷實測</th><th class=l>用途</th></tr>")
     for pre, ds in (("r1z", "R1 FP8 原始點（擬合）"), ("r1fp4", "R1 FP4（樣本外）"), ("q35fp8", "Qwen3.5 FP8（TPU 粗校準）")):
@@ -241,30 +259,39 @@ def build():
                     b1 = fit("fit_tpu", "T-A＋T-B（擬合內）", bc, "ratio", p)
                 else:
                     b1 = cv["ratio"][(p,)]
+                use = PTNOTE.get(p, "")
+                if pre == "r1z" and use.startswith("擬合（B1z）") and cv["slo_tps"][(p,)] > umax:
+                    use = "超出運作範圍，未用於擬合"
                 h.append(f"<tr><td class=l>{ds}</td><td class=l>{bc}</td><td>{cv['slo_tps'][(p,)]:g}</td><td>{num(cv['meas_tps'][(p,)])}</td>"
                          f"<td>{'做不到' if not b0 else f'{b0:.2f}'}</td><td>{'做不到' if not b1 else f'{b1:.2f}'}</td>"
-                         f"<td class=l>{esc(PTNOTE.get(p, ''))}</td></tr>")
+                         f"<td class=l>{esc(use)}</td></tr>")
     h.append("</table>")
-    oos = []
-    for bc in ("GB300", "GB200"):
-        a = fit("fit_b1z", "mtp=3→樣本外 r1fp4 同比例", bc, "gmean_ratio")
-        b = fit("fit_b1z", "mtp=3→樣本外 r1fp4 同有效算力", bc, "gmean_ratio")
-        oos.append(f"{bc} {a:.2f} 倍（另一種跨精度讀法 {b:.2f} 倍）")
-    h.append("<p class=note>樣本外誤差（B2 R1 FP4，模型÷實測幾何平均，3 點）：" + "；".join(oos)
-             + "。擬合內殘差（對數均方根）："
-             + "、".join(f"{bc} {fit('fit_b1z', 'mtp=3（擬合內）', bc, 'rms_log_resid'):.2f}" for bc in ("GB300", "GB200", "H100"))
-             + "；殘差主要來自高互動度處的斷崖（例：GB300 169 tok/s/user 那點模型是實測的 3.6 倍），兩個參數的模型擬合不出這種斷崖。"
+    h.append("<h3>兩組擬合並列：運作範圍內（寫回用）對全部點</h3>")
+    h.append("<table><tr><th class=l>晶片</th><th class=l>擬合組</th><th>點數</th><th>解碼效率（low–high）</th><th>每層延遲 µs（low–high）</th>"
+             "<th>擬合內殘差（對數均方根）</th><th>樣本外 B2：同比例</th><th>樣本外 B2：同有效算力</th></tr>")
+    for bc in ("GB300", "GB200", "H100"):
+        for sec, rec, lab in (("fit_b1z", "recommend", f"運作範圍內（≤{umax:g}）"), ("fit_b1z_all", "recommend_all", "全部點（對照）")):
+            e = [fit(rec, "B1z", bc, f"eta_d_fp8_{x}") for x in ("base", "low", "high")]
+            la = [fit(rec, "B1z", bc, f"layer_lat_us_fp8_{x}") for x in ("base", "low", "high")]
+            o = [fit(sec, "mtp=3→樣本外 r1fp4 " + k, bc, "gmean_ratio") for k in ("同比例", "同有效算力")]
+            h.append(f"<tr><td class=l>{bc}</td><td class=l>{lab}</td><td>{fit(rec, 'B1z', bc, 'n_fit_points'):.0f}</td>"
+                     f"<td>{e[0] * 100:.2f}%（{e[1] * 100:.2f}–{e[2] * 100:.2f}%）</td><td>{la[0]:.0f}（{la[1]:.0f}–{la[2]:.0f}）</td>"
+                     f"<td>{fit(sec, 'mtp=3（擬合內）', bc, 'rms_log_resid'):.3f}</td>"
+                     + "".join(f"<td>{'無 FP4 點' if x is None else f'{x:.2f} 倍'}</td>" for x in o) + "</tr>")
+    h.append("</table>")
+    h.append("<p class=note>超出運作範圍的高互動度點有斷崖（例：GB300 從 115 到 169 tok/s/user，實測每顆由 4,593 掉到 660），兩個參數的模型做不出斷崖；"
+             "全部點一起擬合時殘差被撐大，運作範圍內的值反而變差。樣本外＝B2（R1 FP4，3 點，未參與擬合），模型÷實測幾何平均。"
              "H200 的 7 點只登錄作對照（perf 沒有 H200）。</p>")
 
     # ---------------------------------------------------------------- 每種晶片一句
     h.append("<h2>每種晶片一句判讀</h2><ul>")
-    for k, s in (("GB300", "有實測校準：6 個原始跑測點擬合；草稿數未知，區間含 1–5 個草稿三種假設與擬合殘差。"),
-                 ("GB200", "有實測校準：7 個原始跑測點擬合；同上。"),
-                 ("H100", "有實測校準：4 個點擬合（28.8 tok/s/user 那點不單調排除）；效率比改前低約 4 倍，可能有一部分是跨節點通訊等其他項被效率吸收（待判斷）。"),
-                 ("VR200", "沒有資料：沿用 GB300 校準值（Analogy），區間再放寬 GB300 與 GB200 兩顆的差距；缺 VR200 的 8K/1K 實測點。"),
+    for k, s in (("GB300", "有實測校準：運作範圍內 4 個原始跑測點擬合（另 2 點超出範圍）；草稿數未知，區間含 1–5 個草稿三種假設與擬合殘差。"),
+                 ("GB200", "有實測校準：運作範圍內 4 個原始跑測點擬合（另 3 點超出範圍）；同上。"),
+                 ("H100", "有實測校準：4 個點擬合（28.8 tok/s/user 那點不單調排除）；效率比改前低約四分之三，可能有一部分是跨節點通訊等其他項被效率吸收（待判斷）。"),
+                 ("VR200", "沒有資料：沿用 GB300 校準值（Analogy；中心值只供下游計算），區間再放寬 GB300 與 GB200 兩顆的差距；缺 VR200 的 8K/1K 實測點。"),
                  ("TPUv7", "粗校準：兩個發布點恰好解出兩個參數，下緣用測試夾具；Qwen3.5 架構是 Assumed 未核；上緣沒有資料。"),
                  ("Trn3", "沒有同口徑資料：甲法（借 GB300 效率）與乙法（AgentX 比值，將就）並列取包絡；缺 8K/1K 實測點、每顆功耗。"),
-                 ("Trn2", "沒有任何推論實測：借 GB300 與借 H100 兩個值並列取包絡；只有 FP8、沒有 4 位元；每 GW 顆數由每櫃 24–27 kW 推。")):
+                 ("Trn2", "沒有任何推論實測：借 GB300 與借 H100（連 prefill 一起借＝軟體成熟度與 H100 同級）兩個值並列取包絡；只有 FP8、沒有 4 位元；每 GW 顆數由每櫃 24–27 kW 推。")):
         h.append(f"<li><b>{LABEL[k]}</b>：{s}</li>")
     h.append("</ul>")
 

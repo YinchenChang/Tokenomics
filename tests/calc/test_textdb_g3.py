@@ -92,8 +92,9 @@ def test_rng_fingerprint(wv, wf, gov):
         assert r["kind"] in ("input", "layout", "verify_band") and bool(r["textdb"]) == (r["kind"] == "input")
     fps = gov.rng_fingerprint()
     assert sum(1 for f in fps if f["mismatch"]) == ws["C452"].value == 0
-    assert sum(1 for f in fps if f["mismatch"] is not None) == sum(1 for r in rows if r["kind"] == "input") == 638
-    # 驗證項目的通過帶（48 格）不走輸入表：直接比對 checks_verify.csv 的 lo／hi 欄
+    assert sum(1 for f in fps if f["mismatch"] is not None) == sum(1 for r in rows if r["kind"] != "layout") == 686
+    assert sum(1 for r in rows if r["kind"] == "input") == 638
+    # 驗證項目的通過帶（48 格）不走輸入表：比對 checks_verify.csv 的 lo／hi 欄
     ver = {int(v["xlsx_row"]): v for v in _rows("data/gov/checks_verify.csv")}
     n = 0
     for r in rows:
@@ -342,3 +343,15 @@ def test_gov_totals_same_conclusion(wv, gov):
     for name, (got, missing) in tot.items():
         assert got + sum(ws[f"D{row[m]}"].value for m in missing) == want[name], (name, got, missing)
     assert tot["GOV_Errors"] == (0, []) and tot["GOV_Warnings"] == (136, []) and tot["GOV_Info"][1] == ["I1", "I2", "K6"]
+
+
+def test_live_inputs_no_governance_errors():
+    """現行輸入（不是基線）下：ERROR 級治理檢查合計必須是 0（取代活頁簿時代「GOV_Errors＝0 才可合併」的門檻）；
+    每條規則都算得出來。區間時效旗標在現行輸入下可以是「區間過期」（輸入已改而端點未重產），這裡只檢查它與三個條件一致。"""
+    g = TG.Gov(baseline=False)
+    assert not [c for c in g.checks() if c["error"]]
+    assert not [i for i in g.verify_items() if i["error"]]
+    tot = GM.gov_totals(g)
+    assert tot["GOV_Errors"] == (0, []), tot
+    rs = g.rng_status()
+    assert (rs["stale_flag"] == "一致") == (rs["rng_version"] == rs["rng_current"] and rs["out_count"] == 0 and rs["fp_mismatch"] == 0)

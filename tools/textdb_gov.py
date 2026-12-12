@@ -177,8 +177,16 @@ class Gov:
     def rng_fingerprint(self):
         """每一格：現在的輸入值與產生端點時記錄的值是否不同（活頁簿 P 節 E 欄的算法與容差）。"""
         out = []
+        bands = {v["xlsx_row"]: v for v in read_csv(gpath("checks_verify.csv"))}
         for r in read_csv(gpath("rng_fingerprint.csv")):
             rec = float(r["recorded"])
+            if r["kind"] == "verify_band":
+                # 驗證項目的通過帶（活頁簿 Checks H、I 欄）：現值＝checks_verify.csv 的 lo／hi 欄
+                cur = typed(bands[r["cell"][1:]]["lo" if r["cell"][0] == "H" else "hi"])
+                ok = isnum(cur) and abs(cur - rec) <= REL_TOL * abs(rec) + ABS_TOL
+                out.append({"sheet": r["sheet"], "cell": r["cell"], "recorded": rec, "current": cur, "mismatch": not ok,
+                            "kind": r["kind"]})
+                continue
             if not r["textdb"]:
                 out.append({"sheet": r["sheet"], "cell": r["cell"], "recorded": rec, "current": None, "mismatch": None,
                             "kind": r["kind"]})

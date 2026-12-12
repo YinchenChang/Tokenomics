@@ -119,7 +119,7 @@ def test_names_producible():
     assert len(cells) == 4 * 356
     assert all(r["textdb"] == f"gov.{FIELDS[r['ext_name']]}[name={r['role'].split(':', 1)[1]}]" for r in cells)
     cov = {r["ext_name"]: r["value_source"] for r in read(os.path.join(REPO, "data", "results", "_snapshot_coverage.csv"))}
-    assert sum(v.startswith("textdb:") for v in cov.values()) == 258
+    assert sum(v.startswith("textdb:") for v in cov.values()) == 259     # 段 G3 起含 RNG_StaleFlag
 
 
 @needs_wb

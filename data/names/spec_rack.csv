@@ -1,0 +1,6 @@
+ext_name,name,select,note_zh
+ARCH_ScaleGen,sr_scale_gen,,Spec_Rack!$C$44:$G$44（5 格；對應到 5 格）
+ARCH_ScaleGen_Hi,sr_scale_gen_hi,,Spec_Rack!$C$46:$G$46（5 格；對應到 5 格）
+ARCH_ScaleGen_Lo,sr_scale_gen_lo,,Spec_Rack!$C$45:$G$45（5 格；對應到 5 格）
+SR_RU_PxMultHi,sr_ru_px_mult_hi,,Spec_Rack!$C$50（1 格；對應到 1 格）
+SR_RU_PxMultLo,sr_ru_px_mult_lo,,Spec_Rack!$C$49（1 格；對應到 1 格）

@@ -133,3 +133,11 @@ pt,q35fix_TPUv7_064,35,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值
 pt,q35fix_TPUv7_042,36,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜42 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_042;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_033,37,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜33 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_033;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_026,38,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜26 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_026;bchip=TPUv7;bset=q35_fp8
+gen,H100,1,Hopper H100,v22.6 Spec_Rack／DC_Cost 世代第 1 欄（含 Rubin Ultra）,
+gen,GB200,2,GB200 NVL72,v22.6 Spec_Rack／DC_Cost 世代第 2 欄（含 Rubin Ultra）,
+gen,GB300,3,GB300 NVL72,v22.6 Spec_Rack／DC_Cost 世代第 3 欄（含 Rubin Ultra）,
+gen,VR200,4,VR200 NVL72,v22.6 Spec_Rack／DC_Cost 世代第 4 欄（含 Rubin Ultra）,
+gen,RubinUltra,5,Rubin Ultra（MGX NVL 單架，72 GPU）,v22.6 Spec_Rack／DC_Cost 世代第 5 欄（含 Rubin Ultra）,
+cost,Low,1,低成本,v22.6 DC_Cost 成本情境；Inputs 第 D 欄,
+cost,Base,2,基準,v22.6 DC_Cost 成本情境；Inputs 第 E 欄,
+cost,High,3,高成本,v22.6 DC_Cost 成本情境；Inputs 第 F 欄,

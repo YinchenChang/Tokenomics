@@ -376,7 +376,7 @@ class Model:
             if extra:
                 self.errors.append(
                     f"{where}：維度不符：{name} 宣告 {list(f['dims'])}，但算式需要維度 {extra}"
-                    "（名稱帶有的維度或維度變數，未被 [維度=鍵] 指定、也未被 sum_over 加總）")
+                    "（名稱帶有的維度或維度變數，未被 [維度=鍵] 指定、也未被 sum_over 等沿維度彙總的函式彙總）")
 
     def _toposort(self):
         deps = {n: sorted({r[1] for r in refs(f["ast"]) if r[1] in self.formulas})

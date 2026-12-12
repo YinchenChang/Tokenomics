@@ -242,7 +242,7 @@ RNG_IF_AllocQ1_Hi,textdb:alloc.al_rng_q1_hi,常數,1/1,
 RNG_IF_AllocQ1_Lo,textdb:alloc.al_rng_q1_lo,常數,1/1,
 RNG_IF_AllocRDGW_Hi,textdb:alloc.al_rng_rd_gw_hi,常數,1/1,
 RNG_IF_AllocRDGW_Lo,textdb:alloc.al_rng_rd_gw_lo,常數,1/1,
-RNG_StaleFlag,xlsx:v22.6,另有運算,0/1,Alloc
+RNG_StaleFlag,textdb:rng.stale_flag,另有運算,1/1,
 SRC_DEM_004,textdb:src.SRC_Demand.SRC_DEM_004,來源紀錄,8/8,
 SRC_DEM_005,textdb:src.SRC_Demand.SRC_DEM_005,來源紀錄,6/6,
 SRC_DEM_006,textdb:src.SRC_Demand.SRC_DEM_006,來源紀錄,6/6,

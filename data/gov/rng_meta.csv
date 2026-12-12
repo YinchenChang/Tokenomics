@@ -1,0 +1,2 @@
+key,value,note_zh
+rng_version,20261212_Tokenomics_v22.6,區間端點產生時的活頁簿版本（v22.6 Alloc!C177，RNG_Version）；與 model/CURRENT 的檔名主幹不同＝區間過期

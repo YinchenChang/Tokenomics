@@ -40,3 +40,7 @@ Theory_Rev,theory_rev_prod,段 F2（第 90–93、96–99、102–107 列：讀 
 Alloc,alloc_prod,段 F2（H 節第 114–116 列：生產折減下的付費產能比）
 Sens_Train,sens_train,段 E2（C:AH 共 32 欄＝16 情境 × Sol、Astra，VR200；沒有凍結格）
 Sens_Rev,sens_rev,段 E3（第 5–17 列 13 個情境、第 20–21 列商業壽命；沒有凍結格；A 欄 5 個 TEXT 標籤只供顯示，放維度標籤）
+Alloc,gov,段 G3（O 節區間端點、P 節輸入指紋，第 176–1379 列：不搬公式，改成 data/gov/rng_*.csv 資料表＋tools/textdb_gov.py 程式檢查；gov 不是計算器模組）
+Checks,gov,段 G3（整頁：能寫成算式的格在 data/gov/checks_rules.csv、V 節在 checks_verify.csv，由 tools/textdb_gov.py 執行；治理計數由 tools/textdb_govmap.py；逐條對照見 data/names/_checks_map.csv）
+Gov_Map,gov,段 G3（判斷欄 A–P、U、AK、AL 原值存 data/gov/gov_map.csv；Q–AJ 的公式欄改由 tools/textdb_govmap.py 重算）
+SRC_Index,gov,段 G3（不存表：索引由 tools/textdb_govmap.py 從 data/src 與 data/gov/gov_map.csv 產生）

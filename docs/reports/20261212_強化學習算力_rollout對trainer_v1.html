@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>強化學習算力：rollout 對 trainer v1</title><style>body{font-family:sans-serif;max-width:1100px;margin:2em auto;line-height:1.55;padding:0 1em}table{border-collapse:collapse;margin:.6em 0 1.2em}td,th{border:1px solid #bbb;padding:3px 7px;font-size:13px;vertical-align:top}th{background:#f0f0f0}code{font-size:12px;background:#f6f6f6}.n{text-align:right}.box{background:#fff8e6;border:1px solid #e0c070;padding:.6em 1em}small{color:#555}</style></head><body>
+<h1>強化學習算力：rollout 對 trainer（段 3A，v1）</h1>
+<p><small>2026-12-12。模組：rl_inputs、rl_compute、rl_validate（文字資料庫）。記帳規則：一顆 GPU 被某項工作占住、別人不能用，那段時間全算在這項工作上；每項同時給「有效 GPU 小時」（真的在算）與「占用 GPU 小時」＝有效 ÷（1 − 等待比例）。等級：一級＝Astra、二級＝Sol、三級＝Terra、四級＝Luna。適用「高不確定性預估工作原則」：沒有證據的輸入只給區間；base 只是讓計算能跑的中心值。</small></p>
+<h2>1. 結論先講</h2><div class='box'>
+<p><b>解碼效率＝master 現值（v22.6）</b>：一級模型在 VR200 上 rollout ÷ trainer，<b>占用 0.821</b>（形狀與等待同向取端點 0.709–0.912；每項各取使比值最小／最大的一端 0.0281–9.02）；有效 0.996（1.01–1.01）。</p>
+<p>　若 trainer 的效率等於 Olmo 3 實際隱含的值（見第 4 節「必須成立」），占用比會變成 <b>2.54</b>。</p>
+<p><b>解碼效率＝PR #220 校準（尚未合併）</b>：一級模型在 VR200 上 rollout ÷ trainer，<b>占用 0.339</b>（形狀與等待同向取端點 0.275–0.461；每項各取使比值最小／最大的一端 0.0155–4.17）；有效 0.412（0.393–0.508）。</p>
+<p>　若 trainer 的效率等於 Olmo 3 實際隱含的值（見第 4 節「必須成立」），占用比會變成 <b>1.05</b>。</p>
+<p>公開案例（分配顆數，rollout：trainer）：LlamaRL 405B 1：1、SemiAnalysis GLM-5 1：1、Olmo 3 32B 2.5：1（作者說算力約 5 倍）、INTELLECT-3 2.75：1、SemiAnalysis Qwen3-235B 3：1、Olmo 3 7B 3.5：1、阿里巴巴 RollArt 生產 5：1（P5-R 第 0 節，各為單一來源）。</p><p><b>讀法</b>：由下而上算出的比值落在公開案例的下緣或以下。驗證（第 4 節）指出主要原因在 trainer 側：模型的 trainer 效率（training 的預訓練 MFU × RL 係數 × 有效時間比例）對 Olmo 3 的預測是實際的 2.78 倍（模型的 trainer 太慢）；rollout 側在 master 解碼效率下預測是 actor 占用的 0.443（差額可由等待解釋），在 PR #220 校準值下是 1.73 倍（超過 1，不能由等待解釋，代表校準後的 H100 解碼偏慢）。所以公開案例的「rollout 占用多」，在本模型裡主要對應到 trainer 很快、加上 rollout 有大量等待，不是 rollout 本身的運算量大（每個樣本 rollout 運算量只有 trainer 的約三分之一）。</p></div>
+<h2>2. 為什麼 rollout 占用比 trainer 多或少：一個樣本的拆解（VR200、base、master 解碼效率）</h2>
+<table><tr><th>項目</th><th>一級</th><th>二級</th><th>三級</th><th>四級</th><th>算式（名稱）</th></tr>
+<tr><td>每個樣本輸入（新＋快取）tok</td><td class='n'>15,811</td><td class='n'>15,811</td><td class='n'>15,811</td><td class='n'>15,811</td><td>isl＝<code>rl_inputs.rl_isl</code></td></tr>
+<tr><td>　其中真正 prefill 的新輸入 tok</td><td class='n'>14,728</td><td class='n'>14,728</td><td class='n'>14,728</td><td class='n'>14,728</td><td>in_fresh＝<code>prefix_shared * in_turn / group + (1 - prefix_shared) * in_turn + (isl - in_turn)</code></td></tr>
+<tr><td>　快取輸入 tok（共用開頭＋多回合重讀）</td><td class='n'>1.45e5</td><td class='n'>1.45e5</td><td class='n'>1.45e5</td><td class='n'>1.45e5</td><td>in_cached＝<code>in_cached_shared + in_cached_reread</code></td></tr>
+<tr><td>每個樣本輸出 tok</td><td class='n'>31,623</td><td class='n'>31,623</td><td class='n'>31,623</td><td class='n'>31,623</td><td>osl＝<code>rl_inputs.rl_osl</code></td></tr>
+<tr><td>decode 平均上下文 tok</td><td class='n'>24,835</td><td class='n'>24,835</td><td class='n'>24,835</td><td class='n'>24,835</td><td>ctx_decode＝<code>isl * (turns + 1) / (2 * turns) + osl / 2</code></td></tr>
+<tr><td>批次（序列/GPU）</td><td class='n'>50.9</td><td class='n'>200</td><td class='n'>349</td><td class='n'>840</td><td>batch＝<code>max(0, min(batch_slo, batch_hbm))</code>（沿用 perf_batch.batch）</td></tr>
+<tr><td>綁定</td><td class='n'>SLO（算力）</td><td class='n'>SLO（算力）</td><td class='n'>SLO（算力）</td><td class='n'>SLO（算力）</td><td>binding＝<code>where(batch &lt;= 0, &quot;SLO 不可達&quot;, where(ttft_ok != &quot;是&quot;, &quot;TTFT 不可達&quot;, where(batch_slo &lt;= batch_hbm, concat(&quot;SLO（&quot;, seq_bind, &quot;）&quot;), &quot;HBM 容量&quot;)))</code>（沿用 perf_batch.binding）</td></tr>
+<tr><td>每用戶 tok/s</td><td class='n'>20</td><td class='n'>20</td><td class='n'>20</td><td class='n'>20</td><td>user_tps＝<code>where(batch &gt; 0, accepted_per_step / ((t_fixed_ms + batch * t_seq_ms) / 1000), 0)</code>（沿用 perf_batch.user_tps）</td></tr>
+<tr><td>decode GPU 秒／百萬輸出 token</td><td class='n'>981</td><td class='n'>250</td><td class='n'>143</td><td class='n'>59.5</td><td>gpu_s_per_m_decode＝<code>where(isnum(decode_tps_gpu), where(decode_tps_gpu &gt; 0, where(ttft_ok == &quot;是&quot;, 1e6 / decode_tps_gpu, &quot;TTFT 不可達&quot;), &quot;SLO 不可達&quot;), &quot;SLO 不可達&quot;)</code>（沿用 perf_batch.gpu_s_per_m_decode）</td></tr>
+<tr><td>rollout 有效 GPU 秒（每樣本）</td><td class='n'>31.8</td><td class='n'>8.09</td><td class='n'>4.65</td><td class='n'>1.93</td><td>roll_eff_s＝<code>where(isnum(roll_decode_s), roll_prefill_s + roll_cached_s + roll_decode_s, roll_decode_s)</code></td></tr>
+<tr><td>trainer 側有效 GPU 秒（每樣本）</td><td class='n'>31.9</td><td class='n'>8.95</td><td class='n'>5.24</td><td class='n'>2.22</td><td>trainer_side_eff_s＝<code>trainer_eff_s + ref_eff_s</code></td></tr>
+<tr><td>rollout 運算量 FLOP（每樣本）</td><td class='n'>2.21e16</td><td class='n'>6.2e15</td><td class='n'>3.63e15</td><td class='n'>1.54e15</td><td>roll_flops＝<code>in_fresh * flops_prefill_g * 1e9 + osl * flops_decode_g * 1e9</code></td></tr>
+<tr><td>trainer 運算量 FLOP（每樣本）</td><td class='n'>6.78e16</td><td class='n'>1.9e16</td><td class='n'>1.11e16</td><td class='n'>4.72e15</td><td>trainer_side_flops＝<code>trainer_flops + ref_flops</code></td></tr>
+<tr><td>拆解一：運算量比 rollout÷trainer</td><td class='n'>0.326</td><td class='n'>0.326</td><td class='n'>0.326</td><td class='n'>0.326</td><td>f_flops＝<code>ratio_flops</code></td></tr>
+<tr><td>拆解二：真的在算時 trainer 每秒運算量 ÷ rollout 每秒運算量</td><td class='n'>3.06</td><td class='n'>2.78</td><td class='n'>2.72</td><td class='n'>2.67</td><td>f_speed＝<code>where(isnum(roll_eff_s), (trainer_side_flops / trainer_side_eff_s) / (roll_flops / roll_eff_s), roll_eff_s)</code></td></tr>
+<tr><td>拆解三：等待（1−trainer 等資料）÷（1−rollout 等待）</td><td class='n'>0.824</td><td class='n'>0.824</td><td class='n'>0.824</td><td class='n'>0.824</td><td>f_wait＝<code>(1 - wait_trainer) / (1 - roll_wait)</code></td></tr>
+<tr><td>＝ rollout÷trainer（占用）</td><td class='n'>0.821</td><td class='n'>0.745</td><td class='n'>0.731</td><td class='n'>0.718</td><td>ratio_occ＝<code>where(isnum(roll_occ_s), roll_occ_s / trainer_occ_s, roll_occ_s)</code></td></tr>
+<tr><td>rollout 等效利用率（對 FP8 峰值，占用）</td><td class='n'>2.54%</td><td class='n'>2.79%</td><td class='n'>2.85%</td><td class='n'>2.9%</td><td>roll_util_occ_fp8＝<code>where(isnum(roll_occ_s), roll_flops / (roll_occ_s * train_peak_pf * 1e15), roll_occ_s)</code></td></tr>
+<tr><td>trainer 等效利用率（對 FP8 峰值，占用）</td><td class='n'>6.39%</td><td class='n'>6.39%</td><td class='n'>6.39%</td><td class='n'>6.39%</td><td>trainer_util_occ＝<code>trainer_side_flops / (trainer_occ_s * train_peak_pf * 1e15)</code></td></tr>
+</table>
+<p>等待比例（rl_inputs，Analogy／Assumed，P5-R）：trainer 等資料 47.4%（30%–75%）；rollout 等環境 7.5%（0–15%）、排程空檔 27%（0–54%）、權重同步 1.7%（0–3.4%）。rollout 的 GPU 秒用 perf_batch 的批次推論引擎（權重讀取、KV 讀取、批次、每用戶速度下限 20 tok/s、MTP 3 草稿）由下而上算，不是運算量 ÷ 利用率；trainer 是 token × 每 token 訓練 FLOPs ÷（FP8 峰值 × 預訓練 MFU × RL 係數 × 有效時間比例）。</p>
+<h2>3a. 四個等級 × 各晶片：整個強化學習的占用 GPU 小時（base；解碼效率＝master 現值（v22.6））</h2>
+<table><tr><th>晶片</th><th>一級 rollout</th><th>一級 trainer</th><th>一級 比值</th><th>二級 rollout</th><th>二級 trainer</th><th>二級 比值</th><th>三級 rollout</th><th>三級 trainer</th><th>三級 比值</th><th>四級 rollout</th><th>四級 trainer</th><th>四級 比值</th></tr>
+<tr><td>H100</td><td class='n'>7.71e6</td><td class='n'>5.6e6</td><td class='n'>1.38</td><td class='n'>1.92e6</td><td class='n'>1.57e6</td><td class='n'>1.22</td><td class='n'>1.06e6</td><td class='n'>9.2e5</td><td class='n'>1.15</td><td class='n'>4.28e5</td><td class='n'>3.89e5</td><td class='n'>1.1</td></tr>
+<tr><td>GB200</td><td class='n'>7.08e5</td><td class='n'>2.22e6</td><td class='n'>0.32</td><td class='n'>1.77e5</td><td class='n'>6.22e5</td><td class='n'>0.285</td><td class='n'>1.01e5</td><td class='n'>3.64e5</td><td class='n'>0.276</td><td class='n'>41,352</td><td class='n'>1.54e5</td><td class='n'>0.268</td></tr>
+<tr><td>GB300</td><td class='n'>1.11e6</td><td class='n'>2.22e6</td><td class='n'>0.503</td><td class='n'>2.68e5</td><td class='n'>6.22e5</td><td class='n'>0.431</td><td class='n'>1.52e5</td><td class='n'>3.64e5</td><td class='n'>0.417</td><td class='n'>62,276</td><td class='n'>1.54e5</td><td class='n'>0.404</td></tr>
+<tr><td>VR200</td><td class='n'>5.77e5</td><td class='n'>7.03e5</td><td class='n'>0.821</td><td class='n'>1.47e5</td><td class='n'>1.97e5</td><td class='n'>0.745</td><td class='n'>84,485</td><td class='n'>1.16e5</td><td class='n'>0.731</td><td class='n'>35,099</td><td class='n'>48,903</td><td class='n'>0.718</td></tr>
+<tr><td>RubinUltra</td><td class='n'>2.13e5</td><td class='n'>3.52e5</td><td class='n'>0.607</td><td class='n'>55,110</td><td class='n'>98,700</td><td class='n'>0.558</td><td class='n'>31,836</td><td class='n'>57,773</td><td class='n'>0.551</td><td class='n'>13,290</td><td class='n'>24,451</td><td class='n'>0.544</td></tr>
+</table>
+<h2>3b. 四個等級 × 各晶片：整個強化學習的占用 GPU 小時（base；解碼效率＝PR #220 校準（尚未合併））</h2>
+<table><tr><th>晶片</th><th>一級 rollout</th><th>一級 trainer</th><th>一級 比值</th><th>二級 rollout</th><th>二級 trainer</th><th>二級 比值</th><th>三級 rollout</th><th>三級 trainer</th><th>三級 比值</th><th>四級 rollout</th><th>四級 trainer</th><th>四級 比值</th></tr>
+<tr><td>H100</td><td class='n'>3.15e7</td><td class='n'>5.6e6</td><td class='n'>5.63</td><td class='n'>7.79e6</td><td class='n'>1.57e6</td><td class='n'>4.96</td><td class='n'>4.27e6</td><td class='n'>9.2e5</td><td class='n'>4.64</td><td class='n'>1.73e6</td><td class='n'>3.89e5</td><td class='n'>4.44</td></tr>
+<tr><td>GB200</td><td class='n'>5.45e5</td><td class='n'>2.22e6</td><td class='n'>0.246</td><td class='n'>1.35e5</td><td class='n'>6.22e5</td><td class='n'>0.217</td><td class='n'>76,565</td><td class='n'>3.64e5</td><td class='n'>0.21</td><td class='n'>31,518</td><td class='n'>1.54e5</td><td class='n'>0.205</td></tr>
+<tr><td>GB300</td><td class='n'>4.35e5</td><td class='n'>2.22e6</td><td class='n'>0.197</td><td class='n'>1.05e5</td><td class='n'>6.22e5</td><td class='n'>0.17</td><td class='n'>59,781</td><td class='n'>3.64e5</td><td class='n'>0.164</td><td class='n'>24,606</td><td class='n'>1.54e5</td><td class='n'>0.16</td></tr>
+<tr><td>VR200</td><td class='n'>2.39e5</td><td class='n'>7.03e5</td><td class='n'>0.339</td><td class='n'>57,280</td><td class='n'>1.97e5</td><td class='n'>0.29</td><td class='n'>32,953</td><td class='n'>1.16e5</td><td class='n'>0.285</td><td class='n'>13,722</td><td class='n'>48,903</td><td class='n'>0.281</td></tr>
+<tr><td>RubinUltra</td><td class='n'>2.13e5</td><td class='n'>3.52e5</td><td class='n'>0.607</td><td class='n'>55,110</td><td class='n'>98,700</td><td class='n'>0.558</td><td class='n'>31,836</td><td class='n'>57,773</td><td class='n'>0.551</td><td class='n'>13,290</td><td class='n'>24,451</td><td class='n'>0.544</td></tr>
+</table>
+<p><small>整個強化學習＝題數 × 每題樣本數 × 輪數個樣本（training：291,548 題 × 32 × 4.47 輪；區間見 training）。PR #220 沒有 Rubin Ultra，該列維持 master 值。rollout＝roll_occ_gpuh＝<code>where(isnum(roll_occ_s), roll_occ_s * samples_total / 3600, roll_occ_s)</code>；trainer＝trainer_occ_gpuh＝<code>trainer_occ_s * samples_total / 3600</code>。</small></p>
+<h3>一級模型 VR200：整個強化學習占用量的區間</h3><table><tr><th>情境</th><th>rollout 占用 GPU 小時</th><th>trainer 占用 GPU 小時</th><th>合計 GW·年</th><th>rollout 輸出 token（T）</th></tr>
+<tr><td>解碼效率＝master 現值（v22.6）｜全部取低端</td><td class='n'>3,214</td><td class='n'>4,533</td><td class='n'>3.03e-6</td><td class='n'>0.0136</td></tr>
+<tr><td>解碼效率＝master 現值（v22.6）｜base</td><td class='n'>5.77e5</td><td class='n'>7.03e5</td><td class='n'>0.000501</td><td class='n'>1.32</td></tr>
+<tr><td>解碼效率＝master 現值（v22.6）｜全部取高端</td><td class='n'>2e8</td><td class='n'>2.19e8</td><td class='n'>0.164</td><td class='n'>128</td></tr>
+<tr><td>解碼效率＝PR #220 校準（尚未合併）｜全部取低端</td><td class='n'>1,246</td><td class='n'>4,533</td><td class='n'>2.26e-6</td><td class='n'>0.0136</td></tr>
+<tr><td>解碼效率＝PR #220 校準（尚未合併）｜base</td><td class='n'>2.39e5</td><td class='n'>7.03e5</td><td class='n'>0.000369</td><td class='n'>1.32</td></tr>
+<tr><td>解碼效率＝PR #220 校準（尚未合併）｜全部取高端</td><td class='n'>1.01e8</td><td class='n'>2.19e8</td><td class='n'>0.125</td><td class='n'>128</td></tr>
+</table>
+<h2>3c. 同樣的 rollout 工作量（一級，base），各晶片要多少顆·小時、多少 GW·年</h2><table><tr><th>晶片</th><th>rollout 占用 GPU 小時</th><th>每 GW 顆數</th><th>rollout 占用 GW·年</th><th>每用戶 tok/s</th><th>綁定</th></tr>
+<tr><td>H100｜master</td><td class='n'>7.71e6</td><td class='n'>7.18e5</td><td class='n'>0.00123</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+<tr><td>GB200｜master</td><td class='n'>7.08e5</td><td class='n'>5.02e5</td><td class='n'>0.000161</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+<tr><td>GB300｜master</td><td class='n'>1.11e6</td><td class='n'>4.87e5</td><td class='n'>0.000261</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+<tr><td>VR200｜master</td><td class='n'>5.77e5</td><td class='n'>2.92e5</td><td class='n'>0.000226</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+<tr><td>RubinUltra｜master</td><td class='n'>2.13e5</td><td class='n'>1.95e5</td><td class='n'>0.000125</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+<tr><td>H100｜pr220</td><td class='n'>3.15e7</td><td class='n'>7.18e5</td><td class='n'>0.00501</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+<tr><td>GB200｜pr220</td><td class='n'>5.45e5</td><td class='n'>5.02e5</td><td class='n'>0.000124</td><td class='n'>21.1</td><td>HBM 容量</td></tr>
+<tr><td>GB300｜pr220</td><td class='n'>4.35e5</td><td class='n'>4.87e5</td><td class='n'>0.000102</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+<tr><td>VR200｜pr220</td><td class='n'>2.39e5</td><td class='n'>2.92e5</td><td class='n'>9.34e-5</td><td class='n'>25.9</td><td>HBM 容量</td></tr>
+<tr><td>RubinUltra｜pr220</td><td class='n'>2.13e5</td><td class='n'>1.95e5</td><td class='n'>0.000125</td><td class='n'>20</td><td>SLO（算力）</td></tr>
+</table><p><small>非 NVIDIA 晶片（TPU v7、Trainium3、Trainium2）：perf_nonnv 模組還在 PR #220、沒有合併到 master，本段依工作單略過。GW 為 IT 電力口徑（每 GW 顆數＝training.gpus_per_gw）。</small></p>
+<h2>4. 用公開訓練驗證（rl_validate：同一組算式代入公開訓練自己的架構、晶片、步數、樣本數、長度）</h2>
+<p>事先寫定的判讀標準：預測 ÷ 實際落在 0.5–2.0 視為量級相符；超出就列原因與要補的資料。沒有為了對上實際值調任何輸入。</p>
+<table><tr><th>驗證點</th><th>解碼效率</th><th>比對</th><th>預測</th><th>實際</th><th>預測÷實際</th><th>判讀</th><th>敏感度（一次一項，預測÷實際的最小–最大）</th></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>master（4.29%）</td><td>rollout 有效 對 actor 占用</td><td class='n'>8,511</td><td class='n'>19,200</td><td class='n'><b>0.443</b></td><td>超出</td><td>0.224–1.17</td></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>master（4.29%）</td><td>trainer 有效 對 learner 占用 ×（1−0.75）</td><td class='n'>5,341</td><td class='n'>1,920</td><td class='n'><b>2.78</b></td><td>超出</td><td>1.39–3.12</td></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>master（4.29%）</td><td>合計有效 對 總 GPU 小時</td><td class='n'>13,852</td><td class='n'>26,880</td><td class='n'><b>0.515</b></td><td>量級相符</td><td>0.34–1.03</td></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>PR #220（1.01%）</td><td>rollout 有效 對 actor 占用</td><td class='n'>33,147</td><td class='n'>19,200</td><td class='n'><b>1.73</b></td><td>量級相符</td><td>0.834–3.16</td></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>PR #220（1.01%）</td><td>trainer 有效 對 learner 占用 ×（1−0.75）</td><td class='n'>5,341</td><td class='n'>1,920</td><td class='n'><b>2.78</b></td><td>超出</td><td>1.39–3.12</td></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>PR #220（1.01%）</td><td>合計有效 對 總 GPU 小時</td><td class='n'>38,488</td><td class='n'>26,880</td><td class='n'><b>1.43</b></td><td>量級相符</td><td>0.795–2.46</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>master（4.29%）</td><td>rollout 有效 對 actor 占用</td><td class='n'>17,589</td><td class='n'>80,640</td><td class='n'><b>0.218</b></td><td>超出</td><td>0.11–0.585</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>master（4.29%）</td><td>trainer 有效 對 learner 占用 ×（1−0.75）</td><td class='n'>11,038</td><td class='n'>8,064</td><td class='n'><b>1.37</b></td><td>量級相符</td><td>0.684–3.5</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>master（4.29%）</td><td>合計有效 對 總 GPU 小時</td><td class='n'>28,627</td><td class='n'>1.13e5</td><td class='n'><b>0.254</b></td><td>超出</td><td>0.167–0.668</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>PR #220（1.01%）</td><td>rollout 有效 對 actor 占用</td><td class='n'>68,505</td><td class='n'>80,640</td><td class='n'><b>0.85</b></td><td>量級相符</td><td>0.411–2.21</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>PR #220（1.01%）</td><td>trainer 有效 對 learner 占用 ×（1−0.75）</td><td class='n'>11,038</td><td class='n'>8,064</td><td class='n'><b>1.37</b></td><td>量級相符</td><td>0.684–3.5</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>PR #220（1.01%）</td><td>合計有效 對 總 GPU 小時</td><td class='n'>79,542</td><td class='n'>1.13e5</td><td class='n'><b>0.705</b></td><td>量級相符</td><td>0.391–1.83</td></tr>
+<tr><td>V3 DeepSeek R1-Zero</td><td>master（4.29%）</td><td>rollout＋trainer 有效 對 總 GPU 小時</td><td class='n'>31,032</td><td class='n'>1.01e5</td><td class='n'><b>0.306</b></td><td>超出</td><td>0.281–0.49</td></tr>
+<tr><td>V3 DeepSeek R1-Zero</td><td>master（4.29%）</td><td>同上，照工作單字面（trainer × 16 次更新）</td><td class='n'>1.9e5</td><td class='n'>1.01e5</td><td class='n'><b>1.88</b></td><td>量級相符</td><td>—</td></tr>
+<tr><td>V3 DeepSeek R1-Zero</td><td>PR #220（1.01%）</td><td>rollout＋trainer 有效 對 總 GPU 小時</td><td class='n'>82,705</td><td class='n'>1.01e5</td><td class='n'><b>0.816</b></td><td>量級相符</td><td>0.523–1.56</td></tr>
+<tr><td>V3 DeepSeek R1-Zero</td><td>PR #220（1.01%）</td><td>同上，照工作單字面（trainer × 16 次更新）</td><td class='n'>2.42e5</td><td class='n'>1.01e5</td><td class='n'><b>2.39</b></td><td>超出</td><td>—</td></tr>
+</table>
+<table><tr><th>驗證點</th><th>解碼效率</th><th>預測 rollout 等效利用率（有效時間）</th><th>actor 全忙時的等效利用率</th><th>隱含 rollout 等待</th><th>隱含閒置（合計）</th><th>預測 rollout÷trainer（有效）</th></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>v226</td><td class='n'>2.79%</td><td class='n'>1.24%</td><td class='n'>55.7%</td><td class='n'>48.5%</td><td class='n'>1.59</td></tr>
+<tr><td>V1 Olmo 3 Think 32B</td><td>pr220</td><td class='n'>0.717%</td><td class='n'>1.24%</td><td class='n'>-72.6%</td><td class='n'>-43.2%</td><td class='n'>6.21</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>v226</td><td class='n'>2.79%</td><td class='n'>0.609%</td><td class='n'>78.2%</td><td class='n'>74.6%</td><td class='n'>1.59</td></tr>
+<tr><td>V2 Olmo 3.1（延長段）</td><td>pr220</td><td class='n'>0.717%</td><td class='n'>0.609%</td><td class='n'>15%</td><td class='n'>29.5%</td><td class='n'>6.21</td></tr>
+<tr><td>V3 DeepSeek R1-Zero</td><td>v226</td><td class='n'>2.76%</td><td class='n'>共用 GPU</td><td class='n'>共用 GPU</td><td class='n'>69.4%</td><td class='n'>1.19</td></tr>
+<tr><td>V3 DeepSeek R1-Zero</td><td>pr220</td><td class='n'>0.679%</td><td class='n'>共用 GPU</td><td class='n'>共用 GPU</td><td class='n'>18.4%</td><td class='n'>4.84</td></tr>
+</table>
+<p><b>必須成立什麼</b>：(1) Olmo 3 的 trainer 預測是實際的 2.78 倍（超出 0.5–2）：要對上，trainer 的「訓練利用率 × 有效時間比例」必須是 37.6%（對 BF16 峰值；模型現值 13.5%）。P5-R 由同一份資料推得 trainer 約 30% MFU，方向一致（同源，不算獨立）。(2) Olmo 3 的 rollout：master 解碼效率下預測只有 actor 占用的 0.443，要成立就必須有 55.7% 的 rollout 等待；PR #220 校準值下預測是 actor 占用的 1.73 倍，要成立就必須「actor 真的在算時的等效利用率」至少 1.24%（預測 0.717%）。(3) R1-Zero：預測只有總量的 0.306（master）／0.816（PR #220），差額是隱含的閒置（共用分時的模組切換、卸載與載入）；照工作單字面把 trainer 乘 16 次更新，預測會超出實際（1.88／2.39）。</p>
+<p><small>缺的格：Olmo 3 本次執行的確切平均長度（只有 14,628 一個例子，區間 10,000–15,000）、層數與 d_model 等架構（Assumed，建置代理記憶未核）、rollout 與 trainer 的精度（BF16 或 FP8，Assumed）、提示平均長度、5 天裡約 1 天損失的確切時數；R1-Zero 的平均長度（第三方讀圖 6,100–7,000）、MTP 草稿數、H800 的互連頻寬（沿用 H100）。Olmo 3.1 延長段的平均長度未揭露（上緣放寬到 32,768）。H100 的 PR #220 校準值以 MTP 3 草稿擬合；Olmo 不用 MTP，所以這是跨設定的套用。</small></p>
+<h2>5. 只能假設的格（Assumed）與缺的資料</h2><table><tr><th>模組</th><th>名稱</th><th>值</th><th>區間</th><th>缺什麼／說明</th></tr>
+<tr><td>rl_inputs</td><td>rl_turns</td><td class='n'>7.07</td><td>1.0–50.0（Assumed）</td><td>一個樣本（一條軌跡）來回幾次：模型輸出 → 環境回應 → 模型再輸出。base＝sqrt(1×50)＝7.07，只是讓計算能跑的中心值，結果以 low–high 呈現。缺：前緣模型商代理任務的平均回合數（沒找到）。算式把回合數當連續量（非整數也照算）</td></tr>
+<tr><td>rl_inputs</td><td>rl_prefix_shared</td><td class='n'>0.5</td><td>0.0–1.0（Assumed）</td><td>同一題的多個樣本，第一回合的輸入（題目與系統提示）有多少比例完全相同、只需 prefill 一次；其餘樣本以快取載入計。缺：各家實際共用比例（沒找到）。base 0.5＝區間中點（含 0，依段 1E 規則取算術中點）</td></tr>
+<tr><td>rl_inputs</td><td>rl_grad_passes</td><td class='n'>4</td><td>1.0–16.0（Analogy）</td><td>一次 rollout 批次供幾次權重更新（工作單 段3A 步驟 1：R1-Zero 16，其他多為 1）。base＝sqrt(1×16)＝4。注意：P5-R 寫明 R1-Zero「每份軌跡用 1 次」，16 次更新是把同一批切成 16 份、每份各更新一次，總訓練運算量不因此變成 16 倍；trainer 算式乘的是 r</td></tr>
+<tr><td>rl_inputs</td><td>rl_sample_passes</td><td class='n'>1</td><td>1.0–1.0（Analogy）</td><td>段 3A 新增（工作單沒有這一項；為了讓 trainer 算式的物理意義正確而列，待 Project 判斷）：每個樣本被拿去做幾次前向＋反向。公開案例全部為 1，所以 low＝high＝1；PPO 類多內層 epoch 的做法本機沒有證據</td></tr>
+<tr><td>rl_inputs</td><td>rl_value_fwd</td><td class='n'>0</td><td>0.0–1.0（Assumed）</td><td>是否有價值模型的前向（0／1）。公開的推理 RL 案例都是 GRPO 類、沒有價值模型，base 取 0；1＝每個 token 多一次同尺寸模型前向（只算前向；PPO 價值模型本身的訓練沒有算，見報告待 Project 判斷）</td></tr>
+<tr><td>rl_inputs</td><td>rl_wait_trainer_data</td><td class='n'>0.474</td><td>0.3–0.75（Analogy）</td><td>trainer 被占住但在等 rollout 送資料的時間比例。low＝公開實驗最低值 30%（SemiAnalysis 3：1 設定），high＝Olmo 3 的 75%；工作單提到「非同步做法較低」，但沒有低於 30% 的量測。base＝sqrt(0.30×0.75)＝0.474。與 training.rl_tra</td></tr>
+<tr><td>rl_inputs</td><td>rl_wait_env</td><td class='n'>0.075</td><td>0.0–0.15（Analogy）</td><td>rollout GPU 被占住、在等環境（沙盒啟動、工具執行、獎勵計算）的時間比例。low 0＝純數學／程式規則獎勵且非同步（R1-Zero、Olmo 3），high 0.15＝RollArt 代理任務成功步驟的環境初始化占比（環境出錯的 78% 只占約十分之一的步驟，未取為上緣）。base＝算術中點（含 0）。缺：前</td></tr>
+<tr><td>rl_inputs</td><td>rl_wait_sched</td><td class='n'>0.27</td><td>0.0–0.54（Analogy）</td><td>rollout GPU 被占住但沒有在生成的排程空檔：同步做法要等最慢的軌跡（長尾），非同步／連續批次較低。high＝Olmo 3 說的靜態批次最多浪費 54%；low 0＝理想的連續批次加非同步（沒有量測值，是理論下限）。base＝算術中點（含 0）。缺：非同步生產系統的實測空檔比例</td></tr>
+<tr><td>rl_inputs</td><td>rl_wait_sync</td><td class='n'>0.017</td><td>0.0–0.034（Analogy）</td><td>rollout GPU 因權重同步而停下的時間比例。high 0.034＝唯一能算出比例的點（LlamaRL，Derived）；low 0＝飛行中更新。base＝算術中點（含 0）。缺：K2、PlexRL 的每步秒數</td></tr>
+<tr><td>rl_inputs</td><td>rl_borrow_frac</td><td class='n'>0.5</td><td>0.0–1.0（Assumed）</td><td>rollout 占用的 GPU 小時中，可以放在「離峰閒置的推論機隊」上跑的比例。只作顯示，不從占用量扣除。沒有任何模型商揭露（P0-H、P5-R (e) 第 10 項），所以 0–1 全區間；base 0.5＝中點。另列 P0-H：1 GW 服務機隊離峰閒置（時間平均）約 0.31–0.61</td></tr>
+<tr><td>rl_validate</td><td>rv_isl[olmo3_32b]</td><td class='n'>453</td><td>100.0–2048.0（Assumed）</td><td>每個樣本的輸入（提示）平均長度：兩家都沒有揭露平均值，只有 Olmo 的上限 2,048。low 100、high 2,048 為代理設定，base 幾何平均 453。對結果影響小（prefill 只占 rollout 時間的一小部分）。缺：平均提示長度</td></tr>
+<tr><td>rl_validate</td><td>rv_isl[olmo31_32b]</td><td class='n'>453</td><td>100.0–2048.0（Assumed）</td><td>每個樣本的輸入（提示）平均長度：兩家都沒有揭露平均值，只有 Olmo 的上限 2,048。low 100、high 2,048 為代理設定，base 幾何平均 453。對結果影響小（prefill 只占 rollout 時間的一小部分）。缺：平均提示長度</td></tr>
+<tr><td>rl_validate</td><td>rv_isl[r1zero]</td><td class='n'>453</td><td>100.0–2048.0（Assumed）</td><td>每個樣本的輸入（提示）平均長度：兩家都沒有揭露平均值，只有 Olmo 的上限 2,048。low 100、high 2,048 為代理設定，base 幾何平均 453。對結果影響小（prefill 只占 rollout 時間的一小部分）。缺：平均提示長度</td></tr>
+<tr><td>rl_validate</td><td>rv_osl[olmo3_32b]</td><td class='n'>14,628</td><td>10000.0–15000.0（Analogy）</td><td>每個樣本輸出平均長度。14,628 是否屬於本次執行不確定，區間照工作單 10,000–15,000</td></tr>
+<tr><td>rl_validate</td><td>rv_osl[olmo31_32b]</td><td class='n'>14,628</td><td>10000.0–32768.0（Assumed）</td><td>沿用 V1 的 14,628 為中心值；上緣放寬到回應上限 32,768（長度可能變長）。缺：延長段的平均長度</td></tr>
+<tr><td>rl_validate</td><td>rv_osl[r1zero]</td><td class='n'>6,535</td><td>6100.0–7000.0（Analogy）</td><td>base＝sqrt(6,100×7,000)＝6,535；長度上限第 8.2k 步前 32,768、之後 65,536</td></tr>
+<tr><td>rl_validate</td><td>rv_prefix_shared[olmo3_32b]</td><td class='n'>0.5</td><td>0.0–1.0（Assumed）</td><td>同題樣本共用開頭比例；沒有揭露，0–1 中點。提示很短，對結果影響小</td></tr>
+<tr><td>rl_validate</td><td>rv_prefix_shared[olmo31_32b]</td><td class='n'>0.5</td><td>0.0–1.0（Assumed）</td><td>同題樣本共用開頭比例；沒有揭露，0–1 中點。提示很短，對結果影響小</td></tr>
+<tr><td>rl_validate</td><td>rv_prefix_shared[r1zero]</td><td class='n'>0.5</td><td>0.0–1.0（Assumed）</td><td>同題樣本共用開頭比例；沒有揭露，0–1 中點。提示很短，對結果影響小</td></tr>
+<tr><td>rl_validate</td><td>rv_mtp[olmo3_32b]</td><td class='n'>0</td><td>0.0–0.0（Assumed）</td><td>Olmo 3 沒有 MTP 模組（建置代理記憶，未核），取 0</td></tr>
+<tr><td>rl_validate</td><td>rv_mtp[olmo31_32b]</td><td class='n'>0</td><td>0.0–0.0（Assumed）</td><td>同 V1</td></tr>
+<tr><td>rl_validate</td><td>rv_mtp[r1zero]</td><td class='n'>1</td><td>0.0–3.0（Assumed）</td><td>草稿數未揭露；base 1（DeepSeek-V3 的 MTP 深度 1，建置代理記憶，未核），區間 0–3</td></tr>
+<tr><td>rl_validate</td><td>rv_infer_bpp[olmo3_32b]</td><td class='n'>2</td><td>1.0–2.0（Assumed）</td><td>rollout 權重每參數 bytes：BF16＝2；精度未揭露，區間 1（FP8）–2。同時決定計算峰值（2＝BF16 峰值，否則 FP8 峰值）</td></tr>
+<tr><td>rl_validate</td><td>rv_infer_bpp[olmo31_32b]</td><td class='n'>2</td><td>1.0–2.0（Assumed）</td><td>同 V1</td></tr>
+<tr><td>rl_validate</td><td>rv_infer_bpp[r1zero]</td><td class='n'>1</td><td>1.0–2.0（Assumed）</td><td>FP8＝1（DeepSeek-V3 權重以 FP8 發布）；未揭露 rollout 是否用 BF16，區間 1–2</td></tr>
+<tr><td>rl_validate</td><td>rv_train_fp8[olmo3_32b]</td><td class='n'>0</td><td>0.0–1.0（Assumed）</td><td>trainer 用 FP8（1）或 BF16（0）峰值當分母；Olmo 取 BF16</td></tr>
+<tr><td>rl_validate</td><td>rv_train_fp8[olmo31_32b]</td><td class='n'>0</td><td>0.0–1.0（Assumed）</td><td>同 V1</td></tr>
+<tr><td>rl_validate</td><td>rv_train_fp8[r1zero]</td><td class='n'>1</td><td>0.0–1.0（Assumed）</td><td>DeepSeek-V3 預訓練用 FP8（建置代理記憶，未核），RL 階段未揭露</td></tr>
+<tr><td>rl_validate</td><td>rv_kv_bytes_elem[olmo3_32b]</td><td class='n'>2</td><td>1.0–2.0（Assumed）</td><td>KV 每元素 bytes；未揭露，區間 1（FP8 KV）–2</td></tr>
+<tr><td>rl_validate</td><td>rv_kv_bytes_elem[olmo31_32b]</td><td class='n'>2</td><td>1.0–2.0（Assumed）</td><td>同 V1</td></tr>
+<tr><td>rl_validate</td><td>rv_trainer_wait_rep[olmo31_32b]</td><td class='n'>0.75</td><td>0.75–0.75（Analogy）</td><td>沿用 V1</td></tr>
+<tr><td>rl_validate</td><td>rv_trainer_wait_rep[r1zero]</td><td class='n'>0</td><td>0.0–0.0（Assumed）</td><td>R1-Zero 共用 GPU，不使用本列；0 只為填格</td></tr>
+<tr><td>rl_validate</td><td>ol_layers</td><td class='n'>64</td><td>48.0–80.0（Assumed）</td><td>缺：Olmo 3 32B 層數原文；區間 48–80 為代理設定</td></tr>
+<tr><td>rl_validate</td><td>ol_d_model</td><td class='n'>5,120</td><td>4096.0–6144.0（Assumed）</td><td>缺：d_model 原文；區間 4,096–6,144 為代理設定</td></tr>
+<tr><td>rl_validate</td><td>ol_heads</td><td class='n'>40</td><td>32.0–64.0（Assumed）</td><td>注意力 heads；區間 32–64 為代理設定</td></tr>
+<tr><td>rl_validate</td><td>ol_kv_heads</td><td class='n'>8</td><td>8.0–40.0（Assumed）</td><td>KV heads；缺原文。區間 8（GQA）–40（MHA）</td></tr>
+<tr><td>rl_validate</td><td>ol_head_dim</td><td class='n'>128</td><td>96.0–160.0（Assumed）</td><td>head 維度；區間 96–160 為代理設定</td></tr>
+<tr><td>rl_validate</td><td>ol_full_attn_frac</td><td class='n'>1</td><td>0.25–1.0（Assumed）</td><td>base 取 1（不設滑動窗）：perf 的 KV 讀取算式不區分滑動窗層，取 1 讓運算量與 KV 讀取口徑一致；low 0.25＝四層中只有一層全注意力</td></tr>
+<tr><td>rl_validate</td><td>ol_other_window</td><td class='n'>4,096</td><td>2048.0–8192.0（Assumed）</td><td>滑動窗大小；只在全注意力比例 &lt; 1 時起作用。區間 2,048–8,192 為代理設定</td></tr>
+<tr><td>training</td><td>mfu_pre_base</td><td class='n'>0.25</td><td>0.15–0.4（Analogy）</td><td>low／high 取自 Train_In H 欄文字「區間…」</td></tr>
+<tr><td>training</td><td>goodput</td><td class='n'>0.9</td><td>0.8–0.95（Analogy）</td><td>low／high 取自 Train_In H 欄文字「區間…」</td></tr>
+<tr><td>training</td><td>rl_trainer_mfu_coef</td><td class='n'>0.6</td><td>0.4–0.9（Assumed）</td><td>low／high 取自 Train_In H 欄文字「區間…」</td></tr>
+<tr><td>training</td><td>ref_model_fwd</td><td class='n'>0</td><td>0.0–1.0（Assumed）</td><td>low／high 取自 Train_In H 欄文字「區間…」</td></tr>
+<tr><td>training</td><td>grpo_group</td><td class='n'>32</td><td>16.0–64.0（Analogy）</td><td>段 1E（2026-12-12）改值：v22.6 值 16、區間 8–64 → 值 32、區間 16–64。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）。證據：R1-Zero 每題 1</td></tr>
+<tr><td>training</td><td>rollout_ref_isl[Astra]</td><td class='n'>15,811</td><td>5000.0–50000.0（Assumed）</td><td>段 1E（2026-12-12）改值：v22.6 值 16384.0 tok（區間 無–無）→ 值 15811、區間 5000–50000。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）</td></tr>
+<tr><td>training</td><td>rollout_ref_osl[Astra]</td><td class='n'>31,623</td><td>10000.0–100000.0（Assumed）</td><td>段 1E（2026-12-12）改值：v22.6 值 32768.0 tok（區間 無–無）→ 值 31623、區間 10000–100000。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈</td></tr>
+<tr><td>training</td><td>rl_tasks[Astra]</td><td class='n'>2.92e5</td><td>85000.0–1000000.0（Analogy）</td><td>RL 題數（每輪用到的不同題目數）。下緣 8.5 萬＝DeepSeek V3.2 代理題、Olmo 3 約 10 萬題；上緣 100 萬是往前緣模型的外推，沒有直接證據。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一</td></tr>
+<tr><td>training</td><td>rl_epochs[Astra]</td><td class='n'>4.47</td><td>1.0–20.0（Assumed）</td><td>每題重複幾輪。下緣 1＝R1-Zero；上緣 20 沒有證據。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）；無分層證據，四層暫用同值</td></tr>
+</table>
+<h2>6. 離峰借用（占用量照算；可借用比例另列）</h2>
+<p>一級 VR200（base、master）rollout 占用 5.77e5 GPU 小時；其中可放在離峰閒置推論機隊上跑的比例沒有任何模型商揭露（P0-H、P5-R），只給 0–1，即 0–5.77e5 GPU 小時（不從占用扣除）。參考：P0-H 推得 1 GW 服務機隊離峰閒置（時間平均）約 0.31–0.61；DeepSeek 自述夜間縮減推論節點轉研究與訓練（無比例）；DeepSeek V4 的 rollout 可被搶占後續跑（機制）；RLBoost 的 spot 每 GPU 小時約隨需的 25%。</p>
+<h2>7. 輸入來源（rl_inputs）</h2><table><tr><th>名稱</th><th>值</th><th>區間</th><th>標記</th><th>來源</th></tr>
+<tr><td>rl_turns<br><small>每條軌跡回合數</small></td><td class='n'>7.07</td><td>1.0–50.0</td><td>Assumed</td><td><small>工作單 段3A 步驟 1（沒有證據：Assumed，low 1、high 50，base 幾何平均）；參考點：/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A10 RollArt 生產每任務 1–48 回合、A5 Fireworks Kimi K3 rollout 基準每條 50 回合、A1 Olmo 3 與 A2 R1-Zero 單輪</small></td></tr>
+<tr><td>rl_prefix_shared<br><small>同題樣本共用開頭比例</small></td><td class='n'>0.5</td><td>0.0–1.0</td><td>Assumed</td><td><small>工作單 段3A 步驟 1（Assumed 0–1，base 0.5）；參考點：/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A6 MiniMax Forge 前綴樹合併（P0-G）；A5 Fireworks K3 前綴快取命中約 99%（指多回合重讀，不是同題共用）</small></td></tr>
+<tr><td>rl_grad_passes<br><small>每次 rollout 的權重更新次數</small></td><td class='n'>4</td><td>1.0–16.0</td><td>Analogy</td><td><small>/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A2：R1-Zero「每次 rollout 產生 8,192 個輸出，隨機切成 16 個 minibatch，訓練 1 個內層 epoch」＝一次 rollout 供 16 次權重更新；A1 Olmo 3 每批 1 個 minibatch（總表「重用次數」欄）</small></td></tr>
+<tr><td>rl_sample_passes<br><small>每個樣本被訓練次數</small></td><td class='n'>1</td><td>1.0–1.0</td><td>Analogy</td><td><small>/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） (b) 總表「重用次數」欄：Olmo 3 為 1、R1-Zero 為 1（「每份軌跡用 1 次」）；A8 INTELLECT-3、A12 Magistral 未列多次使用</small></td></tr>
+<tr><td>rl_value_fwd<br><small>價值模型前向</small></td><td class='n'>0</td><td>0.0–1.0</td><td>Assumed</td><td><small>/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A1（Olmo 3：沒有價值模型，GRPO 類）、A2（R1-Zero：GRPO，無價值模型）</small></td></tr>
+<tr><td>rl_wait_trainer_data<br><small>trainer 等資料比例</small></td><td class='n'>0.474</td><td>0.3–0.75</td><td>Analogy</td><td><small>/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A1 Olmo 3 learner「約 75% 時間在等資料」；A11 SemiAnalysis 自己的實驗：GLM-5（1：1）74%、Qwen3-235B Thinking（3：1）30%、partial rollout 60%、沙盒 30–60%；A10 RollArt 生產 get_batch 阻塞最多占迭代時間 62%；P0-G 第 2、6 節（Olmo 75%）</small></td></tr>
+<tr><td>rl_wait_env<br><small>rollout 等環境比例</small></td><td class='n'>0.075</td><td>0.0–0.15</td><td>Analogy</td><td><small>/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A10 RollArt Qwen3-8B SWE：成功步驟中環境初始化占 15%（生成 54%、訓練 23%）；環境出錯步驟 env.reset 占 rollout 時間 78%（約每 10 次迭代 1 次）；A2 R1-Zero 規則獎勵非同步執行、與 rollout 重疊（≈0）</small></td></tr>
+<tr><td>rl_wait_sched<br><small>rollout 排程空檔比例</small></td><td class='n'>0.27</td><td>0.0–0.54</td><td>Analogy</td><td><small>/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A1 Olmo 3 連續批次一段：「32K 生成長度、平均 14,628 token，靜態批次最多浪費 54% 算力」；A12 ROLL Flash 最長回應超過中位數 20 倍；A12 Magistral 最長完成時間可達最短的 5 倍</small></td></tr>
+<tr><td>rl_wait_sync<br><small>rollout 權重同步比例</small></td><td class='n'>0.017</td><td>0.0–0.034</td><td>Analogy</td><td><small>/home/claude/p0/P5-R_RL算力證據.md（P5-R，2026-12-12 唯讀查證；本 repo 未收錄原檔） A9 LlamaRL 權重更新約 2 秒、每步 59.5 秒（2÷59.5＝3.4%）；A1 Olmo 3 飛行中權重更新「不暫停推論引擎」（≈0）；A5 Kimi K2 完整權重更新少於 30 秒、A12 PlexRL 權重同步 7.6–9.8 秒與優化器狀態載入 19 秒、Magistral 廣播低於 5 秒（這三者沒有每步時間，無法換成比例）</small></td></tr>
+<tr><td>rl_borrow_frac<br><small>rollout 可借用離峰比例</small></td><td class='n'>0.5</td><td>0.0–1.0</td><td>Assumed</td><td><small>工作單 段3A 步驟 4（離峰借用：占用量照算、可借用比例另列，無證據只給區間）；docs/evidence/20261212_第0階段_P0-H/README.md 第 3、6 節（實際被挪用比例：找不到；DeepSeek 夜間縮減推論節點轉研究與訓練，無比例）</small></td></tr>
+<tr><td>rl_tasks</td><td class='n'>2.92e5</td><td>見 training</td><td>跨模組引用</td><td><small><code>training.rl_tasks</code>：題數（每輪）。跨模組引用 training（段 1E：Analogy 85,000–1,000,000，base 291,548）；值與區間只存在 training</small></td></tr>
+<tr><td>rl_group</td><td class='n'>32</td><td>見 training</td><td>跨模組引用</td><td><small><code>training.grpo_group</code>：每題樣本數。跨模組引用 training（Analogy 16–64，base 32）</small></td></tr>
+<tr><td>rl_isl</td><td class='n'>15,811</td><td>見 training</td><td>跨模組引用</td><td><small><code>training.rollout_ref_isl</code>：每個樣本的輸入 token（整條軌跡所有回合的新輸入合計）。跨模組引用 training（Assumed 5,000–50,000，base 15,811）</small></td></tr>
+<tr><td>rl_osl</td><td class='n'>31,623</td><td>見 training</td><td>跨模組引用</td><td><small><code>training.rollout_ref_osl</code>：每個樣本的輸出 token（整條軌跡所有回合的輸出合計，含思考）。跨模組引用 training（Assumed 10,000–100,000，base 31,623）</small></td></tr>
+<tr><td>rl_epochs</td><td class='n'>4.47</td><td>見 training</td><td>跨模組引用</td><td><small><code>training.rl_epochs</code>：每題輪數。跨模組引用 training（Assumed 1–20，base 4.47）</small></td></tr>
+<tr><td>rl_ref_fwd</td><td class='n'>0</td><td>見 training</td><td>跨模組引用</td><td><small><code>training.ref_model_fwd</code>：是否有參考模型前向（0／1）。跨模組引用 training（Assumed 0–1，base 0：Olmo 3 移除 KL；R1-Zero 有，KL 0.001）</small></td></tr>
+</table><p><small>完整的每個名稱的算式與輸入追溯：data/formulas/rl_compute.csv、rl_validate.csv；結果：data/results/rl_compute.csv、rl_validate.csv、rl_compute_cases.csv、rl_compute_sens.csv、rl_validate_sens.csv。產生：python3 tools/rl_cases.py；python3 tools/rl_report_html.py。</small></p>
+</body></html>

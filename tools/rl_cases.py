@@ -216,6 +216,17 @@ def main():
                                       "etaset": d.get("etaset", ""), "name": mn,
                                       "value": x if isinstance(x, str) else repr(float(x)),
                                       "base": vb[mn][k] if isinstance(vb[mn][k], str) else repr(float(vb[mn][k]))})
+    # 每用戶速度下限（rl_validate 讀 perf_batch.slo_tps；區間取 training 的 batch_tps_floor[Terra]，Train_In 唯一有區間的格）
+    srow = mv.ext["training"].inputs["batch_tps_floor"]["cells"][("Terra",)]
+    for end in ("low", "high"):
+        v = mv.compute({"slo_tps": {(): float(srow[end])}})
+        for mn in VAL_METRICS:
+            dims = mv.dims_of(mn)
+            for k, x in v[mn].items():
+                d = dict(zip(dims, k))
+                vrows.append({"input": "slo_tps", "cell": "", "end": end, "rlv": d.get("rlv", ""), "etaset": d.get("etaset", ""),
+                              "name": mn, "value": x if isinstance(x, str) else repr(float(x)),
+                              "base": vb[mn][k] if isinstance(vb[mn][k], str) else repr(float(vb[mn][k]))})
     mv.compute()
     write(os.path.join(OUT, "rl_validate_sens.csv"), vrows, ["input", "cell", "end", "rlv", "etaset", "name", "value", "base"])
 

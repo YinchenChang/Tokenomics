@@ -1,0 +1,6 @@
+ext_name,name,select,note_zh
+B4_EffCache,b4_effcache,,Price_Frontier!$C$42:$F$42（4 格；對應到 4 格）
+B4_EffIn,b4_effin,,Price_Frontier!$C$41:$F$41（4 格；對應到 4 格）
+B4_EffOut,b4_effout,,Price_Frontier!$C$44:$F$44（4 格；對應到 4 格）
+B4_EffRef,b4_effref,,Price_Frontier!$C$45:$F$45（4 格；對應到 4 格）
+B4_FrontRef,b4_frontref,,Price_Frontier!$C$46:$F$46（4 格；對應到 4 格）

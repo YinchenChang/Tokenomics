@@ -1,0 +1,5 @@
+ext_name,name,select,note_zh
+IF_CacheStore_Astra,cs_store_cost_per_m,tier=Astra,Interface!C130:Q130（15 格）逐格轉接到 Cache_Store!C29 起的同列各欄
+IF_CacheStore_Luna,cs_store_cost_per_m,tier=Luna,Interface!C94:Q94（15 格）逐格轉接到 Cache_Store!C17 起的同列各欄
+IF_CacheStore_Sol,cs_store_cost_per_m,tier=Sol,Interface!C112:Q112（15 格）逐格轉接到 Cache_Store!C23 起的同列各欄
+IF_CacheStore_Terra,cs_store_cost_per_m,tier=Terra,Interface!C413:Q413（15 格）逐格轉接到 Cache_Store!C35 起的同列各欄

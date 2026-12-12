@@ -1199,52 +1199,52 @@ nx_tok_per_kwh_hi,Astra,,TPUv7,,,1321354.6608064242,tok/kWh
 nx_tok_per_kwh_hi,Astra,,Trn3,,,1837659.150566149,tok/kWh
 nx_tok_per_kwh_hi,Astra,,Trn2,,,869646.0172581215,tok/kWh
 nx_tok_gw_year_mid,Luna,,TPUv7,,,226353042931.48666,M tok/年
-nx_tok_gw_year_mid,Luna,,Trn3,,,252935457608.48758,M tok/年
+nx_tok_gw_year_mid,Luna,,Trn3,,,220269539054.7343,M tok/年
 nx_tok_gw_year_mid,Luna,,Trn2,,,141191296051.61517,M tok/年
 nx_tok_gw_year_mid,Sol,,TPUv7,,,52053298409.313736,M tok/年
-nx_tok_gw_year_mid,Sol,,Trn3,,,61565429327.23546,M tok/年
+nx_tok_gw_year_mid,Sol,,Trn3,,,52372708997.45266,M tok/年
 nx_tok_gw_year_mid,Sol,,Trn2,,,34126246344.802814,M tok/年
 nx_tok_gw_year_mid,Terra,,TPUv7,,,87986558901.9745,M tok/年
-nx_tok_gw_year_mid,Terra,,Trn3,,,99070288781.92943,M tok/年
+nx_tok_gw_year_mid,Terra,,Trn3,,,84435945084.57744,M tok/年
 nx_tok_gw_year_mid,Terra,,Trn2,,,43275557347.60993,M tok/年
 nx_tok_gw_year_mid,Astra,,TPUv7,,,11575066828.664274,M tok/年
-nx_tok_gw_year_mid,Astra,,Trn3,,,11715165467.362154,M tok/年
+nx_tok_gw_year_mid,Astra,,Trn3,,,10257038766.266945,M tok/年
 nx_tok_gw_year_mid,Astra,,Trn2,,,TTFT 不可達,M tok/年
 nx_tok_per_chip_s_mid,Luna,,TPUv7,,,7787.704578280792,tok/s/顆
-nx_tok_per_chip_s_mid,Luna,,Trn3,,,10346.484662447647,tok/s/顆
+nx_tok_per_chip_s_mid,Luna,,Trn3,,,9010.264630283082,tok/s/顆
 nx_tok_per_chip_s_mid,Luna,,Trn2,,,3777.592467134395,tok/s/顆
 nx_tok_per_chip_s_mid,Sol,,TPUv7,,,1790.9002021215565,tok/s/顆
-nx_tok_per_chip_s_mid,Sol,,Trn3,,,2518.3727749915574,tok/s/顆
+nx_tok_per_chip_s_mid,Sol,,Trn3,,,2142.338743236743,tok/s/顆
 nx_tok_per_chip_s_mid,Sol,,Trn2,,,913.0523957834657,tok/s/顆
 nx_tok_per_chip_s_mid,Terra,,TPUv7,,,3027.1884959615145,tok/s/顆
-nx_tok_per_chip_s_mid,Terra,,Trn3,,,4052.5327412699444,tok/s/顆
+nx_tok_per_chip_s_mid,Terra,,Trn3,,,3453.9056684140314,tok/s/顆
 nx_tok_per_chip_s_mid,Terra,,Trn2,,,1157.8434649938445,tok/s/顆
 nx_tok_per_chip_s_mid,Astra,,TPUv7,,,398.2416130486028,tok/s/顆
-nx_tok_per_chip_s_mid,Astra,,Trn3,,,479.2162434328127,tok/s/顆
+nx_tok_per_chip_s_mid,Astra,,Trn3,,,419.5706496855771,tok/s/顆
 nx_tok_per_chip_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/顆
 nx_tok_per_mw_s_mid,Luna,,TPUv7,,,7177607.906249577,tok/s/MW
-nx_tok_per_mw_s_mid,Luna,,Trn3,,,8020530.746083447,tok/s/MW
+nx_tok_per_mw_s_mid,Luna,,Trn3,,,6984701.263785334,tok/s/MW
 nx_tok_per_mw_s_mid,Luna,,Trn2,,,4477146.627714839,tok/s/MW
 nx_tok_per_mw_s_mid,Sol,,TPUv7,,,1650599.2646281626,tok/s/MW
-nx_tok_per_mw_s_mid,Sol,,Trn3,,,1952226.9573577961,tok/s/MW
+nx_tok_per_mw_s_mid,Sol,,Trn3,,,1660727.7079354597,tok/s/MW
 nx_tok_per_mw_s_mid,Sol,,Trn2,,,1082136.1727804036,tok/s/MW
 nx_tok_per_mw_s_mid,Terra,,TPUv7,,,2790035.480148861,tok/s/MW
-nx_tok_per_mw_s_mid,Terra,,Trn3,,,3141498.2490464677,tok/s/MW
+nx_tok_per_mw_s_mid,Terra,,Trn3,,,2677446.25458452,tok/s/MW
 nx_tok_per_mw_s_mid,Terra,,Trn2,,,1372258.921474186,tok/s/MW
 nx_tok_per_mw_s_mid,Astra,,TPUv7,,,367042.9613351178,tok/s/MW
-nx_tok_per_mw_s_mid,Astra,,Trn3,,,371485.4600254362,tok/s/MW
+nx_tok_per_mw_s_mid,Astra,,Trn3,,,325248.56564773415,tok/s/MW
 nx_tok_per_mw_s_mid,Astra,,Trn2,,,TTFT 不可達,tok/s/MW
 nx_tok_per_kwh_mid,Luna,,TPUv7,,,25839388.46249848,tok/kWh
-nx_tok_per_kwh_mid,Luna,,Trn3,,,28873910.68590041,tok/kWh
+nx_tok_per_kwh_mid,Luna,,Trn3,,,25144924.549627203,tok/kWh
 nx_tok_per_kwh_mid,Luna,,Trn2,,,16117727.85977342,tok/kWh
 nx_tok_per_kwh_mid,Sol,,TPUv7,,,5942157.352661385,tok/kWh
-nx_tok_per_kwh_mid,Sol,,Trn3,,,7028017.046488066,tok/kWh
+nx_tok_per_kwh_mid,Sol,,Trn3,,,5978619.748567655,tok/kWh
 nx_tok_per_kwh_mid,Sol,,Trn2,,,3895690.2220094535,tok/kWh
 nx_tok_per_kwh_mid,Terra,,TPUv7,,,10044127.7285359,tok/kWh
-nx_tok_per_kwh_mid,Terra,,Trn3,,,11309393.696567286,tok/kWh
+nx_tok_per_kwh_mid,Terra,,Trn3,,,9638806.516504273,tok/kWh
 nx_tok_per_kwh_mid,Terra,,Trn2,,,4940132.11730707,tok/kWh
 nx_tok_per_kwh_mid,Astra,,TPUv7,,,1321354.6608064242,tok/kWh
-nx_tok_per_kwh_mid,Astra,,Trn3,,,1337347.6560915702,tok/kWh
+nx_tok_per_kwh_mid,Astra,,Trn3,,,1170894.836331843,tok/kWh
 nx_tok_per_kwh_mid,Astra,,Trn2,,,TTFT 不可達,tok/kWh
 nx_chips_per_gw,,,TPUv7,,,921658.9861751152,顆/GW
 nx_chips_per_gw,,,Trn3,,,775193.7984496123,顆/GW

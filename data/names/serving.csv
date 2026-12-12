@@ -1,0 +1,4 @@
+ext_name,name,select,note_zh
+B4_ISL,sv_isl,,Serving!$C$23:$F$23（4 格；對應到 4 格）
+B4_OSL,sv_osl,,Serving!$C$24:$F$24（4 格；對應到 4 格）
+CTL_ProdDerate,sv_prod_derate_x1,,Serving!$C$28（1 格；對應到 1 格）

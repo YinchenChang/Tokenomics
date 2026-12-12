@@ -1,0 +1,16 @@
+name,cost,value,unit,tag,low,high,source,date,note_zh
+dcc_building_life_yr,Low,30.0,年,Derived,,,v22.6 活頁簿 Inputs!D24,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!D24 為算式 =E24
+dcc_building_life_yr,Base,30.0,年,Derived,,,v22.6 活頁簿 Inputs!E24,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!E24 為常數（原標記見來源頁）
+dcc_building_life_yr,High,30.0,年,Derived,,,v22.6 活頁簿 Inputs!F24,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!F24 為算式 =E24
+dcc_power_fac_life_yr,Low,20.0,年,Derived,,,v22.6 活頁簿 Inputs!D25,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!D25 為算式 =E25
+dcc_power_fac_life_yr,Base,20.0,年,Derived,,,v22.6 活頁簿 Inputs!E25,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!E25 為常數（原標記見來源頁）
+dcc_power_fac_life_yr,High,20.0,年,Derived,,,v22.6 活頁簿 Inputs!F25,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!F25 為算式 =E25
+dcc_mech_life_yr,Low,15.0,年,Derived,,,v22.6 活頁簿 Inputs!D26,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!D26 為算式 =E26
+dcc_mech_life_yr,Base,15.0,年,Derived,,,v22.6 活頁簿 Inputs!E26,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!E26 為常數（原標記見來源頁）
+dcc_mech_life_yr,High,15.0,年,Derived,,,v22.6 活頁簿 Inputs!F26,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!F26 為算式 =E26
+dcc_fiber_life_yr,Low,10.0,年,Derived,,,v22.6 活頁簿 Inputs!D27,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!D27 為算式 =E27
+dcc_fiber_life_yr,Base,10.0,年,Derived,,,v22.6 活頁簿 Inputs!E27,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!E27 為常數（原標記見來源頁）
+dcc_fiber_life_yr,High,10.0,年,Derived,,,v22.6 活頁簿 Inputs!F27,2026-12-12,過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!F27 為算式 =E27
+dcc_it_maint_rate,Low,0.0102443497224425,% IT 資本/年,Derived,,,v22.6 活頁簿 Inputs!D30,2026-12-12,"過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!D30 為算式 =IF(D28=0,(D37*MIN(D36,D23)+D38*(D23-MIN(D36,D23)))/D23,(D37*(1-(1+D28)^(-MIN(D36,D23)))+D38*((1+D28)^(-MIN(D36,D23))-(1+D28)^(-D23)))/(1-(1+D28)^(-D23)))"
+dcc_it_maint_rate,Base,0.0157250107250107,% IT 資本/年,Derived,,,v22.6 活頁簿 Inputs!E30,2026-12-12,"過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!E30 為算式 =IF(E28=0,(E37*MIN(E36,E23)+E38*(E23-MIN(E36,E23)))/E23,(E37*(1-(1+E28)^(-MIN(E36,E23)))+E38*((1+E28)^(-MIN(E36,E23))-(1+E28)^(-E23)))/(1-(1+E28)^(-E23)))"
+dcc_it_maint_rate,High,0.0231475990938595,% IT 資本/年,Derived,,,v22.6 活頁簿 Inputs!F30,2026-12-12,"過渡期橋接：DC_Cost 頁的算式讀取 Inputs 的值；被引用格含算式，整名放橋接；活頁簿格 Inputs!F30 為算式 =IF(F28=0,(F37*MIN(F36,F23)+F38*(F23-MIN(F36,F23)))/F23,(F37*(1-(1+F28)^(-MIN(F36,F23)))+F38*((1+F28)^(-MIN(F36,F23))-(1+F28)^(-F23)))/(1-(1+F28)^(-F23)))"

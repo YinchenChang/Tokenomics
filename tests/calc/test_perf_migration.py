@@ -182,7 +182,10 @@ def test_baseline_differs_only_in_calibrated_inputs(model, live):
         for c, row in ent["cells"].items():
             if live.inputs[name]["cells"][c]["_value"] != row["_value"]:
                 diff.add(name)
-    assert set(live.inputs) == set(model.inputs)
+    # perf 登記讀全部橋接檔：其他模組新增的橋接檔（段 1C、1D）會讓現行多出名稱，但不得來自 perf.csv 或基線已有的檔
+    base_files = {os.path.basename(f) for f in _input_files()}
+    for name in set(live.inputs) - set(model.inputs):
+        assert not {os.path.basename(f) for f in live.inputs[name]["files"]} & base_files, name
     assert diff == {"calib_eta_d", "calib_layer_lat_us"}
 
 

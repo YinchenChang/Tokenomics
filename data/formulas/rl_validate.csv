@@ -1,0 +1,143 @@
+name,dims,expr,unit,note_zh
+isl,rlv,rv_isl,tok,驗證點自己的值（rl_validate.csv rv_isl）
+osl,rlv,rv_osl,tok,驗證點自己的值（rl_validate.csv rv_osl）
+turns,rlv,rv_turns,回合,驗證點自己的值（rl_validate.csv rv_turns）
+group,rlv,rv_group,個,驗證點自己的值（rl_validate.csv rv_group）
+prefix_shared,rlv,rv_prefix_shared,%,驗證點自己的值（rl_validate.csv rv_prefix_shared）
+sample_passes,rlv,rv_sample_passes,次,驗證點自己的值（rl_validate.csv rv_sample_passes）
+grad_passes,rlv,rv_grad_passes,次,驗證點自己的值（rl_validate.csv rv_grad_passes）
+ref_fwd,rlv,rv_ref_fwd,選擇,驗證點自己的值（rl_validate.csv rv_ref_fwd）
+value_fwd,rlv,rv_value_fwd,選擇,驗證點自己的值（rl_validate.csv rv_value_fwd）
+mtp_drafts,rlv,rv_mtp,tok,驗證點自己的值（rl_validate.csv rv_mtp）
+in_turn,rlv,@rl_compute.in_turn,tok,沿用 rl_compute.in_turn 的算式
+out_turn,rlv,@rl_compute.out_turn,tok,沿用 rl_compute.out_turn 的算式
+in_fresh,rlv,@rl_compute.in_fresh,tok,沿用 rl_compute.in_fresh 的算式
+in_cached_shared,rlv,@rl_compute.in_cached_shared,tok,沿用 rl_compute.in_cached_shared 的算式
+in_cached_reread,rlv,@rl_compute.in_cached_reread,tok,沿用 rl_compute.in_cached_reread 的算式
+in_cached,rlv,@rl_compute.in_cached,tok,沿用 rl_compute.in_cached 的算式
+ctx_decode,rlv,@rl_compute.ctx_decode,tok,沿用 rl_compute.ctx_decode 的算式
+ctx_prefill,rlv,@rl_compute.ctx_prefill,tok,沿用 rl_compute.ctx_prefill 的算式
+arch_active_params,rlv,"where(rlv == ""r1zero"", calib_bench.arch_active_params[bset=r1_fp8], ol_params)",B,啟用參數：R1-Zero 讀 calib_bench（DeepSeek-R1 已登錄值）；Olmo 稠密＝總參數
+arch_nonexp_params,rlv,"where(rlv == ""r1zero"", calib_bench.arch_nonexp_params[bset=r1_fp8], ol_params)",B,非專家參數：R1 讀 calib_bench；Olmo 稠密＝全部
+arch_exp_params,rlv,"where(rlv == ""r1zero"", calib_bench.arch_exp_params[bset=r1_fp8], 0)",B,專家參數：R1 讀 calib_bench；Olmo 稠密＝0
+layers,rlv,"where(rlv == ""r1zero"", calib_bench.layers[bset=r1_fp8], ol_layers)",層,層數
+d_model,rlv,"where(rlv == ""r1zero"", calib_bench.d_model[bset=r1_fp8], ol_d_model)",,d_model
+routed_experts,rlv,"where(rlv == ""r1zero"", calib_bench.routed_experts[bset=r1_fp8], 0)",個,每 token 啟用 routed experts（Olmo 稠密＝0，EP 通訊項為 0）
+arch_kv_bpt,rlv,"where(rlv == ""r1zero"", calib_bench.arch_kv_bpt[bset=r1_fp8], 2 * ol_kv_heads * ol_head_dim * ol_layers * rv_kv_bytes_elem)",B,KV bytes/token：R1 讀 calib_bench（MLA 576 × 61）；Olmo＝2（K、V）× KV heads × head 維度 × 層數 × bytes
+attn_flops_per_tok,rlv,"where(rlv == ""r1zero"", calib_bench.attn_flops_per_tok[bset=r1_fp8], 4 * ol_heads * ol_head_dim * ol_layers)",FLOP,注意力 FLOPs／被注意 token：R1 讀 calib_bench；Olmo＝（2·heads·qk＋2·heads·v）× 層數（Calib 第 109 列同法）
+full_attn_frac,rlv,"where(rlv == ""r1zero"", calib_bench.full_attn_frac[bset=r1_fp8], ol_full_attn_frac)",%,全注意力層比例
+full_attn_span,rlv,"where(rlv == ""r1zero"", calib_bench.full_attn_span[bset=r1_fp8], 0)",tok,全注意力跨度上限（0＝不設上限）
+other_compress,rlv,"where(rlv == ""r1zero"", calib_bench.other_compress[bset=r1_fp8], 1)",x,其他層壓縮比（1＝不壓縮）
+other_window,rlv,"where(rlv == ""r1zero"", calib_bench.other_window[bset=r1_fp8], ol_other_window)",tok,其他層滑動窗
+arch_scale_gen,,calib_bench.arch_scale_gen,x,模型規模倍數（定義＝1：驗證點的模型就是它自己）
+peak_pf,rlv,"where(rv_infer_bpp >= 2, rv_h100_bf16_pf, perf_batch.peak_pf)",PF/GPU,rollout 計算峰值：BF16（每參數 2 B）用 BF16 峰值，否則用 perf_batch 的 H100 峰值（FP8 1.979）
+hbm_gb,rlv,perf_batch.hbm_gb,GB/GPU,讀 perf_batch.hbm_gb（H100；H800 沿用 H100，互連較慢沒有數字）
+hbm_bw_tbs,rlv,perf_batch.hbm_bw_tbs,TB/s/GPU,讀 perf_batch.hbm_bw_tbs（H100；H800 沿用 H100，互連較慢沒有數字）
+ep_bw_tbs,rlv,perf_batch.ep_bw_tbs,TB/s/GPU,讀 perf_batch.ep_bw_tbs（H100；H800 沿用 H100，互連較慢沒有數字）
+ep_width_base,rlv,perf_batch.ep_width_base,GPU,讀 perf_batch.ep_width_base（H100；H800 沿用 H100，互連較慢沒有數字）
+prefill_gpus,rlv,perf_batch.prefill_gpus,GPU,讀 perf_batch.prefill_gpus（H100；H800 沿用 H100，互連較慢沒有數字）
+h_wb,,perf_batch.h_wb,x,讀 perf_batch.h_wb（H100；H800 沿用 H100，互連較慢沒有數字）
+h_kv,,perf_batch.h_kv,x,讀 perf_batch.h_kv（H100；H800 沿用 H100，互連較慢沒有數字）
+h_flop,,perf_batch.h_flop,x,讀 perf_batch.h_flop（H100；H800 沿用 H100，互連較慢沒有數字）
+h_etad,,perf_batch.h_etad,x,讀 perf_batch.h_etad（H100；H800 沿用 H100，互連較慢沒有數字）
+h_tl,,perf_batch.h_tl,x,讀 perf_batch.h_tl（H100；H800 沿用 H100，互連較慢沒有數字）
+prod_derate,,perf_batch.prod_derate,x,讀 perf_batch.prod_derate（H100；H800 沿用 H100，互連較慢沒有數字）
+draft_accept,,perf_batch.draft_accept,%,讀 perf_batch.draft_accept（H100；H800 沿用 H100，互連較慢沒有數字）
+hbm_reserve,,perf_batch.hbm_reserve,%,讀 perf_batch.hbm_reserve（H100；H800 沿用 H100，互連較慢沒有數字）
+nonexp_hbm_cap,,perf_batch.nonexp_hbm_cap,%,讀 perf_batch.nonexp_hbm_cap（H100；H800 沿用 H100，互連較慢沒有數字）
+exp_hbm_cap,,perf_batch.exp_hbm_cap,%,讀 perf_batch.exp_hbm_cap（H100；H800 沿用 H100，互連較慢沒有數字）
+ep_bytes_per_elem,,perf_batch.ep_bytes_per_elem,B,讀 perf_batch.ep_bytes_per_elem（H100；H800 沿用 H100，互連較慢沒有數字）
+kv_read_eff,,perf_batch.kv_read_eff,%,讀 perf_batch.kv_read_eff（H100；H800 沿用 H100，互連較慢沒有數字）
+ep_link_eff,,perf_batch.ep_link_eff,%,讀 perf_batch.ep_link_eff（H100；H800 沿用 H100，互連較慢沒有數字）
+cache_load_tbs,,perf_batch.cache_load_tbs,TB/s,讀 perf_batch.cache_load_tbs（H100；H800 沿用 H100，互連較慢沒有數字）
+calib_eta_p,rlv,perf_batch.calib_eta_p,%,讀 perf_batch.calib_eta_p（H100；H800 沿用 H100，互連較慢沒有數字）
+pbc_cal_batch_eta_d,rlv,perf_batch.pbc_cal_batch_eta_d,x,讀 perf_batch.pbc_cal_batch_eta_d（H100；H800 沿用 H100，互連較慢沒有數字）
+slo_tps,,perf_batch.slo_tps[tier=Astra],tok/s,批次推論每用戶速度下限（Train_In 第 31 列；四層級同為 20 tok/s）
+ttft_max_s,,perf_batch.ttft_max_s[tier=Astra],s,TTFT 上限（取一級的 5 秒；驗證點提示很短，不會綁定）
+spec_expert_bpp,rlv,rv_infer_bpp,B,專家權重 bytes/param（驗證點精度）
+spec_nonexp_bpp,rlv,rv_infer_bpp,B,非專家權重 bytes/param（驗證點精度）
+calib_eta_d,"rlv,etaset","where(etaset == ""v226"", perf_batch.calib_eta_d, rv_cal_eta_d_h100)",%,H100 解碼效率：v226＝master 現值（perf_batch 的 Calib 橋接 4.29%）；pr220＝InferenceX 校準 1.01%（PR #220，尚未合併）
+calib_layer_lat_us,"rlv,etaset","where(etaset == ""v226"", perf_batch.calib_layer_lat_us, rv_cal_layer_lat_h100)",µs,H100 每層延遲：v226＝242 µs；pr220＝195 µs
+expert_bpp,rlv,@perf_batch.expert_bpp,B,沿用 perf_batch.expert_bpp 的算式
+nonexp_bpp,rlv,@perf_batch.nonexp_bpp,B,沿用 perf_batch.nonexp_bpp 的算式
+active_params,rlv,@perf_batch.active_params,B,沿用 perf_batch.active_params 的算式
+nonexp_params,rlv,@perf_batch.nonexp_params,B,沿用 perf_batch.nonexp_params 的算式
+exp_params,rlv,@perf_batch.exp_params,B,沿用 perf_batch.exp_params 的算式
+kv_bpt,rlv,@perf_batch.kv_bpt,B,沿用 perf_batch.kv_bpt 的算式
+accepted_per_step,rlv,@perf_batch.accepted_per_step,tok,沿用 perf_batch.accepted_per_step 的算式
+eta_p,rlv,@perf_batch.eta_p,%,沿用 perf_batch.eta_p 的算式
+eta_d,"rlv,etaset",@perf_batch.eta_d,%,沿用 perf_batch.eta_d 的算式
+layer_lat_us,"rlv,etaset",@perf_batch.layer_lat_us,µs,沿用 perf_batch.layer_lat_us 的算式
+attended_decode,rlv,@perf_batch.attended_decode,tok,沿用 perf_batch.attended_decode 的算式
+flops_decode_g,rlv,@perf_batch.flops_decode_g,GFLOP,沿用 perf_batch.flops_decode_g 的算式
+attended_prefill,rlv,@perf_batch.attended_prefill,tok,沿用 perf_batch.attended_prefill 的算式
+flops_prefill_g,rlv,@perf_batch.flops_prefill_g,GFLOP,沿用 perf_batch.flops_prefill_g 的算式
+hbm_avail_gb,rlv,@perf_batch.hbm_avail_gb,GB,沿用 perf_batch.hbm_avail_gb 的算式
+attn_tp_auto,rlv,@perf_batch.attn_tp,,沿用 perf_batch.attn_tp 的算式（自動注意力 TP）
+attn_tp,rlv,"where(rv_tp_fixed > 0, rv_tp_fixed, attn_tp_auto)",,注意力 TP：驗證點有公布就用公布值（Olmo TP8），否則自動
+ep_width,rlv,@perf_batch.ep_width,GPU,沿用 perf_batch.ep_width 的算式
+weight_gb,rlv,@perf_batch.weight_gb,GB,沿用 perf_batch.weight_gb 的算式
+weight_frac,rlv,@perf_batch.weight_frac,%,沿用 perf_batch.weight_frac 的算式
+prefill_tps_gpu,rlv,@perf_batch.prefill_tps_gpu,tok/s,沿用 perf_batch.prefill_tps_gpu 的算式
+ttft_s,rlv,@perf_batch.ttft_s,s,沿用 perf_batch.ttft_s 的算式
+ttft_ok,rlv,@perf_batch.ttft_ok,,沿用 perf_batch.ttft_ok 的算式
+t_fixed_ms,"rlv,etaset",@perf_batch.t_fixed_ms,ms,沿用 perf_batch.t_fixed_ms 的算式
+t_seq_compute_ms,"rlv,etaset",@perf_batch.t_seq_compute_ms,ms,沿用 perf_batch.t_seq_compute_ms 的算式
+t_seq_kv_ms,rlv,@perf_batch.t_seq_kv_ms,ms,沿用 perf_batch.t_seq_kv_ms 的算式
+t_seq_ep_ms,rlv,@perf_batch.t_seq_ep_ms,ms,沿用 perf_batch.t_seq_ep_ms 的算式
+t_seq_ms,"rlv,etaset",@perf_batch.t_seq_ms,ms,沿用 perf_batch.t_seq_ms 的算式
+seq_bind,"rlv,etaset",@perf_batch.seq_bind,,沿用 perf_batch.seq_bind 的算式
+batch_slo,"rlv,etaset",@perf_batch.batch_slo,序列/GPU,沿用 perf_batch.batch_slo 的算式
+batch_hbm,rlv,@perf_batch.batch_hbm,序列/GPU,沿用 perf_batch.batch_hbm 的算式
+batch,"rlv,etaset",@perf_batch.batch,序列/GPU,沿用 perf_batch.batch 的算式
+decode_tps_gpu,"rlv,etaset",@perf_batch.decode_tps_gpu,tok/s,沿用 perf_batch.decode_tps_gpu 的算式
+user_tps,"rlv,etaset",@perf_batch.user_tps,tok/s,沿用 perf_batch.user_tps 的算式
+binding,"rlv,etaset",@perf_batch.binding,,沿用 perf_batch.binding 的算式
+kv_frac_hbm,"rlv,etaset",@perf_batch.kv_frac_hbm,%,沿用 perf_batch.kv_frac_hbm 的算式
+gpu_s_per_m_prefill,rlv,@perf_batch.gpu_s_per_m_prefill,GPU-s/M,沿用 perf_batch.gpu_s_per_m_prefill 的算式
+gpu_s_per_m_cached,rlv,@perf_batch.gpu_s_per_m_cached,GPU-s/M,沿用 perf_batch.gpu_s_per_m_cached 的算式
+gpu_s_per_m_decode,"rlv,etaset",@perf_batch.gpu_s_per_m_decode,GPU-s/M,沿用 perf_batch.gpu_s_per_m_decode 的算式
+mfu_decode,"rlv,etaset",@perf_batch.mfu_decode,%,沿用 perf_batch.mfu_decode 的算式
+roll_prefill_s,rlv,@rl_compute.roll_prefill_s,GPU-s,沿用 rl_compute.roll_prefill_s 的算式
+roll_cached_s,rlv,@rl_compute.roll_cached_s,GPU-s,沿用 rl_compute.roll_cached_s 的算式
+roll_decode_s,"rlv,etaset",@rl_compute.roll_decode_s,GPU-s,沿用 rl_compute.roll_decode_s 的算式
+roll_eff_s,"rlv,etaset",@rl_compute.roll_eff_s,GPU-s,沿用 rl_compute.roll_eff_s 的算式
+rl_sample_isl,rlv,isl,tok,供沿用 training 算式的名稱
+rl_sample_osl,rlv,osl,tok,供沿用 training 算式的名稱
+rl_trainer_attended,rlv,@rl_compute.rl_trainer_attended,tok,沿用 rl_compute（＝training）算式
+rl_trainer_flops_per_tok_g,rlv,@rl_compute.rl_trainer_flops_per_tok_g,GFLOP,沿用 rl_compute（＝training）算式：每 token 訓練 FLOPs
+train_peak_pf,rlv,"where(rv_train_fp8 == 1, training.train_peak_pf, rv_h100_bf16_pf)",PF/GPU,trainer 峰值：FP8 用 training 的 H100 訓練峰值，BF16 用 BF16 峰值
+mfu_pre,rlv,training.mfu_pre,%,預訓練 MFU（training，H100 世代）
+rl_trainer_mfu_coef,,training.rl_trainer_mfu_coef,x,RL trainer MFU 係數（training）
+goodput,,training.goodput,%,有效訓練時間比例（training）
+trainer_util,rlv,@rl_compute.trainer_util,%,沿用 rl_compute.trainer_util 的算式
+trainer_tok,rlv,@rl_compute.trainer_tok,tok,沿用 rl_compute.trainer_tok 的算式
+trainer_eff_s,rlv,@rl_compute.trainer_eff_s,GPU-s,沿用 rl_compute.trainer_eff_s 的算式
+trainer_eff_s_literal,rlv,@rl_compute.trainer_eff_s_literal,GPU-s,沿用 rl_compute.trainer_eff_s_literal 的算式
+ref_eff_s,rlv,@rl_compute.ref_eff_s,GPU-s,沿用 rl_compute.ref_eff_s 的算式
+trainer_side_eff_s,rlv,@rl_compute.trainer_side_eff_s,GPU-s,沿用 rl_compute.trainer_side_eff_s 的算式
+roll_flops,rlv,@rl_compute.roll_flops,FLOP,沿用 rl_compute.roll_flops 的算式
+trainer_flops,rlv,@rl_compute.trainer_flops,FLOP,沿用 rl_compute.trainer_flops 的算式
+ref_flops,rlv,@rl_compute.ref_flops,FLOP,沿用 rl_compute.ref_flops 的算式
+trainer_side_flops,rlv,@rl_compute.trainer_side_flops,FLOP,沿用 rl_compute.trainer_side_flops 的算式
+samples,rlv,rv_steps * rv_prompts * rv_group,個,樣本數＝步數 × 每步題數 × 每題樣本數
+pred_roll_eff_gpuh,"rlv,etaset","where(isnum(roll_eff_s), roll_eff_s * samples / 3600, roll_eff_s)",GPU-hr,預測：rollout 有效 GPU 小時
+pred_trainer_eff_gpuh,rlv,trainer_side_eff_s * samples / 3600,GPU-hr,預測：trainer 側有效 GPU 小時（訓練＋參考前向）
+pred_trainer_literal_gpuh,rlv,(trainer_eff_s_literal + ref_eff_s) * samples / 3600,GPU-hr,對照：照工作單字面「× 權重更新次數」的 trainer 側有效 GPU 小時
+pred_total_eff_gpuh,"rlv,etaset","where(isnum(pred_roll_eff_gpuh), pred_roll_eff_gpuh + pred_trainer_eff_gpuh, pred_roll_eff_gpuh)",GPU-hr,預測：rollout＋trainer 有效 GPU 小時
+pred_total_literal_gpuh,"rlv,etaset","where(isnum(pred_roll_eff_gpuh), pred_roll_eff_gpuh + pred_trainer_literal_gpuh, pred_roll_eff_gpuh)",GPU-hr,對照：照工作單字面的合計
+act_total_gpuh,rlv,"where(rv_colocated == 1, rv_gpus_rollout * rv_hours, (rv_gpus_rollout + rv_gpus_trainer) * rv_hours)",GPU-hr,實際：公布的總 GPU 小時（顆數 × 牆鐘）
+act_roll_occ_gpuh,rlv,"where(rv_colocated == 1, ""共用 GPU"", rv_gpus_rollout * rv_hours)",GPU-hr,實際：rollout（actor）占用 GPU 小時（分離式才有）
+act_trainer_occ_gpuh,rlv,"where(rv_colocated == 1, ""共用 GPU"", rv_gpus_trainer * rv_hours)",GPU-hr,實際：trainer（learner）占用 GPU 小時（分離式才有）
+act_trainer_eff_gpuh,rlv,"where(rv_colocated == 1, ""共用 GPU"", rv_gpus_trainer * rv_hours * (1 - rv_trainer_wait_rep))",GPU-hr,實際：trainer 有效 GPU 小時＝learner 占用 ×（1 − 公布的等資料比例）
+r_total,"rlv,etaset","where(isnum(pred_total_eff_gpuh), pred_total_eff_gpuh / act_total_gpuh, pred_total_eff_gpuh)",x,預測 ÷ 實際：rollout＋trainer 有效 對 總 GPU 小時
+r_total_literal,"rlv,etaset","where(isnum(pred_total_literal_gpuh), pred_total_literal_gpuh / act_total_gpuh, pred_total_literal_gpuh)",x,對照：照工作單字面的 預測 ÷ 實際
+implied_idle_total,"rlv,etaset","where(isnum(r_total), 1 - r_total, r_total)",%,隱含的閒置比例＝1 − 預測有效 ÷ 實際總量（負值＝預測已超過實際）
+r_roll,"rlv,etaset","where(rv_colocated == 1, ""共用 GPU"", where(isnum(pred_roll_eff_gpuh), pred_roll_eff_gpuh / act_roll_occ_gpuh, pred_roll_eff_gpuh))",x,預測 ÷ 實際：rollout 有效 對 actor 占用
+implied_roll_wait,"rlv,etaset","where(isnum(r_roll), 1 - r_roll, r_roll)",%,隱含的 rollout 等待比例＝1 − 預測有效 ÷ actor 占用
+r_trainer,rlv,"where(rv_colocated == 1, ""共用 GPU"", pred_trainer_eff_gpuh / act_trainer_eff_gpuh)",x,預測 ÷ 實際：trainer 有效 對 learner 占用 ×（1 − 等資料）
+need_trainer_util,rlv,"where(rv_colocated == 1, ""共用 GPU"", trainer_util * goodput * r_trainer)",%,必須成立：要讓 trainer 預測等於實際，訓練利用率 × 有效時間比例必須是多少（對 trainer 峰值）
+need_roll_util_eff,rlv,"where(rv_colocated == 1, ""共用 GPU"", roll_flops * samples / (act_roll_occ_gpuh * 3600 * peak_pf * 1e15))",%,必須成立：actor 占用時間全部都在算時，rollout 的等效利用率（運算量 ÷ actor 占用 ÷ rollout 峰值）
+pred_roll_util_eff,"rlv,etaset","where(isnum(roll_eff_s), roll_flops / (roll_eff_s * peak_pf * 1e15), roll_eff_s)",%,預測：rollout 真的在算時的等效利用率（運算量 ÷ 有效時間 ÷ rollout 峰值）
+pred_ratio_eff,"rlv,etaset","where(isnum(roll_eff_s), roll_eff_s / trainer_side_eff_s, roll_eff_s)",x,預測：rollout ÷ trainer（有效）
+act_ratio_occ,rlv,"where(rv_colocated == 1, ""共用 GPU"", rv_gpus_rollout / rv_gpus_trainer)",x,實際：rollout ÷ trainer（占用＝顆數比）

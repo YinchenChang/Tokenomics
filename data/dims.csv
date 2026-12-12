@@ -145,3 +145,8 @@ vendor,OpenAI,1,OpenAI,段 1E training_cards（預訓練規格卡，各家一級
 vendor,Anthropic,2,Anthropic,段 1E training_cards（預訓練規格卡，各家一級模型）,
 pbx,VR200_Sol_fp8,1,VR200 NVL72 · Sol（FP8 rollout 情境）,v22.6 Perf_Batch W 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Sol
 pbx,VR200_Astra_fp8,2,VR200 NVL72 · Astra（FP8 rollout 情境）,v22.6 Perf_Batch X 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Astra
+rlv,olmo3_32b,1,V1 Olmo 3 Think 32B（750 步；H100）,段 3A rl_validate；P5-R A1、(c) V1,gen=H100;chip=H100
+rlv,olmo31_32b,2,V2 Olmo 3.1 Think 32B（延長段 1 550 步；H100）,段 3A rl_validate；P5-R A1、(c) V2（750 → 2 300 步；再 21 天 × 224 顆）,gen=H100;chip=H100
+rlv,r1zero,3,V3 DeepSeek R1-Zero（10 400 步；H800，規格比照 H100）,段 3A rl_validate；P5-R A2、(c) V3；H800 互連較慢，P0／P5-R 沒有 H800 的數字，沿用 H100,gen=H100;chip=H100
+etaset,v226,1,解碼效率：master 現值（v22.6 Calib 橋接）,段 3A rl_validate；H100 η_d 4.29%、每層延遲 242 µs（perf_batch 的 _bridge_Calib_perf_batch.csv）,
+etaset,pr220,2,解碼效率：InferenceX 校準（PR #220，尚未合併）,段 3A rl_validate；H100 η_d 1.01%（0.55–1.77%）、每層延遲 195 µs（71–324）,

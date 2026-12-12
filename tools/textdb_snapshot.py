@@ -11,7 +11,7 @@ IFC_ 的 by_name），另加兩項：
   - 每個名稱的 `valueSource`：`textdb:<模組>.<名稱>`（多個以「;」分隔）或 `xlsx:v22.6`；
   - 頂層 `textdb`：產生工具、模式、各取值來源的名稱數。import_tokenomics 的讀者不讀這兩項。
 取值規則：data/names/_interface_map.csv 中 producible=yes 的名稱，值（含 L1 的低／高、外部低／高，SRC_ 的同列紀錄）
-取文字資料庫的結果；其餘名稱、以及所有名稱的標籤、單位、條件、區間定義文字，取活頁簿（v22.6，LibreOffice 重算後的快取值）。
+取文字資料庫的結果（治理欄名稱段起：IFC_ 四個名稱取 data/names/_interface_gov.csv 的資料欄）；其餘名稱、以及所有名稱的標籤、單位、條件、區間定義文字，取活頁簿（v22.6，LibreOffice 重算後的快取值）。
 --baseline：文字模組一律以 tests/calc/baseline_v22_6/ 的基線輸入重算（有基線的是 training 與 perf；
 其他模組的輸入表尚未改值，本身就是 v22.6）。段 2D-1 起：perf 以基線輸入資料夾載入，讀 perf 的模組（例 unit_cost）
 在 --baseline 時也改讀這個基線 perf。段 2F 起：--baseline 時每個模組的整棵上游都換成基線
@@ -35,7 +35,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 import openpyxl  # noqa: E402
 from openpyxl.utils import get_column_letter  # noqa: E402
 
-from textdb_interface_map import Workbook, read_csv, src_records  # noqa: E402
+from textdb_interface_map import Workbook, gov_table, read_csv, src_records  # noqa: E402
 
 GEN_CODES = [('Hopper', 'H100'), ('GB200', 'GB200'), ('GB300', 'GB300'), ('VR200', 'VR200'), ('Rubin Ultra', 'RU')]
 SRC_FIELDS = {2: '指標', 4: '低', 5: '高', 6: '單位', 7: '口徑', 9: '日期', 10: '出處', 11: '來源等級', 15: '狀態'}
@@ -139,6 +139,10 @@ class TextDB:
             if not hasattr(self, "_labels"):
                 self._labels = {(r["dim"], r["key"]): r["label_zh"] for r in read_csv(rel("data/dims.csv"))}
             return self._labels[(name, coords["key"])]
+        if mod == "gov":    # 治理欄名稱段：Interface 的治理標註欄 → data/names/_interface_gov.csv 的欄位（文字；空白＝空格）
+            if not hasattr(self, "_gov"):
+                self._gov = {r["ext_name"]: r for r in gov_table().values() if r["ext_name"]}
+            return self._gov[coords["name"]][name] or None
         if mod == "src":
             sh, sid = name.split(".", 1)
             rec = next(r for (s, _), r in self.src.items() if s == sh and r["src_id"] == sid)

@@ -1,0 +1,5 @@
+name,tier,value,unit,tag,low,high,source,date,note_zh
+fl_perf_ru_tok_gw_year,Luna,1654989853130.96,M tok/年,Derived,,,v22.6 活頁簿 Perf!S98,2026-12-12,"過渡期凍結（讀 Perf 頁尚未搬家的 RubinUltra 世代欄（perf 模組只含前四個世代））；待 Perf 的 Rubin Ultra 世代欄 搬家後改成算式（perf.tok_gw_year）；活頁簿算式 =IF(ISNUMBER(S95),S95*S25*8760*3600/1000000,S95)"
+fl_perf_ru_tok_gw_year,Sol,434380455314.928,M tok/年,Derived,,,v22.6 活頁簿 Perf!T98,2026-12-12,"過渡期凍結（讀 Perf 頁尚未搬家的 RubinUltra 世代欄（perf 模組只含前四個世代））；待 Perf 的 Rubin Ultra 世代欄 搬家後改成算式（perf.tok_gw_year）；活頁簿算式 =IF(ISNUMBER(T95),T95*T25*8760*3600/1000000,T95)"
+fl_perf_ru_tok_gw_year,Astra,98521567397.5749,M tok/年,Derived,,,v22.6 活頁簿 Perf!U98,2026-12-12,"過渡期凍結（讀 Perf 頁尚未搬家的 RubinUltra 世代欄（perf 模組只含前四個世代））；待 Perf 的 Rubin Ultra 世代欄 搬家後改成算式（perf.tok_gw_year）；活頁簿算式 =IF(ISNUMBER(U95),U95*U25*8760*3600/1000000,U95)"
+fl_perf_ru_tok_gw_year,Terra,693955877006.164,M tok/年,Derived,,,v22.6 活頁簿 Perf!V98,2026-12-12,"過渡期凍結（讀 Perf 頁尚未搬家的 RubinUltra 世代欄（perf 模組只含前四個世代））；待 Perf 的 Rubin Ultra 世代欄 搬家後改成算式（perf.tok_gw_year）；活頁簿算式 =IF(ISNUMBER(V95),V95*V25*8760*3600/1000000,V95)"

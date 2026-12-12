@@ -1,0 +1,7 @@
+name,dims,expr,unit,note_zh
+cs_ssd_gb_hr,,cap_in.b4_ssdcost / (cap_in.b4_ssdlife * 8760),$/GB-hr,v22.6 Cache_Store C10（SSD）；原算式：=B4_SSDcost/(B4_SSDlife*8760)
+cs_dram_gb_hr,,cap_in.b4_dramcost / (cap_in.b4_dramlife * 8760),$/GB-hr,v22.6 Cache_Store C11（DRAM）；原算式：=B4_DRAMcost/(B4_DRAMlife*8760)
+cs_hbm_gb_hr,"gen,cost",cs_uc_gpu_hold_cost_hr / spec_rack.sr_hbm_gb,$/GB-hr,"v22.6 Cache_Store C12（HBM（上限））；原算式：=Unit_Cost!C$8/INDEX(Spec_Rack!$C$25:$G$25,1,C$6)"
+cs_store_gb_hr,"gen,cost","where(cap_in.b4_storetier == 1, cs_ssd_gb_hr, where(cap_in.b4_storetier == 2, cs_dram_gb_hr, cs_hbm_gb_hr))",$/GB-hr,"v22.6 Cache_Store C13（採用儲存層）；原算式：=CHOOSE(B4_StoreTier,C10,C11,C12)"
+cs_kv_bpt,tier,arch.ar_kv_bpt,B,v22.6 Cache_Store 第 16、22、28、34 列（依序為 Luna、Sol、Astra、Terra，折成 tier 維度）；v22.6 Cache_Store C16（KV bytes/token（Arch 採用列））；原算式：=Arch!$C$25
+cs_store_cost_per_m,"gen,cost,tier",cs_kv_bpt * 1000000 / 1000000000 * cs_store_gb_hr * cap_in.b4_retain / cap_in.b4_hits,$/M,v22.6 Cache_Store 第 17、23、29、35 列（依序為 Luna、Sol、Astra、Terra，折成 tier 維度）；v22.6 Cache_Store C17（儲存 $/M 快取命中 token [IF_CacheStore_Luna]）；原算式：=C16*1000000/1000000000*C$13*B4_Retain/B4_Hits

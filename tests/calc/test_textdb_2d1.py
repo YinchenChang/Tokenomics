@@ -186,7 +186,7 @@ def test_cap_in_bridge_has_no_unfrozen_rows():
     import re
     cells = {re.search(r"Cap_In!([A-Z]+\d+)", r["source"]).group(1)
              for r in _rows(os.path.join(REPO, "data", "inputs", "cap_in_bridge.csv"))}
-    assert cells == frozen and len(frozen) == 28       # 段 2D-1 時 254；段 A 把 43 格搬到 cap_in_px；段 B 把 183 格搬到 cap_in_b
+    assert cells == frozen and len(frozen) == 0        # 段 2D-1 時 254；段 A 把 43 格搬到 cap_in_px；段 B 把 183 格搬到 cap_in_b；段 F2 把最後 28 格搬到 cap_in_b
 
 
 def test_range_functions_use_over():

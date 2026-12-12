@@ -1,0 +1,23 @@
+name,chip,value,unit
+al_cap_paid_prod,H100,11653714004.55168,M tok/GW/年
+al_cap_paid_prod,GB200,61210381387.41359,M tok/GW/年
+al_cap_paid_prod,GB300,73934900107.25336,M tok/GW/年
+al_cap_paid_prod,VR200,123989262402.01726,M tok/GW/年
+al_blend_cap_paid_prod,,31476380957.696445,M tok/GW/年
+al_prod_ratio_paid,,0.7851528152920655,x
+l1_fleet_prod_ratio,,0.8039698836895014,x
+l1_fleet_prod_ratio_lo,,0.8039698836895014,x
+l1_fleet_prod_ratio_hi,,0.8039698836895014,x
+l1_tok_gw_paid_pq_vr200,,19650344570.80118,M tok/年
+l1_tok_gw_paid_pq_vr200_lo,,14378300905.464281,M tok/年
+l1_tok_gw_paid_pq_vr200_hi,,31152985295.17261,M tok/年
+l1_rev_gw_pq_vr200,,51.75078729192413,$B/GW/年
+l1_rev_gw_pq_vr200_lo,,37.86642972579814,$B/GW/年
+l1_rev_gw_pq_vr200_hi,,82.04393107256266,$B/GW/年
+l1_rev_gw_pq_vr200_fy,,55.16041031552094,$B/GW/年
+l1_rev_gw_pq_vr200_fy_lo,,40.36127584062508,$B/GW/年
+l1_rev_gw_pq_vr200_fy_hi,,87.44943098802102,$B/GW/年
+l1_rev_gw_pq_vr200_life,,36.165754446746654,$B/GW/年
+l1_rev_gw_pq_vr200_life_lo,,16.888375771587853,$B/GW/年
+l1_rev_gw_pq_vr200_life_hi,,89.76790882304243,$B/GW/年
+l1_ext_none,,—,

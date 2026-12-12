@@ -1,0 +1,201 @@
+name,tier,gen,cost,value,unit
+am_prog_cost,Luna,H100,Low,67.44711955227763,$M
+am_prog_cost,Luna,H100,Base,96.36844264378301,$M
+am_prog_cost,Luna,H100,High,149.57963216269658,$M
+am_prog_cost,Luna,GB200,Low,18.29664064183087,$M
+am_prog_cost,Luna,GB200,Base,24.429864070508703,$M
+am_prog_cost,Luna,GB200,High,36.028595081767456,$M
+am_prog_cost,Luna,GB300,Low,28.595038207398556,$M
+am_prog_cost,Luna,GB300,Base,36.93214666391758,$M
+am_prog_cost,Luna,GB300,High,56.61795634197364,$M
+am_prog_cost,Luna,VR200,Low,21.01418381018287,$M
+am_prog_cost,Luna,VR200,Base,27.86704668605736,$M
+am_prog_cost,Luna,VR200,High,40.45414719143215,$M
+am_prog_cost,Luna,RubinUltra,Low,14.758288428429978,$M
+am_prog_cost,Luna,RubinUltra,Base,22.43057481387132,$M
+am_prog_cost,Luna,RubinUltra,High,36.45391852242365,$M
+am_prog_cost,Sol,H100,Low,182.96692649419887,$M
+am_prog_cost,Sol,H100,Base,261.42313976653793,$M
+am_prog_cost,Sol,H100,High,405.77159921156647,$M
+am_prog_cost,Sol,GB200,Low,58.94562988992077,$M
+am_prog_cost,Sol,GB200,Base,78.7048154877671,$M
+am_prog_cost,Sol,GB200,High,116.07203052828669,$M
+am_prog_cost,Sol,GB300,Low,87.4057716940402,$M
+am_prog_cost,Sol,GB300,Base,112.88961238883633,$M
+am_prog_cost,Sol,GB300,High,173.06275759859864,$M
+am_prog_cost,Sol,VR200,Low,60.51499654077585,$M
+am_prog_cost,Sol,VR200,Base,80.24933297629346,$M
+am_prog_cost,Sol,VR200,High,116.49667669525586,$M
+am_prog_cost,Sol,RubinUltra,Low,44.18258891719167,$M
+am_prog_cost,Sol,RubinUltra,Base,67.15147701467025,$M
+am_prog_cost,Sol,RubinUltra,High,109.13382702254084,$M
+am_prog_cost,Terra,H100,Low,123.8640870424276,$M
+am_prog_cost,Terra,H100,Base,176.9770043110706,$M
+am_prog_cost,Terra,H100,High,274.6973436517778,$M
+am_prog_cost,Terra,GB200,Low,38.013956624529655,$M
+am_prog_cost,Terra,GB200,Base,50.75662856908713,$M
+am_prog_cost,Terra,GB200,High,74.85469477658174,$M
+am_prog_cost,Terra,GB300,Low,57.06104361181604,$M
+am_prog_cost,Terra,GB300,Base,73.69763999554759,$M
+am_prog_cost,Terra,GB300,High,112.98042872365745,$M
+am_prog_cost,Terra,VR200,Low,40.164528243271064,$M
+am_prog_cost,Terra,VR200,Base,53.26244377553887,$M
+am_prog_cost,Terra,VR200,High,77.3202400866209,$M
+am_prog_cost,Terra,RubinUltra,Low,29.028656498665782,$M
+am_prog_cost,Terra,RubinUltra,Base,44.119577584970905,$M
+am_prog_cost,Terra,RubinUltra,High,71.70264248117563,$M
+am_prog_cost,Astra,H100,Low,636.1386122485515,$M
+am_prog_cost,Astra,H100,Base,908.9148324629987,$M
+am_prog_cost,Astra,H100,High,1410.7849268622078,$M
+am_prog_cost,Astra,GB200,Low,265.4148910790953,$M
+am_prog_cost,Astra,GB200,Base,354.3847112855762,$M
+am_prog_cost,Astra,GB200,High,522.6383261579572,$M
+am_prog_cost,Astra,GB300,Low,369.12838813354523,$M
+am_prog_cost,Astra,GB300,Base,476.75067504670506,$M
+am_prog_cost,Astra,GB300,High,730.8713774867686,$M
+am_prog_cost,Astra,VR200,Low,233.4871720192674,$M
+am_prog_cost,Astra,VR200,Base,309.6288669609676,$M
+am_prog_cost,Astra,VR200,High,449.4832875498906,$M
+am_prog_cost,Astra,RubinUltra,Low,180.49352435207769,$M
+am_prog_cost,Astra,RubinUltra,Base,274.3254084667107,$M
+am_prog_cost,Astra,RubinUltra,High,445.8305759820207,$M
+am_life_paid_tok,Luna,H100,,1077094137.5162427,M tok
+am_life_paid_tok,Luna,GB200,,5672481395.238115,M tok
+am_life_paid_tok,Luna,GB300,,6831846052.142135,M tok
+am_life_paid_tok,Luna,VR200,,11502640724.371424,M tok
+am_life_paid_tok,Luna,RubinUltra,,16050536232.078613,M tok
+am_life_paid_tok,Sol,H100,,807820603.1371821,M tok
+am_life_paid_tok,Sol,GB200,,4254361046.4285865,M tok
+am_life_paid_tok,Sol,GB300,,5123884539.106601,M tok
+am_life_paid_tok,Sol,VR200,,8626980543.278568,M tok
+am_life_paid_tok,Sol,RubinUltra,,12037902174.05896,M tok
+am_life_paid_tok,Terra,H100,,302932726.1764433,M tok
+am_life_paid_tok,Terra,GB200,,1595385392.4107199,M tok
+am_life_paid_tok,Terra,GB300,,1921456702.1649752,M tok
+am_life_paid_tok,Terra,VR200,,3235117703.729463,M tok
+am_life_paid_tok,Terra,RubinUltra,,4514213315.27211,M tok
+am_life_paid_tok,Astra,H100,,302932726.1764433,M tok
+am_life_paid_tok,Astra,GB200,,1595385392.4107199,M tok
+am_life_paid_tok,Astra,GB300,,1921456702.1649752,M tok
+am_life_paid_tok,Astra,VR200,,3235117703.729463,M tok
+am_life_paid_tok,Astra,RubinUltra,,4514213315.27211,M tok
+am_amort_bu,Luna,H100,Low,0.06261952154693676,$/M
+am_amort_bu,Luna,H100,Base,0.08947077074062133,$/M
+am_amort_bu,Luna,H100,High,0.13887331381045687,$/M
+am_amort_bu,Luna,GB200,Low,0.003225509149697762,$/M
+am_amort_bu,Luna,GB200,Base,0.0043067332210233195,$/M
+am_amort_bu,Luna,GB200,High,0.006351469942592041,$/M
+am_amort_bu,Luna,GB300,Low,0.004185550726575951,$/M
+am_amort_bu,Luna,GB300,Base,0.00540588098473581,$/M
+am_amort_bu,Luna,GB300,High,0.008287358337681072,$/M
+am_amort_bu,Luna,VR200,Low,0.0018269008233612561,$/M
+am_amort_bu,Luna,VR200,Base,0.0024226651387114577,$/M
+am_amort_bu,Luna,VR200,High,0.003516944340069599,$/M
+am_amort_bu,Luna,RubinUltra,Low,0.0009194888080395751,$/M
+am_amort_bu,Luna,RubinUltra,Base,0.001397496911601094,$/M
+am_amort_bu,Luna,RubinUltra,High,0.002271196301190662,$/M
+am_amort_bu,Sol,H100,Low,0.22649450358612339,$/M
+am_amort_bu,Sol,H100,Base,0.3236153407715744,$/M
+am_amort_bu,Sol,H100,High,0.5023040977609967,$/M
+am_amort_bu,Sol,GB200,Low,0.013855342611178692,$/M
+am_amort_bu,Sol,GB200,Base,0.018499796944558226,$/M
+am_amort_bu,Sol,GB200,High,0.027283070068941567,$/M
+am_amort_bu,Sol,GB300,Low,0.017058497518228667,$/M
+am_amort_bu,Sol,GB300,Base,0.02203203673448109,$/M
+am_amort_bu,Sol,GB300,High,0.03377569425652472,$/M
+am_amort_bu,Sol,VR200,Low,0.007014620728213436,$/M
+am_amort_bu,Sol,VR200,Base,0.009302134457555618,$/M
+am_amort_bu,Sol,VR200,High,0.01350376022187977,$/M
+am_amort_bu,Sol,RubinUltra,Low,0.0036702897463648443,$/M
+am_amort_bu,Sol,RubinUltra,Base,0.005578337159059003,$/M
+am_amort_bu,Sol,RubinUltra,High,0.009065850963444316,$/M
+am_amort_bu,Terra,H100,Low,0.40888314909325085,$/M
+am_amort_bu,Terra,H100,Base,0.5842122326789819,$/M
+am_amort_bu,Terra,H100,High,0.9067932247497758,$/M
+am_amort_bu,Terra,GB200,Low,0.02382744433123357,$/M
+am_amort_bu,Terra,GB200,Base,0.03181465043527252,$/M
+am_amort_bu,Terra,GB200,High,0.04691950617867445,$/M
+am_amort_bu,Terra,GB300,Low,0.029696762642386524,$/M
+am_amort_bu,Terra,GB300,Base,0.03835508752943003,$/M
+am_amort_bu,Terra,GB300,High,0.05879936227361163,$/M
+am_amort_bu,Terra,VR200,Low,0.012415167521407075,$/M
+am_amort_bu,Terra,VR200,Base,0.016463834905956466,$/M
+am_amort_bu,Terra,VR200,High,0.023900286532847217,$/M
+am_amort_bu,Terra,RubinUltra,Low,0.006430501722295323,$/M
+am_amort_bu,Terra,RubinUltra,Base,0.009773480893273083,$/M
+am_amort_bu,Terra,RubinUltra,High,0.01588375149189278,$/M
+am_amort_bu,Astra,H100,Low,2.099933606638565,$/M
+am_amort_bu,Astra,H100,Base,3.0003850819788975,$/M
+am_amort_bu,Astra,H100,High,4.657089858427827,$/M
+am_amort_bu,Astra,GB200,Low,0.16636412263875502,$/M
+am_amort_bu,Astra,GB200,Base,0.22213109946436227,$/M
+am_amort_bu,Astra,GB200,High,0.32759377680412405,$/M
+am_amort_bu,Astra,GB300,Low,0.19210861619605316,$/M
+am_amort_bu,Astra,GB300,Base,0.24811939530541216,$/M
+am_amort_bu,Astra,GB300,High,0.3803735866976702,$/M
+am_amort_bu,Astra,VR200,Low,0.07217269768889768,$/M
+am_amort_bu,Astra,VR200,Base,0.0957086867671076,$/M
+am_amort_bu,Astra,VR200,High,0.1389387740148445,$/M
+am_amort_bu,Astra,RubinUltra,Low,0.03998338397998319,$/M
+am_amort_bu,Astra,RubinUltra,Base,0.06076926128825943,$/M
+am_amort_bu,Astra,RubinUltra,High,0.09876152163073994,$/M
+am_serve_cost,Luna,H100,Low,0.11125370710818495,$/M
+am_serve_cost,Luna,H100,Base,0.1589546488521838,$/M
+am_serve_cost,Luna,H100,High,0.24671771015265698,$/M
+am_serve_cost,Luna,GB200,Low,0.02080157398777449,$/M
+am_serve_cost,Luna,GB200,Base,0.027770845877405272,$/M
+am_serve_cost,Luna,GB200,High,0.040950654330850156,$/M
+am_serve_cost,Luna,GB300,Low,0.020480276569286804,$/M
+am_serve_cost,Luna,GB300,Base,0.026448304123656216,$/M
+am_serve_cost,Luna,GB300,High,0.0405401748485531,$/M
+am_serve_cost,Luna,VR200,Low,0.015507720839098843,$/M
+am_serve_cost,Luna,VR200,Base,0.020561357578777556,$/M
+am_serve_cost,Luna,VR200,High,0.029843702010902678,$/M
+am_serve_cost,Luna,RubinUltra,Low,0.01263570260691696,$/M
+am_serve_cost,Luna,RubinUltra,Base,0.019198904033945616,$/M
+am_serve_cost,Luna,RubinUltra,High,0.031195071123632474,$/M
+am_serve_cost,Sol,H100,Low,0.42247368796599943,$/M
+am_serve_cost,Sol,H100,Base,0.6036238049293741,$/M
+am_serve_cost,Sol,H100,High,0.9369146842786199,$/M
+am_serve_cost,Sol,GB200,Low,0.08213582534610504,$/M
+am_serve_cost,Sol,GB200,Base,0.10966345347563272,$/M
+am_serve_cost,Sol,GB200,High,0.16172181361288623,$/M
+am_serve_cost,Sol,GB300,Low,0.08080835285186204,$/M
+am_serve_cost,Sol,GB300,Base,0.10436418381019569,$/M
+am_serve_cost,Sol,GB300,High,0.15998485942844615,$/M
+am_serve_cost,Sol,VR200,Low,0.05864318022422194,$/M
+am_serve_cost,Sol,VR200,Base,0.07776209385571253,$/M
+am_serve_cost,Sol,VR200,High,0.1128790503441266,$/M
+am_serve_cost,Sol,RubinUltra,Low,0.04717665566259856,$/M
+am_serve_cost,Sol,RubinUltra,Base,0.07169405924319644,$/M
+am_serve_cost,Sol,RubinUltra,High,0.11650677346935315,$/M
+am_serve_cost,Terra,H100,Low,0.2814794451367303,$/M
+am_serve_cost,Terra,H100,Base,0.4021720986551738,$/M
+am_serve_cost,Terra,H100,High,0.6242297009160038,$/M
+am_serve_cost,Terra,GB200,Low,0.05200948742058863,$/M
+am_serve_cost,Terra,GB200,Base,0.06943913064067195,$/M
+am_serve_cost,Terra,GB200,High,0.1024008750941162,$/M
+am_serve_cost,Terra,GB300,Low,0.051261876655229244,$/M
+am_serve_cost,Terra,GB300,Base,0.06620378750898898,$/M
+am_serve_cost,Terra,GB300,High,0.10148503817613069,$/M
+am_serve_cost,Terra,VR200,Low,0.03725845653367462,$/M
+am_serve_cost,Terra,VR200,Base,0.049404329022590614,$/M
+am_serve_cost,Terra,VR200,High,0.07171344573958656,$/M
+am_serve_cost,Terra,RubinUltra,Low,0.03004410667676585,$/M
+am_serve_cost,Terra,RubinUltra,Base,0.04565598162821954,$/M
+am_serve_cost,Terra,RubinUltra,High,0.07419124183365307,$/M
+am_serve_cost,Astra,H100,Low,2.2998494699656304,$/M
+am_serve_cost,Astra,H100,Base,3.285929138254711,$/M
+am_serve_cost,Astra,H100,High,5.100177813671953,$/M
+am_serve_cost,Astra,GB200,Low,0.4169717387964652,$/M
+am_serve_cost,Astra,GB200,Base,0.5566701525935833,$/M
+am_serve_cost,Astra,GB200,High,0.8208582003917361,$/M
+am_serve_cost,Astra,GB300,Low,0.46156075582816114,$/M
+am_serve_cost,Astra,GB300,Base,0.5960673405780219,$/M
+am_serve_cost,Astra,GB300,High,0.9136679861304535,$/M
+am_serve_cost,Astra,VR200,Low,0.27821193459427923,$/M
+am_serve_cost,Astra,VR200,Base,0.3688658683042802,$/M
+am_serve_cost,Astra,VR200,High,0.5353758649996037,$/M
+am_serve_cost,Astra,RubinUltra,Low,0.21483807154937562,$/M
+am_serve_cost,Astra,RubinUltra,Base,0.3264083584228411,$/M
+am_serve_cost,Astra,RubinUltra,High,0.5303356366664294,$/M

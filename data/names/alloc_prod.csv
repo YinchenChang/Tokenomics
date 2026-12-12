@@ -1,0 +1,20 @@
+ext_name,name,select,note_zh
+AL_BlendPaidProd,al_blend_cap_paid_prod,,Alloc!C115（1 格；就在本模組的格）
+AL_CapPaidProd,al_cap_paid_prod,,Alloc!C114:F114（4 格；就在本模組的格）
+AL_ProdRatioPaid,al_prod_ratio_paid,,Alloc!C116（1 格；就在本模組的格）
+IF_FleetProdRatio_VR200,l1_fleet_prod_ratio,,Interface!C356（1 格；經轉接到 L1!D95）
+L1_FleetProdRatio,l1_fleet_prod_ratio,,L1!D95（1 格；就在本模組的格）
+L1_FleetProdRatio_Hi,l1_fleet_prod_ratio_hi,,L1!F95（1 格；就在本模組的格）
+L1_FleetProdRatio_Lo,l1_fleet_prod_ratio_lo,,L1!E95（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200,l1_rev_gw_pq_vr200,,L1!D129（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_FY,l1_rev_gw_pq_vr200_fy,,L1!D130（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_FY_Hi,l1_rev_gw_pq_vr200_fy_hi,,L1!F130（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_FY_Lo,l1_rev_gw_pq_vr200_fy_lo,,L1!E130（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_Hi,l1_rev_gw_pq_vr200_hi,,L1!F129（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_Life,l1_rev_gw_pq_vr200_life,,L1!D131（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_Life_Hi,l1_rev_gw_pq_vr200_life_hi,,L1!F131（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_Life_Lo,l1_rev_gw_pq_vr200_life_lo,,L1!E131（1 格；就在本模組的格）
+L1_RevGW_PQ_VR200_Lo,l1_rev_gw_pq_vr200_lo,,L1!E129（1 格；就在本模組的格）
+L1_TokGW_PaidPQ_VR200,l1_tok_gw_paid_pq_vr200,,L1!D128（1 格；就在本模組的格）
+L1_TokGW_PaidPQ_VR200_Hi,l1_tok_gw_paid_pq_vr200_hi,,L1!F128（1 格；就在本模組的格）
+L1_TokGW_PaidPQ_VR200_Lo,l1_tok_gw_paid_pq_vr200_lo,,L1!E128（1 格；就在本模組的格）

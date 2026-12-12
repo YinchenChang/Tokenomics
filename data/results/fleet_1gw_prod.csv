@@ -1,0 +1,102 @@
+name,tier,gen,value,unit
+fl_paid_gw,,,0.2214,GW
+fl_tok_gw_year,Luna,H100,101751709928.23613,M tok/年
+fl_tok_gw_year,Luna,GB200,530271601514.3016,M tok/年
+fl_tok_gw_year,Luna,GB300,686718616628.0691,M tok/年
+fl_tok_gw_year,Luna,VR200,992959245135.968,M tok/年
+fl_tok_gw_year,Luna,RubinUltra,1337651980795.5413,M tok/年
+fl_tok_gw_year,Sol,H100,26792506585.94246,M tok/年
+fl_tok_gw_year,Sol,GB200,134211447108.45006,M tok/年
+fl_tok_gw_year,Sol,GB300,173916692578.3548,M tok/年
+fl_tok_gw_year,Sol,VR200,262223800714.12625,M tok/年
+fl_tok_gw_year,Sol,RubinUltra,357423824607.9457,M tok/年
+fl_tok_gw_year,Terra,H100,40213711517.96987,M tok/年
+fl_tok_gw_year,Terra,GB200,211980754517.27393,M tok/年
+fl_tok_gw_year,Terra,GB300,274200855303.44785,M tok/年
+fl_tok_gw_year,Terra,VR200,412852414176.19794,M tok/年
+fl_tok_gw_year,Terra,RubinUltra,561541044579.0679,M tok/年
+fl_tok_gw_year,Astra,H100,4922169701.519358,M tok/年
+fl_tok_gw_year,Astra,GB200,26454520304.8426,M tok/年
+fl_tok_gw_year,Astra,GB300,30467960042.79446,M tok/年
+fl_tok_gw_year,Astra,VR200,55366124692.11152,M tok/年
+fl_tok_gw_year,Astra,RubinUltra,78738073685.40242,M tok/年
+fl_servable,,H100,1.0,旗標
+fl_servable,,GB200,1.0,旗標
+fl_servable,,GB300,1.0,旗標
+fl_servable,,VR200,1.0,旗標
+fl_servable,,RubinUltra,1.0,旗標
+fl_paid_tok_total,,H100,2692735343.790607,M tok/年
+fl_paid_tok_total,,GB200,14181203488.095287,M tok/年
+fl_paid_tok_total,,GB300,17079615130.355335,M tok/年
+fl_paid_tok_total,,VR200,28756601810.928562,M tok/年
+fl_paid_tok_total,,RubinUltra,40126340580.19653,M tok/年
+fl_paid_tok,Luna,H100,1077094137.5162427,M tok/年
+fl_paid_tok,Luna,GB200,5672481395.238115,M tok/年
+fl_paid_tok,Luna,GB300,6831846052.142135,M tok/年
+fl_paid_tok,Luna,VR200,11502640724.371426,M tok/年
+fl_paid_tok,Luna,RubinUltra,16050536232.078613,M tok/年
+fl_paid_tok,Sol,H100,807820603.1371821,M tok/年
+fl_paid_tok,Sol,GB200,4254361046.428586,M tok/年
+fl_paid_tok,Sol,GB300,5123884539.106601,M tok/年
+fl_paid_tok,Sol,VR200,8626980543.278568,M tok/年
+fl_paid_tok,Sol,RubinUltra,12037902174.05896,M tok/年
+fl_paid_tok,Terra,H100,403910301.56859106,M tok/年
+fl_paid_tok,Terra,GB200,2127180523.214293,M tok/年
+fl_paid_tok,Terra,GB300,2561942269.5533004,M tok/年
+fl_paid_tok,Terra,VR200,4313490271.639284,M tok/年
+fl_paid_tok,Terra,RubinUltra,6018951087.02948,M tok/年
+fl_paid_tok,Astra,H100,403910301.56859106,M tok/年
+fl_paid_tok,Astra,GB200,2127180523.214293,M tok/年
+fl_paid_tok,Astra,GB300,2561942269.5533004,M tok/年
+fl_paid_tok,Astra,VR200,4313490271.639284,M tok/年
+fl_paid_tok,Astra,RubinUltra,6018951087.02948,M tok/年
+fl_reach,Luna,H100,1.0,旗標
+fl_reach,Luna,GB200,1.0,旗標
+fl_reach,Luna,GB300,1.0,旗標
+fl_reach,Luna,VR200,1.0,旗標
+fl_reach,Luna,RubinUltra,1.0,旗標
+fl_reach,Sol,H100,1.0,旗標
+fl_reach,Sol,GB200,1.0,旗標
+fl_reach,Sol,GB300,1.0,旗標
+fl_reach,Sol,VR200,1.0,旗標
+fl_reach,Sol,RubinUltra,1.0,旗標
+fl_reach,Terra,H100,1.0,旗標
+fl_reach,Terra,GB200,1.0,旗標
+fl_reach,Terra,GB300,1.0,旗標
+fl_reach,Terra,VR200,1.0,旗標
+fl_reach,Terra,RubinUltra,1.0,旗標
+fl_reach,Astra,H100,1.0,旗標
+fl_reach,Astra,GB200,1.0,旗標
+fl_reach,Astra,GB300,1.0,旗標
+fl_reach,Astra,VR200,1.0,旗標
+fl_reach,Astra,RubinUltra,1.0,旗標
+fl_paid_w_kept,,H100,1.0,%
+fl_paid_w_kept,,GB200,1.0,%
+fl_paid_w_kept,,GB300,1.0,%
+fl_paid_w_kept,,VR200,1.0,%
+fl_paid_w_kept,,RubinUltra,1.0,%
+fl_free_w_kept,,H100,1.0,%
+fl_free_w_kept,,GB200,1.0,%
+fl_free_w_kept,,GB300,1.0,%
+fl_free_w_kept,,VR200,1.0,%
+fl_free_w_kept,,RubinUltra,1.0,%
+fl_paid_w,Luna,H100,0.4,%
+fl_paid_w,Luna,GB200,0.4,%
+fl_paid_w,Luna,GB300,0.4,%
+fl_paid_w,Luna,VR200,0.4,%
+fl_paid_w,Luna,RubinUltra,0.4,%
+fl_paid_w,Sol,H100,0.3,%
+fl_paid_w,Sol,GB200,0.3,%
+fl_paid_w,Sol,GB300,0.3,%
+fl_paid_w,Sol,VR200,0.3,%
+fl_paid_w,Sol,RubinUltra,0.3,%
+fl_paid_w,Terra,H100,0.15,%
+fl_paid_w,Terra,GB200,0.15,%
+fl_paid_w,Terra,GB300,0.15,%
+fl_paid_w,Terra,VR200,0.15,%
+fl_paid_w,Terra,RubinUltra,0.15,%
+fl_paid_w,Astra,H100,0.15,%
+fl_paid_w,Astra,GB200,0.15,%
+fl_paid_w,Astra,GB300,0.15,%
+fl_paid_w,Astra,VR200,0.15,%
+fl_paid_w,Astra,RubinUltra,0.15,%

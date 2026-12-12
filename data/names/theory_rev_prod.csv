@@ -1,0 +1,27 @@
+ext_name,name,select,note_zh
+IFW_RevGWFleet_Life,tr_fleet_rev_life,,Interface!C251:Q251（15 格；就在本模組的格）
+IFW_RevGWFleet_Prod,tr_fleet_rev_total,,Interface!C250:Q250（15 格；經轉接到 Theory_Rev_Prod!C67）
+IFW_RevGW_Astra_Life,tr_rev_gw_life_astra,,Interface!C246:Q246（15 格；就在本模組的格）
+IFW_RevGW_Astra_Prod,tr_rev_gw,tier=Astra,Interface!C245:Q245（15 格；經轉接到 Theory_Rev_Prod!C47）
+IFW_RevGW_Luna_Life,tr_rev_gw_life_luna,,Interface!C236:Q236（15 格；就在本模組的格）
+IFW_RevGW_Luna_Prod,tr_rev_gw,tier=Luna,Interface!C235:Q235（15 格；經轉接到 Theory_Rev_Prod!C11）
+IFW_RevGW_Sol_Life,tr_rev_gw_life_sol,,Interface!C241:Q241（15 格；就在本模組的格）
+IFW_RevGW_Sol_Prod,tr_rev_gw,tier=Sol,Interface!C240:Q240（15 格；經轉接到 Theory_Rev_Prod!C29）
+IFW_RevGW_Terra_Prod,tr_rev_gw,tier=Terra,Interface!C441:Q441（15 格；經轉接到 Theory_Rev_Prod!C111）
+IFW_TokGW_Astra_Prod,tr_tok_gw_util,tier=Astra,Interface!C285:Q285（15 格；經轉接到 Theory_Rev_Prod!C46）
+IFW_TokGW_Luna_Prod,tr_tok_gw_util,tier=Luna,Interface!C275:Q275（15 格；經轉接到 Theory_Rev_Prod!C10）
+IFW_TokGW_Sol_Prod,tr_tok_gw_util,tier=Sol,Interface!C280:Q280（15 格；經轉接到 Theory_Rev_Prod!C28）
+IFW_TokGW_Terra_Prod,tr_tok_gw_util,tier=Terra,Interface!C449:Q449（15 格；經轉接到 Theory_Rev_Prod!C110）
+IF_FullCost_Astra_Prod,tr_full_cost_bu,tier=Astra,Interface!C206:Q206（15 格；經轉接到 Theory_Rev_Prod!C54）
+IF_FullCost_Luna_Prod,tr_full_cost_bu,tier=Luna,Interface!C204:Q204（15 格；經轉接到 Theory_Rev_Prod!C18）
+IF_FullCost_Sol_Prod,tr_full_cost_bu,tier=Sol,Interface!C205:Q205（15 格；經轉接到 Theory_Rev_Prod!C36）
+IF_FullCost_Terra_Prod,tr_full_cost_bu,tier=Terra,Interface!C434:Q434（15 格；經轉接到 Theory_Rev_Prod!C117）
+IF_RevGWFleet_Life,tr_fleet_rev_life,,Interface!C216:Q216（15 格；經轉接到 Theory_Rev!C93）
+IF_RevGWFleet_Prod,tr_fleet_rev_total,,Interface!C210:Q210（15 格；經轉接到 Theory_Rev_Prod!C67）
+IF_RevGW_Astra_Life,tr_rev_gw_life_astra,,Interface!C215:Q215（15 格；經轉接到 Theory_Rev!C92）
+IF_RevGW_Astra_Prod,tr_rev_gw,tier=Astra,Interface!C209:Q209（15 格；經轉接到 Theory_Rev_Prod!C47）
+IF_RevGW_Luna_Life,tr_rev_gw_life_luna,,Interface!C213:Q213（15 格；經轉接到 Theory_Rev!C90）
+IF_RevGW_Luna_Prod,tr_rev_gw,tier=Luna,Interface!C207:Q207（15 格；經轉接到 Theory_Rev_Prod!C11）
+IF_RevGW_Sol_Life,tr_rev_gw_life_sol,,Interface!C214:Q214（15 格；經轉接到 Theory_Rev!C91）
+IF_RevGW_Sol_Prod,tr_rev_gw,tier=Sol,Interface!C208:Q208（15 格；經轉接到 Theory_Rev_Prod!C29）
+IF_RevGW_Terra_Prod,tr_rev_gw,tier=Terra,Interface!C435:Q435（15 格；經轉接到 Theory_Rev_Prod!C111）

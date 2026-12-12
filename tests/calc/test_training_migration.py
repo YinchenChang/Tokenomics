@@ -3,6 +3,13 @@
 Training 頁 C:V 共 20 欄（5 世代 × 4 層級），對照表 tests/calc/training_rowmap.csv 涵蓋每個有值的列：
   data＝資料列（逐格比對）；dim＝世代／層級表頭（與 data/dims.csv 比對）；heading＝標題、分節或說明列（不得有數值）。
 數值相對誤差 ≤ 1e-9，文字逐字相同。另驗 Train_In 每個數值格都有對應輸入或算式。
+
+段 1E 起 training 改值（強化學習改為由下而上），現行輸入不再等於活頁簿。本檔改為「凍結基線」：
+以 tests/calc/baseline_v22_6/training.csv（改值前的輸入原樣）＋現行算式表重算，仍逐格等於活頁簿。
+計算器不改（不另設輸入資料夾），改用 Model.compute(overrides)：基線輸入逐格覆寫；
+已改由算式產生的 rl_rollout_out_tokens 以覆寫方式餵回同一個名稱；
+現行新增而基線沒有的輸入，依 baseline_v22_6/training_neutral.csv 給「與 v22.6 機制相同」的值（例：trainer 閒置 0）。
+現行結果表是否最新，另以現行輸入檢查（live）。
 """
 import csv
 import glob
@@ -16,6 +23,7 @@ from calc import load
 from calc.model import Model
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+BASELINE = os.path.join(REPO, "tests", "calc", "baseline_v22_6")
 WB = os.path.join(REPO, "model", "20261212_Tokenomics_v22.6.xlsx")
 RTOL = 1e-9
 FIRST_COL, LAST_COL, W_COL = 3, 22, 23   # C..V；W＝用途說明欄
@@ -38,9 +46,32 @@ def wbf():
 
 @pytest.fixture(scope="module")
 def model():
+    """凍結的 v22.6 輸入（以覆寫方式）＋現行算式表。"""
+    from tools.training_cases import baseline_overrides
+    m = load("training", REPO)
+    m.compute(baseline_overrides(m, BASELINE))
+    return m
+
+
+@pytest.fixture(scope="module")
+def live():
+    """現行輸入＋現行算式表。"""
     m = load("training", REPO)
     m.compute()
     return m
+
+
+def test_baseline_new_inputs_listed(live):
+    """現行有、基線沒有的輸入，必須全部列在 training_neutral.csv（說明為何不影響活頁簿列或給中性值）；
+    基線有、現行輸入表沒有的，只能是改由算式產生的 rl_rollout_out_tokens。"""
+    with open(os.path.join(BASELINE, "training.csv"), encoding="utf-8") as f:
+        base_names = {r["name"] for r in csv.DictReader(f)}
+    with open(os.path.join(BASELINE, "training_neutral.csv"), encoding="utf-8") as f:
+        neutral = {r["name"] for r in csv.DictReader(f)}
+    cur = {n for n, e in live.inputs.items() if os.path.join("data", "inputs", "training.csv") in e["files"]}
+    assert cur - base_names == neutral
+    assert base_names - cur == {"rl_rollout_out_tokens"}
+    assert "rl_rollout_out_tokens" in live.formulas
 
 
 def rowmap():
@@ -149,7 +180,8 @@ def test_w_column_notes_kept(wbf, model):
 
 
 def _input_files():
-    return [os.path.join(REPO, "data", "inputs", "training.csv")] + sorted(
+    """基線的 training.csv（段 1E 起現行檔已改值）＋全部橋接檔（未改）。"""
+    return [os.path.join(BASELINE, "training.csv")] + sorted(
         glob.glob(os.path.join(REPO, "data", "inputs", "_bridge_*.csv")))
 
 
@@ -170,7 +202,7 @@ def test_inputs_equal_their_source_cells(wbv):
 def test_train_in_every_numeric_cell_migrated(wbv, wbf, model):
     """Train_In C:G 每個數值格，都有一個輸入列的 source 指向它，或是 Train_In!C44 這類算式（比對值）。"""
     cited = set()
-    with open(os.path.join(REPO, "data", "inputs", "training.csv"), encoding="utf-8") as f:
+    with open(os.path.join(BASELINE, "training.csv"), encoding="utf-8") as f:
         for row in csv.DictReader(f):
             for sh, a in SRC_PAT.findall(row["source"]):
                 if sh == "Train_In":
@@ -188,9 +220,9 @@ def test_train_in_every_numeric_cell_migrated(wbv, wbf, model):
                     assert a in cited, f"Train_In!{a}={v} 沒有對應輸入"
 
 
-def test_results_file_up_to_date(model):
-    header, rows = model.result_rows()
-    with open(model.results_path(), encoding="utf-8") as f:
+def test_results_file_up_to_date(live):
+    header, rows = live.result_rows()
+    with open(live.results_path(), encoding="utf-8") as f:
         on_disk = list(csv.reader(f))
     assert on_disk[0] == header
     assert on_disk[1:] == [[str(x) for x in r] for r in rows], \

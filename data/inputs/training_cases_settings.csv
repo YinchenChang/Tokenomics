@@ -1,0 +1,5 @@
+name,value,unit,tag,low,high,source,date,note_zh
+need_tasks,100000,題,Decision,,,工作單段 1E 步驟 1 的例子,2026-12-12,「必須成立什麼」表：假設題數（Olmo 約 10 萬題）
+need_samples,16,個,Decision,,,工作單段 1E 步驟 1 的例子,2026-12-12,「必須成立什麼」表：假設每題樣本數（R1-Zero 16）
+need_osl,32768,tok,Decision,,,工作單段 1E 步驟 1 的例子,2026-12-12,「必須成立什麼」表：假設每次輸出長度
+report_gen,VR200,,Decision,,,建置代理設定（顯示用）,2026-12-12,報告與 HTML 顯示的世代（v22.6 J9 校準目標以 VR200 為準）

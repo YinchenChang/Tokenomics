@@ -263,14 +263,22 @@ def text_index(wb):
         out.setdefault((sh, cell), (mod, name, coords, why))
 
     # Perf：列對照 × 欄（第 6 列世代索引→chip、第 7 列層級索引→tier）
+    # 段 2D-1：世代索引不在 chip 維度、但在 gen 維度的欄（Rubin Ultra，S:V）→ 名稱加 _ru（少一個 chip 維度）；
+    #          不隨世代變的名稱（沒有 _ru 版）沿用原名。
+    perf_names = {r["name"] for r in read_csv(rel("data/formulas/perf.csv"))}
     for row in read_csv(rel("tests/calc/perf_rowmap.csv")):
         r = int(row["perf_row"])
         for c in range(3, wb.wf["Perf"].max_column + 1):
             g, t = wb.value("Perf", c, 6), wb.value("Perf", c, 7)
-            if not isinstance(g, int) or not isinstance(t, int) or ("chip", g) not in di:
+            if not isinstance(g, int) or not isinstance(t, int):
                 continue
-            put("Perf", a1(c, r), "perf", row["name"], {"chip": di[("chip", g)], "tier": di[("tier", t)]},
-                "tests/calc/perf_rowmap.csv")
+            if ("chip", g) in di:
+                put("Perf", a1(c, r), "perf", row["name"], {"chip": di[("chip", g)], "tier": di[("tier", t)]},
+                    "tests/calc/perf_rowmap.csv")
+            elif ("gen", g) in di:
+                ru = row["name"] + "_ru"
+                put("Perf", a1(c, r), "perf", ru if ru in perf_names else row["name"], {"tier": di[("tier", t)]},
+                    "tests/calc/perf_rowmap.csv（Rubin Ultra 欄）")
     for row in read_csv(rel("tests/calc/training_rowmap.csv")):
         if row["kind"] != "data":
             continue

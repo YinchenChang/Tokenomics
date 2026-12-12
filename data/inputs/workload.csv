@@ -1,0 +1,54 @@
+name,task,value,unit,tag,low,high,source,date,note_zh
+wl_turns,chat,1.0,輪,Assumed,,,v22.6 活頁簿 Workload!C5；來源欄：Assumed；整段對話的每任務指標約 ×2–2.5（LMSYS 2.0、WildChat 2.52；E235）,,區間待補
+wl_turns,rchat,1.0,輪,Assumed,,,v22.6 活頁簿 Workload!D5；來源欄：Assumed；整段對話的每任務指標約 ×2–2.5（LMSYS 2.0、WildChat 2.52；E235）,,區間待補
+wl_turns,agent1,4.0,輪,Assumed,,,v22.6 活頁簿 Workload!E5；來源欄：Assumed；整段對話的每任務指標約 ×2–2.5（LMSYS 2.0、WildChat 2.52；E235）,,區間待補
+wl_turns,multiagent,4.0,輪,Assumed,,,v22.6 活頁簿 Workload!F5；來源欄：Assumed；整段對話的每任務指標約 ×2–2.5（LMSYS 2.0、WildChat 2.52；E235）,,區間待補
+wl_turns,coding,30.0,輪,Assumed,,,v22.6 活頁簿 Workload!G5；來源欄：Assumed；整段對話的每任務指標約 ×2–2.5（LMSYS 2.0、WildChat 2.52；E235）,,區間待補
+wl_ctx0_tok,chat,2000.0,tok,Assumed,,,v22.6 活頁簿 Workload!C6；來源欄：Assumed,,區間待補
+wl_ctx0_tok,rchat,2000.0,tok,Assumed,,,v22.6 活頁簿 Workload!D6；來源欄：Assumed,,區間待補
+wl_ctx0_tok,agent1,3000.0,tok,Assumed,,,v22.6 活頁簿 Workload!E6；來源欄：Assumed,,區間待補
+wl_ctx0_tok,multiagent,3000.0,tok,Assumed,,,v22.6 活頁簿 Workload!F6；來源欄：Assumed,,區間待補
+wl_ctx0_tok,coding,12000.0,tok,Assumed,,,v22.6 活頁簿 Workload!G6；來源欄：Assumed,,區間待補
+wl_new_in_tok,chat,500.0,tok,Assumed,,,v22.6 活頁簿 Workload!C7；來源欄：Assumed,,區間待補
+wl_new_in_tok,rchat,500.0,tok,Assumed,,,v22.6 活頁簿 Workload!D7；來源欄：Assumed,,區間待補
+wl_new_in_tok,agent1,1200.0,tok,Assumed,,,v22.6 活頁簿 Workload!E7；來源欄：Assumed,,區間待補
+wl_new_in_tok,multiagent,1200.0,tok,Assumed,,,v22.6 活頁簿 Workload!F7；來源欄：Assumed,,區間待補
+wl_new_in_tok,coding,2000.0,tok,Assumed,,,v22.6 活頁簿 Workload!G7；來源欄：Assumed,,區間待補
+wl_think_tok,chat,0.0,tok,Assumed,,,v22.6 活頁簿 Workload!C8；來源欄：Assumed；服務端思考占比待查,,區間待補
+wl_think_tok,rchat,3000.0,tok,Assumed,,,v22.6 活頁簿 Workload!D8；來源欄：Assumed；服務端思考占比待查,,區間待補
+wl_think_tok,agent1,400.0,tok,Assumed,,,v22.6 活頁簿 Workload!E8；來源欄：Assumed；服務端思考占比待查,,區間待補
+wl_think_tok,multiagent,400.0,tok,Assumed,,,v22.6 活頁簿 Workload!F8；來源欄：Assumed；服務端思考占比待查,,區間待補
+wl_think_tok,coding,600.0,tok,Assumed,,,v22.6 活頁簿 Workload!G8；來源欄：Assumed；服務端思考占比待查,,區間待補
+wl_out_tok,chat,500.0,tok,Assumed,,,v22.6 活頁簿 Workload!C9；來源欄：Assumed,,區間待補
+wl_out_tok,rchat,700.0,tok,Assumed,,,v22.6 活頁簿 Workload!D9；來源欄：Assumed,,區間待補
+wl_out_tok,agent1,200.0,tok,Assumed,,,v22.6 活頁簿 Workload!E9；來源欄：Assumed,,區間待補
+wl_out_tok,multiagent,200.0,tok,Assumed,,,v22.6 活頁簿 Workload!F9；來源欄：Assumed,,區間待補
+wl_out_tok,coding,400.0,tok,Assumed,,,v22.6 活頁簿 Workload!G9；來源欄：Assumed,,區間待補
+wl_rho,chat,0.0,%,Assumed,,,v22.6 活頁簿 Workload!C10；來源欄：Assumed：多數 API 不保留前輪思考（標準 harness）,,區間待補
+wl_rho,rchat,0.0,%,Assumed,,,v22.6 活頁簿 Workload!D10；來源欄：Assumed：多數 API 不保留前輪思考（標準 harness）,,區間待補
+wl_rho,agent1,0.0,%,Assumed,,,v22.6 活頁簿 Workload!E10；來源欄：Assumed：多數 API 不保留前輪思考（標準 harness）,,區間待補
+wl_rho,multiagent,0.0,%,Assumed,,,v22.6 活頁簿 Workload!F10；來源欄：Assumed：多數 API 不保留前輪思考（標準 harness）,,區間待補
+wl_rho,coding,0.0,%,Assumed,,,v22.6 活頁簿 Workload!G10；來源欄：Assumed：多數 API 不保留前輪思考（標準 harness）,,區間待補
+wl_chi,chat,0.5,%,Assumed,,,v22.6 活頁簿 Workload!C11；來源欄：Assumed；代理迴圈前綴重用高,,區間待補
+wl_chi,rchat,0.5,%,Assumed,,,v22.6 活頁簿 Workload!D11；來源欄：Assumed；代理迴圈前綴重用高,,區間待補
+wl_chi,agent1,0.9,%,Assumed,,,v22.6 活頁簿 Workload!E11；來源欄：Assumed；代理迴圈前綴重用高,,區間待補
+wl_chi,multiagent,0.9,%,Assumed,,,v22.6 活頁簿 Workload!F11；來源欄：Assumed；代理迴圈前綴重用高,,區間待補
+wl_chi,coding,0.9,%,Assumed,,,v22.6 活頁簿 Workload!G11；來源欄：Assumed；代理迴圈前綴重用高,,區間待補
+wl_subagents,chat,0.0,個,Assumed,,,v22.6 活頁簿 Workload!C12；來源欄：Assumed：子代理沿用單代理參數,,區間待補
+wl_subagents,rchat,0.0,個,Assumed,,,v22.6 活頁簿 Workload!D12；來源欄：Assumed：子代理沿用單代理參數,,區間待補
+wl_subagents,agent1,0.0,個,Assumed,,,v22.6 活頁簿 Workload!E12；來源欄：Assumed：子代理沿用單代理參數,,區間待補
+wl_subagents,multiagent,3.0,個,Assumed,,,v22.6 活頁簿 Workload!F12；來源欄：Assumed：子代理沿用單代理參數,,區間待補
+wl_subagents,coding,0.0,個,Assumed,,,v22.6 活頁簿 Workload!G12；來源欄：Assumed：子代理沿用單代理參數,,區間待補
+wl_har_mult,chat,1.0,x,,,,v22.6 活頁簿 Workload!C13；來源欄：v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 參數組表達（L1）,,活頁簿標記欄為「v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 」，無法對應到單一標記，tag 留空
+wl_har_mult,rchat,1.0,x,,,,v22.6 活頁簿 Workload!D13；來源欄：v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 參數組表達（L1）,,活頁簿標記欄為「v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 」，無法對應到單一標記，tag 留空
+wl_har_mult,agent1,1.0,x,,,,v22.6 活頁簿 Workload!E13；來源欄：v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 參數組表達（L1）,,活頁簿標記欄為「v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 」，無法對應到單一標記，tag 留空
+wl_har_mult,multiagent,1.0,x,,,,v22.6 活頁簿 Workload!F13；來源欄：v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 參數組表達（L1）,,活頁簿標記欄為「v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 」，無法對應到單一標記，tag 留空
+wl_har_mult,coding,1.0,x,,,,v22.6 活頁簿 Workload!G13；來源欄：v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 參數組表達（L1）,,活頁簿標記欄為「v5.9 起為殘差倍數（預設 1.0）；harness 效果改由 Har_In 」，無法對應到單一標記，tag 留空
+wl_hist_keep,chat,1.0,x,,,,v22.6 活頁簿 Workload!C14；來源欄：標準 harness 不壓縮；v5.9 新增（L1）,,活頁簿標記欄為「標準 harness 不壓縮；v5.9 新增（L1）」，無法對應到單一標記，tag 留空
+wl_hist_keep,rchat,1.0,x,,,,v22.6 活頁簿 Workload!D14；來源欄：標準 harness 不壓縮；v5.9 新增（L1）,,活頁簿標記欄為「標準 harness 不壓縮；v5.9 新增（L1）」，無法對應到單一標記，tag 留空
+wl_hist_keep,agent1,1.0,x,,,,v22.6 活頁簿 Workload!E14；來源欄：標準 harness 不壓縮；v5.9 新增（L1）,,活頁簿標記欄為「標準 harness 不壓縮；v5.9 新增（L1）」，無法對應到單一標記，tag 留空
+wl_hist_keep,multiagent,1.0,x,,,,v22.6 活頁簿 Workload!F14；來源欄：標準 harness 不壓縮；v5.9 新增（L1）,,活頁簿標記欄為「標準 harness 不壓縮；v5.9 新增（L1）」，無法對應到單一標記，tag 留空
+wl_hist_keep,coding,1.0,x,,,,v22.6 活頁簿 Workload!G14；來源欄：標準 harness 不壓縮；v5.9 新增（L1）,,活頁簿標記欄為「標準 harness 不壓縮；v5.9 新增（L1）」，無法對應到單一標記，tag 留空
+wl_anth_ref_mult_chat,,1.0,x,Interested-party,,,v22.6 活頁簿 Workload!C40；來源欄：Interested-party：Anthropic 2025-06 多代理研究系統文章，agent 約 4 倍、多代理約 15 倍聊天 token（S25）。其『聊天』口徑未說明是否含思考，故兩個倍數並列。本頁列 38 的單代理、多代理倍數高於此參照約 2.3–2.5 倍（Block 2 既有假設，未調整）｜I 欄：備用（無公式讀取）：C 欄（參照基準 1；E、F 欄連結 SRC）,,
+wl_anth_ref_mult_agent1,,4.0,x,Interested-party,,,SRC_HAR_001（v22.6 活頁簿 Workload!E40；SRC 表 SRC_Harness!C5）：Anthropic Engineering Blog（經多方轉述核對）,2025-06,引用 SRC_HAR_001（Anthropic：單代理 token ÷ 聊天）；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+wl_anth_ref_mult_multiagent,,15.0,x,Interested-party,,,SRC_HAR_002（v22.6 活頁簿 Workload!F40；SRC 表 SRC_Harness!C6）：Anthropic Engineering Blog（經多方轉述核對）,2025-06,引用 SRC_HAR_002（Anthropic：多代理 token ÷ 聊天）；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）

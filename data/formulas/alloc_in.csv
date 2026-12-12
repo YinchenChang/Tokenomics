@@ -1,0 +1,4 @@
+name,dims,expr,unit,note_zh
+ai_r18,,(al_mixhopper + al_mixgb200 + al_mixgb300 + al_mixvr200),,v22.6 Alloc_In C18（服務世代組合合計（應為 100%；Checks H1））；原算式：=SUM(AL_MixGen)
+ai_r33,,al_rdmixhopper + al_rdmixgb200 + al_rdmixgb300 + al_rdmixvr200,,v22.6 Alloc_In C33（研發世代組合合計（應為 100%；Checks Z2））；原算式：=AL_RDMixHopper+AL_RDMixGB200+AL_RDMixGB300+AL_RDMixVR200
+ai_rq_chi,rqt,"where(rqt == ""ref"", ai_rq_chi_ref, where(rqt == ""api"", ai_rq_chi_api, where(rqt == ""chat_paid"", ai_rq_chi_chat_paid, ai_rq_chi_chat_free)))",%,"v22.6 Alloc_In D37（參考請求（16,384／2,048））；各格算式不同、部分為常數或凍結，依 rqt 選擇；原算式（首格）：=B4_CacheHit"

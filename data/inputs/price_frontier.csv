@@ -1,0 +1,5 @@
+name,tier,value,unit,tag,low,high,source,date,note_zh
+pf_thr_row,Luna,1.0,列,,,,v22.6 活頁簿 Price_Frontier!C35,,活頁簿此列沒有標記欄，tag 留空
+pf_thr_row,Sol,2.0,列,,,,v22.6 活頁簿 Price_Frontier!D35,,活頁簿此列沒有標記欄，tag 留空
+pf_thr_row,Astra,3.0,列,,,,v22.6 活頁簿 Price_Frontier!E35,,活頁簿此列沒有標記欄，tag 留空
+pf_thr_row,Terra,14.0,列,,,,v22.6 活頁簿 Price_Frontier!F35,,活頁簿此列沒有標記欄，tag 留空

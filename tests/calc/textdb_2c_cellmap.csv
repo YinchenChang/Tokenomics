@@ -1,0 +1,1848 @@
+module,sheet,cell,name,coords,status,note_zh
+nonnv_v22,NonNV,B5,nv_out_lo,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,C5,nv_out,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,D5,nv_out_hi,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,E5,nv_hold_lo,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,F5,nv_hold,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,G5,nv_hold_hi,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,H5,nv_cost_ratio,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,I5,nv_best,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,J5,nv_worst,nnv=amd_mi455x,ok,
+nonnv_v22,NonNV,B6,nv_out_lo,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,C6,nv_out,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,D6,nv_out_hi,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,E6,nv_hold_lo,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,F6,nv_hold,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,G6,nv_hold_hi,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,H6,nv_cost_ratio,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,I6,nv_best,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,J6,nv_worst,nnv=tpu_v7,ok,
+nonnv_v22,NonNV,B7,nv_out_lo,nnv=trn3,ok,
+nonnv_v22,NonNV,C7,nv_out,nnv=trn3,ok,
+nonnv_v22,NonNV,D7,nv_out_hi,nnv=trn3,ok,
+nonnv_v22,NonNV,E7,nv_hold_lo,nnv=trn3,ok,
+nonnv_v22,NonNV,F7,nv_hold,nnv=trn3,ok,
+nonnv_v22,NonNV,G7,nv_hold_hi,nnv=trn3,ok,
+nonnv_v22,NonNV,H7,nv_cost_ratio,nnv=trn3,ok,
+nonnv_v22,NonNV,I7,nv_best,nnv=trn3,ok,
+nonnv_v22,NonNV,J7,nv_worst,nnv=trn3,ok,
+nonnv_v22,NonNV,B8,nv_out_lo,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,C8,nv_out,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,D8,nv_out_hi,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,E8,nv_hold_lo,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,F8,nv_hold,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,G8,nv_hold_hi,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,H8,nv_cost_ratio,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,I8,nv_best,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,J8,nv_worst,nnv=cerebras_wse3,ok,
+nonnv_v22,NonNV,B9,nv_out_lo,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,C9,nv_out,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,D9,nv_out_hi,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,E9,nv_hold_lo,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,F9,nv_hold,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,G9,nv_hold_hi,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,H9,nv_cost_ratio,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,I9,nv_best,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,J9,nv_worst,nnv=oai_broadcom,ok,
+nonnv_v22,NonNV,B10,nv_out_lo,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,C10,nv_out,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,D10,nv_out_hi,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,E10,nv_hold_lo,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,F10,nv_hold,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,G10,nv_hold_hi,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,H10,nv_cost_ratio,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,I10,nv_best,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,J10,nv_worst,nnv=ascend_910c,ok,
+nonnv_v22,NonNV,B11,nv_out_lo,nnv=maia_200,ok,
+nonnv_v22,NonNV,C11,nv_out,nnv=maia_200,ok,
+nonnv_v22,NonNV,D11,nv_out_hi,nnv=maia_200,ok,
+nonnv_v22,NonNV,E11,nv_hold_lo,nnv=maia_200,ok,
+nonnv_v22,NonNV,F11,nv_hold,nnv=maia_200,ok,
+nonnv_v22,NonNV,G11,nv_hold_hi,nnv=maia_200,ok,
+nonnv_v22,NonNV,H11,nv_cost_ratio,nnv=maia_200,ok,
+nonnv_v22,NonNV,I11,nv_best,nnv=maia_200,ok,
+nonnv_v22,NonNV,J11,nv_worst,nnv=maia_200,ok,
+workload,Workload,C5,wl_turns,task=chat,ok,
+workload,Workload,D5,wl_turns,task=rchat,ok,
+workload,Workload,E5,wl_turns,task=agent1,ok,
+workload,Workload,F5,wl_turns,task=multiagent,ok,
+workload,Workload,G5,wl_turns,task=coding,ok,
+workload,Workload,C6,wl_ctx0_tok,task=chat,ok,
+workload,Workload,D6,wl_ctx0_tok,task=rchat,ok,
+workload,Workload,E6,wl_ctx0_tok,task=agent1,ok,
+workload,Workload,F6,wl_ctx0_tok,task=multiagent,ok,
+workload,Workload,G6,wl_ctx0_tok,task=coding,ok,
+workload,Workload,C7,wl_new_in_tok,task=chat,ok,
+workload,Workload,D7,wl_new_in_tok,task=rchat,ok,
+workload,Workload,E7,wl_new_in_tok,task=agent1,ok,
+workload,Workload,F7,wl_new_in_tok,task=multiagent,ok,
+workload,Workload,G7,wl_new_in_tok,task=coding,ok,
+workload,Workload,C8,wl_think_tok,task=chat,ok,
+workload,Workload,D8,wl_think_tok,task=rchat,ok,
+workload,Workload,E8,wl_think_tok,task=agent1,ok,
+workload,Workload,F8,wl_think_tok,task=multiagent,ok,
+workload,Workload,G8,wl_think_tok,task=coding,ok,
+workload,Workload,C9,wl_out_tok,task=chat,ok,
+workload,Workload,D9,wl_out_tok,task=rchat,ok,
+workload,Workload,E9,wl_out_tok,task=agent1,ok,
+workload,Workload,F9,wl_out_tok,task=multiagent,ok,
+workload,Workload,G9,wl_out_tok,task=coding,ok,
+workload,Workload,C10,wl_rho,task=chat,ok,
+workload,Workload,D10,wl_rho,task=rchat,ok,
+workload,Workload,E10,wl_rho,task=agent1,ok,
+workload,Workload,F10,wl_rho,task=multiagent,ok,
+workload,Workload,G10,wl_rho,task=coding,ok,
+workload,Workload,C11,wl_chi,task=chat,ok,
+workload,Workload,D11,wl_chi,task=rchat,ok,
+workload,Workload,E11,wl_chi,task=agent1,ok,
+workload,Workload,F11,wl_chi,task=multiagent,ok,
+workload,Workload,G11,wl_chi,task=coding,ok,
+workload,Workload,C12,wl_subagents,task=chat,ok,
+workload,Workload,D12,wl_subagents,task=rchat,ok,
+workload,Workload,E12,wl_subagents,task=agent1,ok,
+workload,Workload,F12,wl_subagents,task=multiagent,ok,
+workload,Workload,G12,wl_subagents,task=coding,ok,
+workload,Workload,C13,wl_har_mult,task=chat,ok,
+workload,Workload,D13,wl_har_mult,task=rchat,ok,
+workload,Workload,E13,wl_har_mult,task=agent1,ok,
+workload,Workload,F13,wl_har_mult,task=multiagent,ok,
+workload,Workload,G13,wl_har_mult,task=coding,ok,
+workload,Workload,C14,wl_hist_keep,task=chat,ok,
+workload,Workload,D14,wl_hist_keep,task=rchat,ok,
+workload,Workload,E14,wl_hist_keep,task=agent1,ok,
+workload,Workload,F14,wl_hist_keep,task=multiagent,ok,
+workload,Workload,G14,wl_hist_keep,task=coding,ok,
+workload,Workload,C18,wl_eff_turns,task=chat,ok,
+workload,Workload,D18,wl_eff_turns,task=rchat,ok,
+workload,Workload,E18,wl_eff_turns,task=agent1,ok,
+workload,Workload,F18,wl_eff_turns,task=multiagent,ok,
+workload,Workload,G18,wl_eff_turns,task=coding,ok,
+workload,Workload,C19,wl_eff_think_tok,task=chat,ok,
+workload,Workload,D19,wl_eff_think_tok,task=rchat,ok,
+workload,Workload,E19,wl_eff_think_tok,task=agent1,ok,
+workload,Workload,F19,wl_eff_think_tok,task=multiagent,ok,
+workload,Workload,G19,wl_eff_think_tok,task=coding,ok,
+workload,Workload,C20,wl_eff_rho,task=chat,ok,
+workload,Workload,D20,wl_eff_rho,task=rchat,ok,
+workload,Workload,E20,wl_eff_rho,task=agent1,ok,
+workload,Workload,F20,wl_eff_rho,task=multiagent,ok,
+workload,Workload,G20,wl_eff_rho,task=coding,ok,
+workload,Workload,C21,wl_eff_chi,task=chat,ok,
+workload,Workload,D21,wl_eff_chi,task=rchat,ok,
+workload,Workload,E21,wl_eff_chi,task=agent1,ok,
+workload,Workload,F21,wl_eff_chi,task=multiagent,ok,
+workload,Workload,G21,wl_eff_chi,task=coding,ok,
+workload,Workload,C22,wl_eff_subagents,task=chat,ok,
+workload,Workload,D22,wl_eff_subagents,task=rchat,ok,
+workload,Workload,E22,wl_eff_subagents,task=agent1,ok,
+workload,Workload,F22,wl_eff_subagents,task=multiagent,ok,
+workload,Workload,G22,wl_eff_subagents,task=coding,ok,
+workload,Workload,C23,wl_eff_hist_keep,task=chat,ok,
+workload,Workload,D23,wl_eff_hist_keep,task=rchat,ok,
+workload,Workload,E23,wl_eff_hist_keep,task=agent1,ok,
+workload,Workload,F23,wl_eff_hist_keep,task=multiagent,ok,
+workload,Workload,G23,wl_eff_hist_keep,task=coding,ok,
+workload,Workload,C26,wl_ctx_inc_tok,task=chat,ok,
+workload,Workload,D26,wl_ctx_inc_tok,task=rchat,ok,
+workload,Workload,E26,wl_ctx_inc_tok,task=agent1,ok,
+workload,Workload,F26,wl_ctx_inc_tok,task=multiagent,ok,
+workload,Workload,G26,wl_ctx_inc_tok,task=coding,ok,
+workload,Workload,C27,wl_in_tok_1agent,task=chat,ok,
+workload,Workload,D27,wl_in_tok_1agent,task=rchat,ok,
+workload,Workload,E27,wl_in_tok_1agent,task=agent1,ok,
+workload,Workload,F27,wl_in_tok_1agent,task=multiagent,ok,
+workload,Workload,G27,wl_in_tok_1agent,task=coding,ok,
+workload,Workload,C28,wl_cached_tok_1agent,task=chat,ok,
+workload,Workload,D28,wl_cached_tok_1agent,task=rchat,ok,
+workload,Workload,E28,wl_cached_tok_1agent,task=agent1,ok,
+workload,Workload,F28,wl_cached_tok_1agent,task=multiagent,ok,
+workload,Workload,G28,wl_cached_tok_1agent,task=coding,ok,
+workload,Workload,C29,wl_fresh_tok_1agent,task=chat,ok,
+workload,Workload,D29,wl_fresh_tok_1agent,task=rchat,ok,
+workload,Workload,E29,wl_fresh_tok_1agent,task=agent1,ok,
+workload,Workload,F29,wl_fresh_tok_1agent,task=multiagent,ok,
+workload,Workload,G29,wl_fresh_tok_1agent,task=coding,ok,
+workload,Workload,C30,wl_dec_tok_1agent,task=chat,ok,
+workload,Workload,D30,wl_dec_tok_1agent,task=rchat,ok,
+workload,Workload,E30,wl_dec_tok_1agent,task=agent1,ok,
+workload,Workload,F30,wl_dec_tok_1agent,task=multiagent,ok,
+workload,Workload,G30,wl_dec_tok_1agent,task=coding,ok,
+workload,Workload,C31,wl_sys_mult,task=chat,ok,
+workload,Workload,D31,wl_sys_mult,task=rchat,ok,
+workload,Workload,E31,wl_sys_mult,task=agent1,ok,
+workload,Workload,F31,wl_sys_mult,task=multiagent,ok,
+workload,Workload,G31,wl_sys_mult,task=coding,ok,
+workload,Workload,C32,wl_task_fresh_tok,task=chat,ok,
+workload,Workload,D32,wl_task_fresh_tok,task=rchat,ok,
+workload,Workload,E32,wl_task_fresh_tok,task=agent1,ok,
+workload,Workload,F32,wl_task_fresh_tok,task=multiagent,ok,
+workload,Workload,G32,wl_task_fresh_tok,task=coding,ok,
+workload,Workload,C33,wl_task_cached_tok,task=chat,ok,
+workload,Workload,D33,wl_task_cached_tok,task=rchat,ok,
+workload,Workload,E33,wl_task_cached_tok,task=agent1,ok,
+workload,Workload,F33,wl_task_cached_tok,task=multiagent,ok,
+workload,Workload,G33,wl_task_cached_tok,task=coding,ok,
+workload,Workload,C34,wl_task_dec_tok,task=chat,ok,
+workload,Workload,D34,wl_task_dec_tok,task=rchat,ok,
+workload,Workload,E34,wl_task_dec_tok,task=agent1,ok,
+workload,Workload,F34,wl_task_dec_tok,task=multiagent,ok,
+workload,Workload,G34,wl_task_dec_tok,task=coding,ok,
+workload,Workload,C35,wl_task_tok,task=chat,ok,
+workload,Workload,D35,wl_task_tok,task=rchat,ok,
+workload,Workload,E35,wl_task_tok,task=agent1,ok,
+workload,Workload,F35,wl_task_tok,task=multiagent,ok,
+workload,Workload,G35,wl_task_tok,task=coding,ok,
+workload,Workload,C38,wl_tok_vs_chat,task=chat,ok,
+workload,Workload,D38,wl_tok_vs_chat,task=rchat,ok,
+workload,Workload,E38,wl_tok_vs_chat,task=agent1,ok,
+workload,Workload,F38,wl_tok_vs_chat,task=multiagent,ok,
+workload,Workload,G38,wl_tok_vs_chat,task=coding,ok,
+workload,Workload,C40,wl_anth_ref_mult_chat,,ok,
+workload,Workload,E40,wl_anth_ref_mult_agent1,,ok,
+workload,Workload,F40,wl_anth_ref_mult_multiagent,,ok,
+workload,Workload,C4,,,label,dims:task:chat
+workload,Workload,D4,,,label,dims:task:rchat
+workload,Workload,E4,,,label,dims:task:agent1
+workload,Workload,F4,,,label,dims:task:multiagent
+workload,Workload,G4,,,label,dims:task:coding
+alloc_in,Alloc_In,C5,,,text,meta
+alloc_in,Alloc_In,D5,,,text,meta
+alloc_in,Alloc_In,E5,,,text,meta
+alloc_in,Alloc_In,C6,al_nmajor,,ok,
+alloc_in,Alloc_In,D6,al_nmajor_lo,,ok,
+alloc_in,Alloc_In,E6,al_nmajor_hi,,ok,
+alloc_in,Alloc_In,C7,al_nrefresh,,ok,
+alloc_in,Alloc_In,D7,al_nrefresh_lo,,ok,
+alloc_in,Alloc_In,E7,al_nrefresh_hi,,ok,
+alloc_in,Alloc_In,C8,al_k,,ok,
+alloc_in,Alloc_In,D8,al_k_lo,,ok,
+alloc_in,Alloc_In,E8,al_k_hi,,ok,
+alloc_in,Alloc_In,C9,al_mixhopper,,ok,
+alloc_in,Alloc_In,D9,al_mixhopper_lo,,ok,
+alloc_in,Alloc_In,E9,al_mixhopper_hi,,ok,
+alloc_in,Alloc_In,C10,al_mixgb200,,ok,
+alloc_in,Alloc_In,D10,al_mixgb200_lo,,ok,
+alloc_in,Alloc_In,E10,al_mixgb200_hi,,ok,
+alloc_in,Alloc_In,C11,al_mixgb300,,ok,
+alloc_in,Alloc_In,D11,al_mixgb300_lo,,ok,
+alloc_in,Alloc_In,E11,al_mixgb300_hi,,ok,
+alloc_in,Alloc_In,C12,al_mixvr200,,ok,
+alloc_in,Alloc_In,D12,al_mixvr200_lo,,ok,
+alloc_in,Alloc_In,E12,al_mixvr200_hi,,ok,
+alloc_in,Alloc_In,C13,al_g,,ok,
+alloc_in,Alloc_In,D13,al_g_lo,,ok,
+alloc_in,Alloc_In,E13,al_g_hi,,ok,
+alloc_in,Alloc_In,C14,al_apiratio,,ok,
+alloc_in,Alloc_In,D14,al_apiratio_lo,,ok,
+alloc_in,Alloc_In,E14,al_apiratio_hi,,ok,
+alloc_in,Alloc_In,C15,al_tokperprompt,,ok,
+alloc_in,Alloc_In,D15,al_tokperprompt_lo,,ok,
+alloc_in,Alloc_In,E15,al_tokperprompt_hi,,ok,
+alloc_in,Alloc_In,C16,al_freeshare,,ok,
+alloc_in,Alloc_In,D16,al_freeshare_lo,,ok,
+alloc_in,Alloc_In,E16,al_freeshare_hi,,ok,
+alloc_in,Alloc_In,C23,al_spendbasis,,ok,
+alloc_in,Alloc_In,D23,al_spendbasis_lo,,ok,
+alloc_in,Alloc_In,E23,al_spendbasis_hi,,ok,
+alloc_in,Alloc_In,C24,al_utilactual,,ok,
+alloc_in,Alloc_In,D24,al_utilactual_lo,,ok,
+alloc_in,Alloc_In,E24,al_utilactual_hi,,ok,
+alloc_in,Alloc_In,C25,cst_tokperpromptv528,,ok,
+alloc_in,Alloc_In,D25,,,text,meta
+alloc_in,Alloc_In,E25,,,text,meta
+alloc_in,Alloc_In,C26,al_kappa,,ok,
+alloc_in,Alloc_In,D26,al_kappa_lo,,ok,
+alloc_in,Alloc_In,E26,al_kappa_hi,,ok,
+alloc_in,Alloc_In,C29,al_rdmixhopper,,ok,
+alloc_in,Alloc_In,D29,al_rdmixhopper_lo,,ok,
+alloc_in,Alloc_In,E29,al_rdmixhopper_hi,,ok,
+alloc_in,Alloc_In,C30,al_rdmixgb200,,ok,
+alloc_in,Alloc_In,D30,al_rdmixgb200_lo,,ok,
+alloc_in,Alloc_In,E30,al_rdmixgb200_hi,,ok,
+alloc_in,Alloc_In,C31,al_rdmixgb300,,ok,
+alloc_in,Alloc_In,D31,al_rdmixgb300_lo,,ok,
+alloc_in,Alloc_In,E31,al_rdmixgb300_hi,,ok,
+alloc_in,Alloc_In,C32,al_rdmixvr200,,ok,
+alloc_in,Alloc_In,D32,al_rdmixvr200_lo,,ok,
+alloc_in,Alloc_In,E32,al_rdmixvr200_hi,,ok,
+alloc_in,Alloc_In,C18,ai_r18,,ok,
+alloc_in,Alloc_In,C33,ai_r33,,ok,
+alloc_in,Alloc_In,B37,ai_rq_in_tok,rqt=ref,ok,
+alloc_in,Alloc_In,C37,ai_rq_out_tok,rqt=ref,ok,
+alloc_in,Alloc_In,D37,ai_rq_chi,rqt=ref,bridge,frozen｜讀尚未搬家的頁 Cap_In（C13）
+alloc_in,Alloc_In,E37,,,text,meta
+alloc_in,Alloc_In,F37,ai_rq_gpu_s,rqt=ref,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
+alloc_in,Alloc_In,G37,ai_rq_cap_tok_per_gpu_s,rqt=ref,bridge,frozen｜讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,H37,,,text,meta
+alloc_in,Alloc_In,I37,,,text,meta
+alloc_in,Alloc_In,B38,ai_rq_in_tok,rqt=api,ok,
+alloc_in,Alloc_In,C38,ai_rq_out_tok,rqt=api,ok,
+alloc_in,Alloc_In,D38,ai_rq_chi,rqt=api,ok,
+alloc_in,Alloc_In,E38,ai_rq_demand_mtok_api,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
+alloc_in,Alloc_In,F38,ai_rq_gpu_s,rqt=api,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
+alloc_in,Alloc_In,G38,ai_rq_cap_tok_per_gpu_s,rqt=api,bridge,frozen｜讀到凍結格 F38（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,H38,ai_rq_kappa_api,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
+alloc_in,Alloc_In,I38,ai_rq_w_over_kappa_api,,bridge,B｜讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5））
+alloc_in,Alloc_In,B39,ai_rq_in_tok,rqt=chat_paid,ok,
+alloc_in,Alloc_In,C39,ai_rq_out_tok,rqt=chat_paid,ok,
+alloc_in,Alloc_In,D39,ai_rq_chi,rqt=chat_paid,ok,
+alloc_in,Alloc_In,E39,ai_rq_demand_mtok_chat_paid,,bridge,B｜讀尚未搬家的頁 Alloc（C8）
+alloc_in,Alloc_In,F39,ai_rq_gpu_s,rqt=chat_paid,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
+alloc_in,Alloc_In,G39,ai_rq_cap_tok_per_gpu_s,rqt=chat_paid,bridge,frozen｜讀到凍結格 F39（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,H39,ai_rq_kappa_chat_paid,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
+alloc_in,Alloc_In,I39,ai_rq_w_over_kappa_chat_paid,,bridge,B｜讀到凍結格 E39（讀尚未搬家的頁 Alloc（C8））
+alloc_in,Alloc_In,B40,ai_rq_in_tok,rqt=chat_free,ok,
+alloc_in,Alloc_In,C40,ai_rq_out_tok,rqt=chat_free,ok,
+alloc_in,Alloc_In,D40,ai_rq_chi,rqt=chat_free,ok,
+alloc_in,Alloc_In,E40,ai_rq_demand_mtok_chat_free,,bridge,B｜讀尚未搬家的頁 Alloc（C7）
+alloc_in,Alloc_In,F40,ai_rq_gpu_s,rqt=chat_free,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
+alloc_in,Alloc_In,G40,ai_rq_cap_tok_per_gpu_s,rqt=chat_free,bridge,frozen｜讀到凍結格 F40（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,H40,ai_rq_kappa_chat_free,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
+alloc_in,Alloc_In,I40,ai_rq_w_over_kappa_chat_free,,bridge,B｜讀到凍結格 E40（讀尚未搬家的頁 Alloc（C7））
+alloc_in,Alloc_In,H41,al_kappacalc,,bridge,B｜讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5））
+alloc_in,Alloc_In,H42,al_kappacalcin,,bridge,B｜讀到凍結格 H41（讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5）））
+alloc_in,Alloc_In,C4,,,text,header
+alloc_in,Alloc_In,D4,,,text,header
+alloc_in,Alloc_In,E4,,,text,header
+alloc_in,Alloc_In,B36,,,text,header
+alloc_in,Alloc_In,C36,,,text,header
+alloc_in,Alloc_In,D36,,,text,header
+alloc_in,Alloc_In,E36,,,text,header
+alloc_in,Alloc_In,F36,,,text,header
+alloc_in,Alloc_In,G36,,,text,header
+alloc_in,Alloc_In,H36,,,text,header
+alloc_in,Alloc_In,I36,,,text,header
+cap_in,Cap_In,C12,b4_disc,,ok,
+cap_in,Cap_In,D12,b4_disc_lo,,ok,
+cap_in,Cap_In,E12,b4_disc_hi,,ok,
+cap_in,Cap_In,C13,b4_cachehit,,ok,
+cap_in,Cap_In,D13,b4_cachehit_lo,,ok,
+cap_in,Cap_In,E13,b4_cachehit_hi,,ok,
+cap_in,Cap_In,C14,b4_eps,,ok,
+cap_in,Cap_In,D14,b4_eps_lo,,ok,
+cap_in,Cap_In,E14,b4_eps_hi,,ok,
+cap_in,Cap_In,C15,b4_compmult,,ok,
+cap_in,Cap_In,D15,b4_compmult_lo,,ok,
+cap_in,Cap_In,E15,b4_compmult_hi,,ok,
+cap_in,Cap_In,C16,b4_peakmode,,ok,
+cap_in,Cap_In,D16,b4_peakmode_lo,,ok,
+cap_in,Cap_In,E16,b4_peakmode_hi,,ok,
+cap_in,Cap_In,C17,b4_peakhrs,,ok,
+cap_in,Cap_In,C18,b4_offpeak,,ok,
+cap_in,Cap_In,C28,b4_serve,,ok,
+cap_in,Cap_In,D28,b4_serve_lo,,ok,
+cap_in,Cap_In,E28,b4_serve_hi,,ok,
+cap_in,Cap_In,C29,b4_free,,ok,
+cap_in,Cap_In,D29,b4_free_lo,,ok,
+cap_in,Cap_In,E29,b4_free_hi,,ok,
+cap_in,Cap_In,C36,b4_storetier,,ok,
+cap_in,Cap_In,D36,b4_storetier_lo,,ok,
+cap_in,Cap_In,E36,b4_storetier_hi,,ok,
+cap_in,Cap_In,C37,b4_retain,,ok,
+cap_in,Cap_In,D37,b4_retain_lo,,ok,
+cap_in,Cap_In,E37,b4_retain_hi,,ok,
+cap_in,Cap_In,C38,b4_hits,,ok,
+cap_in,Cap_In,D38,b4_hits_lo,,ok,
+cap_in,Cap_In,E38,b4_hits_hi,,ok,
+cap_in,Cap_In,C39,b4_dramcost,,ok,
+cap_in,Cap_In,D39,b4_dramcost_lo,,ok,
+cap_in,Cap_In,E39,b4_dramcost_hi,,ok,
+cap_in,Cap_In,C40,b4_dramlife,,ok,
+cap_in,Cap_In,D40,b4_dramlife_lo,,ok,
+cap_in,Cap_In,E40,b4_dramlife_hi,,ok,
+cap_in,Cap_In,C41,b4_ssdcost,,ok,
+cap_in,Cap_In,D41,b4_ssdcost_lo,,ok,
+cap_in,Cap_In,E41,b4_ssdcost_hi,,ok,
+cap_in,Cap_In,C42,b4_ssdlife,,ok,
+cap_in,Cap_In,D42,b4_ssdlife_lo,,ok,
+cap_in,Cap_In,E42,b4_ssdlife_hi,,ok,
+cap_in,Cap_In,C63,ctl_pricelife,,ok,
+cap_in,Cap_In,C64,ctl_monetize,,ok,
+cap_in,Cap_In,C69,ci_r69,,ok,
+cap_in,Cap_In,D69,ci_r69_lo,,ok,
+cap_in,Cap_In,E69,ci_r69_hi,,ok,
+cap_in,Cap_In,C70,ci_r70,,ok,
+cap_in,Cap_In,D70,ci_r70_lo,,ok,
+cap_in,Cap_In,E70,ci_r70_hi,,ok,
+cap_in,Cap_In,C71,ci_r71,,ok,
+cap_in,Cap_In,D71,ci_r71_lo,,ok,
+cap_in,Cap_In,E71,ci_r71_hi,,ok,
+cap_in,Cap_In,C72,ci_r72,,ok,
+cap_in,Cap_In,D72,ci_r72_lo,,ok,
+cap_in,Cap_In,E72,ci_r72_hi,,ok,
+cap_in,Cap_In,C73,ci_r73,,ok,
+cap_in,Cap_In,D73,ci_r73_lo,,ok,
+cap_in,Cap_In,E73,ci_r73_hi,,ok,
+cap_in,Cap_In,C75,ci_r75,,ok,
+cap_in,Cap_In,D75,,,text,meta
+cap_in,Cap_In,E75,,,text,meta
+cap_in,Cap_In,C76,ci_r76,,ok,
+cap_in,Cap_In,D76,,,text,meta
+cap_in,Cap_In,E76,,,text,meta
+cap_in,Cap_In,C77,ci_r77,,ok,
+cap_in,Cap_In,D77,,,text,meta
+cap_in,Cap_In,E77,,,text,meta
+cap_in,Cap_In,C78,ci_r78,,ok,
+cap_in,Cap_In,D78,,,text,meta
+cap_in,Cap_In,E78,,,text,meta
+cap_in,Cap_In,C79,ci_r79,,ok,
+cap_in,Cap_In,D79,ci_r79_lo,,ok,
+cap_in,Cap_In,E79,ci_r79_hi,,ok,
+cap_in,Cap_In,C81,ci_r81,,bridge,B｜讀尚未搬家的頁 Alloc（C8）
+cap_in,Cap_In,D81,ci_r81_lo,,ok,
+cap_in,Cap_In,E81,ci_r81_hi,,ok,
+cap_in,Cap_In,C82,ci_r82,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
+cap_in,Cap_In,D82,ci_r82_lo,,ok,
+cap_in,Cap_In,E82,ci_r82_hi,,ok,
+cap_in,Cap_In,C83,ci_r83,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,D83,ci_r83_lo,,ok,
+cap_in,Cap_In,E83,ci_r83_hi,,ok,
+cap_in,Cap_In,C84,ci_r84,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,D84,ci_r84_lo,,ok,
+cap_in,Cap_In,E84,ci_r84_hi,,ok,
+cap_in,Cap_In,C85,ci_r85,,ok,
+cap_in,Cap_In,D85,ci_r85_lo,,ok,
+cap_in,Cap_In,E85,ci_r85_hi,,ok,
+cap_in,Cap_In,C86,ci_r86,,ok,
+cap_in,Cap_In,D86,ci_r86_lo,,ok,
+cap_in,Cap_In,E86,ci_r86_hi,,ok,
+cap_in,Cap_In,C87,ci_r87,,ok,
+cap_in,Cap_In,D87,ci_r87_lo,,ok,
+cap_in,Cap_In,E87,ci_r87_hi,,ok,
+cap_in,Cap_In,C88,ci_r88,,ok,
+cap_in,Cap_In,D88,ci_r88_lo,,ok,
+cap_in,Cap_In,E88,ci_r88_hi,,ok,
+cap_in,Cap_In,C90,ci_r90,,bridge,frozen｜Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（C45）
+cap_in,Cap_In,D90,ci_r90_lo,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,E90,ci_r90_hi,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C92,ci_r92,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,D92,ci_r92_lo,,ok,
+cap_in,Cap_In,E92,ci_r92_hi,,ok,
+cap_in,Cap_In,C93,ci_r93,,bridge,B｜讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））
+cap_in,Cap_In,D93,ci_r93_lo,,ok,
+cap_in,Cap_In,E93,ci_r93_hi,,ok,
+cap_in,Cap_In,C94,ci_r94,,bridge,B｜讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,D94,ci_r94_lo,,ok,
+cap_in,Cap_In,E94,ci_r94_hi,,ok,
+cap_in,Cap_In,C95,,,text,meta
+cap_in,Cap_In,D95,,,text,meta
+cap_in,Cap_In,E95,,,text,meta
+cap_in,Cap_In,C96,ci_r96,,ok,
+cap_in,Cap_In,D96,ci_r96_lo,,ok,
+cap_in,Cap_In,E96,ci_r96_hi,,ok,
+cap_in,Cap_In,C97,ci_r97,,ok,
+cap_in,Cap_In,D97,ci_r97_lo,,ok,
+cap_in,Cap_In,E97,ci_r97_hi,,ok,
+cap_in,Cap_In,C99,ci_r99,,ok,
+cap_in,Cap_In,D99,ci_r99_lo,,ok,
+cap_in,Cap_In,E99,ci_r99_hi,,ok,
+cap_in,Cap_In,C100,ci_r100,,ok,
+cap_in,Cap_In,D100,ci_r100_lo,,ok,
+cap_in,Cap_In,E100,ci_r100_hi,,ok,
+cap_in,Cap_In,C101,ci_r101,,ok,
+cap_in,Cap_In,D101,ci_r101_lo,,ok,
+cap_in,Cap_In,E101,ci_r101_hi,,ok,
+cap_in,Cap_In,C102,ci_r102,,ok,
+cap_in,Cap_In,D102,ci_r102_lo,,ok,
+cap_in,Cap_In,E102,ci_r102_hi,,ok,
+cap_in,Cap_In,C103,ci_r103,,ok,
+cap_in,Cap_In,D103,ci_r103_lo,,ok,
+cap_in,Cap_In,E103,ci_r103_hi,,ok,
+cap_in,Cap_In,C104,ci_r104,,ok,
+cap_in,Cap_In,D104,ci_r104_lo,,ok,
+cap_in,Cap_In,E104,ci_r104_hi,,ok,
+cap_in,Cap_In,C105,ci_r105,,ok,
+cap_in,Cap_In,D105,ci_r105_lo,,ok,
+cap_in,Cap_In,E105,ci_r105_hi,,ok,
+cap_in,Cap_In,C106,ci_r106,,bridge,frozen｜Interface!C104 轉接到 Price_Frontier!D41：讀尚未搬家的頁 Price_Frontier（D41）
+cap_in,Cap_In,D106,ci_r106_lo,,bridge,frozen｜Interface!C104 轉接到 Price_Frontier!D41：讀尚未搬家的頁 Price_Frontier（D41）
+cap_in,Cap_In,E106,ci_r106_hi,,bridge,frozen｜Interface!C104 轉接到 Price_Frontier!D41：讀尚未搬家的頁 Price_Frontier（D41）
+cap_in,Cap_In,C107,ci_r107,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
+cap_in,Cap_In,D107,ci_r107_lo,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
+cap_in,Cap_In,E107,ci_r107_hi,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
+cap_in,Cap_In,C109,ci_r109,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
+cap_in,Cap_In,D109,ci_r109_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
+cap_in,Cap_In,E109,ci_r109_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
+cap_in,Cap_In,C110,ci_r110,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,D110,ci_r110_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,E110,ci_r110_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,C111,ci_r111,,bridge,B｜讀尚未搬家的頁 Alloc（C34）
+cap_in,Cap_In,D111,ci_r111_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C34）
+cap_in,Cap_In,E111,ci_r111_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C34）
+cap_in,Cap_In,C112,ci_r112,,bridge,B｜讀尚未搬家的頁 Alloc（C10）
+cap_in,Cap_In,D112,ci_r112_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C10）
+cap_in,Cap_In,E112,ci_r112_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C10）
+cap_in,Cap_In,C113,ci_r113,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D113,ci_r113_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E113,ci_r113_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C114,ci_r114,,ok,
+cap_in,Cap_In,D114,ci_r114_lo,,ok,
+cap_in,Cap_In,E114,ci_r114_hi,,ok,
+cap_in,Cap_In,C115,ci_r115,,bridge,B｜讀尚未搬家的頁 Alloc（C116）
+cap_in,Cap_In,D115,ci_r115_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C116）
+cap_in,Cap_In,E115,ci_r115_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C116）
+cap_in,Cap_In,C116,ci_r116,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D116,ci_r116_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E116,ci_r116_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C117,ci_r117,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D117,ci_r117_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E117,ci_r117_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C118,ci_r118,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D118,ci_r118_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E118,ci_r118_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C119,ci_r119,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,D119,ci_r119_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,E119,ci_r119_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,C120,ci_r120,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,D120,ci_r120_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,E120,ci_r120_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,C121,ci_r121,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,D121,ci_r121_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,E121,ci_r121_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,C123,ci_r123,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,D123,ci_r123_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,E123,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C124,ci_r124,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,D124,ci_r124_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,E124,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C125,ci_r125,,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,D125,ci_r125_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,E125,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C127,ci_r127,,ok,
+cap_in,Cap_In,D127,ci_r127_lo,,ok,
+cap_in,Cap_In,E127,ci_r127_hi,,ok,
+cap_in,Cap_In,C128,ci_r128,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,D128,ci_r128_lo,,ok,
+cap_in,Cap_In,E128,ci_r128_hi,,ok,
+cap_in,Cap_In,C129,ci_r129,,bridge,B｜讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,D129,ci_r129_lo,,ok,
+cap_in,Cap_In,E129,ci_r129_hi,,ok,
+cap_in,Cap_In,C131,ci_r131,,ok,
+cap_in,Cap_In,D131,ci_r131_lo,,ok,
+cap_in,Cap_In,E131,ci_r131_hi,,ok,
+cap_in,Cap_In,C132,ci_r132,,ok,
+cap_in,Cap_In,D132,ci_r132_lo,,ok,
+cap_in,Cap_In,E132,ci_r132_hi,,ok,
+cap_in,Cap_In,C133,ci_r133,,ok,
+cap_in,Cap_In,D133,ci_r133_lo,,ok,
+cap_in,Cap_In,E133,ci_r133_hi,,ok,
+cap_in,Cap_In,C135,ci_r135,,ok,
+cap_in,Cap_In,D135,ci_r135_lo,,ok,
+cap_in,Cap_In,E135,ci_r135_hi,,ok,
+cap_in,Cap_In,C136,ci_r136,,ok,
+cap_in,Cap_In,D136,ci_r136_lo,,ok,
+cap_in,Cap_In,E136,ci_r136_hi,,ok,
+cap_in,Cap_In,C137,ci_r137,,ok,
+cap_in,Cap_In,D137,ci_r137_lo,,ok,
+cap_in,Cap_In,E137,ci_r137_hi,,ok,
+cap_in,Cap_In,C140,ci_r140,,bridge,B｜讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））
+cap_in,Cap_In,D140,ci_r140_lo,,ok,
+cap_in,Cap_In,E140,ci_r140_hi,,ok,
+cap_in,Cap_In,C141,ci_r141,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,D141,ci_r141_lo,,ok,
+cap_in,Cap_In,E141,ci_r141_hi,,ok,
+cap_in,Cap_In,C142,ci_r142,,bridge,B｜讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））
+cap_in,Cap_In,D142,ci_r142_lo,,ok,
+cap_in,Cap_In,E142,ci_r142_hi,,ok,
+cap_in,Cap_In,C144,ci_r144,,bridge,B｜讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5）））
+cap_in,Cap_In,D144,ci_r144_lo,,ok,
+cap_in,Cap_In,E144,ci_r144_hi,,ok,
+cap_in,Cap_In,C145,ci_r145,,bridge,B｜讀到凍結格 C141（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,D145,ci_r145_lo,,ok,
+cap_in,Cap_In,E145,ci_r145_hi,,ok,
+cap_in,Cap_In,C146,ci_r146,,bridge,B｜讀到凍結格 C142（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,D146,ci_r146_lo,,ok,
+cap_in,Cap_In,E146,ci_r146_hi,,ok,
+cap_in,Cap_In,C147,ci_r147,,bridge,B｜讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5）））
+cap_in,Cap_In,D147,ci_r147_lo,,ok,
+cap_in,Cap_In,E147,ci_r147_hi,,ok,
+cap_in,Cap_In,C148,ci_r148,,bridge,B｜讀到凍結格 C147（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
+cap_in,Cap_In,D148,ci_r148_lo,,ok,
+cap_in,Cap_In,E148,ci_r148_hi,,ok,
+cap_in,Cap_In,C150,ci_r150,,ok,
+cap_in,Cap_In,D150,ci_r150_lo,,ok,
+cap_in,Cap_In,E150,ci_r150_hi,,ok,
+cap_in,Cap_In,C151,ci_r151,,bridge,B｜讀到凍結格 C144（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
+cap_in,Cap_In,D151,ci_r151_lo,,ok,
+cap_in,Cap_In,E151,ci_r151_hi,,ok,
+cap_in,Cap_In,C152,ci_r152,,bridge,frozen｜讀到凍結格 C107（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,D152,ci_r152_lo,,bridge,frozen｜讀到凍結格 D107（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,E152,ci_r152_hi,,bridge,frozen｜讀到凍結格 E107（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,C154,ci_r154,,ok,
+cap_in,Cap_In,D154,ci_r154_lo,,ok,
+cap_in,Cap_In,E154,ci_r154_hi,,ok,
+cap_in,Cap_In,C155,ci_r155,,ok,
+cap_in,Cap_In,D155,ci_r155_lo,,ok,
+cap_in,Cap_In,E155,ci_r155_hi,,ok,
+cap_in,Cap_In,C156,ci_r156,,ok,
+cap_in,Cap_In,D156,ci_r156_lo,,ok,
+cap_in,Cap_In,E156,ci_r156_hi,,ok,
+cap_in,Cap_In,C157,ci_r157,,ok,
+cap_in,Cap_In,D157,ci_r157_lo,,ok,
+cap_in,Cap_In,E157,ci_r157_hi,,ok,
+cap_in,Cap_In,C158,ci_r158,,ok,
+cap_in,Cap_In,D158,ci_r158_lo,,ok,
+cap_in,Cap_In,E158,ci_r158_hi,,ok,
+cap_in,Cap_In,C159,ci_r159,,ok,
+cap_in,Cap_In,D159,ci_r159_lo,,ok,
+cap_in,Cap_In,E159,ci_r159_hi,,ok,
+cap_in,Cap_In,C161,ci_r161,,ok,
+cap_in,Cap_In,D161,ci_r161_lo,,ok,
+cap_in,Cap_In,E161,ci_r161_hi,,ok,
+cap_in,Cap_In,C162,ci_r162,,ok,
+cap_in,Cap_In,D162,ci_r162_lo,,ok,
+cap_in,Cap_In,E162,ci_r162_hi,,ok,
+cap_in,Cap_In,C163,ci_r163,,ok,
+cap_in,Cap_In,D163,ci_r163_lo,,ok,
+cap_in,Cap_In,E163,ci_r163_hi,,ok,
+cap_in,Cap_In,C164,ci_r164,,bridge,B｜讀到凍結格 C84（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,D164,ci_r164_lo,,ok,
+cap_in,Cap_In,E164,ci_r164_hi,,ok,
+cap_in,Cap_In,C165,,,untranslated,frozen｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,D165,,,untranslated,frozen｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,E165,,,untranslated,frozen｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C167,ci_r167,,ok,
+cap_in,Cap_In,D167,ci_r167_lo,,ok,
+cap_in,Cap_In,E167,ci_r167_hi,,ok,
+cap_in,Cap_In,C168,ci_r168,,ok,
+cap_in,Cap_In,D168,ci_r168_lo,,ok,
+cap_in,Cap_In,E168,ci_r168_hi,,ok,
+cap_in,Cap_In,C169,ci_r169,,ok,
+cap_in,Cap_In,D169,ci_r169_lo,,ok,
+cap_in,Cap_In,E169,ci_r169_hi,,ok,
+cap_in,Cap_In,C171,ci_r171,,bridge,B｜讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8）））
+cap_in,Cap_In,D171,ci_r171_lo,,ok,
+cap_in,Cap_In,E171,ci_r171_hi,,ok,
+cap_in,Cap_In,C172,ci_r172,,bridge,B｜讀到凍結格 C116（讀尚未搬家的頁 Alloc（C123））
+cap_in,Cap_In,D172,ci_r172_lo,,bridge,B｜讀到凍結格 D116（讀尚未搬家的頁 Alloc（C123））
+cap_in,Cap_In,E172,ci_r172_hi,,bridge,B｜讀到凍結格 E116（讀尚未搬家的頁 Alloc（C123））
+cap_in,Cap_In,C173,ci_r173,,bridge,B｜讀到凍結格 C118（讀尚未搬家的頁 Alloc（C123））
+cap_in,Cap_In,D173,ci_r173_lo,,bridge,B｜讀到凍結格 D118（讀尚未搬家的頁 Alloc（C123））
+cap_in,Cap_In,E173,ci_r173_hi,,bridge,B｜讀到凍結格 E118（讀尚未搬家的頁 Alloc（C123））
+cap_in,Cap_In,C174,ci_r174,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D174,ci_r174_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E174,ci_r174_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C175,ci_r175,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D175,ci_r175_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E175,ci_r175_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C177,ci_r177,,bridge,B｜讀到凍結格 C109（讀尚未搬家的頁 Alloc（C70））
+cap_in,Cap_In,D177,ci_r177_lo,,bridge,B｜讀到凍結格 D109（讀尚未搬家的頁 Alloc（C70））
+cap_in,Cap_In,E177,ci_r177_hi,,bridge,B｜讀到凍結格 E109（讀尚未搬家的頁 Alloc（C70））
+cap_in,Cap_In,C178,ci_r178,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D178,ci_r178_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E178,ci_r178_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C179,ci_r179,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D179,ci_r179_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E179,ci_r179_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C180,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,D180,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,E180,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C181,ci_r181,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D181,ci_r181_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E181,ci_r181_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C226,ci_r226,,ok,
+cap_in,Cap_In,D226,ci_r226_lo,,ok,
+cap_in,Cap_In,E226,ci_r226_hi,,ok,
+cap_in,Cap_In,C227,ci_r227,,ok,
+cap_in,Cap_In,D227,ci_r227_lo,,ok,
+cap_in,Cap_In,E227,ci_r227_hi,,ok,
+cap_in,Cap_In,C228,ci_r228,,ok,
+cap_in,Cap_In,D228,ci_r228_lo,,bridge,frozen｜Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（C45）
+cap_in,Cap_In,E228,ci_r228_hi,,ok,
+cap_in,Cap_In,C229,ci_r229,,ok,
+cap_in,Cap_In,D229,ci_r229_lo,,ok,
+cap_in,Cap_In,E229,ci_r229_hi,,ok,
+cap_in,Cap_In,C232,ci_r232,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,D232,ci_r232_lo,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,E232,ci_r232_hi,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C233,ci_r233,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,D233,ci_r233_lo,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,E233,ci_r233_hi,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C234,ci_r234,,bridge,frozen｜讀到凍結格 C232（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,D234,ci_r234_lo,,bridge,frozen｜讀到凍結格 D232（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,E234,ci_r234_hi,,bridge,frozen｜讀到凍結格 E232（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,C236,ci_r236,,ok,
+cap_in,Cap_In,D236,ci_r236_lo,,ok,
+cap_in,Cap_In,E236,ci_r236_hi,,ok,
+cap_in,Cap_In,C237,,,text,meta
+cap_in,Cap_In,D237,,,text,meta
+cap_in,Cap_In,E237,,,text,meta
+cap_in,Cap_In,C238,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Gov_Map（K597）
+cap_in,Cap_In,D238,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Gov_Map（K597）
+cap_in,Cap_In,E238,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀尚未搬家的頁 Gov_Map（K597）
+cap_in,Cap_In,C240,ci_r240,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
+cap_in,Cap_In,D240,ci_r240_lo,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
+cap_in,Cap_In,E240,ci_r240_hi,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
+cap_in,Cap_In,C241,ci_r241,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
+cap_in,Cap_In,D241,ci_r241_lo,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
+cap_in,Cap_In,E241,ci_r241_hi,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158）
+cap_in,Cap_In,C242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,D242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,E242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,D243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 D233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,E243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 E233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,C246,ci_r246,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
+cap_in,Cap_In,D246,ci_r246_lo,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（Y98）
+cap_in,Cap_In,E246,ci_r246_hi,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
+cap_in,Cap_In,C248,ci_r248,,ok,
+cap_in,Cap_In,D248,ci_r248_lo,,ok,
+cap_in,Cap_In,E248,ci_r248_hi,,ok,
+cap_in,Cap_In,C249,ci_r249,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,D249,ci_r249_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,E249,ci_r249_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,C250,ci_r250,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,D250,ci_r250_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,E250,ci_r250_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C33）
+cap_in,Cap_In,C251,ci_r251,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D251,ci_r251_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E251,ci_r251_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C252,ci_r252,,bridge,B｜讀尚未搬家的頁 Alloc（C37）
+cap_in,Cap_In,D252,,,text,meta
+cap_in,Cap_In,E252,,,text,meta
+cap_in,Cap_In,C253,ci_r253,,bridge,B｜讀尚未搬家的頁 Alloc（C70）
+cap_in,Cap_In,D253,ci_r253_lo,,bridge,B｜讀到凍結格 C253（讀尚未搬家的頁 Alloc（C70））
+cap_in,Cap_In,E253,ci_r253_hi,,bridge,B｜讀到凍結格 C253（讀尚未搬家的頁 Alloc（C70））
+cap_in,Cap_In,C255,ci_r255,,bridge,frozen｜L1!D69 在 L1 頁上另有運算（未搬）
+cap_in,Cap_In,D255,,,text,meta
+cap_in,Cap_In,E255,,,text,meta
+cap_in,Cap_In,C256,ci_r256,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D256,,,text,meta
+cap_in,Cap_In,E256,,,text,meta
+cap_in,Cap_In,C258,ci_r258,,ok,
+cap_in,Cap_In,D258,ci_r258_lo,,ok,
+cap_in,Cap_In,E258,,,text,meta
+cap_in,Cap_In,C259,ci_r259,,ok,
+cap_in,Cap_In,D259,ci_r259_lo,,ok,
+cap_in,Cap_In,E259,,,text,meta
+cap_in,Cap_In,C260,ci_r260,,ok,
+cap_in,Cap_In,D260,ci_r260_lo,,ok,
+cap_in,Cap_In,E260,,,text,meta
+cap_in,Cap_In,C261,ci_r261,,bridge,frozen｜Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier（D45）
+cap_in,Cap_In,D261,,,text,meta
+cap_in,Cap_In,E261,,,text,meta
+cap_in,Cap_In,C262,ci_r262,,ok,
+cap_in,Cap_In,D262,,,text,meta
+cap_in,Cap_In,E262,,,text,meta
+cap_in,Cap_In,C263,ci_r263,,bridge,frozen｜讀到凍結格 C261（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,D263,ci_r263_lo,,bridge,frozen｜讀到凍結格 C261（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,E263,ci_r263_hi,,bridge,frozen｜讀到凍結格 C261（Interface!C108 轉接到 Price_Frontier!D45：讀尚未搬家的頁 Price_Frontier）
+cap_in,Cap_In,C272,cap_gengap_gb200,,ok,
+cap_in,Cap_In,D272,cap_gengap_gb200_lo,,ok,
+cap_in,Cap_In,E272,cap_gengap_gb200_hi,,ok,
+cap_in,Cap_In,C273,cap_gengap_gb300,,ok,
+cap_in,Cap_In,D273,cap_gengap_gb300_lo,,ok,
+cap_in,Cap_In,E273,cap_gengap_gb300_hi,,ok,
+cap_in,Cap_In,C274,cap_gengap_vr200,,ok,
+cap_in,Cap_In,D274,cap_gengap_vr200_lo,,ok,
+cap_in,Cap_In,E274,cap_gengap_vr200_hi,,ok,
+cap_in,Cap_In,C278,cap_px25_luna,,ok,
+cap_in,Cap_In,D278,cap_px25_luna_lo,,ok,
+cap_in,Cap_In,E278,cap_px25_luna_hi,,ok,
+cap_in,Cap_In,C279,cap_px25_sol,,ok,
+cap_in,Cap_In,D279,cap_px25_sol_lo,,ok,
+cap_in,Cap_In,E279,cap_px25_sol_hi,,ok,
+cap_in,Cap_In,C280,cap_px25_astra,,ok,
+cap_in,Cap_In,D280,cap_px25_astra_lo,,ok,
+cap_in,Cap_In,E280,cap_px25_astra_hi,,ok,
+cap_in,Cap_In,C281,cap_price25mix,,ok,
+cap_in,Cap_In,D281,cap_price25mix_lo,,ok,
+cap_in,Cap_In,E281,cap_price25mix_hi,,ok,
+cap_in,Cap_In,C284,ci_r284,,bridge,B｜讀尚未搬家的頁 Alloc（C120）
+cap_in,Cap_In,D284,ci_r284_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C120）
+cap_in,Cap_In,E284,ci_r284_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C120）
+cap_in,Cap_In,C285,l1_mfleet_p25lo,,bridge,B｜讀尚未搬家的頁 Alloc（D151）
+cap_in,Cap_In,D285,l1_mfleet_p25lo_lo,,bridge,B｜讀尚未搬家的頁 Alloc（D151）
+cap_in,Cap_In,E285,l1_mfleet_p25lo_hi,,bridge,B｜讀尚未搬家的頁 Alloc（D151）
+cap_in,Cap_In,C286,l1_mfleet_p25hi,,bridge,B｜讀尚未搬家的頁 Alloc（E151）
+cap_in,Cap_In,D286,l1_mfleet_p25hi_lo,,bridge,B｜讀尚未搬家的頁 Alloc（E151）
+cap_in,Cap_In,E286,l1_mfleet_p25hi_hi,,bridge,B｜讀尚未搬家的頁 Alloc（E151）
+cap_in,Cap_In,C288,ci_r288,,bridge,frozen｜L1!D52 在 L1 頁上另有運算（未搬）
+cap_in,Cap_In,D288,ci_r288_lo,,bridge,frozen｜L1!D52 在 L1 頁上另有運算（未搬）
+cap_in,Cap_In,E288,ci_r288_hi,,bridge,frozen｜L1!D52 在 L1 頁上另有運算（未搬）
+cap_in,Cap_In,C289,ci_r289,,bridge,B｜讀尚未搬家的頁 Alloc（C18）
+cap_in,Cap_In,D289,ci_r289_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C18）
+cap_in,Cap_In,E289,ci_r289_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C18）
+cap_in,Cap_In,C291,ci_r291,,ok,
+cap_in,Cap_In,C292,ci_r292,,ok,
+cap_in,Cap_In,C293,ci_r293,,ok,
+cap_in,Cap_In,C294,ci_r294,,ok,
+cap_in,Cap_In,D294,ci_r294_lo,,ok,
+cap_in,Cap_In,E294,ci_r294_hi,,ok,
+cap_in,Cap_In,C295,ci_r295,,ok,
+cap_in,Cap_In,D295,ci_r295_lo,,ok,
+cap_in,Cap_In,E295,ci_r295_hi,,ok,
+cap_in,Cap_In,C296,ci_r296,,ok,
+cap_in,Cap_In,D296,ci_r296_lo,,ok,
+cap_in,Cap_In,E296,ci_r296_hi,,ok,
+cap_in,Cap_In,C303,ci_r303,,ok,
+cap_in,Cap_In,C304,ci_r304,,ok,
+cap_in,Cap_In,D304,ci_r304_lo,,ok,
+cap_in,Cap_In,E304,ci_r304_hi,,ok,
+cap_in,Cap_In,C312,ci_r312,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D312,ci_r312_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E312,ci_r312_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C314,ci_r314,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,D314,ci_r314_lo,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,E314,ci_r314_hi,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C315,ci_r315,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D315,ci_r315_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E315,ci_r315_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C316,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C317,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C318,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C325,ci_r325,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D325,ci_r325_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E325,ci_r325_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C326,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C329,ci_r329,,ok,
+cap_in,Cap_In,D330,al_prodderate_lo,,ok,
+cap_in,Cap_In,E330,al_prodderate_hi,,ok,
+cap_in,Cap_In,C331,al_fleetgw25,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,D331,al_fleetgw25_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E331,al_fleetgw25_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C332,ci_r332,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D332,ci_r332_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E332,ci_r332_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C333,ci_r333,,bridge,frozen｜計算器表達不了：INDEX 只支援單列範圍
+cap_in,Cap_In,C334,ci_r334,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D334,ci_r334_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E334,ci_r334_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C335,ci_r335,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,D335,ci_r335_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,E335,ci_r335_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,C336,ci_r336,,bridge,B｜讀尚未搬家的頁 Alloc（C157）
+cap_in,Cap_In,D336,ci_r336_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C157）
+cap_in,Cap_In,E336,ci_r336_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C157）
+cap_in,Cap_In,C337,ci_r337,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D337,ci_r337_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E337,ci_r337_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C338,ci_r338,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D338,ci_r338_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E338,ci_r338_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C339,ci_r339,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D339,ci_r339_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E339,ci_r339_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C340,ci_r340,,ok,
+cap_in,Cap_In,D340,ci_r340_lo,,ok,
+cap_in,Cap_In,E340,ci_r340_hi,,ok,
+cap_in,Cap_In,C341,ci_r341,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
+cap_in,Cap_In,D341,ci_r341_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
+cap_in,Cap_In,E341,ci_r341_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C5）
+cap_in,Cap_In,C342,ci_r342,,bridge,B｜讀尚未搬家的頁 Alloc（C9）
+cap_in,Cap_In,C343,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
+cap_in,Cap_In,C345,ci_r345,,ok,
+cap_in,Cap_In,D345,ci_r345_lo,,ok,
+cap_in,Cap_In,E345,ci_r345_hi,,ok,
+cap_in,Cap_In,C346,ci_r346,,ok,
+cap_in,Cap_In,D346,ci_r346_lo,,ok,
+cap_in,Cap_In,E346,ci_r346_hi,,ok,
+cap_in,Cap_In,C347,ci_r347,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D347,ci_r347_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E347,ci_r347_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C348,ci_r348,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D348,ci_r348_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E348,ci_r348_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C354,b4_terrafam,,ok,
+cap_in,Cap_In,C6,b4_pricein,tier=Luna,ok,
+cap_in,Cap_In,D6,b4_pricein,tier=Sol,ok,
+cap_in,Cap_In,E6,b4_pricein,tier=Astra,ok,
+cap_in,Cap_In,F6,b4_pricein,tier=Terra,ok,
+cap_in,Cap_In,C7,b4_pricecache,tier=Luna,ok,
+cap_in,Cap_In,D7,b4_pricecache,tier=Sol,ok,
+cap_in,Cap_In,E7,b4_pricecache,tier=Astra,ok,
+cap_in,Cap_In,F7,b4_pricecache,tier=Terra,ok,
+cap_in,Cap_In,C8,b4_priceout,tier=Luna,ok,
+cap_in,Cap_In,D8,b4_priceout,tier=Sol,ok,
+cap_in,Cap_In,E8,b4_priceout,tier=Astra,ok,
+cap_in,Cap_In,F8,b4_priceout,tier=Terra,ok,
+cap_in,Cap_In,C22,b4_life,tier=Luna,ok,
+cap_in,Cap_In,D22,b4_life,tier=Sol,ok,
+cap_in,Cap_In,E22,b4_life,tier=Astra,ok,
+cap_in,Cap_In,F22,b4_life,tier=Terra,ok,
+cap_in,Cap_In,C23,ci_r23,tier=Luna,ok,
+cap_in,Cap_In,D23,ci_r23,tier=Sol,ok,
+cap_in,Cap_In,E23,ci_r23,tier=Astra,ok,
+cap_in,Cap_In,F23,ci_r23,tier=Terra,ok,
+cap_in,Cap_In,C24,ci_r24,tier=Luna,ok,
+cap_in,Cap_In,D24,ci_r24,tier=Sol,ok,
+cap_in,Cap_In,E24,ci_r24,tier=Astra,ok,
+cap_in,Cap_In,F24,ci_r24,tier=Terra,ok,
+cap_in,Cap_In,C31,b4_mixpaid,tier=Luna,ok,
+cap_in,Cap_In,D31,b4_mixpaid,tier=Sol,ok,
+cap_in,Cap_In,E31,b4_mixpaid,tier=Astra,ok,
+cap_in,Cap_In,F31,b4_mixpaid,tier=Terra,ok,
+cap_in,Cap_In,C32,b4_mixfree,tier=Luna,ok,
+cap_in,Cap_In,D32,b4_mixfree,tier=Sol,ok,
+cap_in,Cap_In,E32,b4_mixfree,tier=Astra,ok,
+cap_in,Cap_In,F32,b4_mixfree,tier=Terra,ok,
+cap_in,Cap_In,C352,b4_mixpaid25,tier=Luna,ok,
+cap_in,Cap_In,D352,b4_mixpaid25,tier=Sol,ok,
+cap_in,Cap_In,E352,b4_mixpaid25,tier=Astra,ok,
+cap_in,Cap_In,F352,b4_mixpaid25,tier=Terra,ok,
+cap_in,Cap_In,C353,b4_mixfree25,tier=Luna,ok,
+cap_in,Cap_In,D353,b4_mixfree25,tier=Sol,ok,
+cap_in,Cap_In,E353,b4_mixfree25,tier=Astra,ok,
+cap_in,Cap_In,F353,b4_mixfree25,tier=Terra,ok,
+cap_in,Cap_In,C300,ci_r300,chip=H100,ok,
+cap_in,Cap_In,D300,ci_r300,chip=GB200,ok,
+cap_in,Cap_In,E300,ci_r300,chip=GB300,ok,
+cap_in,Cap_In,F300,ci_r300,chip=VR200,ok,
+cap_in,Cap_In,C301,ci_r301,chip=H100,ok,
+cap_in,Cap_In,D301,ci_r301,chip=GB200,ok,
+cap_in,Cap_In,E301,ci_r301,chip=GB300,ok,
+cap_in,Cap_In,F301,ci_r301,chip=VR200,ok,
+cap_in,Cap_In,C302,ci_r302,chip=H100,ok,
+cap_in,Cap_In,D302,ci_r302,chip=GB200,ok,
+cap_in,Cap_In,E302,ci_r302,chip=GB300,ok,
+cap_in,Cap_In,F302,ci_r302,chip=VR200,ok,
+cap_in,Cap_In,C305,ci_r305,chip=H100,ok,
+cap_in,Cap_In,D305,ci_r305,chip=GB200,ok,
+cap_in,Cap_In,E305,ci_r305,chip=GB300,ok,
+cap_in,Cap_In,F305,ci_r305,chip=VR200,ok,
+cap_in,Cap_In,C306,ci_r306,chip=H100,ok,
+cap_in,Cap_In,D306,ci_r306,chip=GB200,ok,
+cap_in,Cap_In,E306,ci_r306,chip=GB300,ok,
+cap_in,Cap_In,F306,ci_r306,chip=VR200,ok,
+cap_in,Cap_In,C307,ci_r307,chip=H100,ok,
+cap_in,Cap_In,D307,ci_r307,chip=GB200,ok,
+cap_in,Cap_In,E307,ci_r307,chip=GB300,ok,
+cap_in,Cap_In,F307,ci_r307,chip=VR200,ok,
+cap_in,Cap_In,C308,ci_r308,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,D308,ci_r308,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,E308,ci_r308,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,F308,ci_r308,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C309,ci_r309,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,D309,ci_r309,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,E309,ci_r309,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,F309,ci_r309,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C310,ci_r310,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,D310,ci_r310,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,E310,ci_r310,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,F310,ci_r310,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C311,ci_r311,chip=H100,bridge,B｜讀尚未搬家的頁 Alloc（C18）
+cap_in,Cap_In,D311,ci_r311,chip=GB200,bridge,B｜讀尚未搬家的頁 Alloc（D18）
+cap_in,Cap_In,E311,ci_r311,chip=GB300,bridge,B｜讀尚未搬家的頁 Alloc（E18）
+cap_in,Cap_In,F311,ci_r311,chip=VR200,bridge,B｜讀尚未搬家的頁 Alloc（F18）
+cap_in,Cap_In,C313,l1_ltotalv,chip=H100,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,D313,l1_ltotalv,chip=GB200,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,E313,l1_ltotalv,chip=GB300,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,F313,l1_ltotalv,chip=VR200,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,C322,l1_ldiscgen,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,D322,l1_ldiscgen,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,E322,l1_ldiscgen,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,F322,l1_ldiscgen,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,C323,ci_r323,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,D323,ci_r323,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,E323,ci_r323,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,F323,ci_r323,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,C324,ci_r324,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,D324,ci_r324,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,E324,ci_r324,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,F324,ci_r324,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,C356,cap_tokgwpaidmix25,chip=H100,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D356,cap_tokgwpaidmix25,chip=GB200,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E356,cap_tokgwpaidmix25,chip=GB300,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,F356,cap_tokgwpaidmix25,chip=VR200,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,D185,ci_r185_q1_2026,,ok,
+cap_in,Cap_In,E185,ci_r185_q2_2026,,ok,
+cap_in,Cap_In,F185,ci_r185_fy2026,,ok,
+cap_in,Cap_In,C186,ci_r186,mper=y2025,ok,
+cap_in,Cap_In,D186,ci_r186,mper=q1_2026,ok,
+cap_in,Cap_In,E186,ci_r186,mper=q2_2026,ok,
+cap_in,Cap_In,F186,ci_r186,mper=fy2026,ok,
+cap_in,Cap_In,D187,ci_r187_q1_2026,,ok,
+cap_in,Cap_In,E187,ci_r187_q2_2026,,ok,
+cap_in,Cap_In,F187,ci_r187_fy2026,,ok,
+cap_in,Cap_In,D188,ci_r188_q1_2026,,ok,
+cap_in,Cap_In,E188,ci_r188_q2_2026,,ok,
+cap_in,Cap_In,F188,ci_r188_fy2026,,ok,
+cap_in,Cap_In,D189,ci_r189_q1_2026,,ok,
+cap_in,Cap_In,E189,ci_r189_q2_2026,,ok,
+cap_in,Cap_In,F189,ci_r189_fy2026,,ok,
+cap_in,Cap_In,D190,ci_r190_q1_2026,,ok,
+cap_in,Cap_In,E190,ci_r190_q2_2026,,ok,
+cap_in,Cap_In,F190,ci_r190_fy2026,,ok,
+cap_in,Cap_In,D191,ci_r191_q1_2026,,ok,
+cap_in,Cap_In,E191,ci_r191_q2_2026,,ok,
+cap_in,Cap_In,F191,ci_r191_fy2026,,ok,
+cap_in,Cap_In,D192,ci_r192_q1_2026,,ok,
+cap_in,Cap_In,E192,ci_r192_q2_2026,,ok,
+cap_in,Cap_In,F192,ci_r192_fy2026,,ok,
+cap_in,Cap_In,D193,ci_r193_q1_2026,,ok,
+cap_in,Cap_In,E193,ci_r193_q2_2026,,ok,
+cap_in,Cap_In,F193,ci_r193_fy2026,,ok,
+cap_in,Cap_In,C195,,,text,meta
+cap_in,Cap_In,D195,,,text,meta
+cap_in,Cap_In,E195,,,text,meta
+cap_in,Cap_In,F195,ci_r195_fy2026,,ok,
+cap_in,Cap_In,D196,ci_r196_q1_2026,,ok,
+cap_in,Cap_In,E196,ci_r196_q2_2026,,ok,
+cap_in,Cap_In,F196,ci_r196_fy2026,,ok,
+cap_in,Cap_In,D197,ci_r197_q1_2026,,ok,
+cap_in,Cap_In,E197,ci_r197_q2_2026,,ok,
+cap_in,Cap_In,F197,ci_r197_fy2026,,ok,
+cap_in,Cap_In,D198,ci_r198_q1_2026,,ok,
+cap_in,Cap_In,E198,ci_r198_q2_2026,,ok,
+cap_in,Cap_In,F198,ci_r198_fy2026,,ok,
+cap_in,Cap_In,D199,ci_r199_q1_2026,,ok,
+cap_in,Cap_In,E199,ci_r199_q2_2026,,ok,
+cap_in,Cap_In,F199,ci_r199_fy2026,,ok,
+cap_in,Cap_In,D200,ci_r200_q1_2026,,ok,
+cap_in,Cap_In,E200,ci_r200_q2_2026,,ok,
+cap_in,Cap_In,F200,ci_r200_fy2026,,ok,
+cap_in,Cap_In,D201,ci_r201_q1_2026,,ok,
+cap_in,Cap_In,E201,ci_r201_q2_2026,,ok,
+cap_in,Cap_In,F201,ci_r201_fy2026,,ok,
+cap_in,Cap_In,D202,ci_r202_q1_2026,,ok,
+cap_in,Cap_In,E202,ci_r202_q2_2026,,ok,
+cap_in,Cap_In,F202,ci_r202_fy2026,,ok,
+cap_in,Cap_In,D205,ci_r205_q1_2026,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,E205,ci_r205_q2_2026,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,F205,ci_r205_fy2026,,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C206,l1_mapi_ser,mper=y2025,bridge,B｜讀到凍結格 C144（讀到凍結格 C140（讀到凍結格 C82（讀尚未搬家的頁 Alloc（C5））））
+cap_in,Cap_In,D206,l1_mapi_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,E206,l1_mapi_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,F206,l1_mapi_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,C207,l1_msub_ser,mper=y2025,bridge,B｜讀到凍結格 C145（讀到凍結格 C141（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,D207,l1_msub_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,E207,l1_msub_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,F207,l1_msub_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,C208,l1_mseat_ser,mper=y2025,bridge,B｜讀到凍結格 C146（讀到凍結格 C142（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,D208,l1_mseat_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,E208,l1_mseat_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,F208,l1_mseat_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,C209,l1_mimplied_ser,mper=y2025,bridge,B｜讀到凍結格 C94（讀到凍結格 C83（讀到凍結格 C81（讀尚未搬家的頁 Alloc（C8））））
+cap_in,Cap_In,D209,l1_mimplied_ser,mper=q1_2026,bridge,frozen｜讀到凍結格 D205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,E209,l1_mimplied_ser,mper=q2_2026,bridge,frozen｜讀到凍結格 E205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,F209,l1_mimplied_ser,mper=fy2026,bridge,frozen｜讀到凍結格 F205（讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price）
+cap_in,Cap_In,C211,ci_r211_y2025,,ok,
+cap_in,Cap_In,D211,ci_r211_q1_2026,,ok,
+cap_in,Cap_In,E211,ci_r211_q2_2026,,ok,
+cap_in,Cap_In,F211,ci_r211_fy2026,,ok,
+cap_in,Cap_In,C212,ci_r212_y2025,,ok,
+cap_in,Cap_In,D212,ci_r212_q1_2026,,ok,
+cap_in,Cap_In,E212,ci_r212_q2_2026,,ok,
+cap_in,Cap_In,F212,ci_r212_fy2026,,ok,
+cap_in,Cap_In,C213,ci_r213_y2025,,ok,
+cap_in,Cap_In,D213,ci_r213_q1_2026,,ok,
+cap_in,Cap_In,E213,ci_r213_q2_2026,,ok,
+cap_in,Cap_In,F213,ci_r213_fy2026,,ok,
+cap_in,Cap_In,C214,ci_r214_y2025,,ok,
+cap_in,Cap_In,D214,ci_r214_q1_2026,,ok,
+cap_in,Cap_In,E214,ci_r214_q2_2026,,ok,
+cap_in,Cap_In,F214,ci_r214_fy2026,,ok,
+cap_in,Cap_In,C215,ci_r215,mper=y2025,ok,
+cap_in,Cap_In,D215,ci_r215,mper=q1_2026,ok,
+cap_in,Cap_In,E215,ci_r215,mper=q2_2026,ok,
+cap_in,Cap_In,F215,ci_r215,mper=fy2026,ok,
+cap_in,Cap_In,D216,ci_r216_q1_2026,,ok,
+cap_in,Cap_In,E216,ci_r216_q2_2026,,ok,
+cap_in,Cap_In,F216,ci_r216_fy2026,,ok,
+cap_in,Cap_In,D217,ci_r217_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C39）
+cap_in,Cap_In,E217,ci_r217_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C39）
+cap_in,Cap_In,F217,ci_r217_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C39）
+cap_in,Cap_In,D218,ci_r218_q1_2026,,bridge,B｜讀到凍結格 D217（讀尚未搬家的頁 Alloc（C39））
+cap_in,Cap_In,E218,ci_r218_q2_2026,,bridge,B｜讀到凍結格 E217（讀尚未搬家的頁 Alloc（C39））
+cap_in,Cap_In,F218,ci_r218_fy2026,,bridge,B｜讀到凍結格 F217（讀尚未搬家的頁 Alloc（C39））
+cap_in,Cap_In,D219,ci_r219_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C29）
+cap_in,Cap_In,E219,ci_r219_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C29）
+cap_in,Cap_In,F219,ci_r219_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C29）
+cap_in,Cap_In,D220,ci_r220_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C30）
+cap_in,Cap_In,E220,ci_r220_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C30）
+cap_in,Cap_In,F220,ci_r220_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C30）
+cap_in,Cap_In,D221,ci_r221_q1_2026,,ok,
+cap_in,Cap_In,E221,ci_r221_q2_2026,,ok,
+cap_in,Cap_In,F221,ci_r221_fy2026,,ok,
+cap_in,Cap_In,D222,ci_r222_q1_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E222,ci_r222_q2_2026,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,F222,ci_r222_fy2026,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C223,l1_mfleet_ser,mper=y2025,bridge,B｜讀到凍結格 C119（讀尚未搬家的頁 Alloc（C151））
+cap_in,Cap_In,D223,l1_mfleet_ser,mper=q1_2026,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,E223,l1_mfleet_ser,mper=q2_2026,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,F223,l1_mfleet_ser,mper=fy2026,bridge,B｜讀尚未搬家的頁 Alloc（C123）
+cap_in,Cap_In,C224,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 C119（讀尚未搬家的頁 Alloc（C151））
+cap_in,Cap_In,D224,,,text,meta
+cap_in,Cap_In,E224,,,text,meta
+cap_in,Cap_In,F224,,,text,meta
+cap_in,Cap_In,C267,b4_pricefleet,mper=y2025,bridge,B｜讀尚未搬家的頁 Alloc（C151）
+cap_in,Cap_In,D267,b4_pricefleet,mper=q1_2026,bridge,B｜讀尚未搬家的頁 Alloc（C29）
+cap_in,Cap_In,E267,b4_pricefleet,mper=q2_2026,bridge,B｜讀尚未搬家的頁 Alloc（C29）
+cap_in,Cap_In,F267,b4_pricefleet,mper=fy2026,bridge,B｜讀尚未搬家的頁 Alloc（C29）
+cap_in,Cap_In,C268,ci_r268,mper=y2025,ok,
+cap_in,Cap_In,D268,ci_r268,mper=q1_2026,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,E268,ci_r268,mper=q2_2026,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,F268,ci_r268,mper=fy2026,bridge,frozen｜讀到凍結格 C90（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C269,ci_r269,mper=y2025,bridge,B｜讀到凍結格 C267（讀尚未搬家的頁 Alloc（C151））
+cap_in,Cap_In,D269,ci_r269,mper=q1_2026,bridge,B｜讀到凍結格 D267（讀尚未搬家的頁 Alloc（C29））
+cap_in,Cap_In,E269,ci_r269,mper=q2_2026,bridge,B｜讀到凍結格 E267（讀尚未搬家的頁 Alloc（C29））
+cap_in,Cap_In,F269,ci_r269,mper=fy2026,bridge,B｜讀到凍結格 F267（讀尚未搬家的頁 Alloc（C29））
+cap_in,Cap_In,E46,ci_mkt_price_in,mkt=gpt_6_luna,ok,
+cap_in,Cap_In,F46,ci_mkt_price_cache,mkt=gpt_6_luna,ok,
+cap_in,Cap_In,G46,ci_mkt_price_out,mkt=gpt_6_luna,ok,
+cap_in,Cap_In,H46,ci_mkt_peak,mkt=gpt_6_luna,ok,
+cap_in,Cap_In,I46,ci_mkt_index_gpt_6_luna,,ok,
+cap_in,Cap_In,N46,ci_mkt_china,mkt=gpt_6_luna,ok,
+cap_in,Cap_In,B46,,,text,dims:mkt:gpt_6_luna
+cap_in,Cap_In,C46,,,text,dims:mkt:gpt_6_luna
+cap_in,Cap_In,D46,,,text,dims:mkt:gpt_6_luna
+cap_in,Cap_In,J46,,,text,dims:mkt:gpt_6_luna
+cap_in,Cap_In,K46,,,text,dims:mkt:gpt_6_luna
+cap_in,Cap_In,L46,,,text,dims:mkt:gpt_6_luna
+cap_in,Cap_In,M46,,,text,dims:mkt:gpt_6_luna
+cap_in,Cap_In,E47,ci_mkt_price_in,mkt=gpt_6_2_sol,ok,
+cap_in,Cap_In,F47,ci_mkt_price_cache,mkt=gpt_6_2_sol,ok,
+cap_in,Cap_In,G47,ci_mkt_price_out,mkt=gpt_6_2_sol,ok,
+cap_in,Cap_In,H47,ci_mkt_peak,mkt=gpt_6_2_sol,ok,
+cap_in,Cap_In,I47,ci_mkt_index_gpt_6_2_sol,,ok,
+cap_in,Cap_In,N47,ci_mkt_china,mkt=gpt_6_2_sol,ok,
+cap_in,Cap_In,B47,,,text,dims:mkt:gpt_6_2_sol
+cap_in,Cap_In,C47,,,text,dims:mkt:gpt_6_2_sol
+cap_in,Cap_In,D47,,,text,dims:mkt:gpt_6_2_sol
+cap_in,Cap_In,J47,,,text,dims:mkt:gpt_6_2_sol
+cap_in,Cap_In,K47,,,text,dims:mkt:gpt_6_2_sol
+cap_in,Cap_In,L47,,,text,dims:mkt:gpt_6_2_sol
+cap_in,Cap_In,M47,,,text,dims:mkt:gpt_6_2_sol
+cap_in,Cap_In,E48,ci_mkt_price_in,mkt=gpt_6_2_astra,ok,
+cap_in,Cap_In,F48,ci_mkt_price_cache,mkt=gpt_6_2_astra,ok,
+cap_in,Cap_In,G48,ci_mkt_price_out,mkt=gpt_6_2_astra,ok,
+cap_in,Cap_In,H48,ci_mkt_peak,mkt=gpt_6_2_astra,ok,
+cap_in,Cap_In,I48,ci_mkt_index_gpt_6_2_astra,,ok,
+cap_in,Cap_In,N48,ci_mkt_china,mkt=gpt_6_2_astra,ok,
+cap_in,Cap_In,B48,,,text,dims:mkt:gpt_6_2_astra
+cap_in,Cap_In,C48,,,text,dims:mkt:gpt_6_2_astra
+cap_in,Cap_In,D48,,,text,dims:mkt:gpt_6_2_astra
+cap_in,Cap_In,J48,,,text,dims:mkt:gpt_6_2_astra
+cap_in,Cap_In,K48,,,text,dims:mkt:gpt_6_2_astra
+cap_in,Cap_In,L48,,,text,dims:mkt:gpt_6_2_astra
+cap_in,Cap_In,M48,,,text,dims:mkt:gpt_6_2_astra
+cap_in,Cap_In,E49,ci_mkt_price_in,mkt=claude_fable_5_1,ok,
+cap_in,Cap_In,F49,ci_mkt_price_cache,mkt=claude_fable_5_1,ok,
+cap_in,Cap_In,G49,ci_mkt_price_out,mkt=claude_fable_5_1,ok,
+cap_in,Cap_In,H49,ci_mkt_peak,mkt=claude_fable_5_1,ok,
+cap_in,Cap_In,I49,ci_mkt_index_claude_fable_5_1,,ok,
+cap_in,Cap_In,N49,ci_mkt_china,mkt=claude_fable_5_1,ok,
+cap_in,Cap_In,B49,,,text,dims:mkt:claude_fable_5_1
+cap_in,Cap_In,C49,,,text,dims:mkt:claude_fable_5_1
+cap_in,Cap_In,D49,,,text,dims:mkt:claude_fable_5_1
+cap_in,Cap_In,J49,,,text,dims:mkt:claude_fable_5_1
+cap_in,Cap_In,K49,,,text,dims:mkt:claude_fable_5_1
+cap_in,Cap_In,L49,,,text,dims:mkt:claude_fable_5_1
+cap_in,Cap_In,M49,,,text,dims:mkt:claude_fable_5_1
+cap_in,Cap_In,E50,ci_mkt_price_in,mkt=claude_opus_5,ok,
+cap_in,Cap_In,F50,ci_mkt_price_cache,mkt=claude_opus_5,ok,
+cap_in,Cap_In,G50,ci_mkt_price_out,mkt=claude_opus_5,ok,
+cap_in,Cap_In,H50,ci_mkt_peak,mkt=claude_opus_5,ok,
+cap_in,Cap_In,I50,ci_mkt_index_claude_opus_5,,ok,
+cap_in,Cap_In,N50,ci_mkt_china,mkt=claude_opus_5,ok,
+cap_in,Cap_In,B50,,,text,dims:mkt:claude_opus_5
+cap_in,Cap_In,C50,,,text,dims:mkt:claude_opus_5
+cap_in,Cap_In,D50,,,text,dims:mkt:claude_opus_5
+cap_in,Cap_In,J50,,,text,dims:mkt:claude_opus_5
+cap_in,Cap_In,K50,,,text,dims:mkt:claude_opus_5
+cap_in,Cap_In,L50,,,text,dims:mkt:claude_opus_5
+cap_in,Cap_In,M50,,,text,dims:mkt:claude_opus_5
+cap_in,Cap_In,E51,ci_mkt_price_in,mkt=claude_opus_5_5,ok,
+cap_in,Cap_In,F51,ci_mkt_price_cache,mkt=claude_opus_5_5,ok,
+cap_in,Cap_In,G51,ci_mkt_price_out,mkt=claude_opus_5_5,ok,
+cap_in,Cap_In,H51,ci_mkt_peak,mkt=claude_opus_5_5,ok,
+cap_in,Cap_In,I51,ci_mkt_index_claude_opus_5_5,,ok,
+cap_in,Cap_In,N51,ci_mkt_china,mkt=claude_opus_5_5,ok,
+cap_in,Cap_In,B51,,,text,dims:mkt:claude_opus_5_5
+cap_in,Cap_In,C51,,,text,dims:mkt:claude_opus_5_5
+cap_in,Cap_In,D51,,,text,dims:mkt:claude_opus_5_5
+cap_in,Cap_In,J51,,,text,dims:mkt:claude_opus_5_5
+cap_in,Cap_In,K51,,,text,dims:mkt:claude_opus_5_5
+cap_in,Cap_In,L51,,,text,dims:mkt:claude_opus_5_5
+cap_in,Cap_In,M51,,,text,dims:mkt:claude_opus_5_5
+cap_in,Cap_In,E52,ci_mkt_price_in,mkt=deepseek_v4_1_flash,ok,
+cap_in,Cap_In,F52,ci_mkt_price_cache,mkt=deepseek_v4_1_flash,ok,
+cap_in,Cap_In,G52,ci_mkt_price_out,mkt=deepseek_v4_1_flash,ok,
+cap_in,Cap_In,H52,ci_mkt_peak,mkt=deepseek_v4_1_flash,ok,
+cap_in,Cap_In,I52,ci_mkt_index_deepseek_v4_1_flash,,ok,
+cap_in,Cap_In,N52,ci_mkt_china,mkt=deepseek_v4_1_flash,ok,
+cap_in,Cap_In,B52,,,text,dims:mkt:deepseek_v4_1_flash
+cap_in,Cap_In,C52,,,text,dims:mkt:deepseek_v4_1_flash
+cap_in,Cap_In,D52,,,text,dims:mkt:deepseek_v4_1_flash
+cap_in,Cap_In,J52,,,text,dims:mkt:deepseek_v4_1_flash
+cap_in,Cap_In,K52,,,text,dims:mkt:deepseek_v4_1_flash
+cap_in,Cap_In,L52,,,text,dims:mkt:deepseek_v4_1_flash
+cap_in,Cap_In,M52,,,text,dims:mkt:deepseek_v4_1_flash
+cap_in,Cap_In,E53,ci_mkt_price_in,mkt=deepseek_v4_pro_0813,ok,
+cap_in,Cap_In,F53,ci_mkt_price_cache,mkt=deepseek_v4_pro_0813,ok,
+cap_in,Cap_In,G53,ci_mkt_price_out,mkt=deepseek_v4_pro_0813,ok,
+cap_in,Cap_In,H53,ci_mkt_peak,mkt=deepseek_v4_pro_0813,ok,
+cap_in,Cap_In,I53,ci_mkt_index_deepseek_v4_pro_0813,,ok,
+cap_in,Cap_In,N53,ci_mkt_china,mkt=deepseek_v4_pro_0813,ok,
+cap_in,Cap_In,B53,,,text,dims:mkt:deepseek_v4_pro_0813
+cap_in,Cap_In,C53,,,text,dims:mkt:deepseek_v4_pro_0813
+cap_in,Cap_In,D53,,,text,dims:mkt:deepseek_v4_pro_0813
+cap_in,Cap_In,J53,,,text,dims:mkt:deepseek_v4_pro_0813
+cap_in,Cap_In,K53,,,text,dims:mkt:deepseek_v4_pro_0813
+cap_in,Cap_In,L53,,,text,dims:mkt:deepseek_v4_pro_0813
+cap_in,Cap_In,M53,,,text,dims:mkt:deepseek_v4_pro_0813
+cap_in,Cap_In,E54,ci_mkt_price_in,mkt=glm_5_3,ok,
+cap_in,Cap_In,F54,ci_mkt_price_cache,mkt=glm_5_3,ok,
+cap_in,Cap_In,G54,ci_mkt_price_out,mkt=glm_5_3,ok,
+cap_in,Cap_In,H54,ci_mkt_peak,mkt=glm_5_3,ok,
+cap_in,Cap_In,I54,ci_mkt_index_glm_5_3,,ok,
+cap_in,Cap_In,N54,ci_mkt_china,mkt=glm_5_3,ok,
+cap_in,Cap_In,B54,,,text,dims:mkt:glm_5_3
+cap_in,Cap_In,C54,,,text,dims:mkt:glm_5_3
+cap_in,Cap_In,D54,,,text,dims:mkt:glm_5_3
+cap_in,Cap_In,J54,,,text,dims:mkt:glm_5_3
+cap_in,Cap_In,K54,,,text,dims:mkt:glm_5_3
+cap_in,Cap_In,L54,,,text,dims:mkt:glm_5_3
+cap_in,Cap_In,M54,,,text,dims:mkt:glm_5_3
+cap_in,Cap_In,E55,ci_mkt_price_in,mkt=glm_5_3_flash,ok,
+cap_in,Cap_In,F55,ci_mkt_price_cache,mkt=glm_5_3_flash,ok,
+cap_in,Cap_In,G55,ci_mkt_price_out,mkt=glm_5_3_flash,ok,
+cap_in,Cap_In,H55,ci_mkt_peak,mkt=glm_5_3_flash,ok,
+cap_in,Cap_In,I55,ci_mkt_index_glm_5_3_flash,,ok,
+cap_in,Cap_In,N55,ci_mkt_china,mkt=glm_5_3_flash,ok,
+cap_in,Cap_In,B55,,,text,dims:mkt:glm_5_3_flash
+cap_in,Cap_In,C55,,,text,dims:mkt:glm_5_3_flash
+cap_in,Cap_In,D55,,,text,dims:mkt:glm_5_3_flash
+cap_in,Cap_In,J55,,,text,dims:mkt:glm_5_3_flash
+cap_in,Cap_In,K55,,,text,dims:mkt:glm_5_3_flash
+cap_in,Cap_In,L55,,,text,dims:mkt:glm_5_3_flash
+cap_in,Cap_In,M55,,,text,dims:mkt:glm_5_3_flash
+cap_in,Cap_In,E56,ci_mkt_price_in,mkt=qwen3_8_max,ok,
+cap_in,Cap_In,F56,ci_mkt_price_cache,mkt=qwen3_8_max,ok,
+cap_in,Cap_In,G56,ci_mkt_price_out,mkt=qwen3_8_max,ok,
+cap_in,Cap_In,H56,ci_mkt_peak,mkt=qwen3_8_max,ok,
+cap_in,Cap_In,I56,ci_mkt_index_qwen3_8_max,,ok,
+cap_in,Cap_In,N56,ci_mkt_china,mkt=qwen3_8_max,ok,
+cap_in,Cap_In,B56,,,text,dims:mkt:qwen3_8_max
+cap_in,Cap_In,C56,,,text,dims:mkt:qwen3_8_max
+cap_in,Cap_In,D56,,,text,dims:mkt:qwen3_8_max
+cap_in,Cap_In,J56,,,text,dims:mkt:qwen3_8_max
+cap_in,Cap_In,K56,,,text,dims:mkt:qwen3_8_max
+cap_in,Cap_In,L56,,,text,dims:mkt:qwen3_8_max
+cap_in,Cap_In,M56,,,text,dims:mkt:qwen3_8_max
+cap_in,Cap_In,E57,ci_mkt_price_in,mkt=kimi_k3,ok,
+cap_in,Cap_In,F57,ci_mkt_price_cache,mkt=kimi_k3,ok,
+cap_in,Cap_In,G57,ci_mkt_price_out,mkt=kimi_k3,ok,
+cap_in,Cap_In,H57,ci_mkt_peak,mkt=kimi_k3,ok,
+cap_in,Cap_In,N57,ci_mkt_china,mkt=kimi_k3,ok,
+cap_in,Cap_In,B57,,,text,dims:mkt:kimi_k3
+cap_in,Cap_In,C57,,,text,dims:mkt:kimi_k3
+cap_in,Cap_In,D57,,,text,dims:mkt:kimi_k3
+cap_in,Cap_In,J57,,,text,dims:mkt:kimi_k3
+cap_in,Cap_In,K57,,,text,dims:mkt:kimi_k3
+cap_in,Cap_In,L57,,,text,dims:mkt:kimi_k3
+cap_in,Cap_In,M57,,,text,dims:mkt:kimi_k3
+cap_in,Cap_In,E58,ci_mkt_price_in,mkt=minimax_m3,ok,
+cap_in,Cap_In,F58,ci_mkt_price_cache,mkt=minimax_m3,ok,
+cap_in,Cap_In,G58,ci_mkt_price_out,mkt=minimax_m3,ok,
+cap_in,Cap_In,H58,ci_mkt_peak,mkt=minimax_m3,ok,
+cap_in,Cap_In,I58,ci_mkt_index_minimax_m3,,ok,
+cap_in,Cap_In,N58,ci_mkt_china,mkt=minimax_m3,ok,
+cap_in,Cap_In,B58,,,text,dims:mkt:minimax_m3
+cap_in,Cap_In,C58,,,text,dims:mkt:minimax_m3
+cap_in,Cap_In,D58,,,text,dims:mkt:minimax_m3
+cap_in,Cap_In,J58,,,text,dims:mkt:minimax_m3
+cap_in,Cap_In,K58,,,text,dims:mkt:minimax_m3
+cap_in,Cap_In,L58,,,text,dims:mkt:minimax_m3
+cap_in,Cap_In,M58,,,text,dims:mkt:minimax_m3
+cap_in,Cap_In,E59,ci_mkt_price_in,mkt=gpt_6_1_terra,ok,
+cap_in,Cap_In,F59,ci_mkt_price_cache,mkt=gpt_6_1_terra,ok,
+cap_in,Cap_In,G59,ci_mkt_price_out,mkt=gpt_6_1_terra,ok,
+cap_in,Cap_In,H59,ci_mkt_peak,mkt=gpt_6_1_terra,ok,
+cap_in,Cap_In,I59,ci_mkt_index_gpt_6_1_terra,,ok,
+cap_in,Cap_In,N59,ci_mkt_china,mkt=gpt_6_1_terra,ok,
+cap_in,Cap_In,B59,,,text,dims:mkt:gpt_6_1_terra
+cap_in,Cap_In,C59,,,text,dims:mkt:gpt_6_1_terra
+cap_in,Cap_In,D59,,,text,dims:mkt:gpt_6_1_terra
+cap_in,Cap_In,J59,,,text,dims:mkt:gpt_6_1_terra
+cap_in,Cap_In,K59,,,text,dims:mkt:gpt_6_1_terra
+cap_in,Cap_In,L59,,,text,dims:mkt:gpt_6_1_terra
+cap_in,Cap_In,M59,,,text,dims:mkt:gpt_6_1_terra
+cap_in,Cap_In,E360,ci_mkt_price_in,mkt=gemini_4_argon,ok,
+cap_in,Cap_In,F360,ci_mkt_price_cache,mkt=gemini_4_argon,ok,
+cap_in,Cap_In,G360,ci_mkt_price_out,mkt=gemini_4_argon,ok,
+cap_in,Cap_In,H360,ci_mkt_peak,mkt=gemini_4_argon,ok,
+cap_in,Cap_In,I360,ci_mkt_index_gemini_4_argon,,ok,
+cap_in,Cap_In,N360,ci_mkt_china,mkt=gemini_4_argon,ok,
+cap_in,Cap_In,B360,,,text,dims:mkt:gemini_4_argon
+cap_in,Cap_In,C360,,,text,dims:mkt:gemini_4_argon
+cap_in,Cap_In,D360,,,text,dims:mkt:gemini_4_argon
+cap_in,Cap_In,J360,,,text,dims:mkt:gemini_4_argon
+cap_in,Cap_In,K360,,,text,dims:mkt:gemini_4_argon
+cap_in,Cap_In,L360,,,text,dims:mkt:gemini_4_argon
+cap_in,Cap_In,M360,,,text,dims:mkt:gemini_4_argon
+cap_in,Cap_In,E361,ci_mkt_price_in,mkt=gemini_4_carbon,ok,
+cap_in,Cap_In,F361,ci_mkt_price_cache,mkt=gemini_4_carbon,ok,
+cap_in,Cap_In,G361,ci_mkt_price_out,mkt=gemini_4_carbon,ok,
+cap_in,Cap_In,H361,ci_mkt_peak,mkt=gemini_4_carbon,ok,
+cap_in,Cap_In,I361,ci_mkt_index_gemini_4_carbon,,ok,
+cap_in,Cap_In,N361,ci_mkt_china,mkt=gemini_4_carbon,ok,
+cap_in,Cap_In,B361,,,text,dims:mkt:gemini_4_carbon
+cap_in,Cap_In,C361,,,text,dims:mkt:gemini_4_carbon
+cap_in,Cap_In,D361,,,text,dims:mkt:gemini_4_carbon
+cap_in,Cap_In,J361,,,text,dims:mkt:gemini_4_carbon
+cap_in,Cap_In,K361,,,text,dims:mkt:gemini_4_carbon
+cap_in,Cap_In,L361,,,text,dims:mkt:gemini_4_carbon
+cap_in,Cap_In,M361,,,text,dims:mkt:gemini_4_carbon
+cap_in,Cap_In,E362,ci_mkt_price_in,mkt=gemini_4_neon,ok,
+cap_in,Cap_In,F362,ci_mkt_price_cache,mkt=gemini_4_neon,ok,
+cap_in,Cap_In,G362,ci_mkt_price_out,mkt=gemini_4_neon,ok,
+cap_in,Cap_In,H362,ci_mkt_peak,mkt=gemini_4_neon,ok,
+cap_in,Cap_In,I362,ci_mkt_index_gemini_4_neon,,ok,
+cap_in,Cap_In,N362,ci_mkt_china,mkt=gemini_4_neon,ok,
+cap_in,Cap_In,B362,,,text,dims:mkt:gemini_4_neon
+cap_in,Cap_In,C362,,,text,dims:mkt:gemini_4_neon
+cap_in,Cap_In,D362,,,text,dims:mkt:gemini_4_neon
+cap_in,Cap_In,J362,,,text,dims:mkt:gemini_4_neon
+cap_in,Cap_In,K362,,,text,dims:mkt:gemini_4_neon
+cap_in,Cap_In,L362,,,text,dims:mkt:gemini_4_neon
+cap_in,Cap_In,M362,,,text,dims:mkt:gemini_4_neon
+cap_in,Cap_In,E363,ci_mkt_price_in,mkt=gemini_4_hydrogen,ok,
+cap_in,Cap_In,F363,ci_mkt_price_cache,mkt=gemini_4_hydrogen,ok,
+cap_in,Cap_In,G363,ci_mkt_price_out,mkt=gemini_4_hydrogen,ok,
+cap_in,Cap_In,H363,ci_mkt_peak,mkt=gemini_4_hydrogen,ok,
+cap_in,Cap_In,I363,ci_mkt_index_gemini_4_hydrogen,,ok,
+cap_in,Cap_In,N363,ci_mkt_china,mkt=gemini_4_hydrogen,ok,
+cap_in,Cap_In,B363,,,text,dims:mkt:gemini_4_hydrogen
+cap_in,Cap_In,C363,,,text,dims:mkt:gemini_4_hydrogen
+cap_in,Cap_In,D363,,,text,dims:mkt:gemini_4_hydrogen
+cap_in,Cap_In,J363,,,text,dims:mkt:gemini_4_hydrogen
+cap_in,Cap_In,K363,,,text,dims:mkt:gemini_4_hydrogen
+cap_in,Cap_In,L363,,,text,dims:mkt:gemini_4_hydrogen
+cap_in,Cap_In,M363,,,text,dims:mkt:gemini_4_hydrogen
+cap_in,Cap_In,C5,,,text,header
+cap_in,Cap_In,D5,,,text,header
+cap_in,Cap_In,E5,,,text,header
+cap_in,Cap_In,F5,,,text,header
+cap_in,Cap_In,C21,,,text,header
+cap_in,Cap_In,D21,,,text,header
+cap_in,Cap_In,E21,,,text,header
+cap_in,Cap_In,F21,,,text,header
+cap_in,Cap_In,C30,,,text,header
+cap_in,Cap_In,D30,,,text,header
+cap_in,Cap_In,E30,,,text,header
+cap_in,Cap_In,F30,,,text,header
+cap_in,Cap_In,C351,,,text,header
+cap_in,Cap_In,D351,,,text,header
+cap_in,Cap_In,E351,,,text,header
+cap_in,Cap_In,F351,,,text,header
+cap_in,Cap_In,C11,,,text,header
+cap_in,Cap_In,D11,,,text,header
+cap_in,Cap_In,E11,,,text,header
+cap_in,Cap_In,C27,,,text,header
+cap_in,Cap_In,D27,,,text,header
+cap_in,Cap_In,E27,,,text,header
+cap_in,Cap_In,C35,,,text,header
+cap_in,Cap_In,D35,,,text,header
+cap_in,Cap_In,E35,,,text,header
+cap_in,Cap_In,C67,,,text,header
+cap_in,Cap_In,D67,,,text,header
+cap_in,Cap_In,E67,,,text,header
+cap_in,Cap_In,C62,,,text,header
+cap_in,Cap_In,C183,,,text,header
+cap_in,Cap_In,D183,,,text,header
+cap_in,Cap_In,E183,,,text,header
+cap_in,Cap_In,F183,,,text,header
+cap_in,Cap_In,C299,,,text,header
+cap_in,Cap_In,D299,,,text,header
+cap_in,Cap_In,E299,,,text,header
+cap_in,Cap_In,F299,,,text,header
+cap_in,Cap_In,C321,,,text,header
+cap_in,Cap_In,D321,,,text,header
+cap_in,Cap_In,E321,,,text,header
+cap_in,Cap_In,F321,,,text,header
+cap_in,Cap_In,C355,,,text,header
+cap_in,Cap_In,D355,,,text,header
+cap_in,Cap_In,E355,,,text,header
+cap_in,Cap_In,F355,,,text,header
+cap_in,Cap_In,C45,,,text,header
+cap_in,Cap_In,D45,,,text,header
+cap_in,Cap_In,E45,,,text,header
+cap_in,Cap_In,F45,,,text,header
+cap_in,Cap_In,G45,,,text,header
+cap_in,Cap_In,H45,,,text,header
+cap_in,Cap_In,I45,,,text,header
+cap_in,Cap_In,J45,,,text,header
+cap_in,Cap_In,K45,,,text,header
+cap_in,Cap_In,L45,,,text,header
+cap_in,Cap_In,M45,,,text,header
+cap_in,Cap_In,N45,,,text,header
+cap_in,Cap_In,C359,,,text,header
+cap_in,Cap_In,D359,,,text,header
+cap_in,Cap_In,E359,,,text,header
+cap_in,Cap_In,F359,,,text,header
+cap_in,Cap_In,G359,,,text,header
+cap_in,Cap_In,H359,,,text,header
+cap_in,Cap_In,I359,,,text,header
+cap_in,Cap_In,J359,,,text,header
+cap_in,Cap_In,K359,,,text,header
+cap_in,Cap_In,L359,,,text,header
+cap_in,Cap_In,M359,,,text,header
+cap_in,Cap_In,N359,,,text,header
+cap_in,Cap_In,G109,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G116,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G118,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G119,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G121,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G174,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,A176,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G240,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G255,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G284,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+cap_in,Cap_In,G288,,,untranslated,說明欄或標籤欄的顯示用文字公式（只供人讀；多用 TEXT() 格式化數字）
+price_frontier,Price_Frontier,C6,pf_index,mkt=gpt_6_luna,ok,
+price_frontier,Price_Frontier,D6,pf_time_mult,mkt=gpt_6_luna,ok,
+price_frontier,Price_Frontier,E6,pf_price_in,mkt=gpt_6_luna,ok,
+price_frontier,Price_Frontier,F6,pf_price_cache,mkt=gpt_6_luna,ok,
+price_frontier,Price_Frontier,G6,pf_price_out,mkt=gpt_6_luna,ok,
+price_frontier,Price_Frontier,H6,pf_mix,mkt=gpt_6_luna;tier=Luna,ok,
+price_frontier,Price_Frontier,I6,pf_mix,mkt=gpt_6_luna;tier=Sol,ok,
+price_frontier,Price_Frontier,J6,pf_mix,mkt=gpt_6_luna;tier=Astra,ok,
+price_frontier,Price_Frontier,K6,pf_mix,mkt=gpt_6_luna;tier=Terra,ok,
+price_frontier,Price_Frontier,L6,pf_ok,mkt=gpt_6_luna;tier=Luna,ok,
+price_frontier,Price_Frontier,M6,pf_ok,mkt=gpt_6_luna;tier=Sol,ok,
+price_frontier,Price_Frontier,N6,pf_ok,mkt=gpt_6_luna;tier=Astra,ok,
+price_frontier,Price_Frontier,O6,pf_ok,mkt=gpt_6_luna;tier=Terra,ok,
+price_frontier,Price_Frontier,P6,pf_cn_ok,mkt=gpt_6_luna;tier=Luna,ok,
+price_frontier,Price_Frontier,Q6,pf_cn_ok,mkt=gpt_6_luna;tier=Sol,ok,
+price_frontier,Price_Frontier,R6,pf_cn_ok,mkt=gpt_6_luna;tier=Astra,ok,
+price_frontier,Price_Frontier,S6,pf_cn_ok,mkt=gpt_6_luna;tier=Terra,ok,
+price_frontier,Price_Frontier,A6,,,label,dims:mkt:gpt_6_luna
+price_frontier,Price_Frontier,B6,,,label,dims:mkt:gpt_6_luna
+price_frontier,Price_Frontier,C7,pf_index,mkt=gpt_6_2_sol,ok,
+price_frontier,Price_Frontier,D7,pf_time_mult,mkt=gpt_6_2_sol,ok,
+price_frontier,Price_Frontier,E7,pf_price_in,mkt=gpt_6_2_sol,ok,
+price_frontier,Price_Frontier,F7,pf_price_cache,mkt=gpt_6_2_sol,ok,
+price_frontier,Price_Frontier,G7,pf_price_out,mkt=gpt_6_2_sol,ok,
+price_frontier,Price_Frontier,H7,pf_mix,mkt=gpt_6_2_sol;tier=Luna,ok,
+price_frontier,Price_Frontier,I7,pf_mix,mkt=gpt_6_2_sol;tier=Sol,ok,
+price_frontier,Price_Frontier,J7,pf_mix,mkt=gpt_6_2_sol;tier=Astra,ok,
+price_frontier,Price_Frontier,K7,pf_mix,mkt=gpt_6_2_sol;tier=Terra,ok,
+price_frontier,Price_Frontier,L7,pf_ok,mkt=gpt_6_2_sol;tier=Luna,ok,
+price_frontier,Price_Frontier,M7,pf_ok,mkt=gpt_6_2_sol;tier=Sol,ok,
+price_frontier,Price_Frontier,N7,pf_ok,mkt=gpt_6_2_sol;tier=Astra,ok,
+price_frontier,Price_Frontier,O7,pf_ok,mkt=gpt_6_2_sol;tier=Terra,ok,
+price_frontier,Price_Frontier,P7,pf_cn_ok,mkt=gpt_6_2_sol;tier=Luna,ok,
+price_frontier,Price_Frontier,Q7,pf_cn_ok,mkt=gpt_6_2_sol;tier=Sol,ok,
+price_frontier,Price_Frontier,R7,pf_cn_ok,mkt=gpt_6_2_sol;tier=Astra,ok,
+price_frontier,Price_Frontier,S7,pf_cn_ok,mkt=gpt_6_2_sol;tier=Terra,ok,
+price_frontier,Price_Frontier,A7,,,label,dims:mkt:gpt_6_2_sol
+price_frontier,Price_Frontier,B7,,,label,dims:mkt:gpt_6_2_sol
+price_frontier,Price_Frontier,C8,pf_index,mkt=gpt_6_2_astra,ok,
+price_frontier,Price_Frontier,D8,pf_time_mult,mkt=gpt_6_2_astra,ok,
+price_frontier,Price_Frontier,E8,pf_price_in,mkt=gpt_6_2_astra,ok,
+price_frontier,Price_Frontier,F8,pf_price_cache,mkt=gpt_6_2_astra,ok,
+price_frontier,Price_Frontier,G8,pf_price_out,mkt=gpt_6_2_astra,ok,
+price_frontier,Price_Frontier,H8,pf_mix,mkt=gpt_6_2_astra;tier=Luna,ok,
+price_frontier,Price_Frontier,I8,pf_mix,mkt=gpt_6_2_astra;tier=Sol,ok,
+price_frontier,Price_Frontier,J8,pf_mix,mkt=gpt_6_2_astra;tier=Astra,ok,
+price_frontier,Price_Frontier,K8,pf_mix,mkt=gpt_6_2_astra;tier=Terra,ok,
+price_frontier,Price_Frontier,L8,pf_ok,mkt=gpt_6_2_astra;tier=Luna,ok,
+price_frontier,Price_Frontier,M8,pf_ok,mkt=gpt_6_2_astra;tier=Sol,ok,
+price_frontier,Price_Frontier,N8,pf_ok,mkt=gpt_6_2_astra;tier=Astra,ok,
+price_frontier,Price_Frontier,O8,pf_ok,mkt=gpt_6_2_astra;tier=Terra,ok,
+price_frontier,Price_Frontier,P8,pf_cn_ok,mkt=gpt_6_2_astra;tier=Luna,ok,
+price_frontier,Price_Frontier,Q8,pf_cn_ok,mkt=gpt_6_2_astra;tier=Sol,ok,
+price_frontier,Price_Frontier,R8,pf_cn_ok,mkt=gpt_6_2_astra;tier=Astra,ok,
+price_frontier,Price_Frontier,S8,pf_cn_ok,mkt=gpt_6_2_astra;tier=Terra,ok,
+price_frontier,Price_Frontier,A8,,,label,dims:mkt:gpt_6_2_astra
+price_frontier,Price_Frontier,B8,,,label,dims:mkt:gpt_6_2_astra
+price_frontier,Price_Frontier,C9,pf_index,mkt=claude_fable_5_1,ok,
+price_frontier,Price_Frontier,D9,pf_time_mult,mkt=claude_fable_5_1,ok,
+price_frontier,Price_Frontier,E9,pf_price_in,mkt=claude_fable_5_1,ok,
+price_frontier,Price_Frontier,F9,pf_price_cache,mkt=claude_fable_5_1,ok,
+price_frontier,Price_Frontier,G9,pf_price_out,mkt=claude_fable_5_1,ok,
+price_frontier,Price_Frontier,H9,pf_mix,mkt=claude_fable_5_1;tier=Luna,ok,
+price_frontier,Price_Frontier,I9,pf_mix,mkt=claude_fable_5_1;tier=Sol,ok,
+price_frontier,Price_Frontier,J9,pf_mix,mkt=claude_fable_5_1;tier=Astra,ok,
+price_frontier,Price_Frontier,K9,pf_mix,mkt=claude_fable_5_1;tier=Terra,ok,
+price_frontier,Price_Frontier,L9,pf_ok,mkt=claude_fable_5_1;tier=Luna,ok,
+price_frontier,Price_Frontier,M9,pf_ok,mkt=claude_fable_5_1;tier=Sol,ok,
+price_frontier,Price_Frontier,N9,pf_ok,mkt=claude_fable_5_1;tier=Astra,ok,
+price_frontier,Price_Frontier,O9,pf_ok,mkt=claude_fable_5_1;tier=Terra,ok,
+price_frontier,Price_Frontier,P9,pf_cn_ok,mkt=claude_fable_5_1;tier=Luna,ok,
+price_frontier,Price_Frontier,Q9,pf_cn_ok,mkt=claude_fable_5_1;tier=Sol,ok,
+price_frontier,Price_Frontier,R9,pf_cn_ok,mkt=claude_fable_5_1;tier=Astra,ok,
+price_frontier,Price_Frontier,S9,pf_cn_ok,mkt=claude_fable_5_1;tier=Terra,ok,
+price_frontier,Price_Frontier,A9,,,label,dims:mkt:claude_fable_5_1
+price_frontier,Price_Frontier,B9,,,label,dims:mkt:claude_fable_5_1
+price_frontier,Price_Frontier,C10,pf_index,mkt=claude_opus_5,ok,
+price_frontier,Price_Frontier,D10,pf_time_mult,mkt=claude_opus_5,ok,
+price_frontier,Price_Frontier,E10,pf_price_in,mkt=claude_opus_5,ok,
+price_frontier,Price_Frontier,F10,pf_price_cache,mkt=claude_opus_5,ok,
+price_frontier,Price_Frontier,G10,pf_price_out,mkt=claude_opus_5,ok,
+price_frontier,Price_Frontier,H10,pf_mix,mkt=claude_opus_5;tier=Luna,ok,
+price_frontier,Price_Frontier,I10,pf_mix,mkt=claude_opus_5;tier=Sol,ok,
+price_frontier,Price_Frontier,J10,pf_mix,mkt=claude_opus_5;tier=Astra,ok,
+price_frontier,Price_Frontier,K10,pf_mix,mkt=claude_opus_5;tier=Terra,ok,
+price_frontier,Price_Frontier,L10,pf_ok,mkt=claude_opus_5;tier=Luna,ok,
+price_frontier,Price_Frontier,M10,pf_ok,mkt=claude_opus_5;tier=Sol,ok,
+price_frontier,Price_Frontier,N10,pf_ok,mkt=claude_opus_5;tier=Astra,ok,
+price_frontier,Price_Frontier,O10,pf_ok,mkt=claude_opus_5;tier=Terra,ok,
+price_frontier,Price_Frontier,P10,pf_cn_ok,mkt=claude_opus_5;tier=Luna,ok,
+price_frontier,Price_Frontier,Q10,pf_cn_ok,mkt=claude_opus_5;tier=Sol,ok,
+price_frontier,Price_Frontier,R10,pf_cn_ok,mkt=claude_opus_5;tier=Astra,ok,
+price_frontier,Price_Frontier,S10,pf_cn_ok,mkt=claude_opus_5;tier=Terra,ok,
+price_frontier,Price_Frontier,A10,,,label,dims:mkt:claude_opus_5
+price_frontier,Price_Frontier,B10,,,label,dims:mkt:claude_opus_5
+price_frontier,Price_Frontier,C11,pf_index,mkt=claude_opus_5_5,ok,
+price_frontier,Price_Frontier,D11,pf_time_mult,mkt=claude_opus_5_5,ok,
+price_frontier,Price_Frontier,E11,pf_price_in,mkt=claude_opus_5_5,ok,
+price_frontier,Price_Frontier,F11,pf_price_cache,mkt=claude_opus_5_5,ok,
+price_frontier,Price_Frontier,G11,pf_price_out,mkt=claude_opus_5_5,ok,
+price_frontier,Price_Frontier,H11,pf_mix,mkt=claude_opus_5_5;tier=Luna,ok,
+price_frontier,Price_Frontier,I11,pf_mix,mkt=claude_opus_5_5;tier=Sol,ok,
+price_frontier,Price_Frontier,J11,pf_mix,mkt=claude_opus_5_5;tier=Astra,ok,
+price_frontier,Price_Frontier,K11,pf_mix,mkt=claude_opus_5_5;tier=Terra,ok,
+price_frontier,Price_Frontier,L11,pf_ok,mkt=claude_opus_5_5;tier=Luna,ok,
+price_frontier,Price_Frontier,M11,pf_ok,mkt=claude_opus_5_5;tier=Sol,ok,
+price_frontier,Price_Frontier,N11,pf_ok,mkt=claude_opus_5_5;tier=Astra,ok,
+price_frontier,Price_Frontier,O11,pf_ok,mkt=claude_opus_5_5;tier=Terra,ok,
+price_frontier,Price_Frontier,P11,pf_cn_ok,mkt=claude_opus_5_5;tier=Luna,ok,
+price_frontier,Price_Frontier,Q11,pf_cn_ok,mkt=claude_opus_5_5;tier=Sol,ok,
+price_frontier,Price_Frontier,R11,pf_cn_ok,mkt=claude_opus_5_5;tier=Astra,ok,
+price_frontier,Price_Frontier,S11,pf_cn_ok,mkt=claude_opus_5_5;tier=Terra,ok,
+price_frontier,Price_Frontier,A11,,,label,dims:mkt:claude_opus_5_5
+price_frontier,Price_Frontier,B11,,,label,dims:mkt:claude_opus_5_5
+price_frontier,Price_Frontier,C12,pf_index,mkt=deepseek_v4_1_flash,ok,
+price_frontier,Price_Frontier,D12,pf_time_mult,mkt=deepseek_v4_1_flash,ok,
+price_frontier,Price_Frontier,E12,pf_price_in,mkt=deepseek_v4_1_flash,ok,
+price_frontier,Price_Frontier,F12,pf_price_cache,mkt=deepseek_v4_1_flash,ok,
+price_frontier,Price_Frontier,G12,pf_price_out,mkt=deepseek_v4_1_flash,ok,
+price_frontier,Price_Frontier,H12,pf_mix,mkt=deepseek_v4_1_flash;tier=Luna,ok,
+price_frontier,Price_Frontier,I12,pf_mix,mkt=deepseek_v4_1_flash;tier=Sol,ok,
+price_frontier,Price_Frontier,J12,pf_mix,mkt=deepseek_v4_1_flash;tier=Astra,ok,
+price_frontier,Price_Frontier,K12,pf_mix,mkt=deepseek_v4_1_flash;tier=Terra,ok,
+price_frontier,Price_Frontier,L12,pf_ok,mkt=deepseek_v4_1_flash;tier=Luna,ok,
+price_frontier,Price_Frontier,M12,pf_ok,mkt=deepseek_v4_1_flash;tier=Sol,ok,
+price_frontier,Price_Frontier,N12,pf_ok,mkt=deepseek_v4_1_flash;tier=Astra,ok,
+price_frontier,Price_Frontier,O12,pf_ok,mkt=deepseek_v4_1_flash;tier=Terra,ok,
+price_frontier,Price_Frontier,P12,pf_cn_ok,mkt=deepseek_v4_1_flash;tier=Luna,ok,
+price_frontier,Price_Frontier,Q12,pf_cn_ok,mkt=deepseek_v4_1_flash;tier=Sol,ok,
+price_frontier,Price_Frontier,R12,pf_cn_ok,mkt=deepseek_v4_1_flash;tier=Astra,ok,
+price_frontier,Price_Frontier,S12,pf_cn_ok,mkt=deepseek_v4_1_flash;tier=Terra,ok,
+price_frontier,Price_Frontier,A12,,,label,dims:mkt:deepseek_v4_1_flash
+price_frontier,Price_Frontier,B12,,,label,dims:mkt:deepseek_v4_1_flash
+price_frontier,Price_Frontier,C13,pf_index,mkt=deepseek_v4_pro_0813,ok,
+price_frontier,Price_Frontier,D13,pf_time_mult,mkt=deepseek_v4_pro_0813,ok,
+price_frontier,Price_Frontier,E13,pf_price_in,mkt=deepseek_v4_pro_0813,ok,
+price_frontier,Price_Frontier,F13,pf_price_cache,mkt=deepseek_v4_pro_0813,ok,
+price_frontier,Price_Frontier,G13,pf_price_out,mkt=deepseek_v4_pro_0813,ok,
+price_frontier,Price_Frontier,H13,pf_mix,mkt=deepseek_v4_pro_0813;tier=Luna,ok,
+price_frontier,Price_Frontier,I13,pf_mix,mkt=deepseek_v4_pro_0813;tier=Sol,ok,
+price_frontier,Price_Frontier,J13,pf_mix,mkt=deepseek_v4_pro_0813;tier=Astra,ok,
+price_frontier,Price_Frontier,K13,pf_mix,mkt=deepseek_v4_pro_0813;tier=Terra,ok,
+price_frontier,Price_Frontier,L13,pf_ok,mkt=deepseek_v4_pro_0813;tier=Luna,ok,
+price_frontier,Price_Frontier,M13,pf_ok,mkt=deepseek_v4_pro_0813;tier=Sol,ok,
+price_frontier,Price_Frontier,N13,pf_ok,mkt=deepseek_v4_pro_0813;tier=Astra,ok,
+price_frontier,Price_Frontier,O13,pf_ok,mkt=deepseek_v4_pro_0813;tier=Terra,ok,
+price_frontier,Price_Frontier,P13,pf_cn_ok,mkt=deepseek_v4_pro_0813;tier=Luna,ok,
+price_frontier,Price_Frontier,Q13,pf_cn_ok,mkt=deepseek_v4_pro_0813;tier=Sol,ok,
+price_frontier,Price_Frontier,R13,pf_cn_ok,mkt=deepseek_v4_pro_0813;tier=Astra,ok,
+price_frontier,Price_Frontier,S13,pf_cn_ok,mkt=deepseek_v4_pro_0813;tier=Terra,ok,
+price_frontier,Price_Frontier,A13,,,label,dims:mkt:deepseek_v4_pro_0813
+price_frontier,Price_Frontier,B13,,,label,dims:mkt:deepseek_v4_pro_0813
+price_frontier,Price_Frontier,C14,pf_index,mkt=glm_5_3,ok,
+price_frontier,Price_Frontier,D14,pf_time_mult,mkt=glm_5_3,ok,
+price_frontier,Price_Frontier,E14,pf_price_in,mkt=glm_5_3,ok,
+price_frontier,Price_Frontier,F14,pf_price_cache,mkt=glm_5_3,ok,
+price_frontier,Price_Frontier,G14,pf_price_out,mkt=glm_5_3,ok,
+price_frontier,Price_Frontier,H14,pf_mix,mkt=glm_5_3;tier=Luna,ok,
+price_frontier,Price_Frontier,I14,pf_mix,mkt=glm_5_3;tier=Sol,ok,
+price_frontier,Price_Frontier,J14,pf_mix,mkt=glm_5_3;tier=Astra,ok,
+price_frontier,Price_Frontier,K14,pf_mix,mkt=glm_5_3;tier=Terra,ok,
+price_frontier,Price_Frontier,L14,pf_ok,mkt=glm_5_3;tier=Luna,ok,
+price_frontier,Price_Frontier,M14,pf_ok,mkt=glm_5_3;tier=Sol,ok,
+price_frontier,Price_Frontier,N14,pf_ok,mkt=glm_5_3;tier=Astra,ok,
+price_frontier,Price_Frontier,O14,pf_ok,mkt=glm_5_3;tier=Terra,ok,
+price_frontier,Price_Frontier,P14,pf_cn_ok,mkt=glm_5_3;tier=Luna,ok,
+price_frontier,Price_Frontier,Q14,pf_cn_ok,mkt=glm_5_3;tier=Sol,ok,
+price_frontier,Price_Frontier,R14,pf_cn_ok,mkt=glm_5_3;tier=Astra,ok,
+price_frontier,Price_Frontier,S14,pf_cn_ok,mkt=glm_5_3;tier=Terra,ok,
+price_frontier,Price_Frontier,A14,,,label,dims:mkt:glm_5_3
+price_frontier,Price_Frontier,B14,,,label,dims:mkt:glm_5_3
+price_frontier,Price_Frontier,C15,pf_index,mkt=glm_5_3_flash,ok,
+price_frontier,Price_Frontier,D15,pf_time_mult,mkt=glm_5_3_flash,ok,
+price_frontier,Price_Frontier,E15,pf_price_in,mkt=glm_5_3_flash,ok,
+price_frontier,Price_Frontier,F15,pf_price_cache,mkt=glm_5_3_flash,ok,
+price_frontier,Price_Frontier,G15,pf_price_out,mkt=glm_5_3_flash,ok,
+price_frontier,Price_Frontier,H15,pf_mix,mkt=glm_5_3_flash;tier=Luna,ok,
+price_frontier,Price_Frontier,I15,pf_mix,mkt=glm_5_3_flash;tier=Sol,ok,
+price_frontier,Price_Frontier,J15,pf_mix,mkt=glm_5_3_flash;tier=Astra,ok,
+price_frontier,Price_Frontier,K15,pf_mix,mkt=glm_5_3_flash;tier=Terra,ok,
+price_frontier,Price_Frontier,L15,pf_ok,mkt=glm_5_3_flash;tier=Luna,ok,
+price_frontier,Price_Frontier,M15,pf_ok,mkt=glm_5_3_flash;tier=Sol,ok,
+price_frontier,Price_Frontier,N15,pf_ok,mkt=glm_5_3_flash;tier=Astra,ok,
+price_frontier,Price_Frontier,O15,pf_ok,mkt=glm_5_3_flash;tier=Terra,ok,
+price_frontier,Price_Frontier,P15,pf_cn_ok,mkt=glm_5_3_flash;tier=Luna,ok,
+price_frontier,Price_Frontier,Q15,pf_cn_ok,mkt=glm_5_3_flash;tier=Sol,ok,
+price_frontier,Price_Frontier,R15,pf_cn_ok,mkt=glm_5_3_flash;tier=Astra,ok,
+price_frontier,Price_Frontier,S15,pf_cn_ok,mkt=glm_5_3_flash;tier=Terra,ok,
+price_frontier,Price_Frontier,A15,,,label,dims:mkt:glm_5_3_flash
+price_frontier,Price_Frontier,B15,,,label,dims:mkt:glm_5_3_flash
+price_frontier,Price_Frontier,C16,pf_index,mkt=qwen3_8_max,ok,
+price_frontier,Price_Frontier,D16,pf_time_mult,mkt=qwen3_8_max,ok,
+price_frontier,Price_Frontier,E16,pf_price_in,mkt=qwen3_8_max,ok,
+price_frontier,Price_Frontier,F16,pf_price_cache,mkt=qwen3_8_max,ok,
+price_frontier,Price_Frontier,G16,pf_price_out,mkt=qwen3_8_max,ok,
+price_frontier,Price_Frontier,H16,pf_mix,mkt=qwen3_8_max;tier=Luna,ok,
+price_frontier,Price_Frontier,I16,pf_mix,mkt=qwen3_8_max;tier=Sol,ok,
+price_frontier,Price_Frontier,J16,pf_mix,mkt=qwen3_8_max;tier=Astra,ok,
+price_frontier,Price_Frontier,K16,pf_mix,mkt=qwen3_8_max;tier=Terra,ok,
+price_frontier,Price_Frontier,L16,pf_ok,mkt=qwen3_8_max;tier=Luna,ok,
+price_frontier,Price_Frontier,M16,pf_ok,mkt=qwen3_8_max;tier=Sol,ok,
+price_frontier,Price_Frontier,N16,pf_ok,mkt=qwen3_8_max;tier=Astra,ok,
+price_frontier,Price_Frontier,O16,pf_ok,mkt=qwen3_8_max;tier=Terra,ok,
+price_frontier,Price_Frontier,P16,pf_cn_ok,mkt=qwen3_8_max;tier=Luna,ok,
+price_frontier,Price_Frontier,Q16,pf_cn_ok,mkt=qwen3_8_max;tier=Sol,ok,
+price_frontier,Price_Frontier,R16,pf_cn_ok,mkt=qwen3_8_max;tier=Astra,ok,
+price_frontier,Price_Frontier,S16,pf_cn_ok,mkt=qwen3_8_max;tier=Terra,ok,
+price_frontier,Price_Frontier,A16,,,label,dims:mkt:qwen3_8_max
+price_frontier,Price_Frontier,B16,,,label,dims:mkt:qwen3_8_max
+price_frontier,Price_Frontier,C17,pf_index,mkt=kimi_k3,ok,
+price_frontier,Price_Frontier,D17,pf_time_mult,mkt=kimi_k3,ok,
+price_frontier,Price_Frontier,E17,pf_price_in,mkt=kimi_k3,ok,
+price_frontier,Price_Frontier,F17,pf_price_cache,mkt=kimi_k3,ok,
+price_frontier,Price_Frontier,G17,pf_price_out,mkt=kimi_k3,ok,
+price_frontier,Price_Frontier,H17,pf_mix,mkt=kimi_k3;tier=Luna,ok,
+price_frontier,Price_Frontier,I17,pf_mix,mkt=kimi_k3;tier=Sol,ok,
+price_frontier,Price_Frontier,J17,pf_mix,mkt=kimi_k3;tier=Astra,ok,
+price_frontier,Price_Frontier,K17,pf_mix,mkt=kimi_k3;tier=Terra,ok,
+price_frontier,Price_Frontier,L17,pf_ok,mkt=kimi_k3;tier=Luna,ok,
+price_frontier,Price_Frontier,M17,pf_ok,mkt=kimi_k3;tier=Sol,ok,
+price_frontier,Price_Frontier,N17,pf_ok,mkt=kimi_k3;tier=Astra,ok,
+price_frontier,Price_Frontier,O17,pf_ok,mkt=kimi_k3;tier=Terra,ok,
+price_frontier,Price_Frontier,P17,pf_cn_ok,mkt=kimi_k3;tier=Luna,ok,
+price_frontier,Price_Frontier,Q17,pf_cn_ok,mkt=kimi_k3;tier=Sol,ok,
+price_frontier,Price_Frontier,R17,pf_cn_ok,mkt=kimi_k3;tier=Astra,ok,
+price_frontier,Price_Frontier,S17,pf_cn_ok,mkt=kimi_k3;tier=Terra,ok,
+price_frontier,Price_Frontier,A17,,,label,dims:mkt:kimi_k3
+price_frontier,Price_Frontier,B17,,,label,dims:mkt:kimi_k3
+price_frontier,Price_Frontier,C18,pf_index,mkt=minimax_m3,ok,
+price_frontier,Price_Frontier,D18,pf_time_mult,mkt=minimax_m3,ok,
+price_frontier,Price_Frontier,E18,pf_price_in,mkt=minimax_m3,ok,
+price_frontier,Price_Frontier,F18,pf_price_cache,mkt=minimax_m3,ok,
+price_frontier,Price_Frontier,G18,pf_price_out,mkt=minimax_m3,ok,
+price_frontier,Price_Frontier,H18,pf_mix,mkt=minimax_m3;tier=Luna,ok,
+price_frontier,Price_Frontier,I18,pf_mix,mkt=minimax_m3;tier=Sol,ok,
+price_frontier,Price_Frontier,J18,pf_mix,mkt=minimax_m3;tier=Astra,ok,
+price_frontier,Price_Frontier,K18,pf_mix,mkt=minimax_m3;tier=Terra,ok,
+price_frontier,Price_Frontier,L18,pf_ok,mkt=minimax_m3;tier=Luna,ok,
+price_frontier,Price_Frontier,M18,pf_ok,mkt=minimax_m3;tier=Sol,ok,
+price_frontier,Price_Frontier,N18,pf_ok,mkt=minimax_m3;tier=Astra,ok,
+price_frontier,Price_Frontier,O18,pf_ok,mkt=minimax_m3;tier=Terra,ok,
+price_frontier,Price_Frontier,P18,pf_cn_ok,mkt=minimax_m3;tier=Luna,ok,
+price_frontier,Price_Frontier,Q18,pf_cn_ok,mkt=minimax_m3;tier=Sol,ok,
+price_frontier,Price_Frontier,R18,pf_cn_ok,mkt=minimax_m3;tier=Astra,ok,
+price_frontier,Price_Frontier,S18,pf_cn_ok,mkt=minimax_m3;tier=Terra,ok,
+price_frontier,Price_Frontier,A18,,,label,dims:mkt:minimax_m3
+price_frontier,Price_Frontier,B18,,,label,dims:mkt:minimax_m3
+price_frontier,Price_Frontier,C19,pf_index,mkt=gpt_6_1_terra,ok,
+price_frontier,Price_Frontier,D19,pf_time_mult,mkt=gpt_6_1_terra,ok,
+price_frontier,Price_Frontier,E19,pf_price_in,mkt=gpt_6_1_terra,ok,
+price_frontier,Price_Frontier,F19,pf_price_cache,mkt=gpt_6_1_terra,ok,
+price_frontier,Price_Frontier,G19,pf_price_out,mkt=gpt_6_1_terra,ok,
+price_frontier,Price_Frontier,H19,pf_mix,mkt=gpt_6_1_terra;tier=Luna,ok,
+price_frontier,Price_Frontier,I19,pf_mix,mkt=gpt_6_1_terra;tier=Sol,ok,
+price_frontier,Price_Frontier,J19,pf_mix,mkt=gpt_6_1_terra;tier=Astra,ok,
+price_frontier,Price_Frontier,K19,pf_mix,mkt=gpt_6_1_terra;tier=Terra,ok,
+price_frontier,Price_Frontier,L19,pf_ok,mkt=gpt_6_1_terra;tier=Luna,ok,
+price_frontier,Price_Frontier,M19,pf_ok,mkt=gpt_6_1_terra;tier=Sol,ok,
+price_frontier,Price_Frontier,N19,pf_ok,mkt=gpt_6_1_terra;tier=Astra,ok,
+price_frontier,Price_Frontier,O19,pf_ok,mkt=gpt_6_1_terra;tier=Terra,ok,
+price_frontier,Price_Frontier,P19,pf_cn_ok,mkt=gpt_6_1_terra;tier=Luna,ok,
+price_frontier,Price_Frontier,Q19,pf_cn_ok,mkt=gpt_6_1_terra;tier=Sol,ok,
+price_frontier,Price_Frontier,R19,pf_cn_ok,mkt=gpt_6_1_terra;tier=Astra,ok,
+price_frontier,Price_Frontier,S19,pf_cn_ok,mkt=gpt_6_1_terra;tier=Terra,ok,
+price_frontier,Price_Frontier,A19,,,label,dims:mkt:gpt_6_1_terra
+price_frontier,Price_Frontier,B19,,,label,dims:mkt:gpt_6_1_terra
+price_frontier,Price_Frontier,C50,pf_index,mkt=gemini_4_argon,ok,
+price_frontier,Price_Frontier,D50,pf_time_mult,mkt=gemini_4_argon,ok,
+price_frontier,Price_Frontier,E50,pf_price_in,mkt=gemini_4_argon,ok,
+price_frontier,Price_Frontier,F50,pf_price_cache,mkt=gemini_4_argon,ok,
+price_frontier,Price_Frontier,G50,pf_price_out,mkt=gemini_4_argon,ok,
+price_frontier,Price_Frontier,H50,pf_mix,mkt=gemini_4_argon;tier=Luna,ok,
+price_frontier,Price_Frontier,I50,pf_mix,mkt=gemini_4_argon;tier=Sol,ok,
+price_frontier,Price_Frontier,J50,pf_mix,mkt=gemini_4_argon;tier=Astra,ok,
+price_frontier,Price_Frontier,K50,pf_mix,mkt=gemini_4_argon;tier=Terra,ok,
+price_frontier,Price_Frontier,L50,pf_ok,mkt=gemini_4_argon;tier=Luna,ok,
+price_frontier,Price_Frontier,M50,pf_ok,mkt=gemini_4_argon;tier=Sol,ok,
+price_frontier,Price_Frontier,N50,pf_ok,mkt=gemini_4_argon;tier=Astra,ok,
+price_frontier,Price_Frontier,O50,pf_ok,mkt=gemini_4_argon;tier=Terra,ok,
+price_frontier,Price_Frontier,P50,pf_cn_ok,mkt=gemini_4_argon;tier=Luna,ok,
+price_frontier,Price_Frontier,Q50,pf_cn_ok,mkt=gemini_4_argon;tier=Sol,ok,
+price_frontier,Price_Frontier,R50,pf_cn_ok,mkt=gemini_4_argon;tier=Astra,ok,
+price_frontier,Price_Frontier,S50,pf_cn_ok,mkt=gemini_4_argon;tier=Terra,ok,
+price_frontier,Price_Frontier,A50,,,label,dims:mkt:gemini_4_argon
+price_frontier,Price_Frontier,B50,,,label,dims:mkt:gemini_4_argon
+price_frontier,Price_Frontier,C51,pf_index,mkt=gemini_4_carbon,ok,
+price_frontier,Price_Frontier,D51,pf_time_mult,mkt=gemini_4_carbon,ok,
+price_frontier,Price_Frontier,E51,pf_price_in,mkt=gemini_4_carbon,ok,
+price_frontier,Price_Frontier,F51,pf_price_cache,mkt=gemini_4_carbon,ok,
+price_frontier,Price_Frontier,G51,pf_price_out,mkt=gemini_4_carbon,ok,
+price_frontier,Price_Frontier,H51,pf_mix,mkt=gemini_4_carbon;tier=Luna,ok,
+price_frontier,Price_Frontier,I51,pf_mix,mkt=gemini_4_carbon;tier=Sol,ok,
+price_frontier,Price_Frontier,J51,pf_mix,mkt=gemini_4_carbon;tier=Astra,ok,
+price_frontier,Price_Frontier,K51,pf_mix,mkt=gemini_4_carbon;tier=Terra,ok,
+price_frontier,Price_Frontier,L51,pf_ok,mkt=gemini_4_carbon;tier=Luna,ok,
+price_frontier,Price_Frontier,M51,pf_ok,mkt=gemini_4_carbon;tier=Sol,ok,
+price_frontier,Price_Frontier,N51,pf_ok,mkt=gemini_4_carbon;tier=Astra,ok,
+price_frontier,Price_Frontier,O51,pf_ok,mkt=gemini_4_carbon;tier=Terra,ok,
+price_frontier,Price_Frontier,P51,pf_cn_ok,mkt=gemini_4_carbon;tier=Luna,ok,
+price_frontier,Price_Frontier,Q51,pf_cn_ok,mkt=gemini_4_carbon;tier=Sol,ok,
+price_frontier,Price_Frontier,R51,pf_cn_ok,mkt=gemini_4_carbon;tier=Astra,ok,
+price_frontier,Price_Frontier,S51,pf_cn_ok,mkt=gemini_4_carbon;tier=Terra,ok,
+price_frontier,Price_Frontier,A51,,,label,dims:mkt:gemini_4_carbon
+price_frontier,Price_Frontier,B51,,,label,dims:mkt:gemini_4_carbon
+price_frontier,Price_Frontier,C52,pf_index,mkt=gemini_4_neon,ok,
+price_frontier,Price_Frontier,D52,pf_time_mult,mkt=gemini_4_neon,ok,
+price_frontier,Price_Frontier,E52,pf_price_in,mkt=gemini_4_neon,ok,
+price_frontier,Price_Frontier,F52,pf_price_cache,mkt=gemini_4_neon,ok,
+price_frontier,Price_Frontier,G52,pf_price_out,mkt=gemini_4_neon,ok,
+price_frontier,Price_Frontier,H52,pf_mix,mkt=gemini_4_neon;tier=Luna,ok,
+price_frontier,Price_Frontier,I52,pf_mix,mkt=gemini_4_neon;tier=Sol,ok,
+price_frontier,Price_Frontier,J52,pf_mix,mkt=gemini_4_neon;tier=Astra,ok,
+price_frontier,Price_Frontier,K52,pf_mix,mkt=gemini_4_neon;tier=Terra,ok,
+price_frontier,Price_Frontier,L52,pf_ok,mkt=gemini_4_neon;tier=Luna,ok,
+price_frontier,Price_Frontier,M52,pf_ok,mkt=gemini_4_neon;tier=Sol,ok,
+price_frontier,Price_Frontier,N52,pf_ok,mkt=gemini_4_neon;tier=Astra,ok,
+price_frontier,Price_Frontier,O52,pf_ok,mkt=gemini_4_neon;tier=Terra,ok,
+price_frontier,Price_Frontier,P52,pf_cn_ok,mkt=gemini_4_neon;tier=Luna,ok,
+price_frontier,Price_Frontier,Q52,pf_cn_ok,mkt=gemini_4_neon;tier=Sol,ok,
+price_frontier,Price_Frontier,R52,pf_cn_ok,mkt=gemini_4_neon;tier=Astra,ok,
+price_frontier,Price_Frontier,S52,pf_cn_ok,mkt=gemini_4_neon;tier=Terra,ok,
+price_frontier,Price_Frontier,A52,,,label,dims:mkt:gemini_4_neon
+price_frontier,Price_Frontier,B52,,,label,dims:mkt:gemini_4_neon
+price_frontier,Price_Frontier,C53,pf_index,mkt=gemini_4_hydrogen,ok,
+price_frontier,Price_Frontier,D53,pf_time_mult,mkt=gemini_4_hydrogen,ok,
+price_frontier,Price_Frontier,E53,pf_price_in,mkt=gemini_4_hydrogen,ok,
+price_frontier,Price_Frontier,F53,pf_price_cache,mkt=gemini_4_hydrogen,ok,
+price_frontier,Price_Frontier,G53,pf_price_out,mkt=gemini_4_hydrogen,ok,
+price_frontier,Price_Frontier,H53,pf_mix,mkt=gemini_4_hydrogen;tier=Luna,ok,
+price_frontier,Price_Frontier,I53,pf_mix,mkt=gemini_4_hydrogen;tier=Sol,ok,
+price_frontier,Price_Frontier,J53,pf_mix,mkt=gemini_4_hydrogen;tier=Astra,ok,
+price_frontier,Price_Frontier,K53,pf_mix,mkt=gemini_4_hydrogen;tier=Terra,ok,
+price_frontier,Price_Frontier,L53,pf_ok,mkt=gemini_4_hydrogen;tier=Luna,ok,
+price_frontier,Price_Frontier,M53,pf_ok,mkt=gemini_4_hydrogen;tier=Sol,ok,
+price_frontier,Price_Frontier,N53,pf_ok,mkt=gemini_4_hydrogen;tier=Astra,ok,
+price_frontier,Price_Frontier,O53,pf_ok,mkt=gemini_4_hydrogen;tier=Terra,ok,
+price_frontier,Price_Frontier,P53,pf_cn_ok,mkt=gemini_4_hydrogen;tier=Luna,ok,
+price_frontier,Price_Frontier,Q53,pf_cn_ok,mkt=gemini_4_hydrogen;tier=Sol,ok,
+price_frontier,Price_Frontier,R53,pf_cn_ok,mkt=gemini_4_hydrogen;tier=Astra,ok,
+price_frontier,Price_Frontier,S53,pf_cn_ok,mkt=gemini_4_hydrogen;tier=Terra,ok,
+price_frontier,Price_Frontier,A53,,,label,dims:mkt:gemini_4_hydrogen
+price_frontier,Price_Frontier,B53,,,label,dims:mkt:gemini_4_hydrogen
+price_frontier,Price_Frontier,C24,pf_oai_mix,tier=Luna,ok,
+price_frontier,Price_Frontier,D24,pf_oai_mix,tier=Sol,ok,
+price_frontier,Price_Frontier,E24,pf_oai_mix,tier=Astra,ok,
+price_frontier,Price_Frontier,F24,pf_oai_mix,tier=Terra,ok,
+price_frontier,Price_Frontier,C25,pf_front_mix,tier=Luna,ok,
+price_frontier,Price_Frontier,D25,pf_front_mix,tier=Sol,ok,
+price_frontier,Price_Frontier,E25,pf_front_mix,tier=Astra,ok,
+price_frontier,Price_Frontier,F25,pf_front_mix,tier=Terra,ok,
+price_frontier,Price_Frontier,C26,pf_front_model,tier=Luna,ok,
+price_frontier,Price_Frontier,D26,pf_front_model,tier=Sol,ok,
+price_frontier,Price_Frontier,E26,pf_front_model,tier=Astra,ok,
+price_frontier,Price_Frontier,F26,pf_front_model,tier=Terra,ok,
+price_frontier,Price_Frontier,C27,pf_front_in,tier=Luna,ok,
+price_frontier,Price_Frontier,D27,pf_front_in,tier=Sol,ok,
+price_frontier,Price_Frontier,E27,pf_front_in,tier=Astra,ok,
+price_frontier,Price_Frontier,F27,pf_front_in,tier=Terra,ok,
+price_frontier,Price_Frontier,C28,pf_front_cache,tier=Luna,ok,
+price_frontier,Price_Frontier,D28,pf_front_cache,tier=Sol,ok,
+price_frontier,Price_Frontier,E28,pf_front_cache,tier=Astra,ok,
+price_frontier,Price_Frontier,F28,pf_front_cache,tier=Terra,ok,
+price_frontier,Price_Frontier,C29,pf_front_out,tier=Luna,ok,
+price_frontier,Price_Frontier,D29,pf_front_out,tier=Sol,ok,
+price_frontier,Price_Frontier,E29,pf_front_out,tier=Astra,ok,
+price_frontier,Price_Frontier,F29,pf_front_out,tier=Terra,ok,
+price_frontier,Price_Frontier,C31,pf_cn_min_mix,tier=Luna,ok,
+price_frontier,Price_Frontier,D31,pf_cn_min_mix,tier=Sol,ok,
+price_frontier,Price_Frontier,E31,pf_cn_min_mix,tier=Astra,ok,
+price_frontier,Price_Frontier,F31,pf_cn_min_mix,tier=Terra,ok,
+price_frontier,Price_Frontier,C32,pf_cn_min_model,tier=Luna,ok,
+price_frontier,Price_Frontier,D32,pf_cn_min_model,tier=Sol,ok,
+price_frontier,Price_Frontier,E32,pf_cn_min_model,tier=Astra,ok,
+price_frontier,Price_Frontier,F32,pf_cn_min_model,tier=Terra,ok,
+price_frontier,Price_Frontier,C33,pf_cn_vs_oai,tier=Luna,ok,
+price_frontier,Price_Frontier,D33,pf_cn_vs_oai,tier=Sol,ok,
+price_frontier,Price_Frontier,E33,pf_cn_vs_oai,tier=Astra,ok,
+price_frontier,Price_Frontier,F33,pf_cn_vs_oai,tier=Terra,ok,
+price_frontier,Price_Frontier,C34,pf_cn_count,tier=Luna,ok,
+price_frontier,Price_Frontier,D34,pf_cn_count,tier=Sol,ok,
+price_frontier,Price_Frontier,E34,pf_cn_count,tier=Astra,ok,
+price_frontier,Price_Frontier,F34,pf_cn_count,tier=Terra,ok,
+price_frontier,Price_Frontier,C35,pf_thr_row,tier=Luna,ok,
+price_frontier,Price_Frontier,D35,pf_thr_row,tier=Sol,ok,
+price_frontier,Price_Frontier,E35,pf_thr_row,tier=Astra,ok,
+price_frontier,Price_Frontier,F35,pf_thr_row,tier=Terra,ok,
+price_frontier,Price_Frontier,C37,pf_h_cap,tier=Luna,ok,
+price_frontier,Price_Frontier,D37,pf_h_cap,tier=Sol,ok,
+price_frontier,Price_Frontier,E37,pf_h_cap,tier=Astra,ok,
+price_frontier,Price_Frontier,F37,pf_h_cap,tier=Terra,ok,
+price_frontier,Price_Frontier,C38,pf_cap_mult,tier=Luna,ok,
+price_frontier,Price_Frontier,D38,pf_cap_mult,tier=Sol,ok,
+price_frontier,Price_Frontier,E38,pf_cap_mult,tier=Astra,ok,
+price_frontier,Price_Frontier,F38,pf_cap_mult,tier=Terra,ok,
+price_frontier,Price_Frontier,C41,b4_effin,tier=Luna,ok,
+price_frontier,Price_Frontier,D41,b4_effin,tier=Sol,ok,
+price_frontier,Price_Frontier,E41,b4_effin,tier=Astra,ok,
+price_frontier,Price_Frontier,F41,b4_effin,tier=Terra,ok,
+price_frontier,Price_Frontier,C42,b4_effcache,tier=Luna,ok,
+price_frontier,Price_Frontier,D42,b4_effcache,tier=Sol,ok,
+price_frontier,Price_Frontier,E42,b4_effcache,tier=Astra,ok,
+price_frontier,Price_Frontier,F42,b4_effcache,tier=Terra,ok,
+price_frontier,Price_Frontier,C43,pf_eff_think,tier=Luna,ok,
+price_frontier,Price_Frontier,D43,pf_eff_think,tier=Sol,ok,
+price_frontier,Price_Frontier,E43,pf_eff_think,tier=Astra,ok,
+price_frontier,Price_Frontier,F43,pf_eff_think,tier=Terra,ok,
+price_frontier,Price_Frontier,C44,b4_effout,tier=Luna,ok,
+price_frontier,Price_Frontier,D44,b4_effout,tier=Sol,ok,
+price_frontier,Price_Frontier,E44,b4_effout,tier=Astra,ok,
+price_frontier,Price_Frontier,F44,b4_effout,tier=Terra,ok,
+price_frontier,Price_Frontier,C45,b4_effref,tier=Luna,ok,
+price_frontier,Price_Frontier,D45,b4_effref,tier=Sol,ok,
+price_frontier,Price_Frontier,E45,b4_effref,tier=Astra,ok,
+price_frontier,Price_Frontier,F45,b4_effref,tier=Terra,ok,
+price_frontier,Price_Frontier,C46,b4_frontref,tier=Luna,ok,
+price_frontier,Price_Frontier,D46,b4_frontref,tier=Sol,ok,
+price_frontier,Price_Frontier,E46,b4_frontref,tier=Astra,ok,
+price_frontier,Price_Frontier,F46,b4_frontref,tier=Terra,ok,
+price_frontier,Price_Frontier,C5,,,text,header
+price_frontier,Price_Frontier,D5,,,text,header
+price_frontier,Price_Frontier,E5,,,text,header
+price_frontier,Price_Frontier,F5,,,text,header
+price_frontier,Price_Frontier,G5,,,text,header
+price_frontier,Price_Frontier,H5,,,text,header
+price_frontier,Price_Frontier,I5,,,text,header
+price_frontier,Price_Frontier,J5,,,text,header
+price_frontier,Price_Frontier,K5,,,text,header
+price_frontier,Price_Frontier,L5,,,text,header
+price_frontier,Price_Frontier,M5,,,text,header
+price_frontier,Price_Frontier,N5,,,text,header
+price_frontier,Price_Frontier,O5,,,text,header
+price_frontier,Price_Frontier,P5,,,text,header
+price_frontier,Price_Frontier,Q5,,,text,header
+price_frontier,Price_Frontier,R5,,,text,header
+price_frontier,Price_Frontier,S5,,,text,header
+price_frontier,Price_Frontier,C49,,,text,header
+price_frontier,Price_Frontier,D49,,,text,header
+price_frontier,Price_Frontier,E49,,,text,header
+price_frontier,Price_Frontier,F49,,,text,header
+price_frontier,Price_Frontier,G49,,,text,header
+price_frontier,Price_Frontier,H49,,,text,header
+price_frontier,Price_Frontier,I49,,,text,header
+price_frontier,Price_Frontier,J49,,,text,header
+price_frontier,Price_Frontier,K49,,,text,header
+price_frontier,Price_Frontier,L49,,,text,header
+price_frontier,Price_Frontier,M49,,,text,header
+price_frontier,Price_Frontier,N49,,,text,header
+price_frontier,Price_Frontier,O49,,,text,header
+price_frontier,Price_Frontier,P49,,,text,header
+price_frontier,Price_Frontier,Q49,,,text,header
+price_frontier,Price_Frontier,R49,,,text,header
+price_frontier,Price_Frontier,S49,,,text,header
+price_frontier,Price_Frontier,C22,,,text,header
+price_frontier,Price_Frontier,D22,,,text,header
+price_frontier,Price_Frontier,E22,,,text,header
+price_frontier,Price_Frontier,F22,,,text,header

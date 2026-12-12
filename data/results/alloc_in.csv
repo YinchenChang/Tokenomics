@@ -1,0 +1,7 @@
+name,rqt,value,unit
+ai_r18,,1.0,
+ai_r33,,1.0,
+ai_rq_chi,ref,0.55,%
+ai_rq_chi,api,0.55,%
+ai_rq_chi,chat_paid,0.8,%
+ai_rq_chi,chat_free,0.8,%

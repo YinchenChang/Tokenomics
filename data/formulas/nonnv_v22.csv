@@ -1,0 +1,4 @@
+name,dims,expr,unit,note_zh
+nv_cost_ratio,nnv,nv_hold / nv_out,x,v22.6 NonNV H5（AMD MI455X（Helios））；原算式：=F5/C5
+nv_best,nnv,nv_hold_lo / nv_out_hi,x,v22.6 NonNV I5（AMD MI455X（Helios））；原算式：=E5/D5
+nv_worst,nnv,nv_hold_hi / nv_out_lo,x,v22.6 NonNV J5（AMD MI455X（Helios））；原算式：=G5/B5

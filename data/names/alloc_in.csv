@@ -1,0 +1,63 @@
+ext_name,name,select,note_zh
+AL_APIratio,al_apiratio,,Alloc_In!$C$14（1 格；對應到 1 格）
+AL_APIratio_Hi,al_apiratio_hi,,Alloc_In!$E$14（1 格；對應到 1 格）
+AL_APIratio_Lo,al_apiratio_lo,,Alloc_In!$D$14（1 格；對應到 1 格）
+AL_FreeShare,al_freeshare,,Alloc_In!$C$16（1 格；對應到 1 格）
+AL_FreeShare_Hi,al_freeshare_hi,,Alloc_In!$E$16（1 格；對應到 1 格）
+AL_FreeShare_Lo,al_freeshare_lo,,Alloc_In!$D$16（1 格；對應到 1 格）
+AL_Kappa,al_kappa,,Alloc_In!$C$26（1 格；對應到 1 格）
+AL_KappaCalc,al_kappacalc,,Alloc_In!$H$41（1 格；對應到 1 格）；含凍結格（橋接）
+AL_KappaCalcIn,al_kappacalcin,,Alloc_In!$H$42（1 格；對應到 1 格）；含凍結格（橋接）
+AL_Kappa_Hi,al_kappa_hi,,Alloc_In!$E$26（1 格；對應到 1 格）
+AL_Kappa_Lo,al_kappa_lo,,Alloc_In!$D$26（1 格；對應到 1 格）
+AL_Lab,,,Alloc_In!$C$5；未對應（範圍內對應到的名稱：無）
+AL_MixGB200,al_mixgb200,,Alloc_In!$C$10（1 格；對應到 1 格）
+AL_MixGB200_Hi,al_mixgb200_hi,,Alloc_In!$E$10（1 格；對應到 1 格）
+AL_MixGB200_Lo,al_mixgb200_lo,,Alloc_In!$D$10（1 格；對應到 1 格）
+AL_MixGB300,al_mixgb300,,Alloc_In!$C$11（1 格；對應到 1 格）
+AL_MixGB300_Hi,al_mixgb300_hi,,Alloc_In!$E$11（1 格；對應到 1 格）
+AL_MixGB300_Lo,al_mixgb300_lo,,Alloc_In!$D$11（1 格；對應到 1 格）
+AL_MixGen,,,Alloc_In!$C$9:$C$12；未對應（範圍內對應到的名稱：al_mixgb200、al_mixgb300、al_mixhopper、al_mixvr200）
+AL_MixHopper,al_mixhopper,,Alloc_In!$C$9（1 格；對應到 1 格）
+AL_MixHopper_Hi,al_mixhopper_hi,,Alloc_In!$E$9（1 格；對應到 1 格）
+AL_MixHopper_Lo,al_mixhopper_lo,,Alloc_In!$D$9（1 格；對應到 1 格）
+AL_MixVR200,al_mixvr200,,Alloc_In!$C$12（1 格；對應到 1 格）
+AL_MixVR200_Hi,al_mixvr200_hi,,Alloc_In!$E$12（1 格；對應到 1 格）
+AL_MixVR200_Lo,al_mixvr200_lo,,Alloc_In!$D$12（1 格；對應到 1 格）
+AL_Nmajor,al_nmajor,,Alloc_In!$C$6（1 格；對應到 1 格）
+AL_Nmajor_Hi,al_nmajor_hi,,Alloc_In!$E$6（1 格；對應到 1 格）
+AL_Nmajor_Lo,al_nmajor_lo,,Alloc_In!$D$6（1 格；對應到 1 格）
+AL_Nrefresh,al_nrefresh,,Alloc_In!$C$7（1 格；對應到 1 格）
+AL_Nrefresh_Hi,al_nrefresh_hi,,Alloc_In!$E$7（1 格；對應到 1 格）
+AL_Nrefresh_Lo,al_nrefresh_lo,,Alloc_In!$D$7（1 格；對應到 1 格）
+AL_RDMixGB200,al_rdmixgb200,,Alloc_In!$C$30（1 格；對應到 1 格）
+AL_RDMixGB200_Hi,al_rdmixgb200_hi,,Alloc_In!$E$30（1 格；對應到 1 格）
+AL_RDMixGB200_Lo,al_rdmixgb200_lo,,Alloc_In!$D$30（1 格；對應到 1 格）
+AL_RDMixGB300,al_rdmixgb300,,Alloc_In!$C$31（1 格；對應到 1 格）
+AL_RDMixGB300_Hi,al_rdmixgb300_hi,,Alloc_In!$E$31（1 格；對應到 1 格）
+AL_RDMixGB300_Lo,al_rdmixgb300_lo,,Alloc_In!$D$31（1 格；對應到 1 格）
+AL_RDMixHopper,al_rdmixhopper,,Alloc_In!$C$29（1 格；對應到 1 格）
+AL_RDMixHopper_Hi,al_rdmixhopper_hi,,Alloc_In!$E$29（1 格；對應到 1 格）
+AL_RDMixHopper_Lo,al_rdmixhopper_lo,,Alloc_In!$D$29（1 格；對應到 1 格）
+AL_RDMixVR200,al_rdmixvr200,,Alloc_In!$C$32（1 格；對應到 1 格）
+AL_RDMixVR200_Hi,al_rdmixvr200_hi,,Alloc_In!$E$32（1 格；對應到 1 格）
+AL_RDMixVR200_Lo,al_rdmixvr200_lo,,Alloc_In!$D$32（1 格；對應到 1 格）
+AL_SpendBasis,al_spendbasis,,Alloc_In!$C$23（1 格；對應到 1 格）
+AL_SpendBasis_Hi,al_spendbasis_hi,,Alloc_In!$E$23（1 格；對應到 1 格）
+AL_SpendBasis_Lo,al_spendbasis_lo,,Alloc_In!$D$23（1 格；對應到 1 格）
+AL_TokPerPrompt,al_tokperprompt,,Alloc_In!$C$15（1 格；對應到 1 格）
+AL_TokPerPrompt_Hi,al_tokperprompt_hi,,Alloc_In!$E$15（1 格；對應到 1 格）
+AL_TokPerPrompt_Lo,al_tokperprompt_lo,,Alloc_In!$D$15（1 格；對應到 1 格）
+AL_UtilActual,al_utilactual,,Alloc_In!$C$24（1 格；對應到 1 格）
+AL_UtilActual_Hi,al_utilactual_hi,,Alloc_In!$E$24（1 格；對應到 1 格）
+AL_UtilActual_Lo,al_utilactual_lo,,Alloc_In!$D$24（1 格；對應到 1 格）
+AL_g,al_g,,Alloc_In!$C$13（1 格；對應到 1 格）
+AL_g_Hi,al_g_hi,,Alloc_In!$E$13（1 格；對應到 1 格）
+AL_g_Lo,al_g_lo,,Alloc_In!$D$13（1 格；對應到 1 格）
+AL_k,al_k,,Alloc_In!$C$8（1 格；對應到 1 格）
+AL_k_Hi,al_k_hi,,Alloc_In!$E$8（1 格；對應到 1 格）
+AL_k_Lo,al_k_lo,,Alloc_In!$D$8（1 格；對應到 1 格）
+CST_TokPerPromptV528,cst_tokperpromptv528,,Alloc_In!$C$25（1 格；對應到 1 格）
+Alloc_In!C5,,,文字常數（同列沒有數值名稱，原文存於此）：C5 為文字「OpenAI」
+Alloc_In!D5,,,文字常數（同列沒有數值名稱，原文存於此）：D5 為文字「—」
+Alloc_In!E5,,,文字常數（同列沒有數值名稱，原文存於此）：E5 為文字「—」

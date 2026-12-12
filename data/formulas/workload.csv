@@ -1,0 +1,18 @@
+name,dims,expr,unit,note_zh
+wl_eff_turns,task,wl_turns * (1 + har_in.hi_w * (har_in.hi_sel_turns - 1)),輪,"v22.6 Workload C18（有效輪數 T）；原算式：=C5*(1+B5_W*(INDEX(B5_SelT,1,1)-1))"
+wl_eff_think_tok,task,wl_think_tok * (1 + har_in.hi_w * (har_in.hi_sel_think - 1)),tok,"v22.6 Workload C19（有效每輪思考 h）；原算式：=C8*(1+B5_W*(INDEX(B5_SelH,1,1)-1))"
+wl_eff_rho,task,wl_rho + har_in.hi_w * (har_in.hi_sel_rho - wl_rho),%,"v22.6 Workload C20（有效思考保留 ρ）；原算式：=C10+B5_W*(INDEX(B5_Selrho,1,1)-C10)"
+wl_eff_chi,task,"min(1, max(0, wl_chi + har_in.hi_w * har_in.hi_sel_cache_dpp))",%,"v22.6 Workload C21（有效快取命中 χ）；原算式：=MIN(1,MAX(0,C11+B5_W*INDEX(B5_SelDChi,1,1)))"
+wl_eff_subagents,task,wl_subagents + har_in.hi_w * har_in.hi_sel_subagents,個,"v22.6 Workload C22（有效子代理數 m）；原算式：=C12+B5_W*INDEX(B5_SelDM,1,1)"
+wl_eff_hist_keep,task,wl_hist_keep + har_in.hi_w * (har_in.hi_sel_hist - wl_hist_keep),x,"v22.6 Workload C23（有效歷史保留比 c）；原算式：=C14+B5_W*(INDEX(B5_SelC,1,1)-C14)"
+wl_ctx_inc_tok,task,wl_new_in_tok + wl_out_tok + wl_eff_rho * wl_eff_think_tok,tok,v22.6 Workload C26（每輪上下文增量 u＋o＋ρh）；原算式：=C7+C9+C20*C19
+wl_in_tok_1agent,task,wl_eff_turns * (wl_ctx0_tok + wl_new_in_tok) + wl_eff_hist_keep * wl_ctx_inc_tok * wl_eff_turns * (wl_eff_turns - 1) / 2,tok,v22.6 Workload C27（單代理輸入總量）；原算式：=C18*(C6+C7)+C23*C26*C18*(C18-1)/2
+wl_cached_tok_1agent,task,wl_eff_chi * (wl_eff_turns * wl_ctx0_tok + wl_eff_hist_keep * wl_ctx_inc_tok * wl_eff_turns * (wl_eff_turns - 1) / 2),tok,v22.6 Workload C28（其中可快取（前綴））；原算式：=C21*(C18*C6+C23*C26*C18*(C18-1)/2)
+wl_fresh_tok_1agent,task,wl_in_tok_1agent - wl_cached_tok_1agent,tok,v22.6 Workload C29（其中新鮮）；原算式：=C27-C28
+wl_dec_tok_1agent,task,wl_eff_turns * (wl_eff_think_tok + wl_out_tok),tok,v22.6 Workload C30（單代理 decode（思考＋可見））；原算式：=C18*(C19+C9)
+wl_sys_mult,task,(1 + wl_eff_subagents) * wl_har_mult,x,v22.6 Workload C31（系統倍數（1＋m）× harness 殘差倍數）；原算式：=(1+C22)*C13
+wl_task_fresh_tok,task,wl_fresh_tok_1agent * wl_sys_mult,tok,v22.6 Workload C32（任務新鮮 prefill）；原算式：=C29*C31
+wl_task_cached_tok,task,wl_cached_tok_1agent * wl_sys_mult,tok,v22.6 Workload C33（任務快取 prefill）；原算式：=C28*C31
+wl_task_dec_tok,task,wl_dec_tok_1agent * wl_sys_mult,tok,v22.6 Workload C34（任務 decode）；原算式：=C30*C31
+wl_task_tok,task,wl_task_fresh_tok + wl_task_cached_tok + wl_task_dec_tok,tok,v22.6 Workload C35（任務總 token）；原算式：=C32+C33+C34
+wl_tok_vs_chat,task,"where(task == ""chat"", wl_task_tok / wl_task_tok, wl_task_tok / wl_task_tok[task=chat])",x,v22.6 Workload C38（總 token ÷ 一般聊天）；各格算式不同、部分為常數或凍結，依 task 選擇；原算式（首格）：=C35/$C$35

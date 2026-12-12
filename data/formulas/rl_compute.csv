@@ -17,7 +17,7 @@ wait_sync,,rl_inputs.rl_wait_sync,%,rollout 權重同步比例＝rl_inputs.rl_wa
 borrow_frac,,rl_inputs.rl_borrow_frac,%,rollout 可借用離峰比例＝rl_inputs.rl_borrow_frac（只作顯示）
 conc_cap,tier,rl_inputs.rl_conc_cap,條/GPU,每顆 GPU 同時最多幾條軌跡＝rl_inputs.rl_conc_cap（改值 2026-12-12（強化學習占用比一致做法） 新增）；帶等級維度（chat 端 2026-12-12 裁定：只有一級開上限）
 conc_cap_on,tier,rl_inputs.rl_conc_cap_on,選擇,併發上限開關（1＝開）＝rl_inputs.rl_conc_cap_on（改值 2026-12-12（強化學習占用比一致做法） 新增）；帶等級維度（chat 端 2026-12-12 裁定：只有一級開上限）
-wait_roll_total,,rl_inputs.rl_wait_roll_total,%,rollout 等待合計＝rl_inputs.rl_wait_roll_total（改值 2026-12-12（強化學習占用比一致做法） 新增）
+wait_roll_total,tier,rl_inputs.rl_wait_roll_total,%,rollout 等待合計＝rl_inputs.rl_wait_roll_total（改值 2026-12-12（強化學習占用比一致做法） 新增）；r2 起帶等級維度（一級加上限推得、二到四級不加上限推得）
 in_turn,tier,isl / turns,tok,每回合新輸入（假設各回合平均分配）
 out_turn,tier,osl / turns,tok,每回合輸出（假設各回合平均分配）
 in_fresh,tier,prefix_shared * in_turn / group + (1 - prefix_shared) * in_turn + (isl - in_turn),tok,每個樣本要真正 prefill 的新輸入：第一回合輸入中共用的部分由同題 group 個樣本分攤（只算一次），不共用的部分與後續回合的新輸入各自算
@@ -90,8 +90,8 @@ roll_cached_s,"gen,tier",in_cached * gpu_s_per_m_cached / 1e6,GPU-s,rollout 每�
 roll_decode_s,"gen,tier","where(isnum(gpu_s_per_m_decode), osl * gpu_s_per_m_decode / 1e6, gpu_s_per_m_decode)",GPU-s,rollout 每個樣本：輸出 decode 有效 GPU 秒（文字＝批次引擎不可達）
 roll_eff_s,"gen,tier","where(isnum(roll_decode_s), roll_prefill_s + roll_cached_s + roll_decode_s, roll_decode_s)",GPU-s,rollout 每個樣本有效 GPU 秒（真的在算）
 roll_wait_parts,,wait_env + wait_sched + wait_sync,%,已知的 rollout 等待分項合計（等環境＋排程空檔＋權重同步）；改值 2026-12-12（強化學習占用比一致做法） 起只供對照，不進占用換算。改值前這就是 roll_wait（0.362）
-roll_wait,,wait_roll_total,%,rollout 等待比例合計＝rl_inputs.rl_wait_roll_total（由加併發上限後的公開驗證點推得；差額先全算成等待）。改值 2026-12-12（強化學習占用比一致做法）；改值前算式為 wait_env + wait_sched + wait_sync（原說明：rollout 等待比例合計（等環境＋排程空檔＋權重同步））
-roll_wait_gap,,roll_wait - roll_wait_parts,%,合計與已知分項的差額：現有資料分不開的部分（模型可能高估 rollout 效率、驗證點回應長度假設偏短、未量測的等待）。改值 2026-12-12（強化學習占用比一致做法） 新增
+roll_wait,tier,wait_roll_total,%,rollout 等待比例合計＝rl_inputs.rl_wait_roll_total（由加併發上限後的公開驗證點推得；差額先全算成等待）。改值 2026-12-12（強化學習占用比一致做法）；改值前算式為 wait_env + wait_sched + wait_sync（原說明：rollout 等待比例合計（等環境＋排程空檔＋權重同步））；r2 起帶等級維度（一級加上限推得、二到四級不加上限推得）
+roll_wait_gap,tier,roll_wait - roll_wait_parts,%,合計與已知分項的差額：現有資料分不開的部分（模型可能高估 rollout 效率、驗證點回應長度假設偏短、未量測的等待）。改值 2026-12-12（強化學習占用比一致做法） 新增；r2 起帶等級維度（一級加上限推得、二到四級不加上限推得）
 roll_occ_s,"gen,tier","where(isnum(roll_eff_s), roll_eff_s / (1 - roll_wait), roll_eff_s)",GPU-s,rollout 每個樣本占用 GPU 秒＝有效 ÷（1 − 等待合計）
 rl_sample_isl,tier,isl,tok,供沿用 training 算式的名稱（＝isl）
 rl_sample_osl,tier,osl,tok,供沿用 training 算式的名稱（＝osl）
@@ -120,7 +120,7 @@ roll_util_occ_fp8,"gen,tier","where(isnum(roll_occ_s), roll_flops / (roll_occ_s 
 trainer_util_occ,"gen,tier",trainer_side_flops / (trainer_occ_s * train_peak_pf * 1e15),%,trainer 等效利用率＝運算量 ÷ 占用時間 ÷ FP8 訓練峰值
 f_flops,"gen,tier",ratio_flops,x,拆解一：每個樣本的運算量比（rollout ÷ trainer）
 f_speed,"gen,tier","where(isnum(roll_eff_s), (trainer_side_flops / trainer_side_eff_s) / (roll_flops / roll_eff_s), roll_eff_s)",x,拆解二：真的在算時，trainer 每 GPU 秒做的運算量 ÷ rollout 每 GPU 秒做的運算量（批次推論受記憶體頻寬限制）
-f_wait,,(1 - wait_trainer) / (1 - roll_wait),x,拆解三：等待（（1 − trainer 等資料）÷（1 − rollout 等待合計））
+f_wait,tier,(1 - wait_trainer) / (1 - roll_wait),x,拆解三：等待（（1 − trainer 等資料）÷（1 − rollout 等待合計））；r2 起帶等級維度（一級加上限推得、二到四級不加上限推得）
 ratio_occ_check,"gen,tier","where(isnum(f_speed), f_flops * f_speed * f_wait, f_speed)",x,檢查：三項相乘＝ratio_occ
 samples_epoch,tier,tasks * group,個,每輪樣本數
 samples_total,tier,samples_epoch * epochs,個,整個強化學習樣本數

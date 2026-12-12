@@ -2924,7 +2924,7 @@ RNG_IF_AllocQ1_Hi,value,Alloc!C194,constant,,,,,alloc.al_rng_q1_hi,
 RNG_IF_AllocQ1_Lo,value,Alloc!C192,constant,,,,,alloc.al_rng_q1_lo,
 RNG_IF_AllocRDGW_Hi,value,Alloc!C203,constant,,,,,alloc.al_rng_rd_gw_hi,
 RNG_IF_AllocRDGW_Lo,value,Alloc!C201,constant,,,,,alloc.al_rng_rd_gw_lo,
-RNG_StaleFlag,value,Alloc!C180,operation,"=IF(AND(C177=C178,C179=0,C452=0),""一致"",""區間過期"")",,,,,名稱所在頁 Alloc 是計算頁，本格就是公式格
+RNG_StaleFlag,value,Alloc!C180,operation,"=IF(AND(C177=C178,C179=0,C452=0),""一致"",""區間過期"")",,,,rng.stale_flag,名稱所在頁 Alloc 是計算頁，本格就是公式格
 SRC_DEM_004,value,SRC_Demand!C8,constant,,,,,src.SRC_Demand.SRC_DEM_004[col=C],
 SRC_DEM_004,record:低,SRC_Demand!D8,constant,,,,,src.SRC_Demand.SRC_DEM_004[col=D],
 SRC_DEM_004,record:高,SRC_Demand!E8,constant,,,,,src.SRC_Demand.SRC_DEM_004[col=E],

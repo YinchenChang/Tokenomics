@@ -1,0 +1,5 @@
+name,dims,expr,unit,note_zh
+tc_pre_flops_t1,,"training.pre_flops[tier=Astra, gen=VR200]",FLOP,training 模組一級模型（Astra）預訓練 FLOPs 現值（跨模組引用；各世代相同，取 VR200）
+tc_final_flops_t1,,"training.final_flops[tier=Astra, gen=VR200]",FLOP,training 模組一級模型（Astra）最終訓練合計 FLOPs 現值（含預訓練、長上下文、SFT、RL、蒸餾、合成資料、評測；段 1E 改值後；v22.6 為 1.008e26）
+tc_pre_over_ext,vendor,tc_pre_flops_t1 / ext_train_flop,x,診斷：training 預訓練現值 ÷ 各家錨點（Anthropic 的錨點是上限）
+tc_final_over_ext,vendor,tc_final_flops_t1 / ext_train_flop,x,診斷：training 最終訓練合計現值 ÷ 各家錨點（Anthropic 的錨點是上限；Epoch 未區分預訓練與後訓練，最終合計是較可比的口徑）

@@ -141,3 +141,5 @@ gen,RubinUltra,5,Rubin Ultra（MGX NVL 單架，72 GPU）,v22.6 Training 世代�
 cost,Low,1,低成本,v22.6 DC_Cost 成本情境；Inputs 第 D 欄,
 cost,Base,2,基準,v22.6 DC_Cost 成本情境；Inputs 第 E 欄,
 cost,High,3,高成本,v22.6 DC_Cost 成本情境；Inputs 第 F 欄,
+vendor,OpenAI,1,OpenAI,段 1E training_cards（預訓練規格卡，各家一級模型）,
+vendor,Anthropic,2,Anthropic,段 1E training_cards（預訓練規格卡，各家一級模型）,

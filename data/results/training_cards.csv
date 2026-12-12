@@ -1,0 +1,7 @@
+name,vendor,value,unit
+tc_pre_flops_t1,,6.8423878656e+25,FLOP
+tc_final_flops_t1,,7.843047953467963e+25,FLOP
+tc_pre_over_ext,OpenAI,0.07279136027234043,x
+tc_pre_over_ext,Anthropic,0.6842387865599999,x
+tc_final_over_ext,OpenAI,0.08343668035604217,x
+tc_final_over_ext,Anthropic,0.7843047953467963,x

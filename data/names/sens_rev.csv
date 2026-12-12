@@ -1,0 +1,11 @@
+ext_name,name,select,note_zh
+L1_RevGW_Astra_VR200_Hi,l1_rev_gw_vr200_util_hi,tier=Astra,L1!F28（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Astra_VR200_Lo,l1_rev_gw_vr200_util_lo,tier=Astra,L1!E28（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Fleet_VR200_Hi,l1_rev_gw_fleet_vr200_util_hi,,L1!F29（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Fleet_VR200_Lo,l1_rev_gw_fleet_vr200_util_lo,,L1!E29（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Luna_VR200_Hi,l1_rev_gw_vr200_util_hi,tier=Luna,L1!F26（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Luna_VR200_Lo,l1_rev_gw_vr200_util_lo,tier=Luna,L1!E26（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Sol_VR200_Hi,l1_rev_gw_vr200_util_hi,tier=Sol,L1!F27（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Sol_VR200_Lo,l1_rev_gw_vr200_util_lo,tier=Sol,L1!E27（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Terra_VR200_Hi,l1_rev_gw_vr200_util_hi,tier=Terra,L1!F151（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）
+L1_RevGW_Terra_VR200_Lo,l1_rev_gw_vr200_util_lo,tier=Terra,L1!E151（1 格；L1 頁上另有運算，公式已就地翻成算式，段 E3）

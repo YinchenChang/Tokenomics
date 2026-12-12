@@ -159,7 +159,7 @@ def key_numbers():
     print(f"重點數字 {len(checks)} 項，缺 {bad} 項")
     _, miss = evidence_numbers()
     print(f"證據摘錄的數字對證據筆記：對不到 {len(miss)} 個 {miss}")
-    banned = [w_ for w_ in ("全範圍", "P5-V", "P1-V", "PR #", "換算係數", "反推係數", "京") if w_ in text]
+    banned = [w_ for w_ in ("全範圍", "P5-V", "P1-V", "PR #", "換算係數", "反推係數", "京", "一致指向", "低於公開顆數比的下緣", "受頻寬限制」的方向", "驗證點中間值", "傾向偏高", "可能範圍大致") if w_ in text]
     print(f"不該出現的詞：{banned}")
     return bad + len(miss) + len(banned)
 
@@ -198,14 +198,41 @@ def v2_checks(f):
 
     def p(sc, g="VR200"):
         return P[(sc, "Astra", g, "ratio_occ")]
+    F = {}
+    with open(os.path.join(REPO, "data", "results", "rl_page_v2_fix.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            F[(r["scenario"], r["gen"], r["tier"], r["name"])] = float(r["value"])
+
+    def fv(sc):
+        return F[(sc, "VR200", "Astra", "ratio_occ")]
+    conc = [fv(f"conc_wait_{m}_{e}") for m in ("geomean", "median") for e in ("low", "base", "high")]
+    alls = [fv("wait_olmo3_h100adj"), p("roll_r_mid"), fv("wait_geomean"), fv("wait_median")] + conc
+    lo_all, hi_all = min(alls), max(alls)
+    SS = {}
+    with open(os.path.join(REPO, "data", "results", "rl_validate_step_sens.csv"), encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            if r["metric"] == "r_roll_step":
+                SS[(r["rls"], r["input"], r["end"])] = float(r["value"]) if r["value"][:1].isdigit() else r["value"]
 
     def d2(x):
         return f"{x:.2f}"
     out = [
-        ("v2 結論列", f"現行中心 {d2(p('base'))}　｜　若採用補證建議 {d2(p('roll_r_mid'))}（{d2(p('roll_r_high'))}–{d2(p('roll_r_low'))}）；再加併發上限 {d2(p('conc_8_r_mid'))}　｜　公開案例的顆數比：1 到 5"),
-        ("v2 結論措辭", "新證據一致指向現行中心偏低，但還不能確定是多少"),
-        ("v2 尚未採用", "建議值尚未採用，等判斷"),
-        ("v2 只加併發", f"時是 {d2(p('conc_8'))}；兩者同時是 {d2(p('conc_8_r_mid'))}"),
+        ("v2 結論列", f"現行中心 {d2(p('base'))}，可能偏低　｜　補證後各種取法的中心值都高於現行中心，落在 {d2(lo_all)}–{d2(hi_all)}（這是幾種取法並列，不是統計區間或外框；補證建議本身的區間是 {d2(p('roll_r_high'))}–{d2(p('roll_r_low'))}；未扣重複的上緣 {d2(p('conc_8_r_mid'))}）　｜　公開案例的顆數比：1 到 5　｜　補證建議尚未採用，等判斷"),
+        ("v2 N2", f"區間 {d2(min(conc))}–{d2(max(conc))} 只動 Olmo 同時在飛的步數與統計量；新三列的併發數固定在中心值"),
+        ("v2 N2 偏高", "差額中 H100 引擎偏差的部分沒有扣"),
+        ("v2 N1 第 4 節", "補證後各種取法的中心值都高於現行中心，落在"),
+        ("v2 建議 示意", "扣掉 H100 引擎偏差（示意，不能整個套用）"),
+        ("v2 建議 開啟", "要開啟併發上限才成立"),
+        ("v2 結論措辭 M2", f"現有驗證點傾向顯示現行中心 {d2(p('base'))} 可能偏低，但還不能確定，也不能確定低多少"),
+        ("v2 第三種成因 M2", "或驗證點的回應長度假設偏短"),
+        ("v2 M3 同在 H100", f"同在 H100 上，模型的現行中心是 {d2(p('base', 'H100'))}，若採用補證建議則是 {d2(p('roll_r_mid', 'H100'))}，都在 1 到 5 之內"),
+        ("v2 M1 中位數", f"取五列中位數 {d2(F[('wait_median', '', '', 'r_used')])} 時占用比 {d2(fv('wait_median'))}"),
+        ("v2 M1 幾何平均列", f"等待 1 − {f(F[('wait_geomean', '', '', 'r_used')])}{d2(fv('wait_geomean'))}"),
+        ("v2 M4 一致值", f"{d2(fv('conc_wait_geomean_base'))}（{d2(min(conc))}–{d2(max(conc))}）"),
+        ("v2 M7 示意", f"扣掉時約 {d2(fv('wait_olmo3_h100adj'))}（示意，FP8 點不能直接套到 BF16 rollout）"),
+        ("v2 S2 RollArt 環境", f"預測÷實際 {d2(F[('rollart_env', '', '', 'r_roll_step')])}"),
+        ("v2 S3 INTELLECT-3 FP8", f"改 FP8（Assumed，BF16 或 FP8）時 {SS[('intellect3', 'rs_infer_bpp', 'low')]:.3f}"),
+        ("v2 S3 RollArt FP8", f"改 FP8（Assumed，BF16 或 FP8）時 {SS[('rollart8b', 'rs_infer_bpp', 'low')]:.3f}"),
         ("v2 待判斷1", f"乙 {d2(p('roll_r_mid'))}（{d2(p('roll_r_high'))}–{d2(p('roll_r_low'))}）；H100 {d2(p('base', 'H100'))} → {d2(p('roll_r_mid', 'H100'))}、GB300 {d2(p('base', 'GB300'))} → {d2(p('roll_r_mid', 'GB300'))}"),
         ("v2 待判斷3", f"乙中心 {d2(p('step_2272'))}；步長 {f(float(K['step_430']['value']))} 秒時 {d2(p('step_430'))}、{f(float(K['step_12000']['value']))} 秒時 {d2(p('step_12000'))}"),
         ("v2 待判斷4", f"乙 {d2(p('conc_8'))}；丙 {d2(p('conc_8_r_mid'))}"),

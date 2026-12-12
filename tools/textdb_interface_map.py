@@ -22,6 +22,8 @@
             Interface 上的文字表頭常數（IF_HdrCost）經段 A 的「常數格已在文字模組」規則出值。
   operation 在 Interface／L1 上另有運算（不是單純引用）；名稱本身在計算頁時（RNG_StaleFlag）亦記此類
             段 2F 起：這類格的公式若已就地翻成某個模組的算式（格對照表 status=face），視為已在文字模組
+（段 G3）RNG_StaleFlag：值由程式檢查產生（tools/textdb_gov.py；資料在 data/gov/rng_*.csv），記成 rng.stale_flag；
+            分類欄照舊記活頁簿的事實（另有運算）。
 （治理欄名稱段）IFC_ 名稱的格：值取 data/names/_interface_gov.csv 同一列的欄位，記成 gov.<欄>[name=<介面名稱>]；
             分類欄照舊記活頁簿的事實（信心、用途、更新日在活頁簿是公式＝另有運算；層級是常數）。
 INDEX 的索引以活頁簿快取值計算（例：Unit_Cost 第 6 列的世代索引，常數），索引用到的格記在 index_from。
@@ -407,6 +409,8 @@ def build(xlsx):
     ncsv = names_csv_entries()
     srcs = src_records()
     gov = gov_table()
+    gov_ready = all(os.path.exists(rel(f"data/gov/{f}")) for f in ("rng_meta.csv", "rng_endpoints.csv", "rng_fingerprint.csv",
+                                                                   "checks_verify.csv"))
     name_rows, cell_rows = [], []
     for n in downstream_names():
         if n not in wb.names:
@@ -432,6 +436,9 @@ def build(xlsx):
                 grow = gov.get(r)
                 if grow is not None and role == f"by_name:{grow['ext_name']}":
                     tgt = f"gov.{GOV_FIELDS[n]}[name={grow['ext_name']}]"
+            elif n == "RNG_StaleFlag" and gov_ready:
+                # 段 G3：區間時效旗標由程式檢查出值（tools/textdb_gov.py rng_status()：端點版本、基準是否在區間內、輸入指紋）
+                tgt = "rng.stale_flag"
             elif cls == "forward" and fin and (fin[0], a1(fin[1], fin[2])) in tix:
                 mod, nm, co, why = tix[(fin[0], a1(fin[1], fin[2]))]
                 tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")

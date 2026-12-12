@@ -1,4 +1,4 @@
-"""核對強化學習算力頁（v2）上的每個數字都能在結果檔或輸入表找到（依頁面顯示的位數比對）。
+"""核對強化學習算力頁（v3；2026-12-12 改值後）上的每個數字都能在結果檔或輸入表找到（依頁面顯示的位數比對）。
 
 數字池：data/results/rl_*.csv、data/inputs 下所有 CSV 的 value／low／high、四個 rl 模組重算的全部值（含 ×100 的百分比），
 以及這些值兩兩相除、相乘（頁面上的比值與乘積，例如 160 ÷ 64）。比對不到的數字列出，交人工判讀（多半是章節號、年份、標籤）。
@@ -17,7 +17,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 from calc import load  # noqa: E402
 
-PAGE = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v2.html")
+PAGE = os.path.join(REPO, "docs", "reports", "20261212_強化學習算力_rollout對trainer_v3.html")
 EVID_DIR = os.path.join(REPO, "docs", "evidence", "20261212_RL算力補證")
 EVID = os.path.join(EVID_DIR, "v2頁_證據摘錄.csv")
 NUM_RE = r"(?<![A-Za-z_])[−-]?\d[\d,]*\.?\d*(?:e-?\d+)?"
@@ -150,7 +150,7 @@ def key_numbers():
         ("建議3 時間倍數", f"模型的 {f(cv('must_target', 'need_roll_time_mult'))} 倍"),
         ("建議3 步長", f"短於約 {f(cv('must_target', 'need_step_s'))} 秒"),
     ]
-    checks += v2_checks(f)
+    checks += v2_checks(f) + v3_checks(f)
     bad = 0
     for lab, s_ in checks:
         ok = s_ in text
@@ -159,7 +159,8 @@ def key_numbers():
     print(f"重點數字 {len(checks)} 項，缺 {bad} 項")
     _, miss = evidence_numbers()
     print(f"證據摘錄的數字對證據筆記：對不到 {len(miss)} 個 {miss}")
-    banned = [w_ for w_ in ("全範圍", "P5-V", "P1-V", "PR #", "換算係數", "反推係數", "京", "一致指向", "低於公開顆數比的下緣", "受頻寬限制」的方向", "驗證點中間值", "傾向偏高", "可能範圍大致") if w_ in text]
+    banned = [w_ for w_ in ("全範圍", "P5-V", "P1-V", "PR #", "換算係數", "反推係數", "京", "一致指向", "低於公開顆數比的下緣", "受頻寬限制」的方向", "驗證點中間值", "傾向偏高", "可能範圍大致",
+                            "尚未採用", "現行中心", "同量級或偏低", "涵蓋 1 到 3.7", "並列最敏感", "wait_roll_total（", "原本算出", "並不完全一致") if w_ in text]
     print(f"不該出現的詞：{banned}")
     return bad + len(miss) + len(banned)
 
@@ -217,28 +218,12 @@ def v2_checks(f):
     def d2(x):
         return f"{x:.2f}"
     out = [
-        ("v2 結論列", f"現行中心 {d2(p('base'))}，可能偏低　｜　補證後各種取法的中心值都高於現行中心，落在 {d2(lo_all)}–{d2(hi_all)}（這是幾種取法並列，不是統計區間或外框；補證建議本身的區間是 {d2(p('roll_r_high'))}–{d2(p('roll_r_low'))}；未扣重複的上緣 {d2(p('conc_8_r_mid'))}）　｜　公開案例的顆數比：1 到 5　｜　補證建議尚未採用，等判斷"),
-        ("v2 N2", f"區間 {d2(min(conc))}–{d2(max(conc))} 只動 Olmo 同時在飛的步數與統計量；新三列的併發數固定在中心值"),
-        ("v2 N2 偏高", "差額中 H100 引擎偏差的部分沒有扣"),
-        ("v2 N1 第 4 節", "補證後各種取法的中心值都高於現行中心，落在"),
-        ("v2 建議 示意", "扣掉 H100 引擎偏差（示意，不能整個套用）"),
-        ("v2 建議 開啟", "要開啟併發上限才成立"),
-        ("v2 結論措辭 M2", f"現有驗證點傾向顯示現行中心 {d2(p('base'))} 可能偏低，但還不能確定，也不能確定低多少"),
-        ("v2 第三種成因 M2", "或驗證點的回應長度假設偏短"),
-        ("v2 M3 同在 H100", f"同在 H100 上，模型的現行中心是 {d2(p('base', 'H100'))}，若採用補證建議則是 {d2(p('roll_r_mid', 'H100'))}，都在 1 到 5 之內"),
-        ("v2 M1 中位數", f"取五列中位數 {d2(F[('wait_median', '', '', 'r_used')])} 時占用比 {d2(fv('wait_median'))}"),
-        ("v2 M1 幾何平均列", f"等待 1 − {f(F[('wait_geomean', '', '', 'r_used')])}{d2(fv('wait_geomean'))}"),
-        ("v2 M4 一致值", f"{d2(fv('conc_wait_geomean_base'))}（{d2(min(conc))}–{d2(max(conc))}）"),
-        ("v2 M7 示意", f"扣掉時約 {d2(fv('wait_olmo3_h100adj'))}（示意，FP8 點不能直接套到 BF16 rollout）"),
         ("v2 S2 RollArt 環境", f"預測÷實際 {d2(F[('rollart_env', '', '', 'r_roll_step')])}"),
         ("v2 S3 INTELLECT-3 FP8", f"改 FP8（Assumed，BF16 或 FP8）時 {SS[('intellect3', 'rs_infer_bpp', 'low')]:.3f}"),
         ("v2 S3 RollArt FP8", f"改 FP8（Assumed，BF16 或 FP8）時 {SS[('rollart8b', 'rs_infer_bpp', 'low')]:.3f}"),
-        ("v2 待判斷1", f"乙 {d2(p('roll_r_mid'))}（{d2(p('roll_r_high'))}–{d2(p('roll_r_low'))}）；H100 {d2(p('base', 'H100'))} → {d2(p('roll_r_mid', 'H100'))}、GB300 {d2(p('base', 'GB300'))} → {d2(p('roll_r_mid', 'GB300'))}"),
-        ("v2 待判斷3", f"乙中心 {d2(p('step_2272'))}；步長 {f(float(K['step_430']['value']))} 秒時 {d2(p('step_430'))}、{f(float(K['step_12000']['value']))} 秒時 {d2(p('step_12000'))}"),
-        ("v2 待判斷4", f"乙 {d2(p('conc_8'))}；丙 {d2(p('conc_8_r_mid'))}"),
         ("v2 舉例不是外框 16.3", f"tok 為 {f(float(X[('effstep_isl_max', 'VR200', 'Astra', 'ratio_occ')]))}。"),
         ("v2 舉例不是外框", "舉例，不是外框"),
-        ("v2 並列最敏感", "並列最敏感"),
+        ("v3 最敏感", "最敏感（高低端相差"),
         ("v2 記帳規則", "全算 rollout 占用"),
     ]
     for k in ("intellect3", "llamarl405", "rollart8b"):
@@ -250,6 +235,71 @@ def v2_checks(f):
         out.append((f"v2 總表 {k} trainer 占用基準", f"{d2(occ)}（對 learner × 忙碌比例"))
     out.append(("v2 總表 R1-Zero 合計", f"合計 {d2(float(VA[('r_total', 'r1zero')]))}"))
     return [x for x in out if x[1]]
+
+
+def v3_checks(f):
+    """v3 結論區：採用值、改值前、H100、各層區間、限制與對照表的數字，從結果檔取值、照頁面格式化。"""
+    def rd(fn):
+        with open(os.path.join(REPO, "data", "results", fn), encoding="utf-8") as fh:
+            return list(csv.DictReader(fh))
+    CS = {(r["scenario"], r["gen"], r["tier"], r["name"]): r["value"] for r in rd("rl_consistent_cases.csv")}
+    C = {(r["case"], r["gen"], r["tier"], r["name"]): r["value"] for r in rd("rl_compute_cases.csv")}
+
+    def cs(sc, g="VR200", t="Astra"):
+        return float(CS[(sc, g, t, "ratio_occ")])
+
+    def cc(case, g="VR200"):
+        return float(C[(case, g, "Astra", "ratio_occ")])
+
+    def d2(x):
+        return f"{x:.2f}"
+    mv = load("rl_compute", REPO)
+    vv = mv.compute()
+    inf = [cs(f"inflight_{m}_{e}") for m in ("geomean", "median") for e in ("low", "base", "high")]
+    return [
+        ("v3 採用值", f"採用值 {d2(vv['ratio_occ'][('Astra', 'VR200')])}（rollout 以 VR200 NVFP4 峰值口徑算、trainer 以 VR200 FP8 峰值口徑算）"),
+        ("v3 改值前", f"改值前 {d2(cs('before'))}"),
+        ("v3 H100", f"同在 H100 上 {d2(cs('master', 'H100'))}（改值前 {d2(cs('before', 'H100'))}；rollout 與 trainer 都是 H100 FP8 峰值口徑）"),
+        ("v3 顆數比", "公開案例的顆數比：1 到 5（多數是 Hopper 世代）"),
+        ("v3 只動等待", f"時 {d2(cs('wait_low'))}–{d2(cs('wait_high'))}；"),
+        ("v3 只動上限", f"條時 {d2(cs('cap_high'))}–{d2(cs('cap_low'))}；"),
+        ("v3 只動步長", f"秒時 {d2(cs('step_high'))}–{d2(cs('step_low'))}；"),
+        ("v3 Olmo 步數", f"{d2(min(inf))}–{d2(max(inf))}。"),
+        ("v3 層 效率", f"只動效率 {f(cc('eff_min'))}–{f(cc('eff_max'))}；"),
+        ("v3 層 效率加等待", f"效率加等待 {f(cc('effwait_min'))}–{f(cc('effwait_max'))}；"),
+        ("v3 層 加步長", f"再加步長 {f(cc('effwaitstep_min'))}–{f(cc('effwaitstep_max'))}；"),
+        ("v3 層 加上限", f"再加併發上限 {f(cc('effwaitstepcap_min'))}–{f(cc('effwaitstepcap_max'))}。"),
+        ("v3 限制 最一致", "是幾種取法裡邏輯最一致的，不代表最準。"),
+        ("v3 限制 偏差", "沒有扣掉 H100 批次引擎本身的偏差，可能偏高。"),
+        ("v3 限制 Hopper", "一級模型在 VR200 上沒有任何 rollout 實測"),
+        ("v3 限制 長度", f"改值前的 {d2(cs('before'))} 反而接近"),
+        ("v3 限制 區間", "完整區間有多寬目前不知道"),
+        ("v3 對照 改值前", f"{d2(cs('before'))}{d2(cs('before', 'H100'))}"),
+        ("v3 對照 示意", f"{d2(cs('before_h100adj'))}{d2(cs('before_h100adj', 'H100'))}"),
+        ("v3 對照 Olmo", f"{d2(cs('before_wait_olmo3'))}{d2(cs('before_wait_olmo3', 'H100'))}"),
+        ("v3 對照 幾何", f"{d2(cs('before_wait_geomean'))}{d2(cs('before_wait_geomean', 'H100'))}"),
+        ("v3 對照 中位", f"{d2(cs('before_wait_median'))}{d2(cs('before_wait_median', 'H100'))}"),
+        ("v3 對照 採用", f"{d2(cs('master'))}{d2(cs('master', 'H100'))}"),
+        ("v3 對照 不開上限", f"{d2(cs('nocap'))}{d2(cs('nocap', 'H100'))}"),
+        ("v3 對照 上緣", f"{d2(cs('before_cap_wait_upper'))}{d2(cs('before_cap_wait_upper', 'H100'))}"),
+        ("v3 等待合計", f"＝{f(vv['roll_wait'][('Astra',)])}（區間"),
+        ("v3 二到四級等待", f"不加上限的幾何平均推得的 {f(vv['roll_wait'][('Sol',)])}"),
+        ("v3 不是直接證據", "不是直接證據"),
+        ("v3 r1 做法偏低", f"二級 {d2(cs('r1_lowtier_capwait_nocap', t='Sol'))}、三級 {d2(cs('r1_lowtier_capwait_nocap', t='Terra'))}、四級 {d2(cs('r1_lowtier_capwait_nocap', t='Luna'))}，偏低"),
+        ("v3 上限 32.9", f"{d2(cs('cap_all_tiers_high', t='Sol'))}／{d2(cs('cap_all_tiers_high', t='Terra'))}／{d2(cs('cap_all_tiers_high', t='Luna'))}"),
+        ("v3 N4 表頭", "VR200（除末列外為一級）"),
+        ("v3 N4 H100 標等級", f"二級 {d2(cs('cap_all_tiers', 'H100', 'Sol'))}、三級 {d2(cs('cap_all_tiers', 'H100', 'Terra'))}、四級 {d2(cs('cap_all_tiers', 'H100', 'Luna'))}"),
+        ("v3 N1 E6", f"算出每顆 {f(vv['batch_engine'][('Astra', 'VR200')])} 條（改值前 {f(float(CS[('before', 'VR200', 'Astra', 'batch')]))}）"),
+        ("v3 N1 E3", f"rollout 有效時間比約 {f(vv['roll_eff_s'][('Astra', 'H100')] / vv['roll_eff_s'][('Astra', 'GB200')], 2)} 倍"),
+        ("v3 S3 門檻", f"一級 VR200 降到約 {d2(cs('cap_high'))}；若只有"),
+        ("v3 S5 方向佐證", "方向佐證（不是驗證）"),
+        ("v3 再調", "什麼觀察會讓我們改回去或再調"),
+        ("v3 只對一級開", "併發上限只對一級開；二到四級沒有直接證據。"),
+        ("v3 二到四級情境", f"比照一級套 8 條時 {d2(cs('cap_all_tiers', t='Sol'))}／{d2(cs('cap_all_tiers', t='Terra'))}／{d2(cs('cap_all_tiers', t='Luna'))}"),
+    ] + [
+        (f"v3 四等級 {t} {g}", f"{d2(cs('before', g, t))} → {d2(cs('master', g, t))}")
+        for t in ("Astra", "Sol", "Terra", "Luna") for g in ("VR200", "GB300", "H100")
+    ]
 
 
 if __name__ == "__main__":

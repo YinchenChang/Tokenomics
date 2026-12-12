@@ -55,23 +55,31 @@ def test_wait_input_equals_derivation():
 
 def test_inputs_ranges(rc):
     ri = rc.ext["rl_inputs"].inputs
-    cap = ri["rl_conc_cap"]["cells"][()]
+    cap = ri["rl_conc_cap"]["cells"][("Astra",)]
     assert cap["_value"] == 8 and float(cap["low"]) <= 6.4 and float(cap["high"]) >= 12.8
     assert "Analogy" in cap["_tags"]
+    # chat 端 2026-12-12 裁定：只有一級開上限；二到四級不開、說明欄寫明待判斷與比照一級時的值
+    on = ri["rl_conc_cap_on"]["cells"]
+    assert on[("Astra",)]["_value"] == 1
+    for t in ("Sol", "Terra", "Luna"):
+        assert on[(t,)]["_value"] == 0, t
+        assert "待判斷" in ri["rl_conc_cap"]["cells"][(t,)]["note_zh"], t
     st = ri["rl_step_s"]["cells"][()]
     assert (float(st["low"]), float(st["high"])) == (430, 12000)
     assert close(st["_value"], (430 * 12000) ** 0.5, 1e-12)
-    for n in ("rl_step_s", "rl_wait_roll_total", "rl_conc_cap", "rl_conc_cap_on"):
-        assert "改值前" in ri[n]["cells"][()]["note_zh"], n
+    for n, c in (("rl_step_s", ()), ("rl_wait_roll_total", ()), ("rl_conc_cap", ("Astra",)), ("rl_conc_cap_on", ("Astra",))):
+        assert "改值前" in ri[n]["cells"][c]["note_zh"], n
     assert "2095.7099035887577" in st["note_zh"] and "366.0" in st["note_zh"]
 
 
 def test_cap_switch(rc):
     v = rc.values
-    assert v["conc_cap_on"][()] == 1
+    dims = rc.dims_of("batch")
     for c, b in v["batch"].items():
-        assert b == min(v["batch_engine"][c], v["conc_cap"][()]), c
-    v0 = rc.compute({"conc_cap_on": {(): 0.0}})
+        t = dict(zip(dims, c))["tier"]
+        want = min(v["batch_engine"][c], v["conc_cap"][(t,)]) if v["conc_cap_on"][(t,)] == 1 else v["batch_engine"][c]
+        assert b == want, c
+    v0 = rc.compute({"conc_cap_on": {k: 0.0 for k in v["conc_cap_on"]}})
     for c, b in v0["batch"].items():
         assert b == v0["batch_engine"][c], c
     rc.compute()
@@ -103,3 +111,12 @@ def test_layers_contain_center(rc):
         for lay in ("eff", "effwait", "effwaitstep", "effwaitstepcap"):
             lo, hi = float(R[(f"{lay}_min", g, "Astra", "ratio_occ")]), float(R[(f"{lay}_max", g, "Astra", "ratio_occ")])
             assert lo <= b * (1 + 1e-12) and b <= hi * (1 + 1e-12), (g, lay)
+
+
+def test_cap_all_tiers_scenario():
+    """二到四級比照一級套 8 條的情境保留（chat 端裁定的說明欄引用的值）。"""
+    R = {(r["scenario"], r["gen"], r["tier"], r["name"]): r["value"] for r in read("rl_consistent_cases.csv") if r["name"] == "ratio_occ"}
+    R = {k: float(x) for k, x in R.items() if x[:1].isdigit()}
+    for t in ("Sol", "Terra", "Luna"):
+        assert R[("cap_all_tiers", "VR200", t, "ratio_occ")] > R[("master", "VR200", t, "ratio_occ")], t
+    assert R[("cap_all_tiers", "VR200", "Astra", "ratio_occ")] == R[("master", "VR200", "Astra", "ratio_occ")]

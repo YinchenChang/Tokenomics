@@ -15,8 +15,8 @@ wait_env,,rl_inputs.rl_wait_env,%,rollout 等環境比例＝rl_inputs.rl_wait_en
 wait_sched,,rl_inputs.rl_wait_sched,%,rollout 排程空檔比例＝rl_inputs.rl_wait_sched
 wait_sync,,rl_inputs.rl_wait_sync,%,rollout 權重同步比例＝rl_inputs.rl_wait_sync
 borrow_frac,,rl_inputs.rl_borrow_frac,%,rollout 可借用離峰比例＝rl_inputs.rl_borrow_frac（只作顯示）
-conc_cap,,rl_inputs.rl_conc_cap,條/GPU,每顆 GPU 同時最多幾條軌跡＝rl_inputs.rl_conc_cap（改值 2026-12-12（強化學習占用比一致做法） 新增）
-conc_cap_on,,rl_inputs.rl_conc_cap_on,選擇,併發上限開關（1＝開）＝rl_inputs.rl_conc_cap_on（改值 2026-12-12（強化學習占用比一致做法） 新增）
+conc_cap,tier,rl_inputs.rl_conc_cap,條/GPU,每顆 GPU 同時最多幾條軌跡＝rl_inputs.rl_conc_cap（改值 2026-12-12（強化學習占用比一致做法） 新增）；帶等級維度（chat 端 2026-12-12 裁定：只有一級開上限）
+conc_cap_on,tier,rl_inputs.rl_conc_cap_on,選擇,併發上限開關（1＝開）＝rl_inputs.rl_conc_cap_on（改值 2026-12-12（強化學習占用比一致做法） 新增）；帶等級維度（chat 端 2026-12-12 裁定：只有一級開上限）
 wait_roll_total,,rl_inputs.rl_wait_roll_total,%,rollout 等待合計＝rl_inputs.rl_wait_roll_total（改值 2026-12-12（強化學習占用比一致做法） 新增）
 in_turn,tier,isl / turns,tok,每回合新輸入（假設各回合平均分配）
 out_turn,tier,osl / turns,tok,每回合輸出（假設各回合平均分配）

@@ -104,7 +104,7 @@ def test_engine_reuse_reproduces_perf_batch(rc):
     """把長度換回 perf_batch 的值（單回合）時，批次引擎的每 M token GPU 秒與 perf_batch 逐格相同。"""
     pb = rc.ext["perf_batch"].values
     ov = {"isl": dict(pb["isl"]), "osl": dict(pb["osl"]), "turns": {(): 1.0}, "prefix_shared": {(): 0.0},
-          "slo_tps": dict(pb["slo_tps"]), "conc_cap_on": {(): 0.0}}   # 不加併發上限時才與 perf_batch 相同
+          "slo_tps": dict(pb["slo_tps"]), "conc_cap_on": {k: 0.0 for k in rc.values["conc_cap_on"]}}   # 不加併發上限時才與 perf_batch 相同
     v = rc.compute(ov)
     for n in ("gpu_s_per_m_prefill", "gpu_s_per_m_decode", "gpu_s_per_m_cached", "flops_decode_g", "flops_prefill_g", "batch"):
         for c, x in pb[n].items():

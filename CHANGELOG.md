@@ -9,6 +9,21 @@
 - 算式：`batch_engine`＝@perf_batch.batch；`batch`＝開關開時 min(batch_engine, conc_cap)；`roll_wait`＝wait_roll_total（原為三個分項相加，改列 `roll_wait_parts`；差額 `roll_wait_gap`）；`cap_binds`。
 - 結果：一級 VR200 rollout ÷ trainer（占用）0.781 → 2.314；同在 H100 上 1.257 → 1.817。工具：`tools/rl_before.py`（改值前狀態；`rl_3b_proposal.csv`、`rl_page_v2_fix.csv` 逐格不變）、`tools/rl_consistent_cases.py`（推導核對與對照情境）；`tools/rl_cases.py` 的等待改為兩項並新增「加步長」「加併發上限」兩層區間。
 - 驗收：`tests/calc` 659 通過、2 暫停（v2 頁重產與對數；v2 是改值前的快照）。
+- r1（chat 端裁定）：併發上限帶等級維度，只有一級開（8 條）；二到四級不開（無對應證據，待判斷；比照一級時 VR200 3.64／4.71／7.74，情境 `cap_all_tiers`）。二到四級 VR200：0.725／0.716／0.706 → 1.064／1.051／1.038。併入 master d959427，`rl_nonnv.csv` 以工具重產（同時反映 #250 與本項）。
+
+## 2026-12-12 各晶片產出頁 v2（呈現；不改數值；疊在改值 PR #250 上）
+
+- 分支 `claude/stage1-html-v2`；報告 `docs/reports/20261212_第1階段_各晶片產出_v2.md`；頁面 `docs/reports/20261212_第1階段_各晶片產出_v2.html`（v1 移 `docs/reports/_舊版/`）。**不自行合併**。
+- 內容：結論寫明 2026-12-12 改值與改前改後；加入 Rubin Ultra（Analogy、無獨立區間）；窄複核 P9-V 六項建議（含 `calib_fit_settings.csv` 來源欄依更正例外改寫、`dims.csv`／`evidence_inferencex.csv`／`modules.csv` 說明文字、校準台檢視頁重產；結果檔 0 變動）。
+- 新增核對程式 `tools/stage1_html_check.py`（頁面數字 1,496 個，找不到 0）與 `tests/calc/test_stage1_html_v2.py`；`pytest tests/calc` 656 passed。
+
+## 2026-12-12 改值：非 NVIDIA 借用效率改 8 位元等價基準（文字資料庫 `perf_nonnv`；判斷類，Andy 2026-12-12 21:49 決定；Excel 不涉及）
+
+- 分支 `claude/value-nonnv-eta8`；工作單 `docs/workorders/20261212_改值_非NVIDIA借用效率8位元基準.md`；報告 `docs/reports/20261212_改值_非NVIDIA借用效率8位元基準.md`。**不自行合併**（chat 端派未參與代理核對後合併）。
+- `perf_nonnv`：新增開關 `eta8_apply`（Trainium3、Trainium2 借 GB300＝1）與算式 `eta8_*`、`eta_basis_x`；`eta_d` 改為 `calib_eta_d * eta_basis_x * h_etad * prod_derate`（不再沿用 `@perf.eta_d`）。倍數 1.370＝GB300 峰值比 3（15 ÷ 5 PF）÷ 同互動度 93 tok/s/user 的每顆吞吐比 2.189（12,534 ÷ 5,725）。`calib_eta_d` 的值、區間、標記、來源不變，說明欄原文保留並附加改值說明。
+- 每 GW 每年（萬兆 token）：Trainium3 一級 1.03→1.36、二級 5.24→6.80（區間 3.86–17.01→4.43–17.01）、三級 8.44→10.99、四級 22.03→28.53；Trainium2 合併二級 3.41→3.90、三級 4.33→4.97、四級 14.12→16.12，一級仍達不到首 token 時間、上緣 1.21→1.58。與改值前敏感度結果檔 120 格逐格相同。TPU v7、NVIDIA、其他模組 0 變動。
+- 連帶：`rl_nonnv.csv`（強化學習 rollout，Trainium3／Trainium2 借 GB300 的 144 格）與強化學習算力頁 v2 兩列；perf_nonnv 檢視頁重產。敏感度情境 `perf_nonnv_eta8` 改為反向對照「若仍按 4 位元峰值比例借用」。
+- 驗收：`pytest tests/calc` 653 passed；凍結基線 `tests/calc/baseline_v22_6/` 不動。
 
 ## 20261212_Tokenomics_v22.6.xlsx（取代 v22.5；**修補版：只新增 DB_Evidence E583–E586 與 Decisions SL76-01；所有模型數值、公式、具名範圍、藍字輸入、SRC 值欄不變**）
 

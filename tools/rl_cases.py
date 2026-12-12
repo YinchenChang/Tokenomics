@@ -350,8 +350,12 @@ def main():
                 ov[nm] = {c: end_value(row, case) for c, row in mn.inputs[nm]["cells"].items()}
         v0 = mn.compute(ov)
         ov["ttft_ok"] = {c: "是" for c in v0["ttft_ok"]}   # 強化學習 rollout 沒有首 token 時間上限
-        if b["conc_cap_on"][()] == 1:   # 改值 2026-12-12：與 rl_compute 相同，批次加每顆同時軌跡上限
-            ov["batch"] = {c: min(x, b["conc_cap"][()]) for c, x in v0["batch"].items()}
+        # 改值 2026-12-12：與 rl_compute 相同，開關開的等級（只有一級）批次加每顆同時軌跡上限
+        bd = mn.dims_of("batch")
+        ov["batch"] = {}
+        for c_, x_ in v0["batch"].items():
+            t_ = dict(zip(bd, c_))["tier"]
+            ov["batch"][c_] = min(x_, b["conc_cap"][(t_,)]) if b["conc_cap_on"][(t_,)] == 1 else x_
         v = mn.compute(ov)
         ndims = mn.dims_of("gpu_s_per_m_decode")
         for c, dec in v["gpu_s_per_m_decode"].items():

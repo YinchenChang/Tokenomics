@@ -1,0 +1,7 @@
+name,value,unit,tag,low,high,source,date,note_zh
+fit_floor_ratio,0.001,x,Decision,,,建置代理設定（擬合方法）,,模型在某點 SLO 不可達（預測 0）時，該點殘差以「模型÷實測＝此值」計，讓擬合把參數推回可達區；不影響可達點
+fit_grid_n,25,格,Decision,,,建置代理設定（擬合方法）,,先在對數格點粗搜（每個參數幾格），再用最小平方法細修
+fit_grid_eta_lo,0.1,x 現值,Decision,,,建置代理設定（擬合方法）,,η_d 粗搜下限（現值的倍數）
+fit_grid_eta_hi,30,x 現值,Decision,,,建置代理設定（擬合方法）,,η_d 粗搜上限（現值的倍數）
+fit_grid_lat_lo,0.01,x 現值,Decision,,,建置代理設定（擬合方法）,,每層延遲粗搜下限（現值的倍數）
+fit_grid_lat_hi,3,x 現值,Decision,,,建置代理設定（擬合方法）,,每層延遲粗搜上限（現值的倍數）

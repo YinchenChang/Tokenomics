@@ -143,3 +143,5 @@ cost,Base,2,基準,v22.6 DC_Cost 成本情境；Inputs 第 E 欄,
 cost,High,3,高成本,v22.6 DC_Cost 成本情境；Inputs 第 F 欄,
 vendor,OpenAI,1,OpenAI,段 1E training_cards（預訓練規格卡，各家一級模型）,
 vendor,Anthropic,2,Anthropic,段 1E training_cards（預訓練規格卡，各家一級模型）,
+pbx,VR200_Sol_fp8,1,VR200 NVL72 · Sol（FP8 rollout 情境）,v22.6 Perf_Batch W 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Sol
+pbx,VR200_Astra_fp8,2,VR200 NVL72 · Astra（FP8 rollout 情境）,v22.6 Perf_Batch X 欄（只供敏感度情境：Sens_Train W59:X62 讀取；不進任何 IF_／L1_ 輸出）,gen=VR200;tier=Astra

@@ -154,9 +154,9 @@ IF_UtilActual,textdb:alloc_in.al_utilactual,轉接,1/1,
 IF_UtilActual_Hi,textdb:alloc_in.al_utilactual_hi,轉接,1/1,
 IF_UtilActual_Lo,textdb:alloc_in.al_utilactual_lo,轉接,1/1,
 IF_WarrantyYrs,textdb:inputs_global.ig_warranty_yr,轉接,1/1,
-L1_Ans3,xlsx:v22.6,轉接,3/5,L1
-L1_Ans3_Hi,xlsx:v22.6,另有運算,2/5,L1
-L1_Ans3_Lo,xlsx:v22.6,另有運算,2/5,L1
+L1_Ans3,textdb:alloc.al_rd_cost;alloc_sens.l1_rd_cost_sens_min;alloc_sens.l1_rd_cost_sens_max;src.SRC_Demand.SRC_DEM_006,轉接,5/5,
+L1_Ans3_Hi,textdb:alloc_sens.l1_rd_cost_sens_max;alloc_sens.l1_rd_cost_sens_min;src.SRC_Demand.SRC_DEM_006,另有運算,5/5,
+L1_Ans3_Lo,textdb:alloc_sens.l1_rd_cost_sens_min;alloc_sens.l1_rd_cost_sens_max;src.SRC_Demand.SRC_DEM_006,另有運算,5/5,
 L1_FacCapexMW,textdb:dc_cost.dcc_facility_capex_per_mw;dc_cost.dcc_fac_capex_mw_ext_lo;dc_cost.dcc_fac_capex_mw_ext_hi,轉接,5/5,
 L1_GPUhr_GB200,textdb:dc_cost.dcc_gpu_hr_econ;src.SRC_DC.SRC_DC_012,轉接,5/5,
 L1_GPUhr_GB200_vsCW,textdb:dc_cost.dcc_gpu_hr_econ;dc_cost.dcc_gpu_hr_gb200_vs_cw_ext,轉接,5/5,

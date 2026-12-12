@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "f5e4ebf83a380d868ab5b18688e9e2a750dc7ad6",
+ "github_sha": "f5e4ebf83a380d868ab5b18688e9e2a750dc7ad6",
+ "ref": "refs/heads/claude/rl-page-v2",
+ "event": "push",
+ "run_id": 48949132435,
+ "run_number": 986,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 150551905770,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-12T10:00:02Z",
+   "completed_at": "2026-12-12T10:00:56Z",
+   "seconds": 54,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150551905957,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-12T11:00:04Z",
+   "completed_at": "2026-12-12T11:48:44Z",
+   "seconds": 2920,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150620315927,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-12T13:28:33Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-12T13:28:44Z",
+ "errors": []
+}

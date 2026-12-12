@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "93ed236d0d32c0a1ee935e9a8f7d2a5ac5d39b2f",
+ "github_sha": "93ed236d0d32c0a1ee935e9a8f7d2a5ac5d39b2f",
+ "ref": "refs/heads/claude/textdb-allocC",
+ "event": "push",
+ "run_id": 48958528606,
+ "run_number": 1023,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 150582080864,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-12T12:16:20Z",
+   "completed_at": "2026-12-12T13:15:31Z",
+   "seconds": 3551,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150582081117,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-12T12:22:58Z",
+   "completed_at": "2026-12-12T12:24:01Z",
+   "seconds": 63,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150645890690,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-12T14:15:14Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-12T14:15:26Z",
+ "errors": []
+}

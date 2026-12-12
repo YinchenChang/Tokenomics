@@ -231,6 +231,37 @@ class RuleTr:
                 xs += [self.cell(s_, c, r, depth) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)
                        if self.wb.formula(s_, c, r) is not None]
             return "(" + " + ".join(f"where(isnum({x}), 1, 0)" for x in xs) + ")"
+        if f in ("COUNTIF", "COUNTIFS") and len(args) % 2 == 0:
+            # 數「等於某段文字」的格：逐格寫成 where(x == "文字", 1, 0) 相加。
+            # 第二組以後的條件若是對版面常數（表頭的層級索引，不在文字資料庫）的大小比較，抽取時就地判定（哪些欄算在內）。
+            areas = [self.area(a, sh) for a in args[0::2]]
+            crits = args[1::2]
+            n = (areas[0][3] - areas[0][1] + 1) * (areas[0][4] - areas[0][2] + 1)
+            terms = []
+            for i in range(n):
+                conds, keep = [], True
+                for (s_, c1, r1, c2, r2), cr in zip(areas, crits):
+                    w = c2 - c1 + 1
+                    c, r = c1 + i % w, r1 + i // w
+                    if cr[0] != "str":
+                        raise Untranslatable(f"{f} 的條件不是文字")
+                    t = cr[1].strip('"')
+                    m = re.fullmatch(r"(<=|>=|<|>)(-?[0-9.]+)", t)
+                    if m:
+                        v = self.wb.value(s_, c, r)
+                        raw = self.wb.formula(s_, c, r)
+                        if (s_, M.a1(c, r)) in self.tix or (isinstance(raw, str) and raw.startswith("=")) or not isinstance(v, (int, float)):
+                            raise Untranslatable(f"{f} 的大小條件不是對版面常數")
+                        x = float(m.group(2))
+                        keep = keep and {"<=": v <= x, ">=": v >= x, "<": v < x, ">": v > x}[m.group(1)]
+                        self.consts.append(f"版面常數 {s_}!{M.a1(c, r)}={v!r} 就地判定「{t}」")
+                    elif t.startswith(("<", ">", "=")) or "*" in t or "?" in t:
+                        raise Untranslatable(f"{f} 的條件 {t}")
+                    else:
+                        conds.append(f'{self.cell(s_, c, r, depth)} == "{t}"')
+                if keep:
+                    terms.append(f"where(and({', '.join(conds)}), 1, 0)" if len(conds) > 1 else f"where({conds[0]}, 1, 0)")
+            return "(" + " + ".join(terms) + ")" if terms else "0"
         if f == "IFERROR" and len(args) == 2:
             # 規則裡不設「出錯時的替代值」：算不出來就讓這條檢查報錯（比活頁簿嚴格）
             self.consts.append("IFERROR 的替代值不搬（算不出來＝檢查報錯）")
@@ -381,7 +412,7 @@ def extract_checks(wb, tr, cellmap):
             ex = tr.formula("Checks", raw)
         except Untranslatable as e:
             return None, str(e)
-        if len(ex) > 20000:
+        if len(ex) > 2000000:
             return None, "展開後過長（引用鏈經過多層尚未就地翻譯的介面格）"
         rules.append({"check_id": cid, "cell": f"Checks!{a}", "role": role, "expr": ex,
                       "consts": "；".join(dict.fromkeys(tr.consts)),
@@ -620,9 +651,6 @@ OVERRIDE = {
     "I2": ("pending", "", "DB_Evidence 頁未搬"),
     "I3": ("pending", "", "L1 頁 P 欄（與外部區間比較的判讀文字）未搬：屬 L1 的說明欄，要等 L1 剩餘欄位搬完"),
     "H3": ("pending", "", "L1 頁第 5–200 列全部列的 D、E、F 三欄順序檢查；目前只有下游名稱的 L1 列有文字資料庫位置，未涵蓋全部列"),
-    "K3": ("pending", "", "Interface 第 289–310 列的四層瀑布自我檢查格尚未就地翻成算式（展開後過長）"),
-    "B27": ("pending", "", "要數 Perf 第 90 列（綁定約束文字）是『SLO 不可達』的欄數；可寫成逐欄規則，本段未做"),
-    "B70": ("pending", "", "要數 Harness 第 152 列是『無合格』的任務數；可寫成逐欄規則，本段未做"),
     "B65": ("partial", None, "B 欄讀的 Har_In 第 77–80 列（METR 隱含 β，顯示用公式）未搬"),
     "B68": ("pending", "", "Sens_Har 頁未搬"),
 }

@@ -254,13 +254,49 @@ def deps_table():
     return out
 
 
+# 活頁簿 Checks D97:D99 三個合計各加了哪些檢查（編號照活頁簿；RG2／RG3 兩條取較大者）
+TOTALS = {
+    "GOV_Errors": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10", "E11", "E12", "E13", "H1", "H2", "X1", "X7",
+                   "K2", "K3", "Z1", "Z2", "Z3a", "Z3b", "Z3c", "Z3d", "Z4a", "Z4b"],
+    "GOV_Warnings": ["W1", "W2", "H3", "K1", "M1", "M2", "M3", "M4", "RG1", "RG2|RG3", "RG4", "P1", "Z4c", "Z4d"],
+    "GOV_Info": ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "K4", "K5", "K6", "K7", "M5"],
+}
+
+
+def gov_totals(g, max_row=None):
+    """三個合計：把各條程式檢查的筆數照活頁簿的清單相加。回傳 {合計名: (已算出的合計, [還沒有程式檢查的編號])}。
+    活頁簿寫死為 0 或已不適用的（E11、E13）與由既有測試守護的（X1）以 0 計。"""
+    c = dict(counts(g, max_row))
+    c["E7"] = src_same_key_count()
+    c.update({"E11": 0, "E13": 0, "X1": 0})
+    rs = g.rng_status()
+    c.update({"RG1": int(rs["rng_version"] != rs["rng_current"]), "RG2": int(rs["out_count"] > 0),
+              "RG3": int(rs["fp_mismatch"] > 0)})
+    for r in g.checks():
+        if r["role"] == "count" and r["error"] is None:
+            c[r["check_id"]] = r["value"]
+    out = {}
+    for name, ids in TOTALS.items():
+        tot, missing = 0, []
+        for i in ids:
+            parts = i.split("|")
+            if all(p in c for p in parts):
+                tot += max(c[p] for p in parts)
+            else:
+                missing.append(i)
+        out[name] = (tot, missing)
+    return out
+
+
 def report(g):
-    return {"counts": counts(g), "E7": src_same_key_count()}
+    return {"counts": counts(g), "E7": src_same_key_count(), "totals": gov_totals(g)}
 
 
 def summary(g):
     c = counts(g)
     yield ("治理計數（Gov_Map 登錄資料）：" + "、".join(f"{k}={v}" for k, v in c.items()) + f"、E7={src_same_key_count()}")
+    for name, (tot, missing) in gov_totals(g).items():
+        yield f"{name}：已有程式檢查的項目合計 {tot:g}" + (f"；尚無程式檢查：{'、'.join(missing)}" if missing else "")
 
 
 def main(argv=None):

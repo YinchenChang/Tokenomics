@@ -157,7 +157,7 @@ def test_checks_rules_cellwise(wv, gov):
     bad = [(c["cell"], c["value"], ws[c["cell"].split("!")[1]].value, c["error"]) for c in res
            if c["error"] or not _same(c["value"], ws[c["cell"].split("!")[1]].value)]
     assert not bad, bad[:5]
-    assert len(res) == len(_rows("data/gov/checks_rules.csv")) >= 140
+    assert len(res) == len(_rows("data/gov/checks_rules.csv")) >= 146
 
 
 def test_verify_items_and_counts(wv, gov):
@@ -311,3 +311,15 @@ def test_rerun_extraction_is_stable():
     assert X.main([]) == 0
     changed = [f for f in files if open(os.path.join(REPO, f), "rb").read() != before[f]]
     assert not changed, changed
+
+
+def test_gov_totals_same_conclusion(wv, gov):
+    """(乙) GOV_Errors／GOV_Warnings／GOV_Info：已有程式檢查的項目合計，加上還沒有程式檢查的項目在 v22.6 的值，等於活頁簿合計。"""
+    ws = wv["Checks"]
+    row = {"H3": 106, "I1": 89, "I2": 90, "I3": 91, "K6": 123}
+    tot = GM.gov_totals(gov, max_row=700)
+    want = {"GOV_Errors": ws["D97"].value, "GOV_Warnings": ws["D98"].value, "GOV_Info": ws["D99"].value}
+    assert want == {"GOV_Errors": 0, "GOV_Warnings": 136, "GOV_Info": 183}
+    for name, (got, missing) in tot.items():
+        assert got + sum(ws[f"D{row[m]}"].value for m in missing) == want[name], (name, got, missing)
+    assert tot["GOV_Errors"] == (0, []) and tot["GOV_Warnings"][1] == ["H3"] and tot["GOV_Info"][1] == ["I1", "I2", "I3", "K6"]

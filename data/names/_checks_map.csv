@@ -19,7 +19,7 @@ B23,23,Block 2 檢查,第二來源：GB300 interactive 模型 ÷ MLPerf（DeepSe
 B24,24,Block 2 檢查,第二來源：VR200 ÷ GB300 模型 對 MLPerf,對照／恆等式,對照（無通過條件）,Checks!B24,2.5251262330147,rule,tools/textdb_gov.py checks()：B 欄、C 欄 以規則算式重算,
 B25,25,Block 2 檢查,來源衝突：GB300 ÷ GB200 模型 對 MLPerf,對照／恆等式,對照（無通過條件）,Checks!B25,1.30603369150203,rule,tools/textdb_gov.py checks()：B 欄、C 欄 以規則算式重算,
 B26,26,Block 2 檢查,能量閉合：各欄最大閉合比,對照／恆等式,驗證（能失敗；計入 V 節）,Checks!B26,0.0852702650102943,rule,tools/textdb_gov.py checks()：B 欄 以規則算式重算,
-B27,27,Block 2 檢查,SLO 或 TTFT 不可達的欄數（20 欄中；v22.0 起含 Terra）,對照／恆等式,對照（無通過條件）,Checks!B27,0,pending,,要數 Perf 第 90 列（綁定約束文字）是『SLO 不可達』的欄數；可寫成逐欄規則，本段未做
+B27,27,Block 2 檢查,SLO 或 TTFT 不可達的欄數（20 欄中；v22.0 起含 Terra）,對照／恆等式,對照（無通過條件）,Checks!B27,0,rule,tools/textdb_gov.py checks()：B 欄 以規則算式重算,
 B28,28,Block 2 檢查,牌價空間：V4-Pro 8K/1K 牌價 ÷ GB300 Sol 成本（基準利用率）,對照／恆等式,對照（無通過條件）,Checks!B28,15.740792564158,rule,tools/textdb_gov.py checks()：B 欄 以規則算式重算,
 B32,32,Block 3 檢查,DeepSeek V3 推導 MFU（H800、FP8 分母）,對照／恆等式,對照（無通過條件）,Checks!B32,0.197055428667677,rule,tools/textdb_gov.py checks()：B 欄、C 欄 以規則算式重算,
 B33,33,Block 3 檢查,RL ÷ 預訓練 GPU 小時：VR200 Astra,對照／恆等式,對照（無通過條件）,Checks!B33,1.12717162997901,rule,tools/textdb_gov.py checks()：B 欄、C 欄 以規則算式重算,
@@ -53,14 +53,14 @@ B66,66,Block 5 檢查,Astra 標準 harness：Coding agent 成功率,對照／恆
 B67,67,Block 5 檢查,每成功任務：Coding agent 前緣組合（VR200；p ≥ p_min）,對照／恆等式,對照（無通過條件）,Checks!B67,Sol｜選定,rule,tools/textdb_gov.py checks()：B 欄、C 欄 以規則算式重算,
 B68,68,Block 5 檢查,Sens_Har：Astra R 最小～最大（VR200、Coding agent）,對照／恆等式,對照（無通過條件）,Checks!B68,0.46224248549693,pending,,Sens_Har 頁未搬
 B69,69,Block 5 檢查,可靠度下限 p_min（M1 (b)）,對照／恆等式,對照（無通過條件）,Checks!B69,0.5,rule,tools/textdb_gov.py checks()：B 欄 以規則算式重算,
-B70,70,Block 5 檢查,前緣『無合格』的任務數（VR200，5 任務）,對照／恆等式,對照（無通過條件）,Checks!B70,0,pending,,要數 Harness 第 152 列是『無合格』的任務數；可寫成逐欄規則，本段未做
+B70,70,Block 5 檢查,前緣『無合格』的任務數（VR200，5 任務）,對照／恆等式,對照（無通過條件）,Checks!B70,0,rule,tools/textdb_gov.py checks()：B 欄 以規則算式重算,
 E1,74,G. 治理檢查,模型頁原始數據寫死（未連結 SRC）,ERROR,治理（結構檢查）,Checks!D74,0,program,tools/textdb_govmap.py counts()['E1']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 E2,75,G. 治理檢查,Analogy 缺可比對象 SRC_ID,ERROR,治理（結構檢查）,Checks!D75,0,program,tools/textdb_govmap.py counts()['E2']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 E3,76,G. 治理檢查,Analogy／Assumed 缺區間,ERROR,治理（結構檢查）,Checks!D76,0,program,tools/textdb_govmap.py counts()['E3']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 E4,77,G. 治理檢查,Analogy／Assumed／Derived 缺理由,ERROR,治理（結構檢查）,Checks!D77,0,program,tools/textdb_govmap.py counts()['E4']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 E5,78,G. 治理檢查,Decision 格缺決策 ID,ERROR,治理（結構檢查）,Checks!D78,0,program,tools/textdb_govmap.py counts()['E5']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 E6,79,G. 治理檢查,決策 ID 不在 Decisions 頁,ERROR,治理（結構檢查）,Checks!D79,0,program,tools/textdb_govmap.py counts()['E6']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
-E7,80,G. 治理檢查,同指標、同口徑、同對象有兩筆以上 Active,ERROR,治理（結構檢查）,Checks!D80,0,program,tools/textdb_govmap.py src_same_key_count()：由 data/src 重算同指標、同口徑、同對象的 Active 筆數,函式 COUNTIF()
+E7,80,G. 治理檢查,同指標、同口徑、同對象有兩筆以上 Active,ERROR,治理（結構檢查）,Checks!D80,0,program,tools/textdb_govmap.py src_same_key_count()：由 data/src 重算同指標、同口徑、同對象的 Active 筆數,COUNTIF 的大小條件不是對版面常數
 E8,81,G. 治理檢查,Active SRC 缺 Evidence ID,ERROR,治理（結構檢查）,Checks!D81,0,program,tools/textdb_govmap.py counts()['E8']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 E9,82,G. 治理檢查,模型連結的 SRC 紀錄不是 Active,ERROR,治理（結構檢查）,Checks!D82,0,program,tools/textdb_govmap.py counts()['E9']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 E10,83,G. 治理檢查,基準值不在低／高之間,ERROR,治理（結構檢查）,Checks!D83,0,program,tools/textdb_govmap.py counts()['E10']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
@@ -87,7 +87,7 @@ X1,110,X. 生產折減並列輸出檢查,生產折減並列輸出的自我檢查
 X7,114,Y. 營收實現並列輸出檢查,營收實現別名：Interface 的 IF_*_Life 不等於對應 IFW_*_Life 的格數（絕對差 > 1e-9；文字列須相同；v6.0 D7-3）,ERROR,恆等式（非驗證）,Checks!D114,0,rule,tools/textdb_gov.py checks()：規則算式,
 K1,118,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,Confidence 為「—」的 Interface 列數（反查不到 Gov_Map 格）,WARN,治理（結構檢查）,Checks!D118,0,program,tools/textdb_govmap.py counts()['K1']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 K2,119,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,R 欄為 A 但 S 欄缺「上限」附註的列數：B 節 100% 產出列、D 節理論營收列，以及 J 節（v5.30 X15 (c)）IFW_RevGW*／IFW,ERROR,治理（結構檢查）,Checks!D119,0,program,tools/textdb_govmap.py counts()['K2']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
-K3,120,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,四層瀑布自我檢查（v5.30 X15 (a)）：(i) 營收 _Util／token _100 不等於來源列（D 節／B 節）的格數＋(ii) 單調違反格數（_,ERROR,恆等式（非驗證）,Checks!D120,0,pending,,Interface 第 289–310 列的四層瀑布自我檢查格尚未就地翻成算式（展開後過長）
+K3,120,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,四層瀑布自我檢查（v5.30 X15 (a)）：(i) 營收 _Util／token _100 不等於來源列（D 節／B 節）的格數＋(ii) 單調違反格數（_,ERROR,恆等式（非驗證）,Checks!D120,0,rule,tools/textdb_gov.py checks()：規則算式,
 K4,121,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,L1_FleetMargin 與 Interface 第 210 列（IF_RevGWFleet_Prod，CTL_ProdDerate 下重解 SLO 後）÷,INFO,恆等式（非驗證）,Checks!D121,0,rule,tools/textdb_gov.py checks()：規則算式,
 K5,122,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,"Load_Bearing 列數（Gov_Map 即時篩選：P＝高 且 F∈{Assumed, Analogy}；本頁靜態展開 56 列）",INFO,治理（結構檢查）,Checks!D122,56,program,tools/textdb_govmap.py counts()['K5']：由 data/gov/gov_map.csv、data/src、_interface_gov.csv 的登錄資料重算,
 K6,123,K. 輸出契約、四層瀑布、損益兩平與 Load_Bearin,Load_Bearing 中審查日超過 90 天（距建置日）者,INFO,治理（結構檢查）,Checks!D123,0,pending,,Load_Bearing 頁未搬：要用「建置日」減審查日；建置日是 builder 建檔當天，文字資料庫沒有對應的日期，需 Project 決定用什麼日期

@@ -13,3 +13,8 @@ calib_v22,,calib_v22_bridge,v22.6 舊校準（Calib 頁原樣搬家，段 2A）�
 perf_batch,Calib_perf_batch,,v22.6 Perf_Batch 頁 C:V 欄搬家（段 1F）；與 Perf 相同的列以 @perf.名稱 沿用算式；上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、inputs_global、perf（Tech_Registry、Energy）；Calib 第 70–72、156 列讀 _bridge_Calib_perf_batch.csv；Train_In 三列抄在 perf_batch.csv
 inputs_global,,,v22.6 Inputs 頁（全域輸入）搬家（段 1F）；第 30 列 IT 維護等值費率為算式；不讀橋接檔
 perf_batch_fp8,,,v22.6 Perf_Batch 頁 W、X 欄（VR200 FP8 rollout 敏感度情境，段 1F）；算式列以 @perf_batch.名稱 沿用、連結列讀 perf_batch.名稱，只有第 14、19、20、53 列不同；不讀橋接檔
+nonnv_v22,,,v22.6 的非 NVIDIA 比例做法（NonNV 頁原樣搬家，段 2C），供基線與下游相容；新做法見 perf_nonnv；不讀橋接檔
+workload,,,v22.6 Workload 頁搬家（段 2C）：任務制工作負載；Har_In 參數組以跨模組引用 har_in 讀取
+alloc_in,,alloc_in_bridge,v22.6 Alloc_In 頁搬家（段 2C）：Block 6 輸入；κ 推導表讀 Sens_Perf、Alloc、Cap_In 的格凍結在 alloc_in_bridge
+cap_in,,cap_in_bridge,v22.6 Cap_In 頁搬家（段 2C）：全部常數格與 A 段公式；讀 Alloc（B 段）或其他未搬頁的公式格凍結在 cap_in_bridge，待 Alloc 等頁搬家後改成算式
+price_frontier,,,v22.6 Price_Frontier 頁搬家（段 2C）：單價前緣；讀 cap_in、serving、tech_registry；讀未搬頁或計算器表達不了的格凍結在 price_frontier_bridge

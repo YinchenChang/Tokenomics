@@ -1,0 +1,24 @@
+ext_name,name,select,note_zh
+CAL_BatchEtaD,ci_batch_eta_mult,,Calib!$C$156:$G$156（5 格；對應到 5 格）
+CAL_EtaD,cd_eta_d_fit,,Calib!$C$60（1 格；對應到 1 格）
+CAL_F_Basis,,,Calib!$C$21:$I$21；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_F_Eng,,,Calib!$C$12:$I$12；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_F_Gen,,,Calib!$C$11:$I$11；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_F_Label,,,Calib!$C$20:$I$20；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_F_Meas,cf_meas_tps,,Calib!$C$17:$I$17（7 格；對應到 7 格）
+CAL_F_Model,cf_model_tps,,Calib!$C$85:$I$85（7 格；對應到 7 格）
+CAL_F_Platform,,,Calib!$C$19:$I$19；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_F_Ratio,cf_ratio,,Calib!$C$86:$I$86（7 格；對應到 7 格）
+CAL_F_Speed,cf_spd_tps,,Calib!$C$14:$I$14（7 格；對應到 7 格）
+CAL_H_Basis,,,Calib!$C$123:$F$123；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_H_Gen,,,Calib!$C$122:$F$122；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_H_Label,,,Calib!$C$116:$F$116；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_H_Meas,ch_meas_out_tps,,Calib!$C$120:$F$120（4 格；對應到 4 格）
+CAL_H_Model,ch_model_out_tps,,Calib!$C$148:$F$148（4 格；對應到 4 格）
+CAL_H_Platform,,,Calib!$C$121:$F$121；未對應（範圍內對應到的名稱：無（空白、文字或編碼格））
+CAL_H_Ratio,ch_ratio,,Calib!$C$149:$F$149（4 格；對應到 4 格）
+CAL_H_Speed,ch_spd_min_tps,,Calib!$C$118:$F$118（4 格；對應到 4 格）
+CAL_TlayerUs,cd_tl_fit_us,,Calib!$C$62（1 格；對應到 1 格）
+CHK_SoftCapFail,cm_softcap_fail,,Calib!$C$257（1 格；對應到 1 格）
+L1_JudgeTol,ck_judge_tol,,Calib!$C$207（1 格；對應到 1 格）
+L1!D25、E25、F25,cf_meas_tps,calpt=f_fit1,L1 頁公式引用 Calib!C17（1 格；對應到 1 格）

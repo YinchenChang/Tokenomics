@@ -1,0 +1,2 @@
+name,value,unit,tag,low,high,source,date,note_zh
+ci_batch_eta_mult_gb200,2.04991072821079,x,Derived,,,v22.6 活頁簿 Calib!D156,2026-12-12,"過渡期橋接（計算器以名稱為單位排序，本格造成名稱層級循環；活頁簿靠 IF 短路不循環；另以 ci_batch_eta_mult_gb200_recalc 重算比對）；活頁簿算式 =IF(AND(ISNUMBER(C254),ISNUMBER(D201)),SQRT(C254*D201/$D$67),1)"

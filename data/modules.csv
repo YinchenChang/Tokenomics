@@ -1,3 +1,4 @@
 module,bridges,inputs,note_zh
 perf,*,,v22.6 Perf 頁搬家（段 1A）；讀全部橋接檔
 calib_bench,,evidence_inferencex;chip_specs_candidates;calib_fit_settings,校準台（段 1B-1）；perf 的值以跨模組引用 perf.名稱 讀取，不讀橋接檔
+training,Perf_Batch;DC_Cost_training;Tech_Registry_training,,v22.6 Training／Train_In 頁搬家（段 1C）；Arch、Tech_Registry!E22、Inputs!E5 以跨模組引用 perf.名稱 讀取；只讀本段新增的三個橋接檔

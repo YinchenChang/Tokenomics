@@ -1,0 +1,61 @@
+ext_name,name,select,note_zh
+TRN_FlopPre,pre_flops,,v22.6 Training!C35:V35（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_FlopTokPre,pre_flops_per_tok_g,,v22.6 Training!C34:V34（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_Gen,gen,,v22.6 Training!C4:V4（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）；文字標籤，對應 data/dims.csv 的 label_zh（name 欄填維度名）
+TRN_GPUhFinal,final_gpuh,,v22.6 Training!C106:V106（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_GPUhPre,pre_gpuh,,v22.6 Training!C36:V36（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_GPUhProg,prog_gpuh,,v22.6 Training!C120:V120（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_GPUhRL,rl_gpuh,,v22.6 Training!C75:V75（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_GWyrProg,prog_gw_year_share,,v22.6 Training!C123:V123（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_InferShare,infer_share,,v22.6 Training!C114:V114（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_PostShareF,post_share_flops,,v22.6 Training!C110:V110（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_PostShareH,post_share_gpuh,,v22.6 Training!C111:V111（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_RLMFU,rl_mfu,,v22.6 Training!C77:V77（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_RLRatioF,rl_over_pre_flops,,v22.6 Training!C79:V79（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_RLRatioH,rl_over_pre_gpuh,,v22.6 Training!C78:V78（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）
+TRN_Tier,tier,,v22.6 Training!C5:V5（20 欄＝5 世代 × 4 層級，世代內依 Luna、Sol、Astra、Terra）；文字標籤，對應 data/dims.csv 的 label_zh（name 欄填維度名）
+IF_TrainGPUh_Luna,final_gpuh,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值
+IF_TrainCost_Luna,final_gpuh,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境的每 GPU 小時成本，Unit_Cost 尚未搬家）再 ÷1e6，不是本模組第 115 列
+IF_PostShareFLOP_Luna,post_share_flops,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 110 列本層級；同世代 3 欄除成本列外同值
+IF_PostShareGPUh_Luna,post_share_gpuh,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 111 列本層級；同世代 3 欄除成本列外同值
+IF_RLMFU_Luna,rl_mfu,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 77 列本層級；同世代 3 欄除成本列外同值
+IF_ProgGPUh_Luna,prog_gpuh,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值
+IF_ProgCost_Luna,prog_gpuh,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境）再 ÷1e6，不是本模組第 122 列
+IF_ProgGWyr_Luna,prog_gw_year_share,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 123 列本層級；同世代 3 欄除成本列外同值
+IF_TrainFLOP_Luna,final_flops,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 109 列本層級；同世代 3 欄除成本列外同值
+IF_TrainInferShare_Luna,infer_share,tier=Luna,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 114 列本層級；同世代 3 欄除成本列外同值
+IF_TrainGPUh_Sol,final_gpuh,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值
+IF_TrainCost_Sol,final_gpuh,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境的每 GPU 小時成本，Unit_Cost 尚未搬家）再 ÷1e6，不是本模組第 115 列
+IF_PostShareFLOP_Sol,post_share_flops,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 110 列本層級；同世代 3 欄除成本列外同值
+IF_PostShareGPUh_Sol,post_share_gpuh,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 111 列本層級；同世代 3 欄除成本列外同值
+IF_RLMFU_Sol,rl_mfu,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 77 列本層級；同世代 3 欄除成本列外同值
+IF_ProgGPUh_Sol,prog_gpuh,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值
+IF_ProgCost_Sol,prog_gpuh,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境）再 ÷1e6，不是本模組第 122 列
+IF_ProgGWyr_Sol,prog_gw_year_share,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 123 列本層級；同世代 3 欄除成本列外同值
+IF_TrainFLOP_Sol,final_flops,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 109 列本層級；同世代 3 欄除成本列外同值
+IF_TrainInferShare_Sol,infer_share,tier=Sol,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 114 列本層級；同世代 3 欄除成本列外同值
+IF_TrainGPUh_Astra,final_gpuh,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值
+IF_TrainCost_Astra,final_gpuh,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境的每 GPU 小時成本，Unit_Cost 尚未搬家）再 ÷1e6，不是本模組第 115 列
+IF_PostShareFLOP_Astra,post_share_flops,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 110 列本層級；同世代 3 欄除成本列外同值
+IF_PostShareGPUh_Astra,post_share_gpuh,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 111 列本層級；同世代 3 欄除成本列外同值
+IF_RLMFU_Astra,rl_mfu,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 77 列本層級；同世代 3 欄除成本列外同值
+IF_ProgGPUh_Astra,prog_gpuh,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值
+IF_ProgCost_Astra,prog_gpuh,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境）再 ÷1e6，不是本模組第 122 列
+IF_ProgGWyr_Astra,prog_gw_year_share,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 123 列本層級；同世代 3 欄除成本列外同值
+IF_TrainFLOP_Astra,final_flops,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 109 列本層級；同世代 3 欄除成本列外同值
+IF_TrainInferShare_Astra,infer_share,tier=Astra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 114 列本層級；同世代 3 欄除成本列外同值
+IF_TrainGPUh_Terra,final_gpuh,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值
+IF_TrainCost_Terra,final_gpuh,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 106 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境的每 GPU 小時成本，Unit_Cost 尚未搬家）再 ÷1e6，不是本模組第 115 列
+IF_PostShareFLOP_Terra,post_share_flops,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 110 列本層級；同世代 3 欄除成本列外同值
+IF_PostShareGPUh_Terra,post_share_gpuh,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 111 列本層級；同世代 3 欄除成本列外同值
+IF_RLMFU_Terra,rl_mfu,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 77 列本層級；同世代 3 欄除成本列外同值
+IF_ProgGPUh_Terra,prog_gpuh,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值
+IF_ProgCost_Terra,prog_gpuh,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 120 列本層級；同世代 3 欄除成本列外同值；Interface 另乘 Unit_Cost 第 8 列（依成本情境）再 ÷1e6，不是本模組第 122 列
+IF_ProgGWyr_Terra,prog_gw_year_share,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 123 列本層級；同世代 3 欄除成本列外同值
+IF_TrainFLOP_Terra,final_flops,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 109 列本層級；同世代 3 欄除成本列外同值
+IF_TrainInferShare_Terra,infer_share,tier=Terra,Interface C:Q 15 欄＝5 世代 × 3 成本情境（Unit_Cost 第 6 列世代索引），讀 Training 第 114 列本層級；同世代 3 欄除成本列外同值
+IF_RDMult,rd_mult,,Interface!C80＝Train_In!C13
+IF_TrainGenDefault,train_gen_default,,Interface!C81＝Train_In!C16（世代索引）
+IF_TrainGenDefaultName,train_gen_default,,"Interface!D81＝INDEX(Spec_Rack!C4:G4, 索引)：世代名稱文字，對應 data/dims.csv gen 的 label_zh"
+IF_TrainGenAlt,train_gen_alt,,Interface!C82＝Train_In!C17（世代索引）
+IF_TrainGenAltName,train_gen_alt,,Interface!D82：世代名稱文字，對應 data/dims.csv gen 的 label_zh

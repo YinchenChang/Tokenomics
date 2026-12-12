@@ -133,3 +133,8 @@ pt,q35fix_TPUv7_064,35,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值
 pt,q35fix_TPUv7_042,36,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜42 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_042;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_033,37,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜33 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_033;bchip=TPUv7;bset=q35_fp8
 pt,q35fix_TPUv7_026,38,Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜26 tok/s/user,TPU 下緣（T-F）,ixpt=q35fix_TPUv7_026;bchip=TPUv7;bset=q35_fp8
+gen,H100,1,Hopper H100,v22.6 Training 世代索引 1（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,chip=H100
+gen,GB200,2,GB200 NVL72,v22.6 Training 世代索引 2（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,chip=GB200
+gen,GB300,3,GB300 NVL72,v22.6 Training 世代索引 3（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,chip=GB300
+gen,VR200,4,VR200 NVL72,v22.6 Training 世代索引 4（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,chip=VR200
+gen,RubinUltra,5,Rubin Ultra（MGX NVL 單架，72 GPU）,v22.6 Training 世代索引 5（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）,

@@ -1,11 +1,10 @@
-"""計算器 v0.2 新功能的單元測試（規格 v0.2 第 3.1、3.3、5.3、7.4、4.6 節）。"""
+"""計算器 v0.2 B 段功能的單元測試：模組登記、維度對應、跨模組引用、沿用算式、overrides（規格 v0.2 第 2.1、5.3、7.4、4.6、6 節）。"""
 import csv
 import os
 
 import pytest
 
 from calc import CalcError, load
-from calc.model import parse_tag
 
 HDR = ["name", "chip", "value", "unit", "tag", "low", "high", "source", "date", "note_zh"]
 
@@ -33,48 +32,6 @@ def setup(tmp_path, dims=None, mods=None, modules=None):
 
 def row(name, v, chip="", tag="Verified", low="", high=""):
     return [name, chip, str(v), "u", tag, low, high, "測試", "", ""]
-
-
-@pytest.mark.parametrize("text,prim,err,trans", [
-    ("Verified", ["Verified"], False, False),
-    ("Interested-party（NVIDIA）", ["Interested-party"], False, False),
-    ("Interested-party(SemiAnalysis)", ["Interested-party"], False, False),
-    ("Derived／Assumed", ["Derived", "Assumed"], False, False),
-    ("Derived／Assumed（區間待補）", ["Derived", "Assumed"], False, False),
-    ("待證據", [], False, True), ("—", [], False, True), ("", [], False, False),
-    ("Guess", [], True, False), ("Derived／Guess", [], True, False),
-    ("Verified／Derived／Assumed", [], True, False)])
-def test_parse_tag(text, prim, err, trans):
-    p, e, t = parse_tag(text)
-    assert p == prim and bool(e) == err and t == trans
-
-
-def test_optional_columns_are_not_dims(tmp_path):
-    hdr = HDR + ["source2", "label_zh", "tag_note"]
-    root = setup(tmp_path, mods={"m": ([row("a", 2) + ["第二來源", "甲", "說明"]], [["x", "", "a*2", "u", ""]], hdr)})
-    m = load("m", root)
-    assert m.inputs["a"]["dims"] == ()
-    assert m.compute()["x"][()] == 4
-
-
-def test_transitional_and_slash_range_warnings(tmp_path):
-    inputs = [row("a", 1, tag="待證據"), row("b", 1, tag="—"),
-              row("c", 1, tag="Derived／Assumed"), row("d", 1, tag="Derived／Assumed", low="0", high="2"),
-              row("e", 1, tag="Analogy（GB300）")]
-    root = setup(tmp_path, mods={"m": (inputs, [["x", "", "a+b+c+d+e", "u", ""]], None)})
-    m = load("m", root)
-    w = "\n".join(m.warnings)
-    assert "a tag 為過渡值" in w and "b tag 為過渡值" in w
-    assert "c 為 Derived／Assumed 但缺 low/high" in w
-    assert "d 為" not in w
-    assert "e 為 Analogy（GB300） 但缺 low/high" in w
-
-
-def test_bad_tag_is_error(tmp_path):
-    root = setup(tmp_path, mods={"m": ([row("a", 1, tag="Derived／Guess")], [["x", "", "a", "u", ""]], None)})
-    with pytest.raises(CalcError) as e:
-        load("m", root)
-    assert "Guess" in str(e.value)
 
 
 def test_cross_module_reference_and_mapping(tmp_path):

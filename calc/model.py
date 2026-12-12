@@ -10,7 +10,7 @@ import itertools
 import os
 import re
 
-from .expr import FUNCS, CalcError, dims_used, evaluate, parse, refs
+from .expr import FUNCS, CalcError, evaluate, parse, refs, required_dims
 
 INPUT_FIXED = ["name", "value", "unit", "tag", "low", "high",
                "source", "date", "note_zh"]
@@ -53,6 +53,11 @@ class _Coords(dict):
     def __init__(self, base, dim_map):
         super().__init__(base)
         self._map = dim_map
+
+    def extended(self, extra):
+        c = _Coords(self, self._map)
+        c.update(extra)
+        return c
 
     def __missing__(self, d):
         for p, k in list(self.items()):
@@ -341,24 +346,35 @@ class Model:
     def _check_formulas(self):
         for name, f in self.formulas.items():
             where = f["where"]
+            bad = False
             for _, rn, sel in refs(f["ast"]):
                 if not self.has_name(rn):
                     self.errors.append(f"{where}：{name} 用到未定義的名稱 {rn}")
+                    bad = True
                     continue
                 rd = self.dims_of(rn)
                 for d, k in sel.items():
                     if d not in rd:
                         self.errors.append(f"{where}：{rn}[{d}=…] 但 {rn} 沒有維度 {d}")
+                        bad = True
                     elif k not in self.dim_keys[d]:
                         self.errors.append(f"{where}：{rn}[{d}={k}] 鍵未定義")
-                free = [d for d in rd if d not in sel]
-                extra = [d for d in free if not self.reachable(d, f["dims"])]
-                if extra:
-                    self.errors.append(
-                        f"{where}：維度不符：{name} 宣告 {list(f['dims'])}，但 {rn} 帶有 {extra}")
-            for d in dims_used(f["ast"]):
-                if not self.reachable(d, f["dims"]):
-                    self.errors.append(f"{where}：{name} 使用維度變數 {d} 但未宣告該維度")
+                        bad = True
+            if bad:
+                continue
+
+            def ref_dims(rn, sel):
+                return [d for d in self.dims_of(rn) if d not in sel]
+            try:
+                need = required_dims(f["ast"], ref_dims, self.dim_maps_to)
+            except CalcError as e:
+                self.errors.append(f"{where}：{name} {e}")
+                continue
+            extra = sorted(d for d in need if not self.reachable(d, f["dims"]))
+            if extra:
+                self.errors.append(
+                    f"{where}：維度不符：{name} 宣告 {list(f['dims'])}，但算式需要維度 {extra}"
+                    "（名稱帶有的維度或維度變數，未被 [維度=鍵] 指定、也未被 sum_over 加總）")
 
     def _toposort(self):
         deps = {n: sorted({r[1] for r in refs(f["ast"]) if r[1] in self.formulas})
@@ -415,7 +431,7 @@ class Model:
             for combo in itertools.product(*[self.dim_keys[d] for d in f["dims"]]):
                 coords = _Coords(zip(f["dims"], combo), self.dim_map)
                 try:
-                    out[combo] = evaluate(f["ast"], lookup, coords)
+                    out[combo] = evaluate(f["ast"], lookup, coords, self.dim_keys)
                 except CalcError as e:
                     raise CalcError(f"{f['where']}：{name}{list(combo)} 計算失敗：{e}")
             out.update(overrides.get(name, {}))

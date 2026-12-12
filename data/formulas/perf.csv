@@ -1,0 +1,62 @@
+name,dims,expr,unit,note_zh
+expert_bpp,chip,spec_expert_bpp * h_wb,B,專家權重 bytes/param（含 H_WB）。v22.6 Perf 第 19 列
+nonexp_bpp,chip,spec_nonexp_bpp * h_wb,B,非專家權重 bytes/param（含 H_WB）。v22.6 Perf 第 20 列
+racks_per_gw,chip,dc_racks / ctl_gw,架,每 GW 機架數（功率情境）。v22.6 Perf 第 25 列
+active_params,"chip,tier",arch_active_params * arch_scale_gen,B,啟用參數（乘模型規模倍數）。v22.6 Perf 第 28 列
+nonexp_params,"chip,tier",arch_nonexp_params * arch_scale_gen,B,非專家參數（乘模型規模倍數）。v22.6 Perf 第 32 列
+exp_params,"chip,tier",arch_exp_params * arch_scale_gen,B,專家參數（乘模型規模倍數）。v22.6 Perf 第 33 列
+kv_bpt,tier,arch_kv_bpt * h_kv,B,KV bytes/token（含 H_KV）。v22.6 Perf 第 34 列
+ctx_decode,tier,isl + osl / 2,tok,decode 平均上下文。v22.6 Perf 第 45 列
+ctx_prefill,tier,isl / 2,tok,prefill 平均位置。v22.6 Perf 第 46 列
+accepted_per_step,,(1 - draft_accept ^ (mtp_drafts + 1)) / (1 - draft_accept),tok,每步期望接受 token。v22.6 Perf 第 49 列
+eta_p,chip,calib_eta_p * prod_derate,%,η_p（prefill 占峰值；含折減）。v22.6 Perf 第 51 列
+eta_d,chip,calib_eta_d * h_etad * prod_derate,%,η_d（decode 每序列算力效率；含折減）。v22.6 Perf 第 53 列
+layer_lat_us,chip,calib_layer_lat_us * h_tl / prod_derate,µs,每層每次前向固定延遲（含折減）。v22.6 Perf 第 55 列
+attended_decode,tier,"full_attn_frac * where(full_attn_span == 0, ctx_decode, min(ctx_decode, full_attn_span)) + (1 - full_attn_frac) * (ctx_decode / other_compress + other_window)",tok,decode 被注意 token 數。v22.6 Perf 第 64 列
+flops_decode_g,"chip,tier",(2 * active_params * 1e9 + attn_flops_per_tok * attended_decode) * h_flop / 1e9,GFLOP,decode FLOPs/token。v22.6 Perf 第 65 列
+attended_prefill,tier,"full_attn_frac * where(full_attn_span == 0, ctx_prefill, min(ctx_prefill, full_attn_span)) + (1 - full_attn_frac) * (ctx_prefill / other_compress + other_window)",tok,prefill 被注意 token 數。v22.6 Perf 第 66 列
+flops_prefill_g,"chip,tier",(2 * active_params * 1e9 + attn_flops_per_tok * attended_prefill) * h_flop / 1e9,GFLOP,prefill FLOPs/token。v22.6 Perf 第 67 列
+hbm_avail_gb,chip,hbm_gb * (1 - hbm_reserve),GB,可用 HBM。v22.6 Perf 第 69 列
+attn_tp,"chip,tier","max(1, ceil(nonexp_params * nonexp_bpp / (nonexp_hbm_cap * hbm_avail_gb)))",,注意力 TP 度（自動）。v22.6 Perf 第 70 列
+ep_width,"chip,tier","max(ep_width_base, ceil(exp_params * expert_bpp / (exp_hbm_cap * hbm_avail_gb)))",GPU,decode EP 寬度（自動）。v22.6 Perf 第 71 列
+weight_gb,"chip,tier",nonexp_params * nonexp_bpp / attn_tp + exp_params * expert_bpp / ep_width,GB,每 GPU 權重。v22.6 Perf 第 72 列
+weight_frac,"chip,tier",weight_gb / hbm_avail_gb,%,權重占可用 HBM。v22.6 Perf 第 73 列
+prefill_tps_gpu,"chip,tier",eta_p * peak_pf * 1e15 / (flops_prefill_g * 1e9),tok/s,prefill tok/s（每 prefill GPU；算力受限）。v22.6 Perf 第 75 列
+ttft_s,"chip,tier",(isl * (1 - cache_hit)) * flops_prefill_g * 1e9 / (eta_p * peak_pf * 1e15 * prefill_gpus),s,TTFT（計算部分；prefill 只計新鮮輸入 ISL ×（1 − 快取命中率））。v22.6 Perf 第 76 列
+ttft_ok,"chip,tier","where(ttft_s <= ttft_max_s, ""是"", ""否"")",,TTFT 符合上限。v22.6 Perf 第 77 列
+t_fixed_ms,"chip,tier",weight_gb / hbm_bw_tbs + (layers + mtp_drafts) * layer_lat_us / 1000,ms,每步固定延遲（權重讀取＋逐層延遲）。v22.6 Perf 第 79 列
+t_seq_compute_ms,"chip,tier",(mtp_drafts + 1) * flops_decode_g / (peak_pf * eta_d) / 1000,ms,每序列每步—算力項。v22.6 Perf 第 80 列
+t_seq_kv_ms,"chip,tier",kv_bpt * ctx_decode / (hbm_bw_tbs * kv_read_eff) / 1e9,ms,每序列每步—KV 讀取項。v22.6 Perf 第 81 列
+t_seq_ep_ms,"chip,tier",(mtp_drafts + 1) * layers * routed_experts * d_model * ep_bytes_per_elem * (ep_width - 1) / ep_width / (ep_bw_tbs * ep_link_eff) / 1e9,ms,每序列每步—EP 通訊項。v22.6 Perf 第 82 列
+t_seq_ms,"chip,tier","max(t_seq_compute_ms, t_seq_kv_ms, t_seq_ep_ms)",ms,每序列每步（取最大，假設三者可重疊）。v22.6 Perf 第 83 列
+seq_bind,"chip,tier","where(t_seq_ms == t_seq_compute_ms, ""算力"", where(t_seq_ms == t_seq_kv_ms, ""KV 頻寬"", ""EP 通訊""))",,每序列綁定項。v22.6 Perf 第 84 列
+batch_slo,"chip,tier",(1000 * accepted_per_step / slo_tps - t_fixed_ms) / t_seq_ms,序列/GPU,SLO 允許的批次上限。v22.6 Perf 第 85 列
+batch_hbm,"chip,tier",(hbm_avail_gb - weight_gb) * 1e9 / (kv_bpt * ctx_decode),序列/GPU,HBM 容量允許的批次上限。v22.6 Perf 第 86 列
+batch,"chip,tier","max(0, min(batch_slo, batch_hbm))",序列/GPU,採用批次 B*。v22.6 Perf 第 87 列
+decode_tps_gpu,"chip,tier","where(batch > 0, batch * accepted_per_step / ((t_fixed_ms + batch * t_seq_ms) / 1000), 0)",tok/s,decode tok/s（每 decode GPU）。v22.6 Perf 第 88 列
+user_tps,"chip,tier","where(batch > 0, accepted_per_step / ((t_fixed_ms + batch * t_seq_ms) / 1000), 0)",tok/s,實際每用戶速度。v22.6 Perf 第 89 列
+binding,"chip,tier","where(batch <= 0, ""SLO 不可達"", where(ttft_ok != ""是"", ""TTFT 不可達"", where(batch_slo <= batch_hbm, concat(""SLO（"", seq_bind, ""）""), ""HBM 容量"")))",,綁定約束（SLO 不可達＝decode 不可達；TTFT 不可達＝首 token 時間超過上限）。v22.6 Perf 第 90 列
+kv_frac_hbm,"chip,tier",batch * kv_bpt * ctx_decode / 1e9 / hbm_avail_gb,%,KV 占可用 HBM。v22.6 Perf 第 91 列
+gpu_s_per_req,"chip,tier","where(isnum(decode_tps_gpu), where(decode_tps_gpu > 0, where(ttft_ok == ""是"", (isl * (1 - cache_hit)) / prefill_tps_gpu + osl / decode_tps_gpu, ""TTFT 不可達""), ""SLO 不可達""), ""SLO 不可達"")",GPU-s,每請求 GPU 秒（prefill 只計新鮮輸入）。v22.6 Perf 第 93 列
+prefill_share,"chip,tier","where(isnum(gpu_s_per_req), where(gpu_s_per_req > 0, ((isl * (1 - cache_hit)) / prefill_tps_gpu) / gpu_s_per_req, 0), gpu_s_per_req)",%,prefill GPU 占比。v22.6 Perf 第 94 列
+rack_tps,"chip,tier","where(isnum(gpu_s_per_req), where(gpu_s_per_req > 0, gpus_per_rack * (isl + osl) / gpu_s_per_req, 0), gpu_s_per_req)",tok/s,每架總 tok/s（參考任務；P:D 依工作量配比；100% 利用率）。v22.6 Perf 第 95 列
+rack_decode_tps,"chip,tier","where(isnum(rack_tps), rack_tps * osl / (isl + osl), rack_tps)",tok/s,每架 decode tok/s。v22.6 Perf 第 96 列
+rack_prefill_tps,"chip,tier","where(isnum(rack_tps), rack_tps - rack_decode_tps, rack_tps)",tok/s,每架 prefill tok/s。v22.6 Perf 第 97 列
+tok_gw_year,"chip,tier","where(isnum(rack_tps), rack_tps * racks_per_gw * 8760 * 3600 / 1e6, rack_tps)",M tok/年,每 GW 總產出（8760 小時 × 3600 秒；100% 利用率）。v22.6 Perf 第 98 列；Interface IF_TokGW_* 讀此列
+tok_gw_year_decode,"chip,tier","where(isnum(rack_decode_tps), rack_decode_tps * racks_per_gw * 8760 * 3600 / 1e6, rack_decode_tps)",M tok/年,每 GW decode 產出。v22.6 Perf 第 99 列
+gpu_s_per_m_prefill,"chip,tier",1e6 / prefill_tps_gpu,GPU-s/M,每 M token GPU 秒—新鮮 prefill。v22.6 Perf 第 101 列
+gpu_s_per_m_cached,tier,1e6 * kv_bpt / (cache_load_tbs * 1e12),GPU-s/M,每 M token GPU 秒—快取命中 prefill（KV 載入）。v22.6 Perf 第 102 列
+gpu_s_per_m_decode,"chip,tier","where(isnum(decode_tps_gpu), where(decode_tps_gpu > 0, where(ttft_ok == ""是"", 1e6 / decode_tps_gpu, ""TTFT 不可達""), ""SLO 不可達""), ""SLO 不可達"")",GPU-s/M,每 M token GPU 秒—decode（含思考 token）。v22.6 Perf 第 103 列
+compute_pj_per_flop,chip,gpu_power_w * energy_compute_frac / (peak_pf * 1e15) * 1e12,pJ/FLOP,運算能量。v22.6 Perf 第 107 列
+ep_pj_per_b,chip,"where(chip == ""H100"", ep_pj_ib, ep_pj_nvlink)",pJ/B,EP 通訊能量（H100 走 IB，其餘 NVLink）。v22.6 Perf 第 108 列（活頁簿以世代索引＝1 判斷）
+decode_gflop_per_tok,"chip,tier",(mtp_drafts + 1) * flops_decode_g / accepted_per_step,GFLOP,decode FLOPs/接受 token（含草稿驗證）。v22.6 Perf 第 109 列
+decode_hbm_gb_per_tok,"chip,tier","where(batch > 0, (weight_gb + batch * kv_bpt * ctx_decode / 1e9) / (batch * accepted_per_step), 0)",GB,decode HBM 讀取/接受 token。v22.6 Perf 第 110 列
+decode_ep_gb_per_tok,tier,(mtp_drafts + 1) * layers * routed_experts * d_model * ep_bytes_per_elem / accepted_per_step / 1e9,GB,decode EP 傳輸/接受 token。v22.6 Perf 第 111 列
+decode_j_per_tok_floor,"chip,tier",(decode_gflop_per_tok * compute_pj_per_flop + decode_hbm_gb_per_tok * hbm_pj_per_b + decode_ep_gb_per_tok * ep_pj_per_b) / 1000,J/tok,decode 物理下限能量。v22.6 Perf 第 112 列
+prefill_j_per_tok_floor,"chip,tier",flops_prefill_g * compute_pj_per_flop / 1000,J/tok,prefill 物理下限能量。v22.6 Perf 第 113 列
+rack_power_floor_kw,"chip,tier","where(isnum(rack_tps), (rack_prefill_tps * prefill_j_per_tok_floor + rack_decode_tps * decode_j_per_tok_floor) / 1000, rack_tps)",kW,物理下限功率（每架）。v22.6 Perf 第 114 列
+rack_avg_kw,chip,rack_design_kw * power_util,kW,機架平均用電。v22.6 Perf 第 115 列
+energy_closure,"chip,tier","where(isnum(rack_power_floor_kw), where(rack_avg_kw > 0, rack_power_floor_kw / rack_avg_kw, 0), rack_power_floor_kw)",%,閉合比（下限 ÷ 平均用電；須 ≤ 100%）。v22.6 Perf 第 116 列
+tok_per_j,"chip,tier","where(isnum(rack_tps), rack_tps / (rack_avg_kw * 1000), rack_tps)",tok/J,tokens／焦耳（總 token，平均用電口徑）。v22.6 Perf 第 117 列
+decode_j_per_tok_actual,"chip,tier","where(isnum(rack_decode_tps), where(rack_decode_tps > 0, rack_avg_kw * 1000 * (1 - prefill_share) / rack_decode_tps, 0), rack_decode_tps)",J/tok,每 decode token 實際能量（平均用電口徑）。v22.6 Perf 第 118 列
+vr_eq,"chip,tier","where(and(isnum(tok_gw_year), isnum(tok_gw_year[chip=VR200])), where(tok_gw_year[chip=VR200] > 0, tok_gw_year / tok_gw_year[chip=VR200], 0), ""SLO 不可達"")",x,VR-eq 係數（每 GW 產出 ÷ VR200 同層級）。v22.6 Perf 第 120 列

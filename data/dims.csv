@@ -1,0 +1,9 @@
+dim,key,order,label_zh,note_zh
+chip,H100,1,Hopper H100,v22.6 Perf 世代索引 1
+chip,GB200,2,GB200 NVL72,v22.6 Perf 世代索引 2
+chip,GB300,3,GB300 NVL72,v22.6 Perf 世代索引 3
+chip,VR200,4,VR200 NVL72,v22.6 Perf 世代索引 4
+tier,Luna,1,Luna（低層）,v22.6 Perf 層級索引 1
+tier,Sol,2,Sol（中層）,v22.6 Perf 層級索引 2
+tier,Terra,3,Terra（中低層）,v22.6 Perf 層級索引 4
+tier,Astra,4,Astra（頂層）,v22.6 Perf 層級索引 3

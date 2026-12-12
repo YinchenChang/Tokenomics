@@ -1,0 +1,10 @@
+scenario,name,mode,value,note_zh
+base,,,,現行 master（不覆寫）
+roll_r_mid,roll_wait,set,0.69,rollout「預測÷實際」取驗證點中間值 0.31（Olmo 3 0.31；RollArt 0.27；INTELLECT-3 在 16K 長度 0.17）：等於把 rollout 等待合計（含模型高估效率的部分）由 0.362 改成 1 − 0.31
+roll_r_low,roll_wait,set,0.83,同上取最差 0.17（Olmo 3.1、INTELLECT-3 16K）
+roll_r_high,roll_wait,set,0.09,同上取最好 0.91（LlamaRL 405B，但回應長度是假設）
+step_430,step_s,set,430,允許步長取 NeMo RL Nemotron-3-Nano SWE（H100、1 步 off-policy、平均序列 31,599）每步 430 秒
+step_12000,step_s,set,12000,允許步長取 INTELLECT-3 每步 1,500 秒 × 最多落後 8 步
+step_2272,step_s,set,2271.56,建議中心：430 與 12,000 的幾何平均（與現值 2,096 秒相近）
+conc_8,batch,cap,8,代理型 rollout 每顆 GPU 同時只有約 8 條軌跡（Fireworks Kimi K3：16 顆 GB300、128 條軌跡）：批次上限 8
+conc_8_r_mid,batch;roll_wait,cap;set,8;0.69,併發上限 8 再加 rollout 預測÷實際 0.31

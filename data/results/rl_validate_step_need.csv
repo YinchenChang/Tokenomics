@@ -1,0 +1,10 @@
+rls,target,status,osl_needed_or_cap,ratio_at_that_osl
+intellect3,r_roll_step,求得,38810.09970032686,1.0
+intellect3,r_roll_capped,求得,38810.09970032686,1.0
+intellect3,r_tr_step,求得,50035.794938188934,1.0
+llamarl405,r_roll_step,求得,701.0143961311304,1.0000000000000004
+llamarl405,r_roll_capped,求得,701.0143961311304,1.0000000000000004
+llamarl405,r_tr_step,求得,1403.3543262930416,1.0000000000000002
+rollart8b,r_roll_step,求得,13145.770643293039,1.0
+rollart8b,r_roll_capped,求得,12634.995114550378,1.0
+rollart8b,r_tr_step,超過上下文上限,20768.0,0.4955461030767543

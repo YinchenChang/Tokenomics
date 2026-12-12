@@ -1,0 +1,734 @@
+name,chip,alscn,alrow,value,unit
+al_gen_ok,H100,,,1.0,旗標
+al_gen_ok,GB200,,,1.0,旗標
+al_gen_ok,GB300,,,1.0,旗標
+al_gen_ok,VR200,,,1.0,旗標
+al_cap_paid,H100,,,15610401926.052427,M tok/GW/年
+al_cap_paid,GB200,,,76808138096.89645,M tok/GW/年
+al_cap_paid,GB300,,,93609674014.8206,M tok/GW/年
+al_cap_paid,VR200,,,154221277335.6853,M tok/GW/年
+al_cap_free,H100,,,61320296364.67918,M tok/GW/年
+al_cap_free,GB200,,,302992908039.58,M tok/GW/年
+al_cap_free,GB300,,,392899865985.6467,M tok/GW/年
+al_cap_free,VR200,,,573813640739.2916,M tok/GW/年
+al_hold_gen,H100,,,9.703087286114691,$B/GW/年
+al_hold_gen,GB200,,,8.828165565967614,$B/GW/年
+al_hold_gen,GB300,,,10.886411002110055,$B/GW/年
+al_hold_gen,VR200,,,12.225471004584104,$B/GW/年
+al_hold_train,,,,9.39428350677871,$B/GW/年
+al_gen_share_ok,,base,scn,1.0,%
+al_gen_share_ok,,base,chk,1.0,%
+al_gen_share_ok,,nmajor_lo,scn,1.0,%
+al_gen_share_ok,,nmajor_lo,chk,1.0,%
+al_gen_share_ok,,nmajor_hi,scn,1.0,%
+al_gen_share_ok,,nmajor_hi,chk,1.0,%
+al_gen_share_ok,,nrefresh_lo,scn,1.0,%
+al_gen_share_ok,,nrefresh_lo,chk,1.0,%
+al_gen_share_ok,,nrefresh_hi,scn,1.0,%
+al_gen_share_ok,,nrefresh_hi,chk,1.0,%
+al_gen_share_ok,,k_lo,scn,1.0,%
+al_gen_share_ok,,k_lo,chk,1.0,%
+al_gen_share_ok,,k_hi,scn,1.0,%
+al_gen_share_ok,,k_hi,chk,1.0,%
+al_gen_share_ok,,tokperprompt_lo,scn,1.0,%
+al_gen_share_ok,,tokperprompt_lo,chk,1.0,%
+al_gen_share_ok,,tokperprompt_hi,scn,1.0,%
+al_gen_share_ok,,tokperprompt_hi,chk,1.0,%
+al_gen_share_ok,,apiratio_lo,scn,1.0,%
+al_gen_share_ok,,apiratio_lo,chk,1.0,%
+al_gen_share_ok,,apiratio_hi,scn,1.0,%
+al_gen_share_ok,,apiratio_hi,chk,1.0,%
+al_gen_share_ok,,freeshare_lo,scn,1.0,%
+al_gen_share_ok,,freeshare_lo,chk,1.0,%
+al_gen_share_ok,,freeshare_hi,scn,1.0,%
+al_gen_share_ok,,freeshare_hi,chk,1.0,%
+al_gen_share_ok,,mix_all_gb200,scn,1.0,%
+al_gen_share_ok,,mix_all_gb200,chk,1.0,%
+al_gen_share_ok,,mix_all_vr200,scn,1.0,%
+al_gen_share_ok,,mix_all_vr200,chk,1.0,%
+al_d_total,,base,scn,6015200000.0,M tok/年
+al_d_total,,base,chk,6015200000.0,M tok/年
+al_d_total,,nmajor_lo,scn,6015200000.0,M tok/年
+al_d_total,,nmajor_lo,chk,6015200000.0,M tok/年
+al_d_total,,nmajor_hi,scn,6015200000.0,M tok/年
+al_d_total,,nmajor_hi,chk,6015200000.0,M tok/年
+al_d_total,,nrefresh_lo,scn,6015200000.0,M tok/年
+al_d_total,,nrefresh_lo,chk,6015200000.0,M tok/年
+al_d_total,,nrefresh_hi,scn,6015200000.0,M tok/年
+al_d_total,,nrefresh_hi,chk,6015200000.0,M tok/年
+al_d_total,,k_lo,scn,6015200000.0,M tok/年
+al_d_total,,k_lo,chk,6015200000.0,M tok/年
+al_d_total,,k_hi,scn,6015200000.0,M tok/年
+al_d_total,,k_hi,chk,6015200000.0,M tok/年
+al_d_total,,tokperprompt_lo,scn,4190200000.0,M tok/年
+al_d_total,,tokperprompt_lo,chk,6015200000.0,M tok/年
+al_d_total,,tokperprompt_hi,scn,12402700000.0,M tok/年
+al_d_total,,tokperprompt_hi,chk,6015200000.0,M tok/年
+al_d_total,,apiratio_lo,scn,5542160000.0,M tok/年
+al_d_total,,apiratio_lo,chk,6015200000.0,M tok/年
+al_d_total,,apiratio_hi,scn,6488240000.0,M tok/年
+al_d_total,,apiratio_hi,chk,6015200000.0,M tok/年
+al_d_total,,freeshare_lo,scn,6015200000.0,M tok/年
+al_d_total,,freeshare_lo,chk,6015200000.0,M tok/年
+al_d_total,,freeshare_hi,scn,6015200000.0,M tok/年
+al_d_total,,freeshare_hi,chk,6015200000.0,M tok/年
+al_d_total,,mix_all_gb200,scn,6015200000.0,M tok/年
+al_d_total,,mix_all_gb200,chk,6015200000.0,M tok/年
+al_d_total,,mix_all_vr200,scn,6015200000.0,M tok/年
+al_d_total,,mix_all_vr200,chk,6015200000.0,M tok/年
+scn_nmajor,,base,scn,1.0,個／年
+scn_nmajor,,base,chk,1.0,個／年
+scn_nmajor,,nmajor_lo,scn,1.0,個／年
+scn_nmajor,,nmajor_lo,chk,1.0,個／年
+scn_nmajor,,nmajor_hi,scn,2.0,個／年
+scn_nmajor,,nmajor_hi,chk,1.0,個／年
+scn_nmajor,,nrefresh_lo,scn,1.0,個／年
+scn_nmajor,,nrefresh_lo,chk,1.0,個／年
+scn_nmajor,,nrefresh_hi,scn,1.0,個／年
+scn_nmajor,,nrefresh_hi,chk,1.0,個／年
+scn_nmajor,,k_lo,scn,1.0,個／年
+scn_nmajor,,k_lo,chk,1.0,個／年
+scn_nmajor,,k_hi,scn,1.0,個／年
+scn_nmajor,,k_hi,chk,1.0,個／年
+scn_nmajor,,tokperprompt_lo,scn,1.0,個／年
+scn_nmajor,,tokperprompt_lo,chk,1.0,個／年
+scn_nmajor,,tokperprompt_hi,scn,1.0,個／年
+scn_nmajor,,tokperprompt_hi,chk,1.0,個／年
+scn_nmajor,,apiratio_lo,scn,1.0,個／年
+scn_nmajor,,apiratio_lo,chk,1.0,個／年
+scn_nmajor,,apiratio_hi,scn,1.0,個／年
+scn_nmajor,,apiratio_hi,chk,1.0,個／年
+scn_nmajor,,freeshare_lo,scn,1.0,個／年
+scn_nmajor,,freeshare_lo,chk,1.0,個／年
+scn_nmajor,,freeshare_hi,scn,1.0,個／年
+scn_nmajor,,freeshare_hi,chk,1.0,個／年
+scn_nmajor,,mix_all_gb200,scn,1.0,個／年
+scn_nmajor,,mix_all_gb200,chk,1.0,個／年
+scn_nmajor,,mix_all_vr200,scn,1.0,個／年
+scn_nmajor,,mix_all_vr200,chk,1.0,個／年
+scn_nrefresh,,base,scn,2.0,個／年
+scn_nrefresh,,base,chk,2.0,個／年
+scn_nrefresh,,nmajor_lo,scn,2.0,個／年
+scn_nrefresh,,nmajor_lo,chk,2.0,個／年
+scn_nrefresh,,nmajor_hi,scn,2.0,個／年
+scn_nrefresh,,nmajor_hi,chk,2.0,個／年
+scn_nrefresh,,nrefresh_lo,scn,0.0,個／年
+scn_nrefresh,,nrefresh_lo,chk,2.0,個／年
+scn_nrefresh,,nrefresh_hi,scn,6.0,個／年
+scn_nrefresh,,nrefresh_hi,chk,2.0,個／年
+scn_nrefresh,,k_lo,scn,2.0,個／年
+scn_nrefresh,,k_lo,chk,2.0,個／年
+scn_nrefresh,,k_hi,scn,2.0,個／年
+scn_nrefresh,,k_hi,chk,2.0,個／年
+scn_nrefresh,,tokperprompt_lo,scn,2.0,個／年
+scn_nrefresh,,tokperprompt_lo,chk,2.0,個／年
+scn_nrefresh,,tokperprompt_hi,scn,2.0,個／年
+scn_nrefresh,,tokperprompt_hi,chk,2.0,個／年
+scn_nrefresh,,apiratio_lo,scn,2.0,個／年
+scn_nrefresh,,apiratio_lo,chk,2.0,個／年
+scn_nrefresh,,apiratio_hi,scn,2.0,個／年
+scn_nrefresh,,apiratio_hi,chk,2.0,個／年
+scn_nrefresh,,freeshare_lo,scn,2.0,個／年
+scn_nrefresh,,freeshare_lo,chk,2.0,個／年
+scn_nrefresh,,freeshare_hi,scn,2.0,個／年
+scn_nrefresh,,freeshare_hi,chk,2.0,個／年
+scn_nrefresh,,mix_all_gb200,scn,2.0,個／年
+scn_nrefresh,,mix_all_gb200,chk,2.0,個／年
+scn_nrefresh,,mix_all_vr200,scn,2.0,個／年
+scn_nrefresh,,mix_all_vr200,chk,2.0,個／年
+scn_k,,base,scn,1.0,x
+scn_k,,base,chk,1.0,x
+scn_k,,nmajor_lo,scn,1.0,x
+scn_k,,nmajor_lo,chk,1.0,x
+scn_k,,nmajor_hi,scn,1.0,x
+scn_k,,nmajor_hi,chk,1.0,x
+scn_k,,nrefresh_lo,scn,1.0,x
+scn_k,,nrefresh_lo,chk,1.0,x
+scn_k,,nrefresh_hi,scn,1.0,x
+scn_k,,nrefresh_hi,chk,1.0,x
+scn_k,,k_lo,scn,0.5,x
+scn_k,,k_lo,chk,1.0,x
+scn_k,,k_hi,scn,7.0,x
+scn_k,,k_hi,chk,1.0,x
+scn_k,,tokperprompt_lo,scn,1.0,x
+scn_k,,tokperprompt_lo,chk,1.0,x
+scn_k,,tokperprompt_hi,scn,1.0,x
+scn_k,,tokperprompt_hi,chk,1.0,x
+scn_k,,apiratio_lo,scn,1.0,x
+scn_k,,apiratio_lo,chk,1.0,x
+scn_k,,apiratio_hi,scn,1.0,x
+scn_k,,apiratio_hi,chk,1.0,x
+scn_k,,freeshare_lo,scn,1.0,x
+scn_k,,freeshare_lo,chk,1.0,x
+scn_k,,freeshare_hi,scn,1.0,x
+scn_k,,freeshare_hi,chk,1.0,x
+scn_k,,mix_all_gb200,scn,1.0,x
+scn_k,,mix_all_gb200,chk,1.0,x
+scn_k,,mix_all_vr200,scn,1.0,x
+scn_k,,mix_all_vr200,chk,1.0,x
+scn_apiratio,,base,scn,0.75,x
+scn_apiratio,,base,chk,0.75,x
+scn_apiratio,,nmajor_lo,scn,0.75,x
+scn_apiratio,,nmajor_lo,chk,0.75,x
+scn_apiratio,,nmajor_hi,scn,0.75,x
+scn_apiratio,,nmajor_hi,chk,0.75,x
+scn_apiratio,,nrefresh_lo,scn,0.75,x
+scn_apiratio,,nrefresh_lo,chk,0.75,x
+scn_apiratio,,nrefresh_hi,scn,0.75,x
+scn_apiratio,,nrefresh_hi,chk,0.75,x
+scn_apiratio,,k_lo,scn,0.75,x
+scn_apiratio,,k_lo,chk,0.75,x
+scn_apiratio,,k_hi,scn,0.75,x
+scn_apiratio,,k_hi,chk,0.75,x
+scn_apiratio,,tokperprompt_lo,scn,0.75,x
+scn_apiratio,,tokperprompt_lo,chk,0.75,x
+scn_apiratio,,tokperprompt_hi,scn,0.75,x
+scn_apiratio,,tokperprompt_hi,chk,0.75,x
+scn_apiratio,,apiratio_lo,scn,0.6,x
+scn_apiratio,,apiratio_lo,chk,0.75,x
+scn_apiratio,,apiratio_hi,scn,0.9,x
+scn_apiratio,,apiratio_hi,chk,0.75,x
+scn_apiratio,,freeshare_lo,scn,0.75,x
+scn_apiratio,,freeshare_lo,chk,0.75,x
+scn_apiratio,,freeshare_hi,scn,0.75,x
+scn_apiratio,,freeshare_hi,chk,0.75,x
+scn_apiratio,,mix_all_gb200,scn,0.75,x
+scn_apiratio,,mix_all_gb200,chk,0.75,x
+scn_apiratio,,mix_all_vr200,scn,0.75,x
+scn_apiratio,,mix_all_vr200,chk,0.75,x
+scn_tokperprompt,,base,scn,4000.0,tok
+scn_tokperprompt,,base,chk,4000.0,tok
+scn_tokperprompt,,nmajor_lo,scn,4000.0,tok
+scn_tokperprompt,,nmajor_lo,chk,4000.0,tok
+scn_tokperprompt,,nmajor_hi,scn,4000.0,tok
+scn_tokperprompt,,nmajor_hi,chk,4000.0,tok
+scn_tokperprompt,,nrefresh_lo,scn,4000.0,tok
+scn_tokperprompt,,nrefresh_lo,chk,4000.0,tok
+scn_tokperprompt,,nrefresh_hi,scn,4000.0,tok
+scn_tokperprompt,,nrefresh_hi,chk,4000.0,tok
+scn_tokperprompt,,k_lo,scn,4000.0,tok
+scn_tokperprompt,,k_lo,chk,4000.0,tok
+scn_tokperprompt,,k_hi,scn,4000.0,tok
+scn_tokperprompt,,k_hi,chk,4000.0,tok
+scn_tokperprompt,,tokperprompt_lo,scn,2000.0,tok
+scn_tokperprompt,,tokperprompt_lo,chk,4000.0,tok
+scn_tokperprompt,,tokperprompt_hi,scn,11000.0,tok
+scn_tokperprompt,,tokperprompt_hi,chk,4000.0,tok
+scn_tokperprompt,,apiratio_lo,scn,4000.0,tok
+scn_tokperprompt,,apiratio_lo,chk,4000.0,tok
+scn_tokperprompt,,apiratio_hi,scn,4000.0,tok
+scn_tokperprompt,,apiratio_hi,chk,4000.0,tok
+scn_tokperprompt,,freeshare_lo,scn,4000.0,tok
+scn_tokperprompt,,freeshare_lo,chk,4000.0,tok
+scn_tokperprompt,,freeshare_hi,scn,4000.0,tok
+scn_tokperprompt,,freeshare_hi,chk,4000.0,tok
+scn_tokperprompt,,mix_all_gb200,scn,4000.0,tok
+scn_tokperprompt,,mix_all_gb200,chk,4000.0,tok
+scn_tokperprompt,,mix_all_vr200,scn,4000.0,tok
+scn_tokperprompt,,mix_all_vr200,chk,4000.0,tok
+scn_freeshare,,base,scn,0.6,%
+scn_freeshare,,base,chk,0.6,%
+scn_freeshare,,nmajor_lo,scn,0.6,%
+scn_freeshare,,nmajor_lo,chk,0.6,%
+scn_freeshare,,nmajor_hi,scn,0.6,%
+scn_freeshare,,nmajor_hi,chk,0.6,%
+scn_freeshare,,nrefresh_lo,scn,0.6,%
+scn_freeshare,,nrefresh_lo,chk,0.6,%
+scn_freeshare,,nrefresh_hi,scn,0.6,%
+scn_freeshare,,nrefresh_hi,chk,0.6,%
+scn_freeshare,,k_lo,scn,0.6,%
+scn_freeshare,,k_lo,chk,0.6,%
+scn_freeshare,,k_hi,scn,0.6,%
+scn_freeshare,,k_hi,chk,0.6,%
+scn_freeshare,,tokperprompt_lo,scn,0.6,%
+scn_freeshare,,tokperprompt_lo,chk,0.6,%
+scn_freeshare,,tokperprompt_hi,scn,0.6,%
+scn_freeshare,,tokperprompt_hi,chk,0.6,%
+scn_freeshare,,apiratio_lo,scn,0.6,%
+scn_freeshare,,apiratio_lo,chk,0.6,%
+scn_freeshare,,apiratio_hi,scn,0.6,%
+scn_freeshare,,apiratio_hi,chk,0.6,%
+scn_freeshare,,freeshare_lo,scn,0.4,%
+scn_freeshare,,freeshare_lo,chk,0.6,%
+scn_freeshare,,freeshare_hi,scn,0.8,%
+scn_freeshare,,freeshare_hi,chk,0.6,%
+scn_freeshare,,mix_all_gb200,scn,0.6,%
+scn_freeshare,,mix_all_gb200,chk,0.6,%
+scn_freeshare,,mix_all_vr200,scn,0.6,%
+scn_freeshare,,mix_all_vr200,chk,0.6,%
+al_gen_share,H100,base,scn,0.6,%
+al_gen_share,H100,base,chk,0.6,%
+al_gen_share,H100,nmajor_lo,scn,0.6,%
+al_gen_share,H100,nmajor_lo,chk,0.6,%
+al_gen_share,H100,nmajor_hi,scn,0.6,%
+al_gen_share,H100,nmajor_hi,chk,0.6,%
+al_gen_share,H100,nrefresh_lo,scn,0.6,%
+al_gen_share,H100,nrefresh_lo,chk,0.6,%
+al_gen_share,H100,nrefresh_hi,scn,0.6,%
+al_gen_share,H100,nrefresh_hi,chk,0.6,%
+al_gen_share,H100,k_lo,scn,0.6,%
+al_gen_share,H100,k_lo,chk,0.6,%
+al_gen_share,H100,k_hi,scn,0.6,%
+al_gen_share,H100,k_hi,chk,0.6,%
+al_gen_share,H100,tokperprompt_lo,scn,0.6,%
+al_gen_share,H100,tokperprompt_lo,chk,0.6,%
+al_gen_share,H100,tokperprompt_hi,scn,0.6,%
+al_gen_share,H100,tokperprompt_hi,chk,0.6,%
+al_gen_share,H100,apiratio_lo,scn,0.6,%
+al_gen_share,H100,apiratio_lo,chk,0.6,%
+al_gen_share,H100,apiratio_hi,scn,0.6,%
+al_gen_share,H100,apiratio_hi,chk,0.6,%
+al_gen_share,H100,freeshare_lo,scn,0.6,%
+al_gen_share,H100,freeshare_lo,chk,0.6,%
+al_gen_share,H100,freeshare_hi,scn,0.6,%
+al_gen_share,H100,freeshare_hi,chk,0.6,%
+al_gen_share,H100,mix_all_gb200,scn,0.0,%
+al_gen_share,H100,mix_all_gb200,chk,0.6,%
+al_gen_share,H100,mix_all_vr200,scn,0.0,%
+al_gen_share,H100,mix_all_vr200,chk,0.6,%
+al_gen_share,GB200,base,scn,0.4,%
+al_gen_share,GB200,base,chk,0.4,%
+al_gen_share,GB200,nmajor_lo,scn,0.4,%
+al_gen_share,GB200,nmajor_lo,chk,0.4,%
+al_gen_share,GB200,nmajor_hi,scn,0.4,%
+al_gen_share,GB200,nmajor_hi,chk,0.4,%
+al_gen_share,GB200,nrefresh_lo,scn,0.4,%
+al_gen_share,GB200,nrefresh_lo,chk,0.4,%
+al_gen_share,GB200,nrefresh_hi,scn,0.4,%
+al_gen_share,GB200,nrefresh_hi,chk,0.4,%
+al_gen_share,GB200,k_lo,scn,0.4,%
+al_gen_share,GB200,k_lo,chk,0.4,%
+al_gen_share,GB200,k_hi,scn,0.4,%
+al_gen_share,GB200,k_hi,chk,0.4,%
+al_gen_share,GB200,tokperprompt_lo,scn,0.4,%
+al_gen_share,GB200,tokperprompt_lo,chk,0.4,%
+al_gen_share,GB200,tokperprompt_hi,scn,0.4,%
+al_gen_share,GB200,tokperprompt_hi,chk,0.4,%
+al_gen_share,GB200,apiratio_lo,scn,0.4,%
+al_gen_share,GB200,apiratio_lo,chk,0.4,%
+al_gen_share,GB200,apiratio_hi,scn,0.4,%
+al_gen_share,GB200,apiratio_hi,chk,0.4,%
+al_gen_share,GB200,freeshare_lo,scn,0.4,%
+al_gen_share,GB200,freeshare_lo,chk,0.4,%
+al_gen_share,GB200,freeshare_hi,scn,0.4,%
+al_gen_share,GB200,freeshare_hi,chk,0.4,%
+al_gen_share,GB200,mix_all_gb200,scn,1.0,%
+al_gen_share,GB200,mix_all_gb200,chk,0.4,%
+al_gen_share,GB200,mix_all_vr200,scn,0.0,%
+al_gen_share,GB200,mix_all_vr200,chk,0.4,%
+al_gen_share,GB300,base,scn,0.0,%
+al_gen_share,GB300,base,chk,0.0,%
+al_gen_share,GB300,nmajor_lo,scn,0.0,%
+al_gen_share,GB300,nmajor_lo,chk,0.0,%
+al_gen_share,GB300,nmajor_hi,scn,0.0,%
+al_gen_share,GB300,nmajor_hi,chk,0.0,%
+al_gen_share,GB300,nrefresh_lo,scn,0.0,%
+al_gen_share,GB300,nrefresh_lo,chk,0.0,%
+al_gen_share,GB300,nrefresh_hi,scn,0.0,%
+al_gen_share,GB300,nrefresh_hi,chk,0.0,%
+al_gen_share,GB300,k_lo,scn,0.0,%
+al_gen_share,GB300,k_lo,chk,0.0,%
+al_gen_share,GB300,k_hi,scn,0.0,%
+al_gen_share,GB300,k_hi,chk,0.0,%
+al_gen_share,GB300,tokperprompt_lo,scn,0.0,%
+al_gen_share,GB300,tokperprompt_lo,chk,0.0,%
+al_gen_share,GB300,tokperprompt_hi,scn,0.0,%
+al_gen_share,GB300,tokperprompt_hi,chk,0.0,%
+al_gen_share,GB300,apiratio_lo,scn,0.0,%
+al_gen_share,GB300,apiratio_lo,chk,0.0,%
+al_gen_share,GB300,apiratio_hi,scn,0.0,%
+al_gen_share,GB300,apiratio_hi,chk,0.0,%
+al_gen_share,GB300,freeshare_lo,scn,0.0,%
+al_gen_share,GB300,freeshare_lo,chk,0.0,%
+al_gen_share,GB300,freeshare_hi,scn,0.0,%
+al_gen_share,GB300,freeshare_hi,chk,0.0,%
+al_gen_share,GB300,mix_all_gb200,scn,0.0,%
+al_gen_share,GB300,mix_all_gb200,chk,0.0,%
+al_gen_share,GB300,mix_all_vr200,scn,0.0,%
+al_gen_share,GB300,mix_all_vr200,chk,0.0,%
+al_gen_share,VR200,base,scn,0.0,%
+al_gen_share,VR200,base,chk,0.0,%
+al_gen_share,VR200,nmajor_lo,scn,0.0,%
+al_gen_share,VR200,nmajor_lo,chk,0.0,%
+al_gen_share,VR200,nmajor_hi,scn,0.0,%
+al_gen_share,VR200,nmajor_hi,chk,0.0,%
+al_gen_share,VR200,nrefresh_lo,scn,0.0,%
+al_gen_share,VR200,nrefresh_lo,chk,0.0,%
+al_gen_share,VR200,nrefresh_hi,scn,0.0,%
+al_gen_share,VR200,nrefresh_hi,chk,0.0,%
+al_gen_share,VR200,k_lo,scn,0.0,%
+al_gen_share,VR200,k_lo,chk,0.0,%
+al_gen_share,VR200,k_hi,scn,0.0,%
+al_gen_share,VR200,k_hi,chk,0.0,%
+al_gen_share,VR200,tokperprompt_lo,scn,0.0,%
+al_gen_share,VR200,tokperprompt_lo,chk,0.0,%
+al_gen_share,VR200,tokperprompt_hi,scn,0.0,%
+al_gen_share,VR200,tokperprompt_hi,chk,0.0,%
+al_gen_share,VR200,apiratio_lo,scn,0.0,%
+al_gen_share,VR200,apiratio_lo,chk,0.0,%
+al_gen_share,VR200,apiratio_hi,scn,0.0,%
+al_gen_share,VR200,apiratio_hi,chk,0.0,%
+al_gen_share,VR200,freeshare_lo,scn,0.0,%
+al_gen_share,VR200,freeshare_lo,chk,0.0,%
+al_gen_share,VR200,freeshare_hi,scn,0.0,%
+al_gen_share,VR200,freeshare_hi,chk,0.0,%
+al_gen_share,VR200,mix_all_gb200,scn,0.0,%
+al_gen_share,VR200,mix_all_gb200,chk,0.0,%
+al_gen_share,VR200,mix_all_vr200,scn,1.0,%
+al_gen_share,VR200,mix_all_vr200,chk,0.0,%
+al_d_paid,,base,scn,3825200000.0,M tok/年
+al_d_paid,,base,chk,3825200000.0,M tok/年
+al_d_paid,,nmajor_lo,scn,3825200000.0,M tok/年
+al_d_paid,,nmajor_lo,chk,3825200000.0,M tok/年
+al_d_paid,,nmajor_hi,scn,3825200000.0,M tok/年
+al_d_paid,,nmajor_hi,chk,3825200000.0,M tok/年
+al_d_paid,,nrefresh_lo,scn,3825200000.0,M tok/年
+al_d_paid,,nrefresh_lo,chk,3825200000.0,M tok/年
+al_d_paid,,nrefresh_hi,scn,3825200000.0,M tok/年
+al_d_paid,,nrefresh_hi,chk,3825200000.0,M tok/年
+al_d_paid,,k_lo,scn,3825200000.0,M tok/年
+al_d_paid,,k_lo,chk,3825200000.0,M tok/年
+al_d_paid,,k_hi,scn,3825200000.0,M tok/年
+al_d_paid,,k_hi,chk,3825200000.0,M tok/年
+al_d_paid,,tokperprompt_lo,scn,3095200000.0,M tok/年
+al_d_paid,,tokperprompt_lo,chk,3825200000.0,M tok/年
+al_d_paid,,tokperprompt_hi,scn,6380200000.0,M tok/年
+al_d_paid,,tokperprompt_hi,chk,3825200000.0,M tok/年
+al_d_paid,,apiratio_lo,scn,3352160000.0,M tok/年
+al_d_paid,,apiratio_lo,chk,3825200000.0,M tok/年
+al_d_paid,,apiratio_hi,scn,4298240000.0,M tok/年
+al_d_paid,,apiratio_hi,chk,3825200000.0,M tok/年
+al_d_paid,,freeshare_lo,scn,4555200000.0,M tok/年
+al_d_paid,,freeshare_lo,chk,3825200000.0,M tok/年
+al_d_paid,,freeshare_hi,scn,3095200000.0,M tok/年
+al_d_paid,,freeshare_hi,chk,3825200000.0,M tok/年
+al_d_paid,,mix_all_gb200,scn,3825200000.0,M tok/年
+al_d_paid,,mix_all_gb200,chk,3825200000.0,M tok/年
+al_d_paid,,mix_all_vr200,scn,3825200000.0,M tok/年
+al_d_paid,,mix_all_vr200,chk,3825200000.0,M tok/年
+al_d_free,,base,scn,2190000000.0,M tok/年
+al_d_free,,base,chk,2190000000.0,M tok/年
+al_d_free,,nmajor_lo,scn,2190000000.0,M tok/年
+al_d_free,,nmajor_lo,chk,2190000000.0,M tok/年
+al_d_free,,nmajor_hi,scn,2190000000.0,M tok/年
+al_d_free,,nmajor_hi,chk,2190000000.0,M tok/年
+al_d_free,,nrefresh_lo,scn,2190000000.0,M tok/年
+al_d_free,,nrefresh_lo,chk,2190000000.0,M tok/年
+al_d_free,,nrefresh_hi,scn,2190000000.0,M tok/年
+al_d_free,,nrefresh_hi,chk,2190000000.0,M tok/年
+al_d_free,,k_lo,scn,2190000000.0,M tok/年
+al_d_free,,k_lo,chk,2190000000.0,M tok/年
+al_d_free,,k_hi,scn,2190000000.0,M tok/年
+al_d_free,,k_hi,chk,2190000000.0,M tok/年
+al_d_free,,tokperprompt_lo,scn,1095000000.0,M tok/年
+al_d_free,,tokperprompt_lo,chk,2190000000.0,M tok/年
+al_d_free,,tokperprompt_hi,scn,6022500000.0,M tok/年
+al_d_free,,tokperprompt_hi,chk,2190000000.0,M tok/年
+al_d_free,,apiratio_lo,scn,2190000000.0,M tok/年
+al_d_free,,apiratio_lo,chk,2190000000.0,M tok/年
+al_d_free,,apiratio_hi,scn,2190000000.0,M tok/年
+al_d_free,,apiratio_hi,chk,2190000000.0,M tok/年
+al_d_free,,freeshare_lo,scn,1460000000.0,M tok/年
+al_d_free,,freeshare_lo,chk,2190000000.0,M tok/年
+al_d_free,,freeshare_hi,scn,2920000000.0,M tok/年
+al_d_free,,freeshare_hi,chk,2190000000.0,M tok/年
+al_d_free,,mix_all_gb200,scn,2190000000.0,M tok/年
+al_d_free,,mix_all_gb200,chk,2190000000.0,M tok/年
+al_d_free,,mix_all_vr200,scn,2190000000.0,M tok/年
+al_d_free,,mix_all_vr200,chk,2190000000.0,M tok/年
+al_blend_cap_paid,,base,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,base,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nmajor_lo,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nmajor_lo,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nmajor_hi,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nmajor_hi,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nrefresh_lo,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nrefresh_lo,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nrefresh_hi,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,nrefresh_hi,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,k_lo,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,k_lo,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,k_hi,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,k_hi,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,tokperprompt_lo,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,tokperprompt_lo,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,tokperprompt_hi,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,tokperprompt_hi,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,apiratio_lo,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,apiratio_lo,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,apiratio_hi,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,apiratio_hi,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,freeshare_lo,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,freeshare_lo,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,freeshare_hi,scn,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,freeshare_hi,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,mix_all_gb200,scn,76808138096.89645,M tok/GW/年
+al_blend_cap_paid,,mix_all_gb200,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_paid,,mix_all_vr200,scn,154221277335.6853,M tok/GW/年
+al_blend_cap_paid,,mix_all_vr200,chk,40089496394.39004,M tok/GW/年
+al_blend_cap_free,,base,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,base,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nmajor_lo,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nmajor_lo,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nmajor_hi,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nmajor_hi,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nrefresh_lo,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nrefresh_lo,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nrefresh_hi,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,nrefresh_hi,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,k_lo,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,k_lo,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,k_hi,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,k_hi,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,tokperprompt_lo,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,tokperprompt_lo,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,tokperprompt_hi,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,tokperprompt_hi,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,apiratio_lo,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,apiratio_lo,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,apiratio_hi,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,apiratio_hi,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,freeshare_lo,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,freeshare_lo,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,freeshare_hi,scn,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,freeshare_hi,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,mix_all_gb200,scn,302992908039.58,M tok/GW/年
+al_blend_cap_free,,mix_all_gb200,chk,157989341034.63953,M tok/GW/年
+al_blend_cap_free,,mix_all_vr200,scn,573813640739.2916,M tok/GW/年
+al_blend_cap_free,,mix_all_vr200,chk,157989341034.63953,M tok/GW/年
+al_serve_gw,,base,scn,0.10927820877908255,GW
+al_serve_gw,,base,chk,0.10927820877908255,GW
+al_serve_gw,,nmajor_lo,scn,0.10927820877908255,GW
+al_serve_gw,,nmajor_lo,chk,0.10927820877908255,GW
+al_serve_gw,,nmajor_hi,scn,0.10927820877908255,GW
+al_serve_gw,,nmajor_hi,chk,0.10927820877908255,GW
+al_serve_gw,,nrefresh_lo,scn,0.10927820877908255,GW
+al_serve_gw,,nrefresh_lo,chk,0.10927820877908255,GW
+al_serve_gw,,nrefresh_hi,scn,0.10927820877908255,GW
+al_serve_gw,,nrefresh_hi,chk,0.10927820877908255,GW
+al_serve_gw,,k_lo,scn,0.10927820877908255,GW
+al_serve_gw,,k_lo,chk,0.10927820877908255,GW
+al_serve_gw,,k_hi,scn,0.10927820877908255,GW
+al_serve_gw,,k_hi,chk,0.10927820877908255,GW
+al_serve_gw,,tokperprompt_lo,scn,0.08413810303910996,GW
+al_serve_gw,,tokperprompt_lo,chk,0.10927820877908255,GW
+al_serve_gw,,tokperprompt_hi,scn,0.19726857886898663,GW
+al_serve_gw,,tokperprompt_hi,chk,0.10927820877908255,GW
+al_serve_gw,,apiratio_lo,scn,0.09747860931925509,GW
+al_serve_gw,,apiratio_lo,chk,0.10927820877908255,GW
+al_serve_gw,,apiratio_hi,scn,0.12107780823891003,GW
+al_serve_gw,,apiratio_hi,chk,0.10927820877908255,GW
+al_serve_gw,,freeshare_lo,scn,0.1228669023285336,GW
+al_serve_gw,,freeshare_lo,chk,0.10927820877908255,GW
+al_serve_gw,,freeshare_hi,scn,0.0956895152296315,GW
+al_serve_gw,,freeshare_hi,chk,0.10927820877908255,GW
+al_serve_gw,,mix_all_gb200,scn,0.05702990635294684,GW
+al_serve_gw,,mix_all_gb200,chk,0.10927820877908255,GW
+al_serve_gw,,mix_all_vr200,scn,0.028619892120966148,GW
+al_serve_gw,,mix_all_vr200,chk,0.10927820877908255,GW
+al_rd_gw,,base,scn,0.09997036762654726,GW·年
+al_rd_gw,,base,chk,0.09997036762654726,GW·年
+al_rd_gw,,nmajor_lo,scn,0.09997036762654726,GW·年
+al_rd_gw,,nmajor_lo,chk,0.09997036762654726,GW·年
+al_rd_gw,,nmajor_hi,scn,0.17772595430577895,GW·年
+al_rd_gw,,nmajor_hi,chk,0.09997036762654726,GW·年
+al_rd_gw,,nrefresh_lo,scn,0.07775558667923169,GW·年
+al_rd_gw,,nrefresh_lo,chk,0.09997036762654726,GW·年
+al_rd_gw,,nrefresh_hi,scn,0.14439992952117842,GW·年
+al_rd_gw,,nrefresh_hi,chk,0.09997036762654726,GW·年
+al_rd_gw,,k_lo,scn,0.04998518381327363,GW·年
+al_rd_gw,,k_lo,chk,0.09997036762654726,GW·年
+al_rd_gw,,k_hi,scn,0.6997925733858308,GW·年
+al_rd_gw,,k_hi,chk,0.09997036762654726,GW·年
+al_rd_gw,,tokperprompt_lo,scn,0.09997036762654726,GW·年
+al_rd_gw,,tokperprompt_lo,chk,0.09997036762654726,GW·年
+al_rd_gw,,tokperprompt_hi,scn,0.09997036762654726,GW·年
+al_rd_gw,,tokperprompt_hi,chk,0.09997036762654726,GW·年
+al_rd_gw,,apiratio_lo,scn,0.09997036762654726,GW·年
+al_rd_gw,,apiratio_lo,chk,0.09997036762654726,GW·年
+al_rd_gw,,apiratio_hi,scn,0.09997036762654726,GW·年
+al_rd_gw,,apiratio_hi,chk,0.09997036762654726,GW·年
+al_rd_gw,,freeshare_lo,scn,0.09997036762654726,GW·年
+al_rd_gw,,freeshare_lo,chk,0.09997036762654726,GW·年
+al_rd_gw,,freeshare_hi,scn,0.09997036762654726,GW·年
+al_rd_gw,,freeshare_hi,chk,0.09997036762654726,GW·年
+al_rd_gw,,mix_all_gb200,scn,0.09997036762654726,GW·年
+al_rd_gw,,mix_all_gb200,chk,0.09997036762654726,GW·年
+al_rd_gw,,mix_all_vr200,scn,0.09997036762654726,GW·年
+al_rd_gw,,mix_all_vr200,chk,0.09997036762654726,GW·年
+al_q1,,base,scn,0.1001640309094229,%
+al_q1,,base,chk,0.1001640309094229,%
+al_q1,,nmajor_lo,scn,0.1001640309094229,%
+al_q1,,nmajor_lo,chk,0.1001640309094229,%
+al_q1,,nmajor_hi,scn,0.1652001293914042,%
+al_q1,,nmajor_hi,chk,0.1001640309094229,%
+al_q1,,nrefresh_lo,scn,0.07967971166300991,%
+al_q1,,nrefresh_lo,chk,0.1001640309094229,%
+al_q1,,nrefresh_hi,scn,0.1385136399516168,%
+al_q1,,nrefresh_hi,chk,0.1001640309094229,%
+al_q1,,k_lo,scn,0.052722462643640715,%
+al_q1,,k_lo,chk,0.1001640309094229,%
+al_q1,,k_hi,scn,0.4379482462945257,%
+al_q1,,k_hi,chk,0.1001640309094229,%
+al_q1,,tokperprompt_lo,scn,0.1001640309094229,%
+al_q1,,tokperprompt_lo,chk,0.1001640309094229,%
+al_q1,,tokperprompt_hi,scn,0.1001640309094229,%
+al_q1,,tokperprompt_hi,chk,0.1001640309094229,%
+al_q1,,apiratio_lo,scn,0.1001640309094229,%
+al_q1,,apiratio_lo,chk,0.1001640309094229,%
+al_q1,,apiratio_hi,scn,0.1001640309094229,%
+al_q1,,apiratio_hi,chk,0.1001640309094229,%
+al_q1,,freeshare_lo,scn,0.1001640309094229,%
+al_q1,,freeshare_lo,chk,0.1001640309094229,%
+al_q1,,freeshare_hi,scn,0.1001640309094229,%
+al_q1,,freeshare_hi,chk,0.1001640309094229,%
+al_q1,,mix_all_gb200,scn,0.09507672846288637,%
+al_q1,,mix_all_gb200,chk,0.1001640309094229,%
+al_q1,,mix_all_vr200,scn,0.12701739285156574,%
+al_q1,,mix_all_vr200,chk,0.1001640309094229,%
+al_q2,,base,scn,0.10056054118396178,%
+al_q2,,base,chk,0.10056054118396178,%
+al_q2,,nmajor_lo,scn,0.10056054118396178,%
+al_q2,,nmajor_lo,chk,0.10056054118396178,%
+al_q2,,nmajor_hi,scn,0.16580665315394164,%
+al_q2,,nmajor_hi,chk,0.10056054118396178,%
+al_q2,,nrefresh_lo,scn,0.08000234199209942,%
+al_q2,,nrefresh_lo,chk,0.10056054118396178,%
+al_q2,,nrefresh_hi,scn,0.13903850419447572,%
+al_q2,,nrefresh_hi,chk,0.10056054118396178,%
+al_q2,,k_lo,scn,0.05294221972552014,%
+al_q2,,k_lo,chk,0.10056054118396178,%
+al_q2,,k_hi,scn,0.43902951471493595,%
+al_q2,,k_hi,chk,0.10056054118396178,%
+al_q2,,tokperprompt_lo,scn,0.10056054118396178,%
+al_q2,,tokperprompt_lo,chk,0.10056054118396178,%
+al_q2,,tokperprompt_hi,scn,0.10056054118396178,%
+al_q2,,tokperprompt_hi,chk,0.10056054118396178,%
+al_q2,,apiratio_lo,scn,0.10056054118396178,%
+al_q2,,apiratio_lo,chk,0.10056054118396178,%
+al_q2,,apiratio_hi,scn,0.10056054118396178,%
+al_q2,,apiratio_hi,chk,0.10056054118396178,%
+al_q2,,freeshare_lo,scn,0.10056054118396178,%
+al_q2,,freeshare_lo,chk,0.10056054118396178,%
+al_q2,,freeshare_hi,scn,0.10056054118396178,%
+al_q2,,freeshare_hi,chk,0.10056054118396178,%
+al_q2,,mix_all_gb200,scn,0.10056054118396178,%
+al_q2,,mix_all_gb200,chk,0.10056054118396178,%
+al_q2,,mix_all_vr200,scn,0.10056054118396178,%
+al_q2,,mix_all_vr200,chk,0.10056054118396178,%
+al_rd_cost,,base,scn,0.9391499757606772,$B/年
+al_rd_cost,,base,chk,0.9391499757606772,$B/年
+al_rd_cost,,nmajor_lo,scn,0.9391499757606772,$B/年
+al_rd_cost,,nmajor_lo,chk,0.9391499757606772,$B/年
+al_rd_cost,,nmajor_hi,scn,1.6696080012612857,$B/年
+al_rd_cost,,nmajor_hi,chk,0.9391499757606772,$B/年
+al_rd_cost,,nrefresh_lo,scn,0.7304580255006086,$B/年
+al_rd_cost,,nrefresh_lo,chk,0.9391499757606772,$B/年
+al_rd_cost,,nrefresh_hi,scn,1.3565338762808143,$B/年
+al_rd_cost,,nrefresh_hi,chk,0.9391499757606772,$B/年
+al_rd_cost,,k_lo,scn,0.4695749878803386,$B/年
+al_rd_cost,,k_lo,chk,0.9391499757606772,$B/年
+al_rd_cost,,k_hi,scn,6.57404983032474,$B/年
+al_rd_cost,,k_hi,chk,0.9391499757606772,$B/年
+al_rd_cost,,tokperprompt_lo,scn,0.9391499757606772,$B/年
+al_rd_cost,,tokperprompt_lo,chk,0.9391499757606772,$B/年
+al_rd_cost,,tokperprompt_hi,scn,0.9391499757606772,$B/年
+al_rd_cost,,tokperprompt_hi,chk,0.9391499757606772,$B/年
+al_rd_cost,,apiratio_lo,scn,0.9391499757606772,$B/年
+al_rd_cost,,apiratio_lo,chk,0.9391499757606772,$B/年
+al_rd_cost,,apiratio_hi,scn,0.9391499757606772,$B/年
+al_rd_cost,,apiratio_hi,chk,0.9391499757606772,$B/年
+al_rd_cost,,freeshare_lo,scn,0.9391499757606772,$B/年
+al_rd_cost,,freeshare_lo,chk,0.9391499757606772,$B/年
+al_rd_cost,,freeshare_hi,scn,0.9391499757606772,$B/年
+al_rd_cost,,freeshare_hi,chk,0.9391499757606772,$B/年
+al_rd_cost,,mix_all_gb200,scn,0.9391499757606772,$B/年
+al_rd_cost,,mix_all_gb200,chk,0.9391499757606772,$B/年
+al_rd_cost,,mix_all_vr200,scn,0.9391499757606772,$B/年
+al_rd_cost,,mix_all_vr200,chk,0.9391499757606772,$B/年
+al_d_daily_ttok,,base,scn,16.48,T tok/日
+al_d_daily_ttok,,base,chk,16.48,T tok/日
+al_d_daily_ttok,,nmajor_lo,scn,16.48,T tok/日
+al_d_daily_ttok,,nmajor_lo,chk,16.48,T tok/日
+al_d_daily_ttok,,nmajor_hi,scn,16.48,T tok/日
+al_d_daily_ttok,,nmajor_hi,chk,16.48,T tok/日
+al_d_daily_ttok,,nrefresh_lo,scn,16.48,T tok/日
+al_d_daily_ttok,,nrefresh_lo,chk,16.48,T tok/日
+al_d_daily_ttok,,nrefresh_hi,scn,16.48,T tok/日
+al_d_daily_ttok,,nrefresh_hi,chk,16.48,T tok/日
+al_d_daily_ttok,,k_lo,scn,16.48,T tok/日
+al_d_daily_ttok,,k_lo,chk,16.48,T tok/日
+al_d_daily_ttok,,k_hi,scn,16.48,T tok/日
+al_d_daily_ttok,,k_hi,chk,16.48,T tok/日
+al_d_daily_ttok,,tokperprompt_lo,scn,11.48,T tok/日
+al_d_daily_ttok,,tokperprompt_lo,chk,16.48,T tok/日
+al_d_daily_ttok,,tokperprompt_hi,scn,33.98,T tok/日
+al_d_daily_ttok,,tokperprompt_hi,chk,16.48,T tok/日
+al_d_daily_ttok,,apiratio_lo,scn,15.184,T tok/日
+al_d_daily_ttok,,apiratio_lo,chk,16.48,T tok/日
+al_d_daily_ttok,,apiratio_hi,scn,17.776,T tok/日
+al_d_daily_ttok,,apiratio_hi,chk,16.48,T tok/日
+al_d_daily_ttok,,freeshare_lo,scn,16.48,T tok/日
+al_d_daily_ttok,,freeshare_lo,chk,16.48,T tok/日
+al_d_daily_ttok,,freeshare_hi,scn,16.48,T tok/日
+al_d_daily_ttok,,freeshare_hi,chk,16.48,T tok/日
+al_d_daily_ttok,,mix_all_gb200,scn,16.48,T tok/日
+al_d_daily_ttok,,mix_all_gb200,chk,16.48,T tok/日
+al_d_daily_ttok,,mix_all_vr200,scn,16.48,T tok/日
+al_d_daily_ttok,,mix_all_vr200,chk,16.48,T tok/日
+al_serve_gw_spend,,base,scn,0.8980961710189395,GW
+al_serve_gw_spend,,base,chk,0.8980961710189395,GW
+al_serve_gw_spend,,nmajor_lo,scn,0.8980961710189395,GW
+al_serve_gw_spend,,nmajor_lo,chk,0.8980961710189395,GW
+al_serve_gw_spend,,nmajor_hi,scn,0.8980961710189395,GW
+al_serve_gw_spend,,nmajor_hi,chk,0.8980961710189395,GW
+al_serve_gw_spend,,nrefresh_lo,scn,0.8980961710189395,GW
+al_serve_gw_spend,,nrefresh_lo,chk,0.8980961710189395,GW
+al_serve_gw_spend,,nrefresh_hi,scn,0.8980961710189395,GW
+al_serve_gw_spend,,nrefresh_hi,chk,0.8980961710189395,GW
+al_serve_gw_spend,,k_lo,scn,0.8980961710189395,GW
+al_serve_gw_spend,,k_lo,chk,0.8980961710189395,GW
+al_serve_gw_spend,,k_hi,scn,0.8980961710189395,GW
+al_serve_gw_spend,,k_hi,chk,0.8980961710189395,GW
+al_serve_gw_spend,,tokperprompt_lo,scn,0.8980961710189395,GW
+al_serve_gw_spend,,tokperprompt_lo,chk,0.8980961710189395,GW
+al_serve_gw_spend,,tokperprompt_hi,scn,0.8980961710189395,GW
+al_serve_gw_spend,,tokperprompt_hi,chk,0.8980961710189395,GW
+al_serve_gw_spend,,apiratio_lo,scn,0.8980961710189395,GW
+al_serve_gw_spend,,apiratio_lo,chk,0.8980961710189395,GW
+al_serve_gw_spend,,apiratio_hi,scn,0.8980961710189395,GW
+al_serve_gw_spend,,apiratio_hi,chk,0.8980961710189395,GW
+al_serve_gw_spend,,freeshare_lo,scn,0.8980961710189395,GW
+al_serve_gw_spend,,freeshare_lo,chk,0.8980961710189395,GW
+al_serve_gw_spend,,freeshare_hi,scn,0.8980961710189395,GW
+al_serve_gw_spend,,freeshare_hi,chk,0.8980961710189395,GW
+al_serve_gw_spend,,mix_all_gb200,scn,0.9515000525569907,GW
+al_serve_gw_spend,,mix_all_gb200,chk,0.8980961710189395,GW
+al_serve_gw_spend,,mix_all_vr200,scn,0.6870900922222389,GW
+al_serve_gw_spend,,mix_all_vr200,chk,0.8980961710189395,GW
+sens_self_check,,base,,0.0,旗標
+sens_self_check,,nmajor_lo,,0.0,旗標
+sens_self_check,,nmajor_hi,,0.0,旗標
+sens_self_check,,nrefresh_lo,,0.0,旗標
+sens_self_check,,nrefresh_hi,,0.0,旗標
+sens_self_check,,k_lo,,0.0,旗標
+sens_self_check,,k_hi,,0.0,旗標
+sens_self_check,,tokperprompt_lo,,0.0,旗標
+sens_self_check,,tokperprompt_hi,,0.0,旗標
+sens_self_check,,apiratio_lo,,0.0,旗標
+sens_self_check,,apiratio_hi,,0.0,旗標
+sens_self_check,,freeshare_lo,,0.0,旗標
+sens_self_check,,freeshare_hi,,0.0,旗標
+sens_self_check,,mix_all_gb200,,0.0,旗標
+sens_self_check,,mix_all_vr200,,0.0,旗標
+l1_q1_sens_min,,,,0.052722462643640715,%
+l1_q1_sens_max,,,,0.4379482462945257,%
+l1_q2_sens_min,,,,0.05294221972552014,%
+l1_q2_sens_max,,,,0.43902951471493595,%
+l1_rd_cost_sens_min,,,,0.4695749878803386,$B/年
+l1_rd_cost_sens_max,,,,6.57404983032474,$B/年
+l1_scale_rd,,,,12.777511909405565,x
+l1_scale_rd_lo,,,,1.825358844200795,x
+l1_scale_rd_hi,,,,25.55502381881113,x
+l1_scale_serve_lo,,,,4.552656972377736,x
+l1_scale_serve_hi,,,,10.674072014690859,x

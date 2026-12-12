@@ -1,0 +1,17 @@
+ext_name,name,select,note_zh
+AL_SensCheck,sens_self_check,,Alloc!X81:X95（15 格；就在本模組的格）
+AL_SensCost,al_rd_cost,alrow=scn,Alloc!U81:U95（15 格；就在本模組的格）
+AL_SensDaily,al_d_daily_ttok,alrow=scn,Alloc!V81:V95（15 格；就在本模組的格）
+AL_SensQ1,al_q1,alrow=scn,Alloc!S81:S95（15 格；就在本模組的格）
+AL_SensQ2,al_q2,alrow=scn,Alloc!T81:T95（15 格；就在本模組的格）
+L1_Ans1_Hi,l1_q1_sens_max,,L1!F37（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_Ans1_Lo,l1_q1_sens_min,,L1!E37（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_Ans2_Hi,l1_q2_sens_max,,L1!F38（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_Ans2_Lo,l1_q2_sens_min,,L1!E38（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_Ans3_Hi,l1_rd_cost_sens_max,,L1!F39（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_Ans3_Lo,l1_rd_cost_sens_min,,L1!E39（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_ScaleRD,l1_scale_rd,,L1!D68（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_ScaleRD_Hi,l1_scale_rd_hi,,L1!F68（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_ScaleRD_Lo,l1_scale_rd_lo,,L1!E68（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_ScaleServe_Hi,l1_scale_serve_hi,,L1!F69（1 格；L1 頁上的格，公式已就地翻成本模組的算式）
+L1_ScaleServe_Lo,l1_scale_serve_lo,,L1!E69（1 格；L1 頁上的格，公式已就地翻成本模組的算式）

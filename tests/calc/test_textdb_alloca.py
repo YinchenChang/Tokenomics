@@ -1,7 +1,7 @@
 """搬家驗收（段 A）：Cap_In 牌價回讀（cap_in_px）與 Alloc 計算核心（alloc）vs v22.6 活頁簿（LibreOffice 重算後存檔的值）。
 
 對照表 tests/calc/textdb_alloca_cellmap.csv（由 tools/textdb_extract_alloca.py 產生）：活頁簿每一格 → 模組、name、維度鍵、狀態。
-狀態：ok＝由新模組算出（輸入或算式；Interface／L1 上就地翻成算式的格與同列的重複格也在內，逐格都比）；
+狀態：ok＝由新模組算出（輸入或算式）；face＝Interface／L1 上的格，公式已就地翻成本模組的算式（含同列重複格），逐格都比；
      label＝文字表頭（dims.csv 的標籤）；index＝版面索引（由維度或名稱字尾取代）；text＝表頭或說明文字。
 覆蓋檢查獨立於抽取工具：Alloc 第 4–76、118–174、1381–1397 列「每一個數值常數格與每一個公式格」都必須在對照表；
 Cap_In 的覆蓋仍由段 2C 的測試負責（搬走的格在段 2C 對照表標 moved，本檔檢查兩邊一致）。
@@ -156,8 +156,9 @@ def test_all_cells_match(wb, models, mod):
     m = models[mod]
     bad, n, nf = [], 0, 0
     for r in cellmap():
-        if r["module"] != mod or r["status"] != "ok":
+        if r["module"] != mod or r["status"] not in ("ok", "face"):
             continue
+        assert (r["status"] == "face") == (r["sheet"] in ("Interface", "L1")), r
         want = _want(wb, r["sheet"], r["cell"])
         got = value_at(m, r["name"], r["_coords"])
         n += 1

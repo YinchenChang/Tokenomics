@@ -167,18 +167,21 @@ def main():
     gm_r, md_r = fx[("wait_geomean", "", "", "r_used")], fx[("wait_median", "", "", "r_used")]
     alts = sorted([adj, pr("roll_r_mid"), fv("wait_geomean"), fv("wait_median"), cons_lo, cons_hi])
     a("<h2>0. 結論先講（一級模型、VR200；rollout ÷ trainer 的占用 GPU 小時比）</h2><div class='box'>")
-    a(f"<p class='big'><b>現行中心 {d2(base_c)}</b>　｜　<b>補證後傾向偏高：可能範圍大致 {d2(alts[0])}–{d2(alts[-1])}</b>（下表各取法；未扣重複的上緣 {d2(pr('conc_8_r_mid'))}）"
+    a(f"<p class='big'><b>現行中心 {d2(base_c)}，可能偏低</b>　｜　<b>補證後各種取法的中心值都高於現行中心，落在 {d2(alts[0])}–{d2(alts[-1])}</b>"
+      f"（這是幾種取法並列，不是統計區間或外框；補證建議本身的區間是 {d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}；未扣重複的上緣 {d2(pr('conc_8_r_mid'))}）"
       f"　｜　公開案例的顆數比：1 到 5　｜　<b>補證建議尚未採用，等判斷</b></p>")
     a("<table><tr><th>取法</th><th>假設</th><th>一級 VR200 占用比</th></tr>"
       f"<tr><td>現行中心</td><td>rollout 等待合計 {d2(wait_now)}（rl_inputs 現值）</td><td class='n'><b>{d2(base_c)}</b></td></tr>"
-      f"<tr><td>扣掉 H100 引擎偏差（示意）</td><td>Olmo 3 的值 {d2(roll_rs['olmo3_32b'])} × H100 FP8 低互動度實測點「實測時間 ÷ 模型時間」{f(h100s)} → 等待 {d2(fx[('wait_olmo3_h100adj', '', '', 'roll_wait')])}。只是示意：那一點是 FP8，驗證點多數是 BF16；整個套到 LlamaRL 會超過 1（不可能）</td><td class='n'>{d2(adj)}</td></tr>"
+      f"<tr><td>扣掉 H100 引擎偏差（示意，不能整個套用）</td><td>Olmo 3 的值 {d2(roll_rs['olmo3_32b'])} × H100 FP8 低互動度實測點「實測時間 ÷ 模型時間」{f(h100s)} → 等待 {d2(fx[('wait_olmo3_h100adj', '', '', 'roll_wait')])}。只是示意：那一點是 FP8，驗證點多數是 BF16；整個套到 LlamaRL 會超過 1（不可能）</td><td class='n'>{d2(adj)}</td></tr>"
       f"<tr><td>補證建議（3B）</td><td>等待 {d2(wait_mid)}＝1 − 0.31；0.31 是 Olmo 3 的值（{f(roll_rs['olmo3_32b'])}；不四捨五入、等待 {f(fx[('wait_olmo3', '', '', 'roll_wait')])} 時占用比 {d2(fv('wait_olmo3'))}），接近五列幾何平均 {d2(gm_r)}</td><td class='n'><b>{d2(pr('roll_r_mid'))}</b>（{d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}）</td></tr>"
       f"<tr><td>五列幾何平均</td><td>等待 1 − {f(gm_r)}</td><td class='n'>{d2(fv('wait_geomean'))}</td></tr>"
       f"<tr><td>五列中位數</td><td>等待 1 − {f(md_r)}（RollArt 的值）</td><td class='n'>{d2(fv('wait_median'))}</td></tr>"
-      f"<tr><td>一致做法：併發上限＋等待修正</td><td>五列都先加併發上限（每顆軌跡數；Olmo 3 每步同時在飛 1–2 步，Assumed），再由加上限後的五列推等待（幾何平均或中位數），同時對一級模型加每顆 {f(float(pcase['conc_8']['value']))} 條的上限</td>"
+      f"<tr><td>一致做法：併發上限＋等待修正</td><td>五列都先加併發上限（每顆軌跡數；Olmo 3 每步同時在飛 1–2 步，Assumed），再由加上限後的五列推等待（幾何平均或中位數），同時對一級模型加每顆 {f(float(pcase['conc_8']['value']))} 條的上限。<b>要開啟併發上限才成立</b>（第 3 節第 4 項的預設建議是不開）。"
+      f"區間 {d2(cons_lo)}–{d2(cons_hi)} 只動 Olmo 同時在飛的步數與統計量；新三列的併發數固定在中心值（例如 INTELLECT-3 的同時在飛步數 {f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['low']))}–{f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['high']))} 沒有取端點）；"
+      f"差額中 H100 引擎偏差的部分沒有扣，所以和 {d2(pr('roll_r_mid'))} 一樣可能偏高</td>"
       f"<td class='n'><b>{d2(cons_c)}</b>（{d2(cons_lo)}–{d2(cons_hi)}）</td></tr>"
       f"<tr><td>未扣重複的上緣</td><td>併發上限 ＋ 由「沒加上限」的驗證值推的等待 {d2(wait_mid)}：併發不足的部分算了兩次</td><td class='n'>{d2(pr('conc_8_r_mid'))}</td></tr></table>")
-    a(f"<p><b>現有驗證點傾向顯示現行中心偏低，但還不能確定，也不能確定是多少。</b>有單獨 rollout 數字的五列，有四列落在 {d2(low4[0])}–{d2(low4[-1])}，LlamaRL 是 {d2(max(roll_rs.values()))}"
+    a(f"<p><b>現有驗證點傾向顯示現行中心 {d2(base_c)} 可能偏低，但還不能確定，也不能確定低多少。</b>有單獨 rollout 數字的五列，有四列落在 {d2(low4[0])}–{d2(low4[-1])}，LlamaRL 是 {d2(max(roll_rs.values()))}"
       f"（R1-Zero 只有 rollout＋trainer 合計，{d2(r1z)}）。意思是：在這些 Hopper 系統上，實際占住的 rollout GPU 時間約是模型算出「真的在算」時間的 {f(1 / low4[-1], 2)}–{f(1 / low4[0], 2)} 倍。"
       f"差額可能來自等待、模型高估 rollout 效率，或驗證點的回應長度假設偏短（新三列的長度都沒有揭露；長度取區間端點時，RollArt 是 {f(ssens[('rollart8b', 'r_roll_step', 'rs_osl', 'low')][1])}–{f(ssens[('rollart8b', 'r_roll_step', 'rs_osl', 'high')][1])}，"
       f"INTELLECT-3 是 {f(ssens[('intellect3', 'r_roll_step', 'rs_osl', 'low')][1])}–{f(ssens[('intellect3', 'r_roll_step', 'rs_osl', 'high')][1])}），現有資料分不開；只有前兩種會帶到一級模型的 VR200 上。</p>")
@@ -310,7 +313,7 @@ def main():
     gb_other = [x for (p,), x in e["roll_time_scale"].items() if re_.dim_map[("rxp", p)]["chip"] == "GB300" and e["peak_pf"][(p,)] != v["peak_pf"][("GB300",)]][0]
     full_lo = min(c("effstep_min", *A, "ratio_occ"), c("effosl_isl_min", *A, "ratio_occ"))
     full_hi = max(c("effstep_max", *A, "ratio_occ"), c("effosl_isl_max", *A, "ratio_occ"))
-    a(f"<p>本節全部用<b>現行輸入</b>（補證建議尚未採用；補證後的各種取法大致 {d2(alts[0])}–{d2(alts[-1])}，見第 0、3 節）。"
+    a(f"<p>本節全部用<b>現行輸入</b>（補證建議尚未採用；補證後各種取法的中心值都高於現行中心，落在 {d2(alts[0])}–{d2(alts[-1])}，這是幾種取法並列，不是統計區間或外框；補證建議本身的區間是 {d2(pr('roll_r_high'))}–{d2(pr('roll_r_low'))}；見第 0、3 節）。"
       f"<b>現行中心 {f(c('base', *A, 'ratio_occ'))}</b>；有效比 {f(c('base', *A, 'ratio_eff'))}。"
       f"與公開案例的顆數比（1 到 5）<b>同量級或偏低，不能說低於</b>：只動效率時 {f(c('eff_min', *A, 'ratio_occ'))}–{f(c('eff_max', *A, 'ratio_occ'))}"
       f"（涵蓋 1 到 3.7）；效率端點再加上步長、輸出與輸入長度的端點時 {f(full_lo)}–{f(full_hi)}（涵蓋整個 1 到 5；這是舉例，不是外框）。</p><ul>"

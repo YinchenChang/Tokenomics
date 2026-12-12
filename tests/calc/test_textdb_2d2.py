@@ -2,7 +2,8 @@
 
 對照表 tests/calc/textdb_2d2_cellmap.csv（由 tools/textdb_extract_2d2.py 產生）：活頁簿每一格 → 模組、name、維度鍵、狀態。
 狀態：ok＝由新模組的算式算出（值與成本情境或世代無關的列，同列多欄指到同一個名稱，逐格都比）；
-     upstream＝上游格（Unit_Cost 第 8 列、Perf 第 98 列）：本模組的橋接值或彙整名稱須等於該格；
+     upstream＝上游格（Perf 第 98 列）：本模組的彙整名稱 fl_tok_gw_year 須等於該格
+               （段 2F：Unit_Cost 第 8 列與 Perf 的 Rubin Ultra 欄原為橋接值，已改成跨模組引用，橋接檔移除）；
      label＝文字表頭（dims.csv 的標籤）；index＝版面索引常數（世代索引、欄索引；由維度順序取代）；
      untranslated＝沒搬（文字結果的公式；報告列出原因）。
 覆蓋檢查獨立於抽取工具：每頁「每一個數值常數格與每一個公式格」都必須在對照表。
@@ -164,9 +165,9 @@ def test_all_cells_match(wb, models, mod, expect):
     assert not bad, "\n".join(bad[:30]) + f"\n共 {len(bad)} 格不一致（比對 {n} 格）"
 
 
-@pytest.mark.parametrize("mod,expect", [("fleet_1gw", 20), ("cache_store", 15)])
+@pytest.mark.parametrize("mod,expect", [("fleet_1gw", 20), ("cache_store", 0)])
 def test_upstream_cells_match(wb, models, mod, expect):
-    """上游格（不屬本頁）：本模組的橋接值或彙整名稱等於活頁簿的那一格。"""
+    """上游格（不屬本頁）：本模組的彙整名稱等於活頁簿的那一格（段 2F 起沒有橋接值）。"""
     n = 0
     for r in cellmap():
         if r["module"] == mod and r["status"] == "upstream":
@@ -175,17 +176,16 @@ def test_upstream_cells_match(wb, models, mod, expect):
     assert n == expect
 
 
-@pytest.mark.parametrize("mod,expect", [("fleet_1gw", 4), ("cache_store", 15)])
-def test_bridge_file(wb, wbf, mod, expect):
-    """橋接檔：值等於 source 所寫的活頁簿格；tag Derived；note 寫原算式與待搬家；來源頁不是本頁（本頁的格沒有凍結）。"""
-    rows = _rows(os.path.join(REPO, "data", "inputs", f"{mod}_bridge.csv"))
-    assert len(rows) == expect
-    for b in rows:
-        sh, cell = SRC_ADDR.search(b["source"]).groups()
-        assert sh != PAGE[mod]
-        assert same(float(b["value"]), _want(wb, sh, cell)), b
-        assert b["tag"] == "Derived" and "搬家後改成算式" in b["note_zh"], b
-        assert f"活頁簿算式 {wbf[sh][cell].value}" in b["note_zh"], b
+@pytest.mark.parametrize("mod,reads", [("fleet_1gw", ["perf.tok_gw_year_ru", "perf.tok_gw_year"]), ("cache_store", ["unit_cost.uc_gpu_hr_econ"])])
+def test_no_bridge_reads_migrated_modules(mod, reads):
+    """段 2F：上游（Unit_Cost、Perf 的 Rubin Ultra 欄）已搬家，橋接檔移除；原本讀橋接值的算式改成跨模組引用，模組登記表不再列橋接檔。"""
+    assert not os.path.exists(os.path.join(REPO, "data", "inputs", f"{mod}_bridge.csv"))
+    reg = [r for r in _rows(os.path.join(REPO, "data", "modules.csv")) if r["module"] == mod]
+    assert len(reg) == 1 and reg[0]["bridges"] == "" and reg[0]["inputs"] == ""
+    text = " ".join(r["expr"] for r in _rows(os.path.join(REPO, "data", "formulas", f"{mod}.csv")))
+    for ref in reads:
+        assert ref in text, f"{mod} 的算式應讀 {ref}"
+    assert not re.search(r"\b(fl_perf_ru_|cs_uc_|am_uc_|ha_uc_)", text), "仍有橋接名稱"
     assert _rows(os.path.join(REPO, "data", "inputs", f"{mod}.csv")) == [], "兩頁沒有常數輸入"
 
 

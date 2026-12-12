@@ -14,7 +14,8 @@ IFC_ 的 by_name），另加兩項：
 取文字資料庫的結果；其餘名稱、以及所有名稱的標籤、單位、條件、區間定義文字，取活頁簿（v22.6，LibreOffice 重算後的快取值）。
 --baseline：文字模組一律以 tests/calc/baseline_v22_6/ 的基線輸入重算（有基線的是 training 與 perf；
 其他模組的輸入表尚未改值，本身就是 v22.6）。段 2D-1 起：perf 以基線輸入資料夾載入，讀 perf 的模組（例 unit_cost）
-在 --baseline 時也改讀這個基線 perf。
+在 --baseline 時也改讀這個基線 perf。段 2F 起：--baseline 時每個模組的整棵上游都換成基線
+（perf 讀基線輸入、training 以基線覆寫）再由上游往下重算。
 名稱清單：一行一個，`#` 之後為註解，行尾 `optional`＝活頁簿沒有時記 {"missing": true}。預設 data/names/_downstream_names.txt。
 與 import_tokenomics 的差異：另接受 IF_Hdr*、RNG_（下游 tk_link 直接讀這些名稱；import_tokenomics 會拒收）。
 """
@@ -98,21 +99,20 @@ class TextDB:
             self.models["perf@baseline"] = self._load("perf", REPO, inputs_dir=rel("tests/calc/baseline_v22_6"))
         return self.models["perf@baseline"]
 
-    def _swap_perf(self, m, seen=None):
-        """m 引用的模組（遞迴）中，perf 一律換成基線 perf；training 以基線覆寫重算
-        （段 A：alloc 經 training 讀研發計畫 GW 年，上游的 training 也要是 v22.6 基線）。由最上游往下算。"""
-        seen = seen if seen is not None else set()
+    def _to_baseline(self, m):
+        """把 m 的整棵上游（含上游的上游）換成 v22.6 基線並由最上游往下重算：perf 讀基線輸入、training 以基線覆寫。
+        段 2F：theory_rev、amortize 等經 fleet_1gw、training 讀到改過值的輸入，只換 perf 不夠。"""
+        from training_cases import baseline_overrides
         for k in list(m.ext):
             if k == "perf":
                 m.ext[k] = self._perf_baseline()
-            elif id(m.ext[k]) not in seen:
-                seen.add(id(m.ext[k]))
-                self._swap_perf(m.ext[k], seen)
-                if k == "training":
-                    from training_cases import baseline_overrides
-                    m.ext[k].compute(baseline_overrides(m.ext[k], rel("tests/calc/baseline_v22_6")))
-                else:
-                    m.ext[k].compute()
+                continue
+            child = m.ext[k]
+            self._to_baseline(child)
+            if k == "training":
+                child.compute(baseline_overrides(child, rel("tests/calc/baseline_v22_6")))
+            else:
+                child.compute()
 
     def model(self, mod):
         if mod not in self.models:
@@ -121,7 +121,7 @@ class TextDB:
             else:
                 m = self._load(mod, REPO)
                 if self.baseline:
-                    self._swap_perf(m)
+                    self._to_baseline(m)
             if self.baseline and mod == "training":
                 from training_cases import baseline_overrides
                 m.compute(baseline_overrides(m, rel("tests/calc/baseline_v22_6")))

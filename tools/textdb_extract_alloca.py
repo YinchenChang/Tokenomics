@@ -9,7 +9,8 @@
    例外：第 268 列 D–F 欄在 cap_in 模組裡與 C 欄共用一條算式（ci_r268），移出會改到 cap_in 既有結果，留在 cap_in_bridge。
 2. alloc：Alloc 頁第 4–76 列（A–F 節）、118–174 列（I–L、N 節）、1381–1397 列（Q 節），以及 O 節的 4 個區間端點常數格。
    G（78–111）、H（113–116）、O（176–448）、P（450–1379）不搬。
-Interface／L1 上「另有運算」、且最下游的來源是這兩個模組的格（FACES），公式就地翻成算式，放在該模組裡。
+Interface／L1 上「另有運算」、且最下游的來源是這兩個模組的格（FACES），公式就地翻成算式，放在該模組裡
+（對照表 status=face，沿用段 2F 的慣例；這兩頁不另成模組，不登記 _sheet_owner）。
 
 沿用段 2C 的抽取器（tools/textdb_extract_2c.py 的 Ex、Translator2C；本檔只以子類別擴充，沒有改它，也沒有改 calc/）。另加：
 - INDEX(範圍, 索引)：索引只用到版面索引常數（Alloc 第 16、17、45、137 列）時，以活頁簿的值直接算出指到哪一格；
@@ -53,9 +54,6 @@ MOD_NOTE = {
 OWNER = [
     ("Cap_In", "cap_in_px", "段 A（牌價回讀：只等 Price_Frontier 的凍結格改成算式）"),
     ("Alloc", "alloc", "段 A（A–F、I–L、N、Q 節與 O 節 4 個區間端點常數；G、H、O、P 節未搬）"),
-    ("L1", "cap_in_px", "段 A（L1_M_FY2026 的低／高欄：文字常值「無區間」）"),
-    ("Interface", "alloc", "段 A（IF_AllocServeGW、IF_TokGWPaidMix：Interface 上另有運算、讀 Alloc 的格，就地翻成算式）"),
-    ("L1", "alloc", "段 A（L1_ScaleServe 基準欄、L1_TokMW_Gen_ratio_GB200／GB300、L1_M_2026Q2 的低／高：L1 上另有運算、讀 Alloc 的格）"),
 ]
 DIM_ORDER = ["chip", "gen", "rngcase"]
 GEN4 = c2.GENS                      # [("C", "H100"), …]
@@ -446,16 +444,17 @@ class ExA(c2.Ex):
             if f["module"] != mod:
                 continue
             co = ";".join(f"{d}={v}" for d, v in f["coords"].items())
-            out.append([mod, f["sheet"], f["cell"], f["name"], co, "ok", f"{f['sheet']} 頁上另有運算的格，公式就地翻成本模組的算式"])
+            out.append([mod, f["sheet"], f["cell"], f["name"], co, "face",
+                        f"{f['sheet']} 頁上的格：公式（或文字常數）已就地翻成 {mod}.{f['name']}，算出的值須等於此格"])
             for d in f["dups"]:
-                out.append([mod, f["sheet"], d, f["name"], co, "ok", f"重複格：算式同 {f['cell']}"])
+                out.append([mod, f["sheet"], d, f["name"], co, "face", f"重複格：內容同 {f['cell']}，同樣對到 {mod}.{f['name']}"])
         out.sort(key=lambda r: (r[1] != sheet, r[1], a1split(r[2])[1], column_index_from_string(a1split(r[2])[0])))
         return out
 
 
 def names_rows(ex, cm_all):
     """具名範圍的每一格都對到本段同一個模組的同一個名稱（直接在本段的格，或經 Interface／L1 單純轉接到本段的格）→ 名稱對照列。"""
-    bycell = {(r[1], r[2]): r for r in cm_all if r[5] == "ok"}
+    bycell = {(r[1], r[2]): r for r in cm_all if r[5] in ("ok", "face")}
     out = {m: [] for m in ORDER}
     for dname, (sh, c1, r1, c2_, r2) in sorted(ex.wb.names.items()):
         hits, n, via = [], 0, False

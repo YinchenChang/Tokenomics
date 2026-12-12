@@ -1,5 +1,5 @@
 name,dims,expr,unit,note_zh
-fl_tok_gw_year,"gen,tier","where(gen == ""RubinUltra"", fl_perf_ru_tok_gw_year, perf.tok_gw_year)",M tok/年,v22.6 Perf 第 98 列（每 GW 年產出；Fleet_1GW 經 Interface 的 IF_TokGW_* 與 Perf!C98:V98 讀取）：前四個世代讀 perf.tok_gw_year（gen 以 dims.csv 的對應接到 chip），RubinUltra 讀橋接值 fl_perf_ru_tok_gw_year；待 Perf 的 Rubin Ultra 世代欄搬家後改成直接讀 perf
+fl_tok_gw_year,"gen,tier","where(gen == ""RubinUltra"", perf.tok_gw_year_ru, perf.tok_gw_year)",M tok/年,v22.6 Perf 第 98 列（每 GW 年產出；Fleet_1GW 經 Interface 的 IF_TokGW_* 與 Perf!C98:V98 讀取）：前四個世代讀 perf.tok_gw_year（gen 以 dims.csv 的對應接到 chip），RubinUltra 讀 perf.tok_gw_year_ru（perf 模組的 Rubin Ultra 名稱；段 2F 起由橋接值改成跨模組引用）
 fl_serve_gw,,cap_in.b4_serve,GW,v22.6 Fleet_1GW C10（對外服務｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×）；原算式：=B4_Serve
 fl_paid_gw,,cap_in.b4_serve * (1 - cap_in.b4_free),GW,v22.6 Fleet_1GW C11（付費服務）；原算式：=B4_Serve*(1-B4_Free)
 fl_free_gw,,cap_in.b4_serve * cap_in.b4_free,GW,v22.6 Fleet_1GW C12（免費服務｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×）；原算式：=B4_Serve*B4_Free

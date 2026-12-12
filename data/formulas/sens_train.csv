@@ -1,0 +1,119 @@
+name,dims,expr,unit,note_zh
+pre_tokens_base,tier,training.pre_tokens_base,T,上游值或中間算式（Train_In 第 25 列（供第 31 列）），供沿用的 training 算式以同名讀取；不是 Sens_Train 的一列
+rl_trainer_idle_frac,,training.rl_trainer_idle_frac,%,上游值或中間算式（trainer 等資料的閒置比例（段 1E 新增的 training 輸入；v22.6 基線＝0；供第 72 列）），供沿用的 training 算式以同名讀取；不是 Sens_Train 的一列
+rl_trainer_gpuh_eff,"stscn,sttier",@training.rl_trainer_gpuh_eff,GPU-hr,上游值或中間算式（trainer 有效 GPU 小時（training 段 1E 起的中間算式；即 v22.6 第 72 列的算式；供第 72 列）），供沿用的 training 算式以同名讀取；不是 Sens_Train 的一列
+fp8_peak_pf,"stscn,sttier","where(stscn == ""nvfp4_peak"", spec_rack.sr_nvfp4_train_pf, spec_rack.sr_fp8_pf)",PF/GPU,FP8 dense 峰值。v22.6 Sens_Train 第 10 列；連結上游（與 Training 同列同一條公式）；情境改讀另一格：NVFP4 訓練峰值（J7 替代）
+h_tpk,"stscn,sttier",tech_registry.tr_hook_mult[hook=H_TPK],x,訓練峰值倍數。v22.6 Sens_Train 第 11 列；連結上游（與 Training 同列同一條公式）
+train_peak_pf,"stscn,sttier",@training.train_peak_pf,PF/GPU,訓練用峰值。v22.6 Sens_Train 第 12 列；算式沿用 training.train_peak_pf（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+mfu_pre_base,"stscn,sttier","where(stscn == ""mfu018"", ov_mfu_pre_base_mfu018, where(stscn == ""mfu035"", ov_mfu_pre_base_mfu035, training.mfu_pre_base))",%,預訓練 MFU 基準。v22.6 Sens_Train 第 13 列；連結上游（與 Training 同列同一條公式）；情境常數：預訓練 MFU 基準 0.18、預訓練 MFU 基準 0.35
+mfu_gen_mult,"stscn,sttier",training.mfu_gen_mult,x,MFU 世代倍數。v22.6 Sens_Train 第 14 列；連結上游（與 Training 同列同一條公式）
+h_mfu,"stscn,sttier",tech_registry.tr_hook_mult[hook=H_MFU],x,訓練 MFU 倍數。v22.6 Sens_Train 第 15 列；連結上游（與 Training 同列同一條公式）
+mfu_pre,"stscn,sttier",@training.mfu_pre,%,預訓練 MFU。v22.6 Sens_Train 第 16 列；算式沿用 training.mfu_pre（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+goodput,"stscn,sttier","where(stscn == ""goodput080"", ov_goodput_goodput080, training.goodput)",%,goodput。v22.6 Sens_Train 第 17 列；連結上游（與 Training 同列同一條公式）；情境常數：goodput 0.80
+gpus_per_gw,"stscn,sttier",dc_cost.dcc_gpus / inputs_global.ig_ctl_gw,顆,每 GW GPU 數。v22.6 Sens_Train 第 18 列；連結上游（與 Training 同列同一條公式）
+gpu_hr_cost_econ,"stscn,sttier",dc_cost.dcc_gpu_hr_econ[cost=Base],$/GPU-hr,每 GPU 小時持有成本 — 經濟。v22.6 Sens_Train 第 19 列；連結上游（與 Training 同列同一條公式）
+gpu_hr_cost_acct,"stscn,sttier",dc_cost.dcc_gpu_hr_acct[cost=Base],$/GPU-hr,每 GPU 小時持有成本 — 會計。v22.6 Sens_Train 第 20 列；連結上游（與 Training 同列同一條公式）
+active_params,"stscn,sttier",arch.ar_active_params * spec_rack.sr_scale_gen,B,啟用參數。v22.6 Sens_Train 第 22 列；連結上游（與 Training 同列同一條公式）
+attn_flops_per_tok,"stscn,sttier",arch.ar_attn_flops_per_tok,FLOP,注意力 FLOPs／被注意 token。v22.6 Sens_Train 第 23 列；連結上游（與 Training 同列同一條公式）
+full_attn_frac,"stscn,sttier",arch.ar_full_attn_frac,%,全注意力層比例。v22.6 Sens_Train 第 24 列；連結上游（與 Training 同列同一條公式）
+full_attn_span,"stscn,sttier",arch.ar_full_attn_span,tok,全注意力跨度上限。v22.6 Sens_Train 第 25 列；連結上游（與 Training 同列同一條公式）
+other_compress,"stscn,sttier",arch.ar_other_compress,x,其他層壓縮比。v22.6 Sens_Train 第 26 列；連結上游（與 Training 同列同一條公式）
+other_window,"stscn,sttier",arch.ar_other_window,tok,其他層滑動窗。v22.6 Sens_Train 第 27 列；連結上游（與 Training 同列同一條公式）
+h_flop,"stscn,sttier",tech_registry.tr_hook_mult[hook=H_FLOP],x,FLOPs/token 倍數。v22.6 Sens_Train 第 28 列；連結上游（與 Training 同列同一條公式）
+h_tok,"stscn,sttier","where(stscn == ""pre_tok_x05"", ov_h_tok_pre_tok_x05, where(stscn == ""pre_tok_x167"", ov_h_tok_pre_tok_x167, tech_registry.tr_hook_mult[hook=H_TOK]))",x,所需 token 倍數。v22.6 Sens_Train 第 30 列；連結上游（與 Training 同列同一條公式）；情境常數：預訓練 token × 0.5、預訓練 token × 1.67
+pre_tokens,"stscn,sttier",@training.pre_tokens,T,預訓練 token。v22.6 Sens_Train 第 31 列；算式沿用 training.pre_tokens（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+pre_seq_len,"stscn,sttier",training.pre_seq_len,tok,序列長。v22.6 Sens_Train 第 32 列；連結上游（與 Training 同列同一條公式）
+pre_attended,"stscn,sttier",@training.pre_attended,tok,平均被注意 token。v22.6 Sens_Train 第 33 列；算式沿用 training.pre_attended（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+pre_flops_per_tok_g,"stscn,sttier",@training.pre_flops_per_tok_g,GFLOP,訓練 FLOPs/token。v22.6 Sens_Train 第 34 列；算式沿用 training.pre_flops_per_tok_g（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+pre_flops,"stscn,sttier",@training.pre_flops,FLOP,預訓練 FLOPs。v22.6 Sens_Train 第 35 列；算式沿用 training.pre_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+pre_gpuh,"stscn,sttier",@training.pre_gpuh,GPU-hr,預訓練 GPU 小時。v22.6 Sens_Train 第 36 列；算式沿用 training.pre_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+lc_tokens,"stscn,sttier",training.lc_tokens,T,延伸 token。v22.6 Sens_Train 第 38 列；連結上游（與 Training 同列同一條公式）
+lc_seq_len,"stscn,sttier",training.lc_seq_len,tok,序列長。v22.6 Sens_Train 第 39 列；連結上游（與 Training 同列同一條公式）
+lc_attended,"stscn,sttier",@training.lc_attended,tok,平均被注意 token。v22.6 Sens_Train 第 40 列；算式沿用 training.lc_attended（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+lc_flops_per_tok_g,"stscn,sttier",@training.lc_flops_per_tok_g,GFLOP,訓練 FLOPs/token。v22.6 Sens_Train 第 41 列；算式沿用 training.lc_flops_per_tok_g（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+lc_flops,"stscn,sttier",@training.lc_flops,FLOP,延伸 FLOPs。v22.6 Sens_Train 第 42 列；算式沿用 training.lc_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+lc_gpuh,"stscn,sttier",@training.lc_gpuh,GPU-hr,延伸 GPU 小時。v22.6 Sens_Train 第 43 列；算式沿用 training.lc_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+sft_tokens,"stscn,sttier",training.sft_tokens,T,SFT token。v22.6 Sens_Train 第 45 列；連結上游（與 Training 同列同一條公式）
+sft_seq_len,"stscn,sttier",training.sft_seq_len,tok,序列長。v22.6 Sens_Train 第 46 列；連結上游（與 Training 同列同一條公式）
+sft_attended,"stscn,sttier",@training.sft_attended,tok,平均被注意 token。v22.6 Sens_Train 第 47 列；算式沿用 training.sft_attended（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+sft_flops_per_tok_g,"stscn,sttier",@training.sft_flops_per_tok_g,GFLOP,訓練 FLOPs/token。v22.6 Sens_Train 第 48 列；算式沿用 training.sft_flops_per_tok_g（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+sft_flops,"stscn,sttier",@training.sft_flops,FLOP,SFT FLOPs。v22.6 Sens_Train 第 49 列；算式沿用 training.sft_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+sft_mfu_coef,"stscn,sttier",training.sft_mfu_coef,x,SFT MFU 係數。v22.6 Sens_Train 第 50 列；連結上游（與 Training 同列同一條公式）
+sft_gpuh,"stscn,sttier",@training.sft_gpuh,GPU-hr,SFT GPU 小時。v22.6 Sens_Train 第 51 列；算式沿用 training.sft_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_rollout_out_tokens,"stscn,sttier","where(stscn == ""rl_tok_x03"", training.rl_rollout_out_tokens * scn_mult_rl_tok_x03, where(stscn == ""rl_tok_x3"", training.rl_rollout_out_tokens * scn_mult_rl_tok_x3, training.rl_rollout_out_tokens))",T,rollout 輸出 token。v22.6 Sens_Train 第 53 列；連結上游（與 Training 同列同一條公式）；情境改讀另一格：RL rollout token × 0.3、RL rollout token × 3（×第 8 列的情境倍數）
+rl_sample_isl,"stscn,sttier",training.rl_sample_isl,tok,每樣本輸入。v22.6 Sens_Train 第 54 列；連結上游（與 Training 同列同一條公式）
+rl_sample_osl,"stscn,sttier",training.rl_sample_osl,tok,每樣本輸出。v22.6 Sens_Train 第 55 列；連結上游（與 Training 同列同一條公式）
+rl_samples,"stscn,sttier",@training.rl_samples,個,樣本數。v22.6 Sens_Train 第 56 列；算式沿用 training.rl_samples（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+grpo_group,"stscn,sttier",training.grpo_group,個,GRPO 每題取樣數。v22.6 Sens_Train 第 57 列；連結上游（與 Training 同列同一條公式）
+rl_prefill_fresh_t,"stscn,sttier",@training.rl_prefill_fresh_t,T,新鮮 prefill token。v22.6 Sens_Train 第 58 列；算式沿用 training.rl_prefill_fresh_t（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+pb_gpu_s_per_m_decode,"stscn,sttier","where(stscn == ""roll_fp8"", perf_batch_fp8.gpu_s_per_m_decode, perf_batch.gpu_s_per_m_decode)",GPU-s/M,rollout decode GPU 秒／M。v22.6 Sens_Train 第 59 列；連結上游（與 Training 同列同一條公式）；情境改讀另一格：rollout 精度 FP8（J12 替代）
+pb_gpu_s_per_m_prefill,"stscn,sttier","where(stscn == ""roll_fp8"", perf_batch_fp8.gpu_s_per_m_prefill, perf_batch.gpu_s_per_m_prefill)",GPU-s/M,rollout prefill GPU 秒／M。v22.6 Sens_Train 第 60 列；連結上游（與 Training 同列同一條公式）；情境改讀另一格：rollout 精度 FP8（J12 替代）
+pb_flops_decode_g,"stscn,sttier","where(stscn == ""roll_fp8"", perf_batch_fp8.flops_decode_g, perf_batch.flops_decode_g)",GFLOP,rollout decode FLOPs/token。v22.6 Sens_Train 第 61 列；連結上游（與 Training 同列同一條公式）；情境改讀另一格：rollout 精度 FP8（J12 替代）
+pb_flops_prefill_g,"stscn,sttier","where(stscn == ""roll_fp8"", perf_batch_fp8.flops_prefill_g, perf_batch.flops_prefill_g)",GFLOP,rollout prefill FLOPs/token。v22.6 Sens_Train 第 62 列；連結上游（與 Training 同列同一條公式）；情境改讀另一格：rollout 精度 FP8（J12 替代）
+h_roll,"stscn,sttier",tech_registry.tr_hook_mult[hook=H_ROLL],x,rollout 效率倍數。v22.6 Sens_Train 第 63 列；連結上游（與 Training 同列同一條公式）
+rollout_eff,"stscn,sttier","where(stscn == ""roll_eff060"", ov_rollout_eff_roll_eff060, where(stscn == ""roll_eff095"", ov_rollout_eff_roll_eff095, training.rollout_eff_base * h_roll))",%,rollout 效率。v22.6 Sens_Train 第 64 列；連結上游（與 Training 同列同一條公式）；情境常數：rollout 效率 0.6（v5.5 混合現況；rollout token 不變）、rollout 效率 0.95（rollout token 不變）
+rl_rollout_gpuh,"stscn,sttier",@training.rl_rollout_gpuh,GPU-hr,rollout GPU 小時。v22.6 Sens_Train 第 65 列；算式沿用 training.rl_rollout_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_rollout_flops,"stscn,sttier",@training.rl_rollout_flops,FLOP,rollout FLOPs。v22.6 Sens_Train 第 66 列；算式沿用 training.rl_rollout_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_trainer_tokens_t,"stscn,sttier",@training.rl_trainer_tokens_t,T,trainer 處理 token。v22.6 Sens_Train 第 67 列；算式沿用 training.rl_trainer_tokens_t（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_trainer_attended,"stscn,sttier",@training.rl_trainer_attended,tok,trainer 平均被注意 token。v22.6 Sens_Train 第 68 列；算式沿用 training.rl_trainer_attended（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_trainer_flops_per_tok_g,"stscn,sttier",@training.rl_trainer_flops_per_tok_g,GFLOP,trainer FLOPs/token。v22.6 Sens_Train 第 69 列；算式沿用 training.rl_trainer_flops_per_tok_g（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_trainer_flops,"stscn,sttier",@training.rl_trainer_flops,FLOP,trainer FLOPs。v22.6 Sens_Train 第 70 列；算式沿用 training.rl_trainer_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_trainer_mfu_coef,"stscn,sttier",training.rl_trainer_mfu_coef,x,RL trainer MFU 係數。v22.6 Sens_Train 第 71 列；連結上游（與 Training 同列同一條公式）
+rl_trainer_gpuh,"stscn,sttier",@training.rl_trainer_gpuh,GPU-hr,trainer GPU 小時。v22.6 Sens_Train 第 72 列；算式沿用 training.rl_trainer_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+ref_model_fwd_on,"stscn,sttier",training.ref_model_fwd,,參考模型前向。v22.6 Sens_Train 第 73 列；連結上游（與 Training 同列同一條公式）
+ref_fwd_gpuh,"stscn,sttier",@training.ref_fwd_gpuh,GPU-hr,參考模型前向 GPU 小時。v22.6 Sens_Train 第 74 列；算式沿用 training.ref_fwd_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_gpuh,"stscn,sttier",@training.rl_gpuh,GPU-hr,RL GPU 小時合計。v22.6 Sens_Train 第 75 列；算式沿用 training.rl_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_flops,"stscn,sttier",@training.rl_flops,FLOP,RL FLOPs 合計。v22.6 Sens_Train 第 76 列；算式沿用 training.rl_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_mfu,"stscn,sttier",@training.rl_mfu,%,RL 有效 MFU。v22.6 Sens_Train 第 77 列；算式沿用 training.rl_mfu（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_over_pre_gpuh,"stscn,sttier",@training.rl_over_pre_gpuh,x,RL ÷ 預訓練。v22.6 Sens_Train 第 78 列；算式沿用 training.rl_over_pre_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rl_over_pre_flops,"stscn,sttier",@training.rl_over_pre_flops,x,RL ÷ 預訓練。v22.6 Sens_Train 第 79 列；算式沿用 training.rl_over_pre_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+distill_out_tokens,"stscn,sttier",training.distill_out_tokens,T,學生 rollout 輸出 token。v22.6 Sens_Train 第 81 列；連結上游（與 Training 同列同一條公式）
+teacher_tier_sel,"stscn,sttier",training.teacher_tier,,教師層級。v22.6 Sens_Train 第 82 列；連結上游（與 Training 同列同一條公式）
+teacher_tokens_t,"stscn,sttier",@training.teacher_tokens_t,T,教師評分 token。v22.6 Sens_Train 第 83 列；算式沿用 training.teacher_tokens_t（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+teacher_gpu_s_per_m_prefill,"stscn,sttier","where(teacher_tier_sel == 1, perf_batch.gpu_s_per_m_prefill[tier=Luna], where(teacher_tier_sel == 2, perf_batch.gpu_s_per_m_prefill[tier=Sol], where(teacher_tier_sel == 3, perf_batch.gpu_s_per_m_prefill[tier=Astra], where(teacher_tier_sel == 4, perf_batch.gpu_s_per_m_prefill[tier=Terra], ""教師層級索引無效""))))",GPU-s/M,教師 prefill GPU 秒／M。v22.6 Sens_Train 第 84 列；算式同 training.teacher_gpu_s_per_m_prefill，只把 pb_gpu_s_per_m_prefill 換成 perf_batch.gpu_s_per_m_prefill（依教師／生成層級索引查 Perf_Batch 的 C:V 欄；FP8 情境也讀 C:V 欄，所以不與第 59–62 列共用名稱）
+teacher_flops_prefill_g,"stscn,sttier","where(teacher_tier_sel == 1, perf_batch.flops_prefill_g[tier=Luna], where(teacher_tier_sel == 2, perf_batch.flops_prefill_g[tier=Sol], where(teacher_tier_sel == 3, perf_batch.flops_prefill_g[tier=Astra], where(teacher_tier_sel == 4, perf_batch.flops_prefill_g[tier=Terra], ""教師層級索引無效""))))",GFLOP,教師 prefill FLOPs/token。v22.6 Sens_Train 第 85 列；算式同 training.teacher_flops_prefill_g，只把 pb_flops_prefill_g 換成 perf_batch.flops_prefill_g（依教師／生成層級索引查 Perf_Batch 的 C:V 欄；FP8 情境也讀 C:V 欄，所以不與第 59–62 列共用名稱）
+distill_student_gpuh,"stscn,sttier",@training.distill_student_gpuh,GPU-hr,學生 rollout GPU 小時。v22.6 Sens_Train 第 86 列；算式沿用 training.distill_student_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+teacher_gpuh,"stscn,sttier",@training.teacher_gpuh,GPU-hr,教師評分 GPU 小時。v22.6 Sens_Train 第 87 列；算式沿用 training.teacher_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+student_update_flops,"stscn,sttier",@training.student_update_flops,FLOP,學生更新 FLOPs。v22.6 Sens_Train 第 88 列；算式沿用 training.student_update_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+student_update_gpuh,"stscn,sttier",@training.student_update_gpuh,GPU-hr,學生更新 GPU 小時。v22.6 Sens_Train 第 89 列；算式沿用 training.student_update_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+distill_gpuh,"stscn,sttier",@training.distill_gpuh,GPU-hr,蒸餾 GPU 小時合計。v22.6 Sens_Train 第 90 列；算式沿用 training.distill_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+distill_flops,"stscn,sttier",@training.distill_flops,FLOP,蒸餾 FLOPs 合計。v22.6 Sens_Train 第 91 列；算式沿用 training.distill_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+synth_tokens,"stscn,sttier","where(stscn == ""synth_x0"", training.synth_tokens * scn_mult_synth_x0, where(stscn == ""synth_x3"", training.synth_tokens * scn_mult_synth_x3, training.synth_tokens))",T,合成資料 token。v22.6 Sens_Train 第 93 列；連結上游（與 Training 同列同一條公式）；情境改讀另一格：合成資料 token × 0、合成資料 token × 3（×第 8 列的情境倍數）
+synth_tier_sel,"stscn,sttier",training.synth_tier,,生成層級。v22.6 Sens_Train 第 94 列；連結上游（與 Training 同列同一條公式）
+synth_gpu_s_per_m_decode,"stscn,sttier","where(synth_tier_sel == 1, perf_batch.gpu_s_per_m_decode[tier=Luna], where(synth_tier_sel == 2, perf_batch.gpu_s_per_m_decode[tier=Sol], where(synth_tier_sel == 3, perf_batch.gpu_s_per_m_decode[tier=Astra], where(synth_tier_sel == 4, perf_batch.gpu_s_per_m_decode[tier=Terra], ""生成層級索引無效""))))",GPU-s/M,生成層級 decode GPU 秒／M。v22.6 Sens_Train 第 95 列；算式同 training.synth_gpu_s_per_m_decode，只把 pb_gpu_s_per_m_decode 換成 perf_batch.gpu_s_per_m_decode（依教師／生成層級索引查 Perf_Batch 的 C:V 欄；FP8 情境也讀 C:V 欄，所以不與第 59–62 列共用名稱）
+synth_flops_decode_g,"stscn,sttier","where(synth_tier_sel == 1, perf_batch.flops_decode_g[tier=Luna], where(synth_tier_sel == 2, perf_batch.flops_decode_g[tier=Sol], where(synth_tier_sel == 3, perf_batch.flops_decode_g[tier=Astra], where(synth_tier_sel == 4, perf_batch.flops_decode_g[tier=Terra], ""生成層級索引無效""))))",GFLOP,生成層級 decode FLOPs/token。v22.6 Sens_Train 第 96 列；算式同 training.synth_flops_decode_g，只把 pb_flops_decode_g 換成 perf_batch.flops_decode_g（依教師／生成層級索引查 Perf_Batch 的 C:V 欄；FP8 情境也讀 C:V 欄，所以不與第 59–62 列共用名稱）
+synth_gpuh,"stscn,sttier",@training.synth_gpuh,GPU-hr,合成資料 GPU 小時。v22.6 Sens_Train 第 97 列；算式沿用 training.synth_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+synth_flops,"stscn,sttier",@training.synth_flops,FLOP,合成資料 FLOPs。v22.6 Sens_Train 第 98 列；算式沿用 training.synth_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+eval_tokens,"stscn,sttier",training.eval_tokens,T,評測 token。v22.6 Sens_Train 第 99 列；連結上游（與 Training 同列同一條公式）
+eval_gpuh,"stscn,sttier",@training.eval_gpuh,GPU-hr,評測 GPU 小時。v22.6 Sens_Train 第 100 列；算式沿用 training.eval_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+eval_flops,"stscn,sttier",@training.eval_flops,FLOP,評測 FLOPs。v22.6 Sens_Train 第 101 列；算式沿用 training.eval_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+pre_side_gpuh,"stscn,sttier",@training.pre_side_gpuh,GPU-hr,預訓練側 GPU 小時。v22.6 Sens_Train 第 103 列；算式沿用 training.pre_side_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+post_gpuh,"stscn,sttier",@training.post_gpuh,GPU-hr,後訓練 GPU 小時。v22.6 Sens_Train 第 104 列；算式沿用 training.post_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+synth_eval_gpuh,"stscn,sttier",@training.synth_eval_gpuh,GPU-hr,合成資料與評測 GPU 小時。v22.6 Sens_Train 第 105 列；算式沿用 training.synth_eval_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+final_gpuh,"stscn,sttier",@training.final_gpuh,GPU-hr,最終訓練 GPU 小時。v22.6 Sens_Train 第 106 列；算式沿用 training.final_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+pre_side_flops,"stscn,sttier",@training.pre_side_flops,FLOP,預訓練側 FLOPs。v22.6 Sens_Train 第 107 列；算式沿用 training.pre_side_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+post_flops,"stscn,sttier",@training.post_flops,FLOP,後訓練 FLOPs。v22.6 Sens_Train 第 108 列；算式沿用 training.post_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+final_flops,"stscn,sttier",@training.final_flops,FLOP,最終訓練 FLOPs。v22.6 Sens_Train 第 109 列；算式沿用 training.final_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+post_share_flops,"stscn,sttier",@training.post_share_flops,%,後訓練占比。v22.6 Sens_Train 第 110 列；算式沿用 training.post_share_flops（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+post_share_gpuh,"stscn,sttier",@training.post_share_gpuh,%,後訓練占比。v22.6 Sens_Train 第 111 列；算式沿用 training.post_share_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+infer_gpuh,"stscn,sttier",@training.infer_gpuh,GPU-hr,推論型 GPU 小時。v22.6 Sens_Train 第 112 列；算式沿用 training.infer_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+backprop_gpuh,"stscn,sttier",@training.backprop_gpuh,GPU-hr,反向傳播型 GPU 小時。v22.6 Sens_Train 第 113 列；算式沿用 training.backprop_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+infer_share,"stscn,sttier",@training.infer_share,%,推論型占最終訓練。v22.6 Sens_Train 第 114 列；算式沿用 training.infer_share（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+final_cost_econ,"stscn,sttier",@training.final_cost_econ,$M,最終訓練成本 — 經濟。v22.6 Sens_Train 第 115 列；算式沿用 training.final_cost_econ（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+final_cost_acct,"stscn,sttier",@training.final_cost_acct,$M,最終訓練成本 — 會計。v22.6 Sens_Train 第 116 列；算式沿用 training.final_cost_acct（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+final_gw_year_share,"stscn,sttier",@training.final_gw_year_share,%,最終訓練占 1 GW 一年。v22.6 Sens_Train 第 117 列；算式沿用 training.final_gw_year_share（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rd_mult,"stscn,sttier","where(stscn == ""rd_mult44"", ov_rd_mult_rd_mult44, where(stscn == ""rd_mult104"", ov_rd_mult_rd_mult104, training.rd_mult))",x,研發倍數。v22.6 Sens_Train 第 119 列；連結上游（與 Training 同列同一條公式）；情境常數：研發倍數 4.4（MiniMax）、研發倍數 10.4（OpenAI）
+prog_gpuh,"stscn,sttier",@training.prog_gpuh,GPU-hr,研發計畫 GPU 小時。v22.6 Sens_Train 第 120 列；算式沿用 training.prog_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+rd_exp_gpuh,"stscn,sttier",@training.rd_exp_gpuh,GPU-hr,其中：研發實驗。v22.6 Sens_Train 第 121 列；算式沿用 training.rd_exp_gpuh（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+prog_cost_econ,"stscn,sttier",@training.prog_cost_econ,$M,研發計畫成本 — 經濟。v22.6 Sens_Train 第 122 列；算式沿用 training.prog_cost_econ（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+prog_gw_year_share,"stscn,sttier",@training.prog_gw_year_share,%,研發計畫占 1 GW 一年。v22.6 Sens_Train 第 123 列；算式沿用 training.prog_gw_year_share（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+k_pre_backprop,"stscn,sttier",@training.k_pre_backprop,GPU-hr,預訓練。v22.6 Sens_Train 第 125 列；算式沿用 training.k_pre_backprop（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+k_post_infer,"stscn,sttier",@training.k_post_infer,GPU-hr,後訓練｜推論型。v22.6 Sens_Train 第 126 列；算式沿用 training.k_post_infer（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+k_post_backprop,"stscn,sttier",@training.k_post_backprop,GPU-hr,後訓練｜反向傳播型。v22.6 Sens_Train 第 127 列；算式沿用 training.k_post_backprop（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+k_synth_eval,"stscn,sttier",@training.k_synth_eval,GPU-hr,合成資料與評測｜推論型。v22.6 Sens_Train 第 128 列；算式沿用 training.k_synth_eval（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+k_rd_exp,"stscn,sttier",@training.k_rd_exp,GPU-hr,研發實驗｜未拆分。v22.6 Sens_Train 第 129 列；算式沿用 training.k_rd_exp（32 欄公式與 Training 同列逐字相同，僅欄名不同）
+final_gpuh_vs_base,"stscn,sttier","where(and(isnum(final_gpuh), isnum(final_gpuh[stscn=base])), final_gpuh / final_gpuh[stscn=base], ""SLO 不可達"")",x,最終訓練 GPU 小時 ÷ 基準（同層級、對基準情境）。v22.6 Sens_Train 第 131 列
+prog_gpuh_vs_base,"stscn,sttier","where(and(isnum(prog_gpuh), isnum(prog_gpuh[stscn=base])), prog_gpuh / prog_gpuh[stscn=base], ""SLO 不可達"")",x,研發計畫 GPU 小時 ÷ 基準（同層級、對基準情境）。v22.6 Sens_Train 第 132 列
+post_share_gpuh_vs_base,"stscn,sttier","where(and(isnum(post_share_gpuh), isnum(post_share_gpuh[stscn=base])), post_share_gpuh / post_share_gpuh[stscn=base], ""SLO 不可達"")",x,後訓練占比（GPU 小時）÷ 基準（同層級、對基準情境）。v22.6 Sens_Train 第 133 列
+l1_final_train_share_lo,,"1 / rd_mult[stscn=rd_mult104, sttier=Sol]",%,v22.6 L1 E34（L1 頁上另有運算的格，公式就地翻成算式，段 E2）：L1 最終訓練占研發計畫的低端＝1 ÷「研發倍數 10.4」情境值（L1_FinalTrainShare 不在下游名稱清單）；原算式：=1/Sens_Train!$AE$119
+l1_final_train_share_hi,,"1 / rd_mult[stscn=rd_mult44, sttier=Sol]",%,v22.6 L1 F34（L1 頁上另有運算的格，公式就地翻成算式，段 E2）：L1 最終訓練占研發計畫的高端＝1 ÷「研發倍數 4.4」情境值（L1_FinalTrainShare 不在下游名稱清單）；原算式：=1/Sens_Train!$AC$119

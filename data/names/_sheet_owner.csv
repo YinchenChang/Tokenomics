@@ -33,3 +33,4 @@ Training_Prod,training_prod,段 F1（Training 的生產折減鏡像；左半 300
 Unit_Cost_Prod,unit_cost_prod,段 F1（Unit_Cost 的生產折減鏡像；左半 240 格由算式算出，右半自我檢查副本 240 格以折減改回 Serving!C18 重算比對；沒有凍結格）
 Cap_In,cap_in_b,段 B（B 段：讀 Alloc 核心的凍結格改成算式；第 268 列整列由 cap_in 移來）
 Alloc_In,alloc_in_b,段 B（κ 推導表中讀 Alloc、Sens_Perf 的格改成算式）
+Sens_Train,sens_train,段 E2（C:AH 共 32 欄＝16 情境 × Sol、Astra，VR200；沒有凍結格）

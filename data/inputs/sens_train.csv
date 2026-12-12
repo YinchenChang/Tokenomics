@@ -1,0 +1,27 @@
+name,sttier,value,unit,tag,low,high,source,date,note_zh
+scn_mult_rl_tok_x03,Sol,0.3,x,,,,v22.6 活頁簿 Sens_Train!O8,,情境「RL rollout token × 0.3」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+scn_mult_rl_tok_x03,Astra,0.3,x,,,,v22.6 活頁簿 Sens_Train!P8,,情境「RL rollout token × 0.3」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+scn_mult_rl_tok_x3,Sol,3.0,x,,,,v22.6 活頁簿 Sens_Train!Q8,,情境「RL rollout token × 3」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+scn_mult_rl_tok_x3,Astra,3.0,x,,,,v22.6 活頁簿 Sens_Train!R8,,情境「RL rollout token × 3」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+scn_mult_synth_x0,Sol,0.0,x,,,,v22.6 活頁簿 Sens_Train!Y8,,情境「合成資料 token × 0」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+scn_mult_synth_x0,Astra,0.0,x,,,,v22.6 活頁簿 Sens_Train!Z8,,情境「合成資料 token × 0」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+scn_mult_synth_x3,Sol,3.0,x,,,,v22.6 活頁簿 Sens_Train!AA8,,情境「合成資料 token × 3」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+scn_mult_synth_x3,Astra,3.0,x,,,,v22.6 活頁簿 Sens_Train!AB8,,情境「合成資料 token × 3」改動的輸入（黃底藍字常數；情境倍數）；乘在該情境改動的量上（第 53 列 RL rollout token 或第 93 列合成資料 token）；Sens_Train 沒有標記欄，tag 留空
+ov_mfu_pre_base_mfu018,Sol,0.18,%,,,,v22.6 活頁簿 Sens_Train!E13,,情境「預訓練 MFU 基準 0.18」改動的輸入（黃底藍字常數；預訓練 MFU 基準）；其他情境此列讀 training.mfu_pre_base；Sens_Train 沒有標記欄，tag 留空
+ov_mfu_pre_base_mfu018,Astra,0.18,%,,,,v22.6 活頁簿 Sens_Train!F13,,情境「預訓練 MFU 基準 0.18」改動的輸入（黃底藍字常數；預訓練 MFU 基準）；其他情境此列讀 training.mfu_pre_base；Sens_Train 沒有標記欄，tag 留空
+ov_mfu_pre_base_mfu035,Sol,0.35,%,,,,v22.6 活頁簿 Sens_Train!G13,,情境「預訓練 MFU 基準 0.35」改動的輸入（黃底藍字常數；預訓練 MFU 基準）；其他情境此列讀 training.mfu_pre_base；Sens_Train 沒有標記欄，tag 留空
+ov_mfu_pre_base_mfu035,Astra,0.35,%,,,,v22.6 活頁簿 Sens_Train!H13,,情境「預訓練 MFU 基準 0.35」改動的輸入（黃底藍字常數；預訓練 MFU 基準）；其他情境此列讀 training.mfu_pre_base；Sens_Train 沒有標記欄，tag 留空
+ov_goodput_goodput080,Sol,0.8,%,,,,v22.6 活頁簿 Sens_Train!AG17,,情境「goodput 0.80」改動的輸入（黃底藍字常數；goodput）；其他情境此列讀 training.goodput；Sens_Train 沒有標記欄，tag 留空
+ov_goodput_goodput080,Astra,0.8,%,,,,v22.6 活頁簿 Sens_Train!AH17,,情境「goodput 0.80」改動的輸入（黃底藍字常數；goodput）；其他情境此列讀 training.goodput；Sens_Train 沒有標記欄，tag 留空
+ov_h_tok_pre_tok_x05,Sol,0.5,x,,,,v22.6 活頁簿 Sens_Train!K30,,情境「預訓練 token × 0.5」改動的輸入（黃底藍字常數；所需 token 倍數）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_TOK]；Sens_Train 沒有標記欄，tag 留空
+ov_h_tok_pre_tok_x05,Astra,0.5,x,,,,v22.6 活頁簿 Sens_Train!L30,,情境「預訓練 token × 0.5」改動的輸入（黃底藍字常數；所需 token 倍數）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_TOK]；Sens_Train 沒有標記欄，tag 留空
+ov_h_tok_pre_tok_x167,Sol,1.67,x,,,,v22.6 活頁簿 Sens_Train!M30,,情境「預訓練 token × 1.67」改動的輸入（黃底藍字常數；所需 token 倍數）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_TOK]；Sens_Train 沒有標記欄，tag 留空
+ov_h_tok_pre_tok_x167,Astra,1.67,x,,,,v22.6 活頁簿 Sens_Train!N30,,情境「預訓練 token × 1.67」改動的輸入（黃底藍字常數；所需 token 倍數）；其他情境此列讀 tech_registry.tr_hook_mult[hook=H_TOK]；Sens_Train 沒有標記欄，tag 留空
+ov_rollout_eff_roll_eff060,Sol,0.6,%,,,,v22.6 活頁簿 Sens_Train!S64,,情境「rollout 效率 0.6（v5.5 混合現況；rollout token 不變）」改動的輸入（黃底藍字常數；rollout 效率）；其他情境此列讀 training.rollout_eff_base * h_roll；Sens_Train 沒有標記欄，tag 留空
+ov_rollout_eff_roll_eff060,Astra,0.6,%,,,,v22.6 活頁簿 Sens_Train!T64,,情境「rollout 效率 0.6（v5.5 混合現況；rollout token 不變）」改動的輸入（黃底藍字常數；rollout 效率）；其他情境此列讀 training.rollout_eff_base * h_roll；Sens_Train 沒有標記欄，tag 留空
+ov_rollout_eff_roll_eff095,Sol,0.95,%,,,,v22.6 活頁簿 Sens_Train!U64,,情境「rollout 效率 0.95（rollout token 不變）」改動的輸入（黃底藍字常數；rollout 效率）；其他情境此列讀 training.rollout_eff_base * h_roll；Sens_Train 沒有標記欄，tag 留空
+ov_rollout_eff_roll_eff095,Astra,0.95,%,,,,v22.6 活頁簿 Sens_Train!V64,,情境「rollout 效率 0.95（rollout token 不變）」改動的輸入（黃底藍字常數；rollout 效率）；其他情境此列讀 training.rollout_eff_base * h_roll；Sens_Train 沒有標記欄，tag 留空
+ov_rd_mult_rd_mult44,Sol,4.4,x,,,,v22.6 活頁簿 Sens_Train!AC119,,情境「研發倍數 4.4（MiniMax）」改動的輸入（黃底藍字常數；研發倍數）；其他情境此列讀 training.rd_mult；Sens_Train 沒有標記欄，tag 留空
+ov_rd_mult_rd_mult44,Astra,4.4,x,,,,v22.6 活頁簿 Sens_Train!AD119,,情境「研發倍數 4.4（MiniMax）」改動的輸入（黃底藍字常數；研發倍數）；其他情境此列讀 training.rd_mult；Sens_Train 沒有標記欄，tag 留空
+ov_rd_mult_rd_mult104,Sol,10.4,x,,,,v22.6 活頁簿 Sens_Train!AE119,,情境「研發倍數 10.4（OpenAI）」改動的輸入（黃底藍字常數；研發倍數）；其他情境此列讀 training.rd_mult；Sens_Train 沒有標記欄，tag 留空
+ov_rd_mult_rd_mult104,Astra,10.4,x,,,,v22.6 活頁簿 Sens_Train!AF119,,情境「研發倍數 10.4（OpenAI）」改動的輸入（黃底藍字常數；研發倍數）；其他情境此列讀 training.rd_mult；Sens_Train 沒有標記欄，tag 留空

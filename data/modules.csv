@@ -1,3 +1,4 @@
 module,bridges,inputs,note_zh
 perf,*,,v22.6 Perf 頁搬家（段 1A）；讀全部橋接檔
 calib_bench,,evidence_inferencex;chip_specs_candidates;calib_fit_settings,校準台（段 1B-1）；perf 的值以跨模組引用 perf.名稱 讀取，不讀橋接檔
+perf_nonnv,,chip_specs_candidates,TPU v7、Trainium3、Trainium2（段 1B-2）；沿用 perf 的算式（@perf.名稱），perf 的值以跨模組引用讀取，不讀橋接檔

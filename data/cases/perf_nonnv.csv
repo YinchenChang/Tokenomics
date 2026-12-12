@@ -1,0 +1,5 @@
+name,low_case,note_zh
+calib_eta_d,low,解碼效率：悲觀取下緣
+calib_layer_lat_us,high,每層延遲：悲觀取上緣
+cand_power_kw_per_chip,high,每顆攤功率（TPU v7、Trainium3）：越大每 GW 顆數越少，悲觀取上緣
+trn2_rack_kw,high,Trainium2 每櫃功率：悲觀取上緣（27 kW）

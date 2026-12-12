@@ -176,3 +176,11 @@ ixpt,r1z_H200_043p0,101,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜43 tok
 ixpt,r1z_H200_061p0,102,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜61 tok/s/user,只作對照（模型沒有 H200）,
 ixpt,r1z_H200_086p0,103,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜86 tok/s/user,只作對照（模型沒有 H200）,
 ixpt,r1z_H200_118p0,104,DeepSeek-R1 8K/1K FP8 原始點（MTP）｜H200｜118 tok/s/user,只作對照（模型沒有 H200）,
+chip_x,TPUv7,1,TPU v7 Ironwood,perf_nonnv：效率用段 1B-1 兩點粗校準,cand_chip=TPUv7
+chip_x,Trn3,2,Trainium3（甲法：借 GB300 校準效率）,perf_nonnv；缺 8K/1K 實測點與每顆功耗,cand_chip=Trn3
+chip_x,Trn2g,3,Trainium2（借 GB300 校準效率）,perf_nonnv；缺 Trainium2 推論實測點；只有 FP8,
+chip_x,Trn2h,4,Trainium2（借 H100 校準效率）,perf_nonnv；缺 Trainium2 推論實測點；只有 FP8,
+chip_x,GB300ref,5,GB300 參考（perf 的 GB300 在本模組重算）,perf_nonnv：供 Trainium3 乙法乘比值，並檢查與 perf 相同,
+nx_chip,TPUv7,1,TPU v7 Ironwood,perf_nonnv 彙總,
+nx_chip,Trn3,2,Trainium3,perf_nonnv 彙總（甲、乙兩法包絡）,
+nx_chip,Trn2,3,Trainium2,perf_nonnv 彙總（借 GB300、借 H100 兩值包絡）,

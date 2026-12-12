@@ -15,7 +15,7 @@ def _read(path):
         return list(csv.reader(f))
 
 
-@pytest.mark.parametrize("module", ["perf"])
+@pytest.mark.parametrize("module", ["perf", "perf_nonnv"])
 def test_cases_file_up_to_date_and_base_equals_results(module):
     m = load(module, REPO)
     m.compute()

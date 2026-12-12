@@ -1,0 +1,122 @@
+name,dims,expr,unit,note_zh
+ctl_gw,,perf.ctl_gw,GW,沿用 perf 的值
+arch_active_params,tier,perf.arch_active_params,B,沿用 perf 的值
+layers,tier,perf.layers,層,沿用 perf 的值
+d_model,tier,perf.d_model,,沿用 perf 的值
+routed_experts,tier,perf.routed_experts,,沿用 perf 的值
+full_attn_frac,tier,perf.full_attn_frac,%,沿用 perf 的值
+full_attn_span,tier,perf.full_attn_span,tok,沿用 perf 的值
+other_compress,tier,perf.other_compress,x,沿用 perf 的值
+other_window,tier,perf.other_window,tok,沿用 perf 的值
+slo_tps,tier,perf.slo_tps,tok/s,沿用 perf 的值
+ttft_max_s,tier,perf.ttft_max_s,s,沿用 perf 的值
+isl,tier,perf.isl,tok,沿用 perf 的值
+osl,tier,perf.osl,tok,沿用 perf 的值
+mtp_drafts,,perf.mtp_drafts,tok,沿用 perf 的值
+draft_accept,,perf.draft_accept,%,沿用 perf 的值
+prod_derate,,perf.prod_derate,x,沿用 perf 的值
+hbm_reserve,,perf.hbm_reserve,%,沿用 perf 的值
+nonexp_hbm_cap,,perf.nonexp_hbm_cap,%,沿用 perf 的值
+exp_hbm_cap,,perf.exp_hbm_cap,%,沿用 perf 的值
+ep_bytes_per_elem,,perf.ep_bytes_per_elem,B,沿用 perf 的值
+kv_read_eff,,perf.kv_read_eff,%,沿用 perf 的值
+ep_link_eff,,perf.ep_link_eff,%,沿用 perf 的值
+cache_load_tbs,,perf.cache_load_tbs,TB/s,沿用 perf 的值
+cache_hit,,perf.cache_hit,%,沿用 perf 的值
+energy_compute_frac,,perf.energy_compute_frac,%,沿用 perf 的值
+ep_pj_nvlink,,perf.ep_pj_nvlink,pJ/B,沿用 perf 的值
+ep_pj_ib,,perf.ep_pj_ib,pJ/B,沿用 perf 的值
+power_util,,perf.power_util,%,沿用 perf 的值
+arch_nonexp_params,tier,perf.arch_nonexp_params,B,沿用 perf 的值
+arch_exp_params,tier,perf.arch_exp_params,B,沿用 perf 的值
+arch_kv_bpt,tier,perf.arch_kv_bpt,B,沿用 perf 的值
+attn_flops_per_tok,tier,perf.attn_flops_per_tok,FLOP,沿用 perf 的值
+h_flop,,perf.h_flop,x,沿用 perf 的值
+h_kv,,perf.h_kv,x,沿用 perf 的值
+h_wb,,perf.h_wb,x,沿用 perf 的值
+h_etad,,perf.h_etad,x,沿用 perf 的值
+h_tl,,perf.h_tl,x,沿用 perf 的值
+peak_pf,chip_x,"where(chip_x == ""GB300ref"", perf.peak_pf[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_peak_fp8_pf, where(chip_x == ""Trn3"", trn3_peak_mxfp4_pf, cand_peak_fp8_pf)))",PF/GPU,計算峰值：TPU v7 FP8（無 FP4）；Trainium3 MXFP4（＝MXFP8）；Trainium2 FP8（無 4 位元）；GB300 參考＝perf 的 NVFP4
+hbm_gb,chip_x,"where(chip_x == ""GB300ref"", perf.hbm_gb[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_hbm_gb, cand_hbm_gb))",GB/GPU,HBM 容量（chip_specs_candidates）
+hbm_bw_tbs,chip_x,"where(chip_x == ""GB300ref"", perf.hbm_bw_tbs[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_hbm_bw_tbs, cand_hbm_bw_tbs))",TB/s/GPU,HBM 頻寬（chip_specs_candidates）
+ep_bw_tbs,chip_x,"where(chip_x == ""GB300ref"", perf.ep_bw_tbs[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_interconnect_bidir_tbs, cand_interconnect_bidir_tbs) / 2)",TB/s/GPU,EP 通訊頻寬（單向）＝晶片間互連雙向 ÷ 2（比照 NVLink 1.8 雙向記 0.9；校準台 TPU 同法）
+ep_width_base,chip_x,"where(chip_x == ""TPUv7"", calib_bench.tpu_ep_width_base, perf.ep_width_base[chip=GB300])",GPU,decode EP 基準寬度：TPU 用校準台的 tpu_ep_width_base（Analogy 16–64）；其餘借 perf 的 GB300（Analogy）
+spec_expert_bpp,chip_x,"where(chip_x == ""TPUv7"", calib_bench.tpu_expert_bpp, where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), perf.spec_expert_bpp[chip=H100], perf.spec_expert_bpp[chip=GB300]))",B,專家權重 bytes/param：TPU 用校準台的 tpu_expert_bpp（FP8 1 B）；Trainium2 只有 FP8，用 perf 的 H100（FP8 1 B）；Trainium3 有 MXFP4，借 GB300（0.5625 B）
+spec_nonexp_bpp,chip_x,"where(chip_x == ""TPUv7"", calib_bench.tpu_nonexp_bpp, where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), perf.spec_nonexp_bpp[chip=H100], perf.spec_nonexp_bpp[chip=GB300]))",B,非專家權重 bytes/param：TPU 用校準台值；Trainium2 用 perf 的 H100（FP8）；其餘借 GB300
+prefill_gpus,chip_x,perf.prefill_gpus[chip=GB300],GPU,prefill 顆數：借 perf 的 GB300（只影響 TTFT 判斷）
+gpus_per_rack,chip_x,"where(chip_x == ""GB300ref"", perf.gpus_per_rack[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_chips_per_rack, cand_chips_per_rack))",顆,每架顆數（chip_specs_candidates）
+arch_scale_gen,chip_x,perf.arch_scale_gen[chip=GB300],x,模型規模倍數：借 perf 的 GB300（四顆都是 1）
+calib_eta_p,chip_x,"where(chip_x == ""Trn2h"", perf.calib_eta_p[chip=H100], perf.calib_eta_p[chip=GB300])",%,prefill 效率（本段不動）：借 H100 的那一列用 H100，其餘借 GB300
+power_kw_per_chip,chip_x,"where(chip_x == ""GB300ref"", perf.rack_design_kw[chip=GB300] / perf.gpus_per_rack[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_rack_kw / trn2_chips_per_rack, cand_power_kw_per_chip))",kW/顆,每顆攤功率（IT）：TPU v7、Trainium3 取候選檔；Trainium2＝每櫃功率 ÷ 每櫃顆數；GB300 參考＝perf 每架設計功率 ÷ 每架顆數（只顯示）
+dc_racks,chip_x,"where(chip_x == ""GB300ref"", perf.dc_racks[chip=GB300], ctl_gw * 1e6 / (power_kw_per_chip * gpus_per_rack))",架,每 ctl_gw 機架數：非 NVIDIA＝IT 電力（kW；1 GW＝1e6 kW）÷（每顆攤功率 × 每架顆數）；GB300 參考＝perf
+expert_bpp,chip_x,@perf.expert_bpp,B,沿用 perf 的 expert_bpp 算式（同一份文字）
+nonexp_bpp,chip_x,@perf.nonexp_bpp,B,沿用 perf 的 nonexp_bpp 算式（同一份文字）
+racks_per_gw,chip_x,@perf.racks_per_gw,架,沿用 perf 的 racks_per_gw 算式（同一份文字）
+active_params,"chip_x,tier",@perf.active_params,B,沿用 perf 的 active_params 算式（同一份文字）
+nonexp_params,"chip_x,tier",@perf.nonexp_params,B,沿用 perf 的 nonexp_params 算式（同一份文字）
+exp_params,"chip_x,tier",@perf.exp_params,B,沿用 perf 的 exp_params 算式（同一份文字）
+kv_bpt,tier,@perf.kv_bpt,B,沿用 perf 的 kv_bpt 算式（同一份文字）
+ctx_decode,tier,@perf.ctx_decode,tok,沿用 perf 的 ctx_decode 算式（同一份文字）
+ctx_prefill,tier,@perf.ctx_prefill,tok,沿用 perf 的 ctx_prefill 算式（同一份文字）
+accepted_per_step,,@perf.accepted_per_step,tok,沿用 perf 的 accepted_per_step 算式（同一份文字）
+eta_p,chip_x,@perf.eta_p,%,沿用 perf 的 eta_p 算式（同一份文字）
+eta_d,chip_x,@perf.eta_d,%,沿用 perf 的 eta_d 算式（同一份文字）
+layer_lat_us,chip_x,@perf.layer_lat_us,µs,沿用 perf 的 layer_lat_us 算式（同一份文字）
+attended_decode,tier,@perf.attended_decode,tok,沿用 perf 的 attended_decode 算式（同一份文字）
+flops_decode_g,"chip_x,tier",@perf.flops_decode_g,GFLOP,沿用 perf 的 flops_decode_g 算式（同一份文字）
+attended_prefill,tier,@perf.attended_prefill,tok,沿用 perf 的 attended_prefill 算式（同一份文字）
+flops_prefill_g,"chip_x,tier",@perf.flops_prefill_g,GFLOP,沿用 perf 的 flops_prefill_g 算式（同一份文字）
+hbm_avail_gb,chip_x,@perf.hbm_avail_gb,GB,沿用 perf 的 hbm_avail_gb 算式（同一份文字）
+attn_tp,"chip_x,tier",@perf.attn_tp,,沿用 perf 的 attn_tp 算式（同一份文字）
+ep_width,"chip_x,tier",@perf.ep_width,GPU,沿用 perf 的 ep_width 算式（同一份文字）
+weight_gb,"chip_x,tier",@perf.weight_gb,GB,沿用 perf 的 weight_gb 算式（同一份文字）
+weight_frac,"chip_x,tier",@perf.weight_frac,%,沿用 perf 的 weight_frac 算式（同一份文字）
+prefill_tps_gpu,"chip_x,tier",@perf.prefill_tps_gpu,tok/s,沿用 perf 的 prefill_tps_gpu 算式（同一份文字）
+ttft_s,"chip_x,tier",@perf.ttft_s,s,沿用 perf 的 ttft_s 算式（同一份文字）
+ttft_ok,"chip_x,tier",@perf.ttft_ok,,沿用 perf 的 ttft_ok 算式（同一份文字）
+t_fixed_ms,"chip_x,tier",@perf.t_fixed_ms,ms,沿用 perf 的 t_fixed_ms 算式（同一份文字）
+t_seq_compute_ms,"chip_x,tier",@perf.t_seq_compute_ms,ms,沿用 perf 的 t_seq_compute_ms 算式（同一份文字）
+t_seq_kv_ms,"chip_x,tier",@perf.t_seq_kv_ms,ms,沿用 perf 的 t_seq_kv_ms 算式（同一份文字）
+t_seq_ep_ms,"chip_x,tier",@perf.t_seq_ep_ms,ms,沿用 perf 的 t_seq_ep_ms 算式（同一份文字）
+t_seq_ms,"chip_x,tier",@perf.t_seq_ms,ms,沿用 perf 的 t_seq_ms 算式（同一份文字）
+seq_bind,"chip_x,tier",@perf.seq_bind,,沿用 perf 的 seq_bind 算式（同一份文字）
+batch_slo,"chip_x,tier",@perf.batch_slo,序列/GPU,沿用 perf 的 batch_slo 算式（同一份文字）
+batch_hbm,"chip_x,tier",@perf.batch_hbm,序列/GPU,沿用 perf 的 batch_hbm 算式（同一份文字）
+batch,"chip_x,tier",@perf.batch,序列/GPU,沿用 perf 的 batch 算式（同一份文字）
+decode_tps_gpu,"chip_x,tier",@perf.decode_tps_gpu,tok/s,沿用 perf 的 decode_tps_gpu 算式（同一份文字）
+user_tps,"chip_x,tier",@perf.user_tps,tok/s,沿用 perf 的 user_tps 算式（同一份文字）
+binding,"chip_x,tier",@perf.binding,,沿用 perf 的 binding 算式（同一份文字）
+kv_frac_hbm,"chip_x,tier",@perf.kv_frac_hbm,%,沿用 perf 的 kv_frac_hbm 算式（同一份文字）
+gpu_s_per_req,"chip_x,tier",@perf.gpu_s_per_req,GPU-s,沿用 perf 的 gpu_s_per_req 算式（同一份文字）
+prefill_share,"chip_x,tier",@perf.prefill_share,%,沿用 perf 的 prefill_share 算式（同一份文字）
+rack_tps,"chip_x,tier",@perf.rack_tps,tok/s,沿用 perf 的 rack_tps 算式（同一份文字）
+rack_decode_tps,"chip_x,tier",@perf.rack_decode_tps,tok/s,沿用 perf 的 rack_decode_tps 算式（同一份文字）
+rack_prefill_tps,"chip_x,tier",@perf.rack_prefill_tps,tok/s,沿用 perf 的 rack_prefill_tps 算式（同一份文字）
+tok_gw_year,"chip_x,tier",@perf.tok_gw_year,M tok/年,沿用 perf 的 tok_gw_year 算式（同一份文字）
+tok_per_chip_s,"chip_x,tier",@perf.tok_per_chip_s,tok/s/顆,沿用 perf 的 tok_per_chip_s 算式（同一份文字）
+tok_per_mw_s,"chip_x,tier",@perf.tok_per_mw_s,tok/s/MW,沿用 perf 的 tok_per_mw_s 算式（同一份文字）
+tok_per_kwh,"chip_x,tier",@perf.tok_per_kwh,tok/kWh,沿用 perf 的 tok_per_kwh 算式（同一份文字）
+tok_gw_year_decode,"chip_x,tier",@perf.tok_gw_year_decode,M tok/年,沿用 perf 的 tok_gw_year_decode 算式（同一份文字）
+gpu_s_per_m_prefill,"chip_x,tier",@perf.gpu_s_per_m_prefill,GPU-s/M,沿用 perf 的 gpu_s_per_m_prefill 算式（同一份文字）
+gpu_s_per_m_cached,tier,@perf.gpu_s_per_m_cached,GPU-s/M,沿用 perf 的 gpu_s_per_m_cached 算式（同一份文字）
+gpu_s_per_m_decode,"chip_x,tier",@perf.gpu_s_per_m_decode,GPU-s/M,沿用 perf 的 gpu_s_per_m_decode 算式（同一份文字）
+chips_per_gw,chip_x,racks_per_gw * gpus_per_rack,顆/GW,每 GW（IT）顆數＝每 GW 機架數 × 每架顆數
+trn3_rel_lo,,calib_bench.agx_trn3_over_gb300_meas_lo,x,乙法比值下緣：AgentX 同表實測 Trainium3（188 tok/s/user）÷ GB300（168）每顆；將就的方法（口徑不同：GLM-5.3 FP4、AgentX、含快取命中、P90 互動度）
+trn3_rel_hi,,calib_bench.agx_trn3_over_gb300_meas_hi,x,乙法比值上緣：Trainium3（144）÷ GB300（168）；同上
+trn3_b_tok_per_chip_s_lo,tier,"where(isnum(tok_per_chip_s[chip_x=GB300ref]), trn3_rel_lo * tok_per_chip_s[chip_x=GB300ref], tok_per_chip_s[chip_x=GB300ref])",tok/s/顆,Trainium3 乙法每顆每秒 token（lo）＝AgentX 比值 × 本模組重算的 GB300 每顆每秒 token
+trn3_b_tok_gw_year_lo,tier,"where(isnum(trn3_b_tok_per_chip_s_lo), trn3_b_tok_per_chip_s_lo * chips_per_gw[chip_x=Trn3] * 8760 * 3600 / 1e6, trn3_b_tok_per_chip_s_lo)",M tok/年,Trainium3 乙法每 GW 每年 token（lo）＝每顆每秒 × 每 GW 顆數（Trainium3 候選功率）× 8760 × 3600
+trn3_b_tok_per_mw_s_lo,tier,"where(isnum(trn3_b_tok_per_chip_s_lo), trn3_b_tok_per_chip_s_lo * chips_per_gw[chip_x=Trn3] / 1000, trn3_b_tok_per_chip_s_lo)",tok/s/MW,Trainium3 乙法每 MW 每秒 token（lo）
+trn3_b_tok_per_kwh_lo,tier,"where(isnum(trn3_b_tok_per_mw_s_lo), trn3_b_tok_per_mw_s_lo * 3600 / 1000, trn3_b_tok_per_mw_s_lo)",tok/kWh,Trainium3 乙法每度電 token（lo）
+trn3_b_tok_per_chip_s_hi,tier,"where(isnum(tok_per_chip_s[chip_x=GB300ref]), trn3_rel_hi * tok_per_chip_s[chip_x=GB300ref], tok_per_chip_s[chip_x=GB300ref])",tok/s/顆,Trainium3 乙法每顆每秒 token（hi）＝AgentX 比值 × 本模組重算的 GB300 每顆每秒 token
+trn3_b_tok_gw_year_hi,tier,"where(isnum(trn3_b_tok_per_chip_s_hi), trn3_b_tok_per_chip_s_hi * chips_per_gw[chip_x=Trn3] * 8760 * 3600 / 1e6, trn3_b_tok_per_chip_s_hi)",M tok/年,Trainium3 乙法每 GW 每年 token（hi）＝每顆每秒 × 每 GW 顆數（Trainium3 候選功率）× 8760 × 3600
+trn3_b_tok_per_mw_s_hi,tier,"where(isnum(trn3_b_tok_per_chip_s_hi), trn3_b_tok_per_chip_s_hi * chips_per_gw[chip_x=Trn3] / 1000, trn3_b_tok_per_chip_s_hi)",tok/s/MW,Trainium3 乙法每 MW 每秒 token（hi）
+trn3_b_tok_per_kwh_hi,tier,"where(isnum(trn3_b_tok_per_mw_s_hi), trn3_b_tok_per_mw_s_hi * 3600 / 1000, trn3_b_tok_per_mw_s_hi)",tok/kWh,Trainium3 乙法每度電 token（hi）
+nx_tok_gw_year_lo,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_gw_year[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_gw_year[chip_x=Trn3]), isnum(trn3_b_tok_gw_year_lo)), min(tok_gw_year[chip_x=Trn3], trn3_b_tok_gw_year_lo), where(isnum(tok_gw_year[chip_x=Trn3]), trn3_b_tok_gw_year_lo, tok_gw_year[chip_x=Trn3])), where(and(isnum(tok_gw_year[chip_x=Trn2g]), isnum(tok_gw_year[chip_x=Trn2h])), min(tok_gw_year[chip_x=Trn2g], tok_gw_year[chip_x=Trn2h]), where(isnum(tok_gw_year[chip_x=Trn2g]), tok_gw_year[chip_x=Trn2h], tok_gw_year[chip_x=Trn2g]))))",M tok/年,彙總（下緣）：TPU v7＝本身；Trainium3＝甲法與乙法較小者；Trainium2＝借 GB300 與借 H100 較小者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_gw_year_hi,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_gw_year[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_gw_year[chip_x=Trn3]), isnum(trn3_b_tok_gw_year_hi)), max(tok_gw_year[chip_x=Trn3], trn3_b_tok_gw_year_hi), where(isnum(tok_gw_year[chip_x=Trn3]), tok_gw_year[chip_x=Trn3], trn3_b_tok_gw_year_hi)), where(and(isnum(tok_gw_year[chip_x=Trn2g]), isnum(tok_gw_year[chip_x=Trn2h])), max(tok_gw_year[chip_x=Trn2g], tok_gw_year[chip_x=Trn2h]), where(isnum(tok_gw_year[chip_x=Trn2g]), tok_gw_year[chip_x=Trn2g], tok_gw_year[chip_x=Trn2h]))))",M tok/年,彙總（上緣）：TPU v7＝本身；Trainium3＝甲法與乙法較大者；Trainium2＝借 GB300 與借 H100 較大者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_per_chip_s_lo,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_chip_s[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_chip_s[chip_x=Trn3]), isnum(trn3_b_tok_per_chip_s_lo)), min(tok_per_chip_s[chip_x=Trn3], trn3_b_tok_per_chip_s_lo), where(isnum(tok_per_chip_s[chip_x=Trn3]), trn3_b_tok_per_chip_s_lo, tok_per_chip_s[chip_x=Trn3])), where(and(isnum(tok_per_chip_s[chip_x=Trn2g]), isnum(tok_per_chip_s[chip_x=Trn2h])), min(tok_per_chip_s[chip_x=Trn2g], tok_per_chip_s[chip_x=Trn2h]), where(isnum(tok_per_chip_s[chip_x=Trn2g]), tok_per_chip_s[chip_x=Trn2h], tok_per_chip_s[chip_x=Trn2g]))))",tok/s/顆,彙總（下緣）：TPU v7＝本身；Trainium3＝甲法與乙法較小者；Trainium2＝借 GB300 與借 H100 較小者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_per_chip_s_hi,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_chip_s[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_chip_s[chip_x=Trn3]), isnum(trn3_b_tok_per_chip_s_hi)), max(tok_per_chip_s[chip_x=Trn3], trn3_b_tok_per_chip_s_hi), where(isnum(tok_per_chip_s[chip_x=Trn3]), tok_per_chip_s[chip_x=Trn3], trn3_b_tok_per_chip_s_hi)), where(and(isnum(tok_per_chip_s[chip_x=Trn2g]), isnum(tok_per_chip_s[chip_x=Trn2h])), max(tok_per_chip_s[chip_x=Trn2g], tok_per_chip_s[chip_x=Trn2h]), where(isnum(tok_per_chip_s[chip_x=Trn2g]), tok_per_chip_s[chip_x=Trn2g], tok_per_chip_s[chip_x=Trn2h]))))",tok/s/顆,彙總（上緣）：TPU v7＝本身；Trainium3＝甲法與乙法較大者；Trainium2＝借 GB300 與借 H100 較大者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_per_mw_s_lo,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_mw_s[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_mw_s[chip_x=Trn3]), isnum(trn3_b_tok_per_mw_s_lo)), min(tok_per_mw_s[chip_x=Trn3], trn3_b_tok_per_mw_s_lo), where(isnum(tok_per_mw_s[chip_x=Trn3]), trn3_b_tok_per_mw_s_lo, tok_per_mw_s[chip_x=Trn3])), where(and(isnum(tok_per_mw_s[chip_x=Trn2g]), isnum(tok_per_mw_s[chip_x=Trn2h])), min(tok_per_mw_s[chip_x=Trn2g], tok_per_mw_s[chip_x=Trn2h]), where(isnum(tok_per_mw_s[chip_x=Trn2g]), tok_per_mw_s[chip_x=Trn2h], tok_per_mw_s[chip_x=Trn2g]))))",tok/s/MW,彙總（下緣）：TPU v7＝本身；Trainium3＝甲法與乙法較小者；Trainium2＝借 GB300 與借 H100 較小者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_per_mw_s_hi,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_mw_s[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_mw_s[chip_x=Trn3]), isnum(trn3_b_tok_per_mw_s_hi)), max(tok_per_mw_s[chip_x=Trn3], trn3_b_tok_per_mw_s_hi), where(isnum(tok_per_mw_s[chip_x=Trn3]), tok_per_mw_s[chip_x=Trn3], trn3_b_tok_per_mw_s_hi)), where(and(isnum(tok_per_mw_s[chip_x=Trn2g]), isnum(tok_per_mw_s[chip_x=Trn2h])), max(tok_per_mw_s[chip_x=Trn2g], tok_per_mw_s[chip_x=Trn2h]), where(isnum(tok_per_mw_s[chip_x=Trn2g]), tok_per_mw_s[chip_x=Trn2g], tok_per_mw_s[chip_x=Trn2h]))))",tok/s/MW,彙總（上緣）：TPU v7＝本身；Trainium3＝甲法與乙法較大者；Trainium2＝借 GB300 與借 H100 較大者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_per_kwh_lo,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_kwh[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_kwh[chip_x=Trn3]), isnum(trn3_b_tok_per_kwh_lo)), min(tok_per_kwh[chip_x=Trn3], trn3_b_tok_per_kwh_lo), where(isnum(tok_per_kwh[chip_x=Trn3]), trn3_b_tok_per_kwh_lo, tok_per_kwh[chip_x=Trn3])), where(and(isnum(tok_per_kwh[chip_x=Trn2g]), isnum(tok_per_kwh[chip_x=Trn2h])), min(tok_per_kwh[chip_x=Trn2g], tok_per_kwh[chip_x=Trn2h]), where(isnum(tok_per_kwh[chip_x=Trn2g]), tok_per_kwh[chip_x=Trn2h], tok_per_kwh[chip_x=Trn2g]))))",tok/kWh,彙總（下緣）：TPU v7＝本身；Trainium3＝甲法與乙法較小者；Trainium2＝借 GB300 與借 H100 較小者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_per_kwh_hi,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_kwh[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_kwh[chip_x=Trn3]), isnum(trn3_b_tok_per_kwh_hi)), max(tok_per_kwh[chip_x=Trn3], trn3_b_tok_per_kwh_hi), where(isnum(tok_per_kwh[chip_x=Trn3]), tok_per_kwh[chip_x=Trn3], trn3_b_tok_per_kwh_hi)), where(and(isnum(tok_per_kwh[chip_x=Trn2g]), isnum(tok_per_kwh[chip_x=Trn2h])), max(tok_per_kwh[chip_x=Trn2g], tok_per_kwh[chip_x=Trn2h]), where(isnum(tok_per_kwh[chip_x=Trn2g]), tok_per_kwh[chip_x=Trn2g], tok_per_kwh[chip_x=Trn2h]))))",tok/kWh,彙總（上緣）：TPU v7＝本身；Trainium3＝甲法與乙法較大者；Trainium2＝借 GB300 與借 H100 較大者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_chips_per_gw,nx_chip,"where(nx_chip == ""TPUv7"", chips_per_gw[chip_x=TPUv7], where(nx_chip == ""Trn3"", chips_per_gw[chip_x=Trn3], chips_per_gw[chip_x=Trn2g]))",顆/GW,每 GW 顆數彙總（Trainium2 兩列相同）

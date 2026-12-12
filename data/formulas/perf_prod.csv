@@ -1,0 +1,43 @@
+name,dims,expr,unit,note_zh
+calib_eta_p,gen,"where(gen == ""RubinUltra"", perf.calib_eta_p_ru, perf.calib_eta_p)",%,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+calib_eta_d,gen,"where(gen == ""RubinUltra"", perf.calib_eta_d_ru, perf.calib_eta_d)",%,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+h_etad,,perf.h_etad,x,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+calib_layer_lat_us,gen,"where(gen == ""RubinUltra"", perf.calib_layer_lat_us_ru, perf.calib_layer_lat_us)",µs,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+h_tl,,perf.h_tl,x,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+peak_pf,gen,"where(gen == ""RubinUltra"", perf.peak_pf_ru, perf.peak_pf)",PF/GPU,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+flops_prefill_g,"gen,tier","where(gen == ""RubinUltra"", perf.flops_prefill_g_ru, perf.flops_prefill_g)",GFLOP,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+isl,tier,perf.isl,tok,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+cache_hit,,perf.cache_hit,%,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+prefill_gpus,gen,"where(gen == ""RubinUltra"", perf.prefill_gpus_ru, perf.prefill_gpus)",GPU,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+ttft_max_s,tier,perf.ttft_max_s,s,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+weight_gb,"gen,tier","where(gen == ""RubinUltra"", perf.weight_gb_ru, perf.weight_gb)",GB,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+hbm_bw_tbs,gen,"where(gen == ""RubinUltra"", perf.hbm_bw_tbs_ru, perf.hbm_bw_tbs)",TB/s/GPU,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+layers,tier,perf.layers,層,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+mtp_drafts,,perf.mtp_drafts,tok,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+flops_decode_g,"gen,tier","where(gen == ""RubinUltra"", perf.flops_decode_g_ru, perf.flops_decode_g)",GFLOP,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+t_seq_kv_ms,"gen,tier","where(gen == ""RubinUltra"", perf.t_seq_kv_ms_ru, perf.t_seq_kv_ms)",ms,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+t_seq_ep_ms,"gen,tier","where(gen == ""RubinUltra"", perf.t_seq_ep_ms_ru, perf.t_seq_ep_ms)",ms,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+accepted_per_step,,perf.accepted_per_step,tok,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+slo_tps,tier,perf.slo_tps,tok/s,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+batch_hbm,"gen,tier","where(gen == ""RubinUltra"", perf.batch_hbm_ru, perf.batch_hbm)",序列/GPU,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+osl,tier,perf.osl,tok,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+gpus_per_rack,gen,"where(gen == ""RubinUltra"", perf.gpus_per_rack_ru, perf.gpus_per_rack)",顆,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+racks_per_gw,gen,"where(gen == ""RubinUltra"", perf.racks_per_gw_ru, perf.racks_per_gw)",架,主頁的值（不在折減鏈上，不受折減影響）（Rubin Ultra 讀 _ru 名稱），供沿用的算式以同名讀取；v22.6 Perf_Prod 的公式寫成「Perf!格」
+prod_derate,,serving.sv_prod_derate_x1,x,實測→生產效率折減。v22.6 Perf_Prod 第 50 列；覆寫（與主頁不同）：折減開關：本頁讀 CTL_ProdDerate（Serving!C28），主頁讀 Serving!C18
+eta_p,gen,@perf.eta_p,%,η_p。v22.6 Perf_Prod 第 51 列；算式沿用 perf.eta_p（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+eta_d,gen,@perf.eta_d,%,η_d。v22.6 Perf_Prod 第 53 列；算式沿用 perf.eta_d（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+layer_lat_us,gen,@perf.layer_lat_us,µs,每層每次前向固定延遲。v22.6 Perf_Prod 第 55 列；算式沿用 perf.layer_lat_us（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+prefill_tps_gpu,"gen,tier",@perf.prefill_tps_gpu,tok/s,prefill tok/s。v22.6 Perf_Prod 第 75 列；算式沿用 perf.prefill_tps_gpu（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+ttft_s,"gen,tier",@perf.ttft_s,s,TTFT。v22.6 Perf_Prod 第 76 列；算式沿用 perf.ttft_s（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+ttft_ok,"gen,tier",@perf.ttft_ok,,TTFT 符合上限。v22.6 Perf_Prod 第 77 列；算式沿用 perf.ttft_ok（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+t_fixed_ms,"gen,tier",@perf.t_fixed_ms,ms,每步固定延遲。v22.6 Perf_Prod 第 79 列；算式沿用 perf.t_fixed_ms（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+t_seq_compute_ms,"gen,tier",@perf.t_seq_compute_ms,ms,每序列每步 — 算力項。v22.6 Perf_Prod 第 80 列；算式沿用 perf.t_seq_compute_ms（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+t_seq_ms,"gen,tier",@perf.t_seq_ms,ms,每序列每步。v22.6 Perf_Prod 第 83 列；算式沿用 perf.t_seq_ms（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+batch_slo,"gen,tier",@perf.batch_slo,序列/GPU,SLO 允許的批次上限。v22.6 Perf_Prod 第 85 列；算式沿用 perf.batch_slo（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+batch,"gen,tier",@perf.batch,序列/GPU,採用批次 B*。v22.6 Perf_Prod 第 87 列；算式沿用 perf.batch（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+decode_tps_gpu,"gen,tier",@perf.decode_tps_gpu,tok/s,decode tok/s。v22.6 Perf_Prod 第 88 列；算式沿用 perf.decode_tps_gpu（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+gpu_s_per_req,"gen,tier",@perf.gpu_s_per_req,GPU-s,每請求 GPU 秒。v22.6 Perf_Prod 第 93 列；算式沿用 perf.gpu_s_per_req（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+rack_tps,"gen,tier",@perf.rack_tps,tok/s,每架總 tok/s。v22.6 Perf_Prod 第 95 列；算式沿用 perf.rack_tps（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+tok_gw_year,"gen,tier",@perf.tok_gw_year,M tok/年,每 GW 總產出。v22.6 Perf_Prod 第 98 列；算式沿用 perf.tok_gw_year（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+gpu_s_per_m_prefill,"gen,tier",@perf.gpu_s_per_m_prefill,GPU-s/M,新鮮 prefill。v22.6 Perf_Prod 第 101 列；算式沿用 perf.gpu_s_per_m_prefill（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）
+gpu_s_per_m_decode,"gen,tier",@perf.gpu_s_per_m_decode,GPU-s/M,decode。v22.6 Perf_Prod 第 103 列；算式沿用 perf.gpu_s_per_m_decode（各欄公式與 Perf 同列逐字相同，只有引用的頁名換成本頁或 Perf）

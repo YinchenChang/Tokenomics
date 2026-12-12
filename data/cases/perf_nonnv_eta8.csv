@@ -1,0 +1,3 @@
+scenario,name,key,mode,fp4_pt,fp8_pts,peak_fp4,peak_fp8,note_zh
+eta8,calib_eta_d,Trn3,scale_fp8_equiv,r1fp4_GB300_093,r1fp8_GB300_071;r1fp8_GB300_094,perf.peak_pf[GB300],calib_bench.b_peak_fp8_pf[GB300],敏感度（不是建議值；待 Project 判斷）：把借自 GB300 的解碼效率改按 8 位元等價基準。倍數＝（GB300 4 位元峰值 ÷ 8 位元峰值）÷（同互動度 93 tok/s/user 的 4 位元實測每顆吞吐 ÷ 8 位元實測每顆吞吐）。8 位元吞吐以 InferenceX 比較頁 71 與 94 tok/s/user 兩點內插（吞吐取對數、互動度取線性），與第一次獨立核對 P1-V 的 5,725 相同。low／base／high 三個情境的效率都乘同一倍數，延遲不動
+eta8,calib_eta_d,Trn2g,scale_fp8_equiv,r1fp4_GB300_093,r1fp8_GB300_071;r1fp8_GB300_094,perf.peak_pf[GB300],calib_bench.b_peak_fp8_pf[GB300],同上；只改 Trainium2 借 GB300 那一列（借 H100 那一列 H100 本來就是 8 位元基準，不動）

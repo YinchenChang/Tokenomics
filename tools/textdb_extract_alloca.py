@@ -158,7 +158,7 @@ class ExA(c2.Ex):
         with open(CELLMAP_2C, encoding="utf-8") as fh:
             self.cm2c = list(csv.DictReader(fh))
         self.px_cand = {r["cell"] for r in self.cm2c if r["module"] == "cap_in" and
-                        (r["status"] in ("bridge", "moved") or
+                        (r["status"] == "bridge" or (r["status"] == "moved" and "cap_in_px." in r["note_zh"]) or  # 段 B：搬到 cap_in_b 的格不算
                          (r["status"] == "untranslated" and r["note_zh"].split("｜")[0] in ("B", "frozen")))} - set(PX_KEEP)
         self.faces = self.face_cells()
 

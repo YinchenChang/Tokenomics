@@ -195,3 +195,7 @@ l1_price_req_be,,,1.6342480189997948,$/M
 l1_price_req_be_lo,,,1.089138648076222,$/M
 l1_price_req_be_hi,,,2.5857904070302955,$/M
 l1_tok_ledger_2026q2,,,3.246956940345376,x
+l1_tok_ledger_2026q2_lo,,,無區間（兩者區間來源不同，不組合）,
+l1_tok_ledger_2026q2_hi,,,無區間（兩者區間來源不同，不組合）,
+l1_gap_prompt_ext,,,3.2,x
+l1_ext_none,,,—,

@@ -28,7 +28,7 @@ SRC_ADDR = re.compile(r"v22\.6 活頁簿 ([A-Za-z_0-9]+)!([A-Z]+[0-9]+)")
 ALLOC_ROWS = [(4, 76), (118, 174), (1381, 1397)]          # 本段負責的列區段（A–F、I–L、N、Q 節）
 ALLOC_EXTRA = {"C192", "C194", "C201", "C203"}             # O 節的 4 個區間端點常數
 ALLOC_NOT_MOVED = [(78, 116), (176, 1379)]                 # G、H、O、P 節：本段不搬
-KEPT_IN_CAP_IN = {"D268", "E268", "F268"}                  # 與 cap_in 的 ci_r268 共用算式，留在 cap_in_bridge
+KEPT_IN_CAP_IN = {"D268", "E268", "F268"}                  # 段 A 時留在 cap_in_bridge；段 B 起整列（含 C 欄）移到 cap_in_b
 
 
 def _to_baseline(m, training_cases, done):
@@ -179,10 +179,14 @@ def test_moved_cap_in_cells_consistent():
     """cap_in_px 的 Cap_In 格＝段 2C 對照表標 moved 的格；它們不再出現在 cap_in_bridge；保留的三格仍在。"""
     mine = {r["cell"] for r in cellmap() if r["module"] == "cap_in_px" and r["sheet"] == "Cap_In"}
     moved = {r["cell"] for r in _rows(CELLMAP_2C) if r["module"] == "cap_in" and r["status"] == "moved"}
+    moved = {r["cell"] for r in _rows(CELLMAP_2C) if r["module"] == "cap_in" and r["status"] == "moved"
+             and "cap_in_px." in r["note_zh"]}
     assert mine == moved and len(mine) > 0
     bridge = {SRC_ADDR.search(r["source"]).group(2) for r in _rows(os.path.join(REPO, "data", "inputs", "cap_in_bridge.csv"))}
     assert not (mine & bridge)
-    assert KEPT_IN_CAP_IN <= bridge
+    assert not (KEPT_IN_CAP_IN & bridge)                   # 段 B：第 268 列已不在橋接檔
+    capb = {r["cell"] for r in _rows(os.path.join(REPO, "tests", "calc", "textdb_capb_cellmap.csv")) if r["module"] == "cap_in_b"}
+    assert KEPT_IN_CAP_IN <= capb
 
 
 def test_no_bridge_and_no_module_cycle():

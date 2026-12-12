@@ -183,18 +183,36 @@ cap_in_b,Cap_In,C356,cap_tokgwpaidmix25,chip=H100,ok,
 cap_in_b,Cap_In,D356,cap_tokgwpaidmix25,chip=GB200,ok,
 cap_in_b,Cap_In,E356,cap_tokgwpaidmix25,chip=GB300,ok,
 cap_in_b,Cap_In,F356,cap_tokgwpaidmix25,chip=VR200,ok,
+cap_in_b,L1,M70,l1_gap_prompt_ext,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_gap_prompt_ext，算出的值須等於此格
+cap_in_b,L1,N70,l1_gap_prompt_ext,,face,重複格：內容同 M70，同樣對到 cap_in_b.l1_gap_prompt_ext
 cap_in_b,L1,D74,l1_gap_product,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_gap_product，算出的值須等於此格
 cap_in_b,L1,E74,l1_gap_product_lo,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_gap_product_lo，算出的值須等於此格
 cap_in_b,L1,F74,l1_gap_product_hi,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_gap_product_hi，算出的值須等於此格
 cap_in_b,L1,E80,l1_mapi_lo,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_mapi_lo，算出的值須等於此格
 cap_in_b,L1,F80,l1_mapi_hi,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_mapi_hi，算出的值須等於此格
+cap_in_b,L1,M90,l1_ext_none,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_ext_none，算出的值須等於此格
+cap_in_b,L1,N90,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
 cap_in_b,L1,D93,l1_price_req_be,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_price_req_be，算出的值須等於此格
 cap_in_b,L1,E93,l1_price_req_be_lo,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_price_req_be_lo，算出的值須等於此格
 cap_in_b,L1,F93,l1_price_req_be_hi,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_price_req_be_hi，算出的值須等於此格
 cap_in_b,L1,D111,l1_gap_unexplained,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_gap_unexplained，算出的值須等於此格
 cap_in_b,L1,E111,l1_gap_unexplained_lo,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_gap_unexplained_lo，算出的值須等於此格
 cap_in_b,L1,F111,l1_gap_unexplained_hi,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_gap_unexplained_hi，算出的值須等於此格
+cap_in_b,L1,M111,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,N111,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,M116,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,N116,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
 cap_in_b,L1,D133,l1_tok_ledger_2026q2,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_tok_ledger_2026q2，算出的值須等於此格
+cap_in_b,L1,E133,l1_tok_ledger_2026q2_lo,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_tok_ledger_2026q2_lo，算出的值須等於此格
+cap_in_b,L1,F133,l1_tok_ledger_2026q2_hi,,face,L1 頁上的格：公式已就地翻成 cap_in_b.l1_tok_ledger_2026q2_hi，算出的值須等於此格
+cap_in_b,L1,M133,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,N133,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,M138,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,N138,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,M139,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,N139,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,M140,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
+cap_in_b,L1,N140,l1_ext_none,,face,重複格：內容同 M90，同樣對到 cap_in_b.l1_ext_none
 alloc_in_b,Alloc_In,E38,ai_rq_demand_mtok_api,,ok,
 alloc_in_b,Alloc_In,E39,ai_rq_demand_mtok_chat_paid,,ok,
 alloc_in_b,Alloc_In,E40,ai_rq_demand_mtok_chat_free,,ok,

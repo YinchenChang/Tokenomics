@@ -68,6 +68,8 @@ L1_ServeGW_GW25,ci_r332,,L1!D134（1 格；經轉接到 Cap_In!C332）
 L1_ServeGW_GW25_Hi,ci_r332_hi,,L1!F134（1 格；經轉接到 Cap_In!E332）
 L1_ServeGW_GW25_Lo,ci_r332_lo,,L1!E134（1 格；經轉接到 Cap_In!D332）
 L1_TokLedger_2026Q2,l1_tok_ledger_2026q2,,L1!D133（1 格；就在本模組的格）
+L1_TokLedger_2026Q2_Hi,l1_tok_ledger_2026q2_hi,,L1!F133（1 格；就在本模組的格）
+L1_TokLedger_2026Q2_Lo,l1_tok_ledger_2026q2_lo,,L1!E133（1 格；就在本模組的格）
 L1_TokLedger_GW25,ci_r335,,L1!D136（1 格；經轉接到 Cap_In!C335）
 L1_TokLedger_GW25_Hi,ci_r335_hi,,L1!F136（1 格；經轉接到 Cap_In!E335）
 L1_TokLedger_GW25_Lo,ci_r335_lo,,L1!E136（1 格；經轉接到 Cap_In!D335）

@@ -71,6 +71,12 @@ FACES = [
     ("cap_in_b", "L1", "E93", "l1_price_req_be_lo", []),
     ("cap_in_b", "L1", "F93", "l1_price_req_be_hi", []),
     ("cap_in_b", "L1", "D133", "l1_tok_ledger_2026q2", []),
+    ("cap_in_b", "L1", "E133", "l1_tok_ledger_2026q2_lo", []),   # 文字「無區間（…）」
+    ("cap_in_b", "L1", "F133", "l1_tok_ledger_2026q2_hi", []),
+    # 主值在 cap_in_b 的 L1 列，其「外部低／外部高」欄（快照會讀）：算式格與文字常數「—」
+    ("cap_in_b", "L1", "M70", "l1_gap_prompt_ext", ["N70"]),
+    ("cap_in_b", "L1", "M90", "l1_ext_none", ["N90", "M111", "N111", "M116", "N116", "M133", "N133", "M138", "N138",
+                                              "M139", "N139", "M140", "N140"]),
 ]
 
 

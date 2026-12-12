@@ -544,6 +544,22 @@ tok_gw_year,VR200,Luna,1478364696860.7202,M tok/年
 tok_gw_year,VR200,Sol,371496383481.1858,M tok/年
 tok_gw_year,VR200,Terra,613994286930.3141,M tok/年
 tok_gw_year,VR200,Astra,86465993356.25519,M tok/年
+tok_per_chip_s,H100,Luna,1912.7612979812995,tok/s/顆
+tok_per_chip_s,H100,Sol,473.8787193553346,tok/s/顆
+tok_per_chip_s,H100,Terra,755.5611016322305,tok/s/顆
+tok_per_chip_s,H100,Astra,96.50413033081186,tok/s/顆
+tok_per_chip_s,GB200,Luna,37391.202636093294,tok/s/顆
+tok_per_chip_s,GB200,Sol,9114.949493650693,tok/s/顆
+tok_per_chip_s,GB200,Terra,15001.96576751583,tok/s/顆
+tok_per_chip_s,GB200,Astra,1961.3458747318125,tok/s/顆
+tok_per_chip_s,GB300,Luna,67044.6336955758,tok/s/顆
+tok_per_chip_s,GB300,Sol,16233.439277994601,tok/s/顆
+tok_per_chip_s,GB300,Terra,26968.883455327905,tok/s/顆
+tok_per_chip_s,GB300,Astra,3314.7461455761477,tok/s/顆
+tok_per_chip_s,VR200,Luna,160684.15122022948,tok/s/顆
+tok_per_chip_s,VR200,Sol,40378.11589238935,tok/s/顆
+tok_per_chip_s,VR200,Terra,66735.32658008434,tok/s/顆
+tok_per_chip_s,VR200,Astra,9398.029309930702,tok/s/顆
 tok_gw_year_decode,H100,Luna,4812584303.423038,M tok/年
 tok_gw_year_decode,H100,Sol,1192297904.0315104,M tok/年
 tok_gw_year_decode,H100,Terra,1901022099.2184887,M tok/年

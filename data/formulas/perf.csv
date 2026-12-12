@@ -43,6 +43,7 @@ rack_tps,"chip,tier","where(isnum(gpu_s_per_req), where(gpu_s_per_req > 0, gpus_
 rack_decode_tps,"chip,tier","where(isnum(rack_tps), rack_tps * osl / (isl + osl), rack_tps)",tok/s,每架 decode tok/s。v22.6 Perf 第 96 列
 rack_prefill_tps,"chip,tier","where(isnum(rack_tps), rack_tps - rack_decode_tps, rack_tps)",tok/s,每架 prefill tok/s。v22.6 Perf 第 97 列
 tok_gw_year,"chip,tier","where(isnum(rack_tps), rack_tps * racks_per_gw * 8760 * 3600 / 1e6, rack_tps)",M tok/年,每 GW 總產出（8760 小時 × 3600 秒；100% 利用率）。v22.6 Perf 第 98 列；Interface IF_TokGW_* 讀此列
+tok_per_chip_s,"chip,tier","where(isnum(rack_tps), rack_tps / gpus_per_rack, rack_tps)",tok/s/顆,每顆每秒總 token（每架總 tok/s ÷ 每架顆數；prefill 與 decode 顆數依工作量配比；100% 利用率）。段 1B-2 新增顯示列（活頁簿沒有此列）
 tok_gw_year_decode,"chip,tier","where(isnum(rack_decode_tps), rack_decode_tps * racks_per_gw * 8760 * 3600 / 1e6, rack_decode_tps)",M tok/年,每 GW decode 產出。v22.6 Perf 第 99 列
 gpu_s_per_m_prefill,"chip,tier",1e6 / prefill_tps_gpu,GPU-s/M,每 M token GPU 秒—新鮮 prefill。v22.6 Perf 第 101 列
 gpu_s_per_m_cached,tier,1e6 * kv_bpt / (cache_load_tbs * 1e12),GPU-s/M,每 M token GPU 秒—快取命中 prefill（KV 載入）。v22.6 Perf 第 102 列

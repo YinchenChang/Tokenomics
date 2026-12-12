@@ -124,14 +124,16 @@ def build(module, out_path):
     memo = {}
     h = [f"<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'>"
          f"<title>{module} — 文字資料庫檢視</title><style>{CSS}</style></head><body>"]
-    h.append(f"<h1>{module} 模組 — 文字資料庫檢視（{'段 1A 搬家版' if module == 'perf' else '規格 v0.2'}）</h1>")
+    h.append(f"<h1>{module} 模組 — 文字資料庫檢視（{'段 1B-2 改值版' if module == 'perf' else '規格 v0.3'}）</h1>")
     h.append("<p class=muted>本頁由 <code>python3 tools/calc_html.py "
              f"{module}</code> 產生，數字來自 <code>data/results/{module}.csv</code>"
              f"（<code>python -m calc build {module}</code>）。算式來自 <code>data/formulas/{module}.csv</code>，"
              f"輸入來自 <code>data/inputs/{module}.csv</code> 與 <code>data/inputs/_bridge_*.csv</code>。"
-             "規格：<code>docs/plan/20261212_文字資料庫規格_v0.1.md</code>。"
-             "所有數值與 v22.6 活頁簿 Perf 頁逐格相同（tests/calc/test_perf_migration.py）。"
-             "滑鼠停在數字上可看完整精度。</p>")
+             "規格：<code>docs/plan/20261212_文字資料庫規格_v0.3.md</code>。"
+             + ("段 1B-2 起 calib_eta_d、calib_layer_lat_us 改為 InferenceX 實測擬合值（不再等於活頁簿）；"
+                "以凍結的 v22.6 輸入（tests/calc/baseline_v22_6/）重算，仍與活頁簿 Perf 頁逐格相同（tests/calc/test_perf_migration.py）。"
+                if module == "perf" else "")
+             + "滑鼠停在數字上可看完整精度。</p>")
     h.append("<p class=muted>來源標記：" + "".join(tag_span(t) for t in
              ["Verified", "Interested-party", "Analogy", "Assumed", "Derived", "Decision", ""]) +
              "　Derived＝過渡期橋接（上游頁尚未搬家，值取自活頁簿）；未標＝活頁簿帶不到單格標記，待 Project 判斷。</p>")

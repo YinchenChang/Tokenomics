@@ -197,8 +197,13 @@ def test_no_module_cycle_and_reads():
     """theory_rev 讀的都是已搬模組（跨模組引用）；沒有任何既有模組回頭讀 theory_rev（沒有循環，所以沒有為打斷循環而凍結的格）。"""
     m = load(MOD, REPO)
     assert set(m.ext) == {"perf", "serving", "price_frontier", "dc_cost", "inputs_global", "amortize", "fleet_1gw"}
-    for r in _rows(os.path.join(REPO, "data", "modules.csv")):
-        if r["module"] == MOD:
-            continue
-        text = " ".join(x["expr"] for x in _rows(os.path.join(REPO, "data", "formulas", f"{r['module']}.csv")))
-        assert "theory_rev." not in text, r["module"]
+    # 段 B 起：排在 theory_rev 之後的模組（例 cap_in_b）可以讀它；不可以讀它的是它的上游（直接與間接），否則才是循環
+    up, todo = set(), [m]
+    while todo:
+        for name, child in todo.pop().ext.items():
+            if name not in up:
+                up.add(name)
+                todo.append(child)
+    for mod in sorted(up):
+        text = " ".join(x["expr"] for x in _rows(os.path.join(REPO, "data", "formulas", f"{mod}.csv")))
+        assert "theory_rev." not in text, mod

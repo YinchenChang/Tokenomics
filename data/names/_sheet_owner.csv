@@ -17,3 +17,4 @@ Workload,workload,段 2C
 Alloc_In,alloc_in,段 2C（κ 推導表讀 Sens_Perf、Alloc 的格為凍結值）
 Cap_In,cap_in,段 2C（常數格與 A 段公式；B 段與其他讀未搬頁的公式格為凍結值，在 cap_in_bridge）
 Price_Frontier,price_frontier,段 2C
+Unit_Cost,unit_cost,段 2D-1（整頁；沒有凍結格）

@@ -1,11 +1,12 @@
-"""N8 敏感度：借自 GB300 的解碼效率改按 8 位元等價基準（data/cases/perf_nonnv_eta8.csv）。
+"""借用效率基準的對照情境（data/cases/perf_nonnv_eta8.csv）。
 python3 tools/stage1_eta8.py → data/results/perf_nonnv_eta8.csv
 
-只讀 data/ 的輸入與 calc 的結果，不寫死參數：倍數的每個成分（哪兩個峰值、哪幾個實測點）都寫在情境檔。
-這是單一假設下的敏感度，不是建議值；不改 perf_nonnv 的任何輸入或結果。
+2026-12-12 改值（Andy 決定）起，perf_nonnv 的現行值已是「8 位元等價基準」（借自 GB300 的解碼效率乘 eta8_factor）。
+本工具改成反向對照：把情境檔列出的開關（eta8_apply）設成情境檔寫的值，重算 low／base／high，
+得到「若仍按 4 位元峰值比例借用」（＝改值前）的數字；value＝對照情境的值，value_current＝現行值。
+倍數與它的成分不在本工具計算：直接讀 perf_nonnv 的算式結果（eta8_*），本工具不寫死任何參數。
 """
 import csv
-import math
 import os
 import sys
 
@@ -18,65 +19,40 @@ CASE = os.path.join(REPO, "data", "cases", "perf_nonnv_eta8.csv")
 OUT = os.path.join(REPO, "data", "results", "perf_nonnv_eta8.csv")
 OUT_NAMES = ["tok_gw_year", "tok_per_chip_s"]
 NX_NAMES = ["nx_tok_gw_year_mid", "nx_tok_gw_year_lo", "nx_tok_gw_year_hi"]
-
-
-def _ref(models, text):
-    """「模組.名稱[鍵]」→ 輸入或結果值。"""
-    mod, rest = text.split(".", 1)
-    name, key = rest.rstrip("]").split("[")
-    m = models[mod]
-    if name in m.inputs:
-        return m.inputs[name]["cells"][(key,)]["_value"]
-    return m.values[name][(key,)]
-
-
-def factor(row, models):
-    cv = models["calib_bench"].values
-    p4 = row["fp4_pt"]
-    x, y4 = cv["slo_tps"][(p4,)], cv["meas_tps"][(p4,)]
-    a, b = row["fp8_pts"].split(";")
-    xa, ya, xb, yb = cv["slo_tps"][(a,)], cv["meas_tps"][(a,)], cv["slo_tps"][(b,)], cv["meas_tps"][(b,)]
-    y8 = math.exp(math.log(ya) + (x - xa) / (xb - xa) * (math.log(yb) - math.log(ya)))
-    peak_ratio = _ref(models, row["peak_fp4"]) / _ref(models, row["peak_fp8"])
-    return peak_ratio / (y4 / y8), peak_ratio, y4 / y8, y8
+META = ["eta8_factor", "eta8_peak_ratio", "eta8_meas_ratio", "eta8_tps_fp4", "eta8_tps_fp8"]
 
 
 def build(out_path=OUT):
     nx = load("perf_nonnv", REPO)
-    models = {"perf": load("perf", REPO), "calib_bench": load("calib_bench", REPO)}
-    for m in models.values():
-        m.compute()
+    base = nx.compute()
     with open(CASE, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    out = [["scenario", "case", "name", "key", "tier", "value", "value_before"]]
-    meta = []
+    out = [["scenario", "case", "name", "key", "tier", "value", "value_current"]]
+    meta = [["", "", n, "", "", base[n][()], ""] for n in META]
     for scen in sorted({r["scenario"] for r in rows}):
         rs = [r for r in rows if r["scenario"] == scen]
-        facs = {}
+        keys = set()
         for r in rs:
-            assert r["mode"] == "scale_fp8_equiv", r["mode"]
-            facs[(r["name"], r["key"])] = factor(r, models)
-        for (n, k), (fv, pr, tr, y8) in facs.items():
-            meta += [[scen, "", "factor", k, "", fv, ""], [scen, "", "peak_ratio", k, "", pr, ""],
-                     [scen, "", "meas_ratio", k, "", tr, ""], [scen, "", "fp8_meas_interp", k, "", y8, ""]]
+            assert r["mode"] == "set", r["mode"]
+            keys.add(r["key"])
         for case in nx.CASES:
             ov = nx.case_overrides(case)[0]
-            before = nx.compute(overrides=ov)
-            before = {n: dict(before[n]) for n in OUT_NAMES + NX_NAMES}
+            cur = nx.compute(overrides=ov)
+            cur = {n: dict(cur[n]) for n in OUT_NAMES + NX_NAMES}
             ov2 = {n: dict(c) for n, c in ov.items()}
-            for (n, k), (fv, *_ ) in facs.items():
-                cells = ov2.get(n) or {c: row["_value"] for c, row in nx.inputs[n]["cells"].items()}
+            for r in rs:
+                cells = ov2.get(r["name"]) or {c: row["_value"] for c, row in nx.inputs[r["name"]]["cells"].items()}
                 cells = dict(cells)
-                cells[(k,)] = cells[(k,)] * fv
-                ov2[n] = cells
-            after = nx.compute(overrides=ov2)
+                cells[(r["key"],)] = float(r["value"])
+                ov2[r["name"]] = cells
+            alt = nx.compute(overrides=ov2)
             for n in OUT_NAMES + NX_NAMES:
                 dims = nx.dims_of(n)
                 ci, ti = dims.index("chip_x" if "chip_x" in dims else "nx_chip"), dims.index("tier")
-                keep = {k for _, k in facs} if n in OUT_NAMES else {"Trn3", "Trn2"}
-                for c, v in sorted(after[n].items()):
+                keep = keys if n in OUT_NAMES else {"Trn3", "Trn2"}
+                for c, v in sorted(alt[n].items()):
                     if c[ci] in keep:
-                        out.append([scen, case, n, c[ci], c[ti], v, before[n][c]])
+                        out.append([scen, case, n, c[ci], c[ti], v, cur[n][c]])
     nx.compute()
     with open(out_path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")

@@ -76,7 +76,14 @@ ctx_decode,tier,@perf.ctx_decode,tok,沿用 perf 的 ctx_decode 算式（同一�
 ctx_prefill,tier,@perf.ctx_prefill,tok,沿用 perf 的 ctx_prefill 算式（同一份文字）
 accepted_per_step,,@perf.accepted_per_step,tok,沿用 perf 的 accepted_per_step 算式（同一份文字）
 eta_p,chip_x,@perf.eta_p,%,沿用 perf 的 eta_p 算式（同一份文字）
-eta_d,chip_x,@perf.eta_d,%,沿用 perf 的 eta_d 算式（同一份文字）
+eta8_peak_ratio,,perf.peak_pf[chip=GB300] / calib_bench.b_peak_fp8_pf[chip=GB300],x,8 位元等價倍數的成分一（2026-12-12 改值）：GB300 的 4 位元峰值（perf.peak_pf，NVFP4 15 PF）÷ 8 位元峰值（calib_bench.b_peak_fp8_pf，FP8 5 PF）。兩者都是 NVIDIA 公布的規格（Interested-party）
+eta8_x_user_tps,,calib_bench.slo_tps[pt=r1fp4_GB300_093],tok/s/user,比較點的互動度：GB300 4 位元（DeepSeek-R1 8K/1K FP4）InferenceX 點 r1fp4_GB300_093 的每用戶速度（93；本身是由實測點內插）
+eta8_tps_fp4,,calib_bench.meas_tps[pt=r1fp4_GB300_093],tok/s/顆,"8 位元等價倍數的成分二（分子）：GB300 在互動度 93 tok/s/user 的 4 位元每顆吞吐（InferenceX 12,534；Interested-party（SemiAnalysis），值型：內插）"
+eta8_tps_fp8,,exp(ln(calib_bench.meas_tps[pt=r1fp8_GB300_071]) + (eta8_x_user_tps - calib_bench.slo_tps[pt=r1fp8_GB300_071]) / (calib_bench.slo_tps[pt=r1fp8_GB300_094] - calib_bench.slo_tps[pt=r1fp8_GB300_071]) * (ln(calib_bench.meas_tps[pt=r1fp8_GB300_094]) - ln(calib_bench.meas_tps[pt=r1fp8_GB300_071]))),tok/s/顆,"8 位元等價倍數的成分二（分母）：GB300 在同互動度的 8 位元（DeepSeek-R1 8K/1K FP8）每顆吞吐，由 InferenceX 的 71 tok/s/user（7,167）與 94 tok/s/user（5,667）兩點內插：吞吐取對數、互動度取線性。結果約 5,725（與獨立核對 P1-V 相同）"
+eta8_meas_ratio,,eta8_tps_fp4 / eta8_tps_fp8,x,GB300 同互動度 4 位元 ÷ 8 位元每顆吞吐（約 2.189；兩者都是由實測點內插）
+eta8_factor,,eta8_peak_ratio / eta8_meas_ratio,x,8 位元等價倍數（Derived，約 1.370）＝峰值比 ÷ 吞吐比。意義：GB300 的效率若改用「占 8 位元峰值的比例」表示，是「占 4 位元峰值的比例」的這麼多倍。這個倍數把 GB300 4 位元對 8 位元的吞吐差距全部算成效率差；實際上還混有記憶體（權重 bytes 減半）與軟體因素，所以只是量級
+eta_basis_x,chip_x,"where(eta8_apply == 1, eta8_factor, 1)",x,借用效率的基準換算（2026-12-12 改值，Andy 決定）：eta8_apply＝1 的列（Trainium3、Trainium2 借 GB300）乘 8 位元等價倍數；其餘列（TPU v7 本身以 FP8 峰值校準、Trainium2 借 H100 本來就是 8 位元基準、GB300 參考列）乘 1
+eta_d,chip_x,calib_eta_d * eta_basis_x * h_etad * prod_derate,%,η_d（decode 每序列算力效率；含折減）。2026-12-12 改值起不再沿用 @perf.eta_d：借來的 calib_eta_d 先乘基準換算 eta_basis_x 再套 perf 的同一組倍數（h_etad、prod_derate）。改值前（v1，段 1B-2）＝@perf.eta_d＝calib_eta_d * h_etad * prod_derate，即「若仍按 4 位元峰值比例借用」，對照見 data/cases/perf_nonnv_eta8.csv
 layer_lat_us,chip_x,@perf.layer_lat_us,µs,沿用 perf 的 layer_lat_us 算式（同一份文字）
 attended_decode,tier,@perf.attended_decode,tok,沿用 perf 的 attended_decode 算式（同一份文字）
 flops_decode_g,"chip_x,tier",@perf.flops_decode_g,GFLOP,沿用 perf 的 flops_decode_g 算式（同一份文字）

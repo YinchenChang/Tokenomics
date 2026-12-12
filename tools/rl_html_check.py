@@ -284,6 +284,12 @@ def v3_checks(f):
         ("v3 對照 上緣", f"{d2(cs('before_cap_wait_upper'))}{d2(cs('before_cap_wait_upper', 'H100'))}"),
         ("v3 等待合計", f"＝{f(vv['roll_wait'][()])}（區間"),
         ("v3 再調", "什麼觀察會讓我們改回去或再調"),
+        ("v3 只對一級開", "併發上限只對一級開。"),
+        ("v3 二到四級情境", f"若比照一級也套 8 條，VR200 上二級 {d2(cs('cap_all_tiers', t='Sol'))}、三級 {d2(cs('cap_all_tiers', t='Terra'))}、四級 {d2(cs('cap_all_tiers', t='Luna'))}（情境，不採用）"),
+        ("v3 搭配限制", "不開上限時這個值與上限的搭配並不完全一致"),
+    ] + [
+        (f"v3 四等級 {t} {g}", f"{d2(cs('before', g, t))} → {d2(cs('master', g, t))}")
+        for t in ("Astra", "Sol", "Terra", "Luna") for g in ("VR200", "GB300", "H100")
     ]
 
 

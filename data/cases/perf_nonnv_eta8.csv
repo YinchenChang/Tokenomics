@@ -1,3 +1,3 @@
-scenario,name,key,mode,fp4_pt,fp8_pts,peak_fp4,peak_fp8,note_zh
-eta8,calib_eta_d,Trn3,scale_fp8_equiv,r1fp4_GB300_093,r1fp8_GB300_071;r1fp8_GB300_094,perf.peak_pf[GB300],calib_bench.b_peak_fp8_pf[GB300],敏感度（不是建議值；待 Project 判斷）：把借自 GB300 的解碼效率改按 8 位元等價基準。倍數＝（GB300 4 位元峰值 ÷ 8 位元峰值）÷（同互動度 93 tok/s/user 的 4 位元實測每顆吞吐 ÷ 8 位元實測每顆吞吐）。8 位元吞吐以 InferenceX 比較頁 71 與 94 tok/s/user 兩點內插（吞吐取對數、互動度取線性），與第一次獨立核對 P1-V 的 5,725 相同。low／base／high 三個情境的效率都乘同一倍數，延遲不動
-eta8,calib_eta_d,Trn2g,scale_fp8_equiv,r1fp4_GB300_093,r1fp8_GB300_071;r1fp8_GB300_094,perf.peak_pf[GB300],calib_bench.b_peak_fp8_pf[GB300],同上；只改 Trainium2 借 GB300 那一列（借 H100 那一列 H100 本來就是 8 位元基準，不動）
+scenario,name,key,mode,value,note_zh
+fp4basis,eta8_apply,Trn3,set,0,反向對照（2026-12-12 改值後；不是建議值）：「若仍按 4 位元峰值比例借用」＝改值前（段 1B-2 v1）的做法：Trainium3 的借用效率不乘 8 位元等價倍數 eta8_factor（約 1.370）。low／base／high 三個情境都只改這個開關，延遲不動。改值前的原敏感度（同一倍數、方向相反：從 4 位元基準乘 1.370）與本表逐格互為反向，見 docs/reports/20261212_改值_非NVIDIA借用效率8位元基準.md
+fp4basis,eta8_apply,Trn2g,set,0,同上；只改 Trainium2 借 GB300 那一列（借 H100 那一列本來就是 8 位元基準，開關原本就是 0）

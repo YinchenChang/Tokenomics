@@ -174,7 +174,9 @@ def main():
     gm_r, md_r = fx[("wait_geomean", "", "", "r_used")], fx[("wait_median", "", "", "r_used")]
     inf_all = [cs(f"inflight_{m_}_{e_}") for m_ in ("geomean", "median") for e_ in ("low", "base", "high")]
     inf_lo, inf_hi = min(inf_all), max(inf_all)
-    capr = ri.inputs["rl_conc_cap"]["cells"][()]
+    capr = ri.inputs["rl_conc_cap"]["cells"][("Astra",)]
+    cap_on = {t_: v["conc_cap_on"][(t_,)] for t_, _ in TIERS}
+    off_labs = "、".join(lab_ for t_, lab_ in TIERS if cap_on[t_] != 1)
     with open(os.path.join(REPO, "data", "cases", "rl_before_consistent.csv"), encoding="utf-8") as fh:
         bstep = float([r_ for r_ in csv.DictReader(fh) if r_["name"] == "step_s"][0]["value"])
     wr = ri.inputs["rl_wait_roll_total"]["cells"][()]
@@ -204,7 +206,14 @@ def main():
       "<li><b>驗證點都是 Hopper（H100、H200、H800）上的開放模型（8B–405B），回應長度多數是假設；一級模型在 VR200 上沒有任何 rollout 實測。</b></li>"
       f"<li><b>另一種可能：驗證點的回應長度假設偏短。</b>那樣差額主要是長度造成的，不會帶到 VR200（VR200 用自己的長度輸入），改值前的 {d2(before_c)} 反而接近。現有資料分不開這幾種成因。</li>"
       f"<li>五個驗證點中，INTELLECT-3、LlamaRL、RollArt 的併發數固定在中心值（例如 INTELLECT-3 每步同時在跑 {f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['low']))}–{f(float(rs.inputs['rs_inflight']['cells'][('intellect3',)]['high']))} 步沒有取端點），所以上面「Olmo 步數與統計量」的 {d2(inf_lo)}–{d2(inf_hi)} 只是一部分的不確定。</li>"
-      f"<li>併發上限 {f(capr['_value'])} 條對四個等級一體適用。來源是前緣尺寸的 Kimi K3；較小的等級（批次引擎本來算出更多條）受上限影響更大：VR200 上二級 {d2(cs('before', t='Sol'))} → {d2(cs('master', t='Sol'))}、三級 {d2(cs('before', t='Terra'))} → {d2(cs('master', t='Terra'))}、四級 {d2(cs('before', t='Luna'))} → {d2(cs('master', t='Luna'))}。是否依等級調整，待判斷。</li></ul>")
+      f"<li><b>併發上限只對一級開。</b>每顆 {f(capr['_value'])} 條的來源是前緣尺寸的 Kimi K3；{off_labs}沒有對應證據，而且小模型一顆 GPU 能同時放更多條軌跡，所以不開（開關 0，待判斷）。"
+      f"若比照一級也套 {f(capr['_value'])} 條，VR200 上二級 {d2(cs('cap_all_tiers', t='Sol'))}、三級 {d2(cs('cap_all_tiers', t='Terra'))}、四級 {d2(cs('cap_all_tiers', t='Luna'))}（情境，不採用）。"
+      f"rollout 等待合計 {f(wait_now)} 與步長 {f(stp['_value'])} 秒仍對四個等級一體適用；<b>等待合計是在「加上限」的前提下推得的，{off_labs}不開上限時這個值與上限的搭配並不完全一致</b>，屬已知限制、待判斷。</li></ul>")
+    a("<table><tr><th>等級</th><th>併發上限</th><th>VR200（改前 → 改後）</th><th>GB300（改前 → 改後）</th><th>H100（改前 → 改後）</th><th>比照一級套上限時 VR200（情境）</th></tr>"
+      + "".join(f"<tr><td>{lab_}</td><td>{('每顆 ' + f(capr['_value']) + ' 條') if cap_on[t_] == 1 else '不開（無證據，待判斷）'}</td>"
+                + "".join(f"<td class='n'>{d2(cs('before', g=g_, t=t_))} → <b>{d2(cs('master', g=g_, t=t_))}</b></td>" for g_ in ("VR200", "GB300", "H100"))
+                + f"<td class='n'>{d2(cs('cap_all_tiers', t=t_))}</td></tr>" for t_, lab_ in TIERS)
+      + "</table><p><small>峰值口徑：VR200、GB300 的 rollout 為 NVFP4 峰值、trainer 為 FP8 峰值；H100 兩邊都是 FP8 峰值。</small></p>")
     a(f"<p><b>和公開案例怎麼比</b>：公開顆數比 1 到 5 多數是 Hopper 世代的系統。同在 H100 上，採用值是 {d2(h_now)}（改值前 {d2(h_before)}），在 1 到 5 之內。"
       f"VR200 的 {d2(base_c)} 不能直接拿來和 Hopper 的顆數比比較（模型認為新晶片上 rollout 相對變快）。</p>")
     a("<h3>採用值怎麼來的</h3>"
@@ -226,7 +235,10 @@ def main():
       f"<tr><td>五列中位數</td><td>同上，等待＝1 − {f(md_r)}（RollArt 的值）；不加併發上限</td><td class='n'>{d2(cs('before_wait_median'))}</td><td class='n'>{d2(cs('before_wait_median', g='H100'))}</td></tr>"
       f"<tr><td><b>一致做法（採用）</b></td><td>驗證點先加併發上限再推等待 {f(wait_now)}；一級模型加每顆 {f(capr['_value'])} 條上限；步長 {f(stp['_value'])} 秒</td><td class='n'><b>{d2(base_c)}</b></td><td class='n'><b>{d2(h_now)}</b></td></tr>"
       f"<tr><td>採用，但不開併發上限</td><td>等待 {f(wait_now)} 照用、批次不設上限（等待是在加上限的前提下推的，兩者不一致，只供對照）</td><td class='n'>{d2(cs('nocap'))}</td><td class='n'>{d2(cs('nocap', g='H100'))}</td></tr>"
-      f"<tr><td>未扣重複的上緣</td><td>改值前的基準加每顆 {f(capr['_value'])} 條上限，等待用「沒加上限」的驗證值推的 {d2(wait_mid)}：併發不足的部分算了兩次</td><td class='n'>{d2(cs('before_cap_wait_upper'))}</td><td class='n'>{d2(cs('before_cap_wait_upper', g='H100'))}</td></tr></table>")
+      f"<tr><td>未扣重複的上緣</td><td>改值前的基準加每顆 {f(capr['_value'])} 條上限，等待用「沒加上限」的驗證值推的 {d2(wait_mid)}：併發不足的部分算了兩次</td><td class='n'>{d2(cs('before_cap_wait_upper'))}</td><td class='n'>{d2(cs('before_cap_wait_upper', g='H100'))}</td></tr>"
+      f"<tr><td>二到四級比照一級也套 {f(capr['_value'])} 條（不採用）</td><td>採用值的等待與步長，四個等級都開併發上限；{off_labs}沒有對應證據</td>"
+      f"<td class='n'>二級 {d2(cs('cap_all_tiers', t='Sol'))}、三級 {d2(cs('cap_all_tiers', t='Terra'))}、四級 {d2(cs('cap_all_tiers', t='Luna'))}（採用：{d2(cs('master', t='Sol'))}、{d2(cs('master', t='Terra'))}、{d2(cs('master', t='Luna'))}）</td>"
+      f"<td class='n'>{d2(cs('cap_all_tiers', g='H100', t='Sol'))}、{d2(cs('cap_all_tiers', g='H100', t='Terra'))}、{d2(cs('cap_all_tiers', g='H100', t='Luna'))}（採用：{d2(cs('master', g='H100', t='Sol'))}、{d2(cs('master', g='H100', t='Terra'))}、{d2(cs('master', g='H100', t='Luna'))}）</td></tr></table>")
     a("<p><b>什麼觀察會讓我們改回去或再調</b></p><ul>"
       "<li>新晶片（Blackwell、Rubin）上 rollout 的實測（每顆吞吐、或 rollout 占用 GPU 小時）：可以直接取代 VR200 的推估，也能檢查 H100 引擎偏差有沒有帶過去。</li>"
       "<li>前緣實驗室公布 actor 對 learner 的顆數比，或 rollout 占訓練 GPU 小時的比例：直接對到本頁的占用比。</li>"
@@ -320,7 +332,7 @@ def main():
       f"<td>一致做法：{f(wait_now)}，區間 {f(float(wr['low']))}–{f(float(wr['high']))}，Analogy（推導見第 0 節）</td><td><code>rl_inputs.rl_wait_roll_total</code>；<code>rl_compute.roll_wait</code></td></tr>")
     a("<tr><td>2</td><td>第 1 項的差額怎麼記</td><td>—</td><td>全算成等待（不另立 rollout 實際效率）；已知三個分項保留為對照（<code>roll_wait_parts</code>），差額另列（<code>roll_wait_gap</code>）</td><td><code>rl_compute</code></td></tr>")
     a(f"<tr><td>3</td><td>允許步長</td><td>{f(bstep)} 秒</td><td>中心 {f(stp['_value'])} 秒，區間 {f(float(stp['low']))}–{f(float(stp['high']))} 秒（Assumed；下緣屬類比）</td><td><code>rl_inputs.rl_step_s</code></td></tr>")
-    a(f"<tr><td>4</td><td>併發上限</td><td>不設</td><td>做成輸入並開啟：每顆 {f(capr['_value'])} 條（{f(float(capr['low']))}–{f(float(capr['high']))}；{esc(capr['tag'])}），開關 <code>rl_conc_cap_on</code>＝{f(v['conc_cap_on'][()])}</td><td><code>rl_inputs.rl_conc_cap</code>；<code>rl_compute.batch</code>＝{expr(rc, 'batch')}</td></tr></table>")
+    a(f"<tr><td>4</td><td>併發上限</td><td>不設</td><td>做成輸入、帶等級：一級開啟，每顆 {f(capr['_value'])} 條（{f(float(capr['low']))}–{f(float(capr['high']))}；{esc(capr['tag'])}），開關 <code>rl_conc_cap_on[Astra]</code>＝{f(cap_on['Astra'])}；{off_labs}不開（開關 0；chat 端 2026-12-12 裁定：無對應證據，待判斷）</td><td><code>rl_inputs.rl_conc_cap</code>；<code>rl_compute.batch</code>＝{expr(rc, 'batch')}</td></tr></table>")
     a("<p><small>原值逐字保留在各輸入列的說明欄。工作單 <code>docs/workorders/20261212_改值_強化學習占用比一致做法.md</code>；報告 <code>docs/reports/20261212_改值_強化學習占用比一致做法.md</code>。"
       "v2 的補證情境仍可重算：data/cases/rl_3b_proposal.csv、tools/rl_3b_proposal.py、tools/rl_page_v2_fix.py 都先套改值前狀態（data/cases/rl_before_consistent.csv、tools/rl_before.py）。</small></p>")
     a("<div class='fix'><b>v1 的更正紀錄（上一輪獨立核對判不通過後已改，保留供追溯）</b>：(1) 原把 FP8 口徑的 trainer 利用率乘上 BF16 峰值，trainer 預測÷實際寫成 2.78，分母錯了一倍；改正後約 1.4。"
@@ -539,9 +551,9 @@ def main():
     # ---- 8. 輸入來源 ----
     a("<h2>11. 輸入來源（rl_inputs）</h2><table><tr><th>名稱</th><th>值</th><th>區間</th><th>標記</th><th>來源</th></tr>")
     for n, ent in ri.inputs.items():
-        row = ent["cells"][()]
-        a(f"<tr><td>{esc(n)}<br><small>{esc(row.get('label_zh', ''))}</small></td><td class='n'>{f(row['_value'])}</td><td>{rng_of(row)}</td>"
-          f"<td>{esc(row['tag'])}</td><td><small>{esc_path(row['source'])}</small></td></tr>")
+        for cc_, row in ent["cells"].items():
+            a(f"<tr><td>{esc(n)}{esc('[' + ','.join(cc_) + ']') if cc_ else ''}<br><small>{esc(row.get('label_zh', ''))}</small></td><td class='n'>{f(row['_value'])}</td><td>{rng_of(row)}</td>"
+              f"<td>{esc(row['tag'])}</td><td><small>{esc_path(row['source'])}</small></td></tr>")
     for n, fm in ri.formulas.items():
         a(f"<tr><td>{esc(n)}</td><td class='n'>{f(next(iter(ri.values[n].values())))}</td><td>見 training</td><td>跨模組引用</td><td><small>{expr(ri, n)}：{esc(fm['note'])}</small></td></tr>")
     a("</table><p><small>完整算式與輸入追溯：data/formulas/rl_compute.csv、rl_validate.csv、rl_engine_check.csv；結果：data/results/rl_*.csv。產生：python3 tools/rl_cases.py；python3 tools/rl_report_html.py。</small></p>")

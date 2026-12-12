@@ -23,6 +23,7 @@ import rl_before  # noqa: E402
 
 OUT = os.path.join(REPO, "data", "results")
 METRICS = ["ratio_occ", "ratio_eff", "batch", "roll_occ_gpuh", "trainer_occ_gpuh", "rl_occ_gpuh"]
+ASTRA = "Astra"   # 一級（併發上限唯一開啟的等級）
 FIVE = ("olmo3_32b", "olmo31_32b", "intellect3", "llamarl405", "rollart8b")
 
 
@@ -81,13 +82,15 @@ def main():
         "before_wait_olmo3": m(before, setv("roll_wait", fx[("wait_olmo3", "", "", "roll_wait")])),
         "before_wait_geomean": m(before, setv("roll_wait", fx[("wait_geomean", "", "", "roll_wait")])),
         "before_wait_median": m(before, setv("roll_wait", fx[("wait_median", "", "", "roll_wait")])),
-        "before_cap_wait_upper": m(before, setv("conc_cap_on", base["conc_cap_on"][()]), setv("roll_wait", up_wait)),
-        "nocap": setv("conc_cap_on", before["conc_cap_on"][()]),
+        "before_cap_wait_upper": m(before, setv("conc_cap_on", base["conc_cap_on"][(ASTRA,)]), setv("roll_wait", up_wait)),
+        "nocap": setv("conc_cap_on", before["conc_cap_on"][(ASTRA,)]),
         "oldstep": {"step_s": dict(before["step_s"])},
         "wait_low": setv("wait_roll_total", float(row["low"])),
         "wait_high": setv("wait_roll_total", float(row["high"])),
-        "cap_low": setv("conc_cap", float(ri["rl_conc_cap"]["cells"][()]["low"])),
-        "cap_high": setv("conc_cap", float(ri["rl_conc_cap"]["cells"][()]["high"])),
+        "cap_low": setv("conc_cap", float(ri["rl_conc_cap"]["cells"][(ASTRA,)]["low"])),
+        "cap_high": setv("conc_cap", float(ri["rl_conc_cap"]["cells"][(ASTRA,)]["high"])),
+        # chat 端 2026-12-12 裁定只有一級開上限；比照一級對四個等級都開（二到四級無對應證據）
+        "cap_all_tiers": setv("conc_cap_on", base["conc_cap_on"][(ASTRA,)]),
         "step_low": setv("step_s", float(ri["rl_step_s"]["cells"][()]["low"])),
         "step_high": setv("step_s", float(ri["rl_step_s"]["cells"][()]["high"])),
     }

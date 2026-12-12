@@ -1,0 +1,241 @@
+name,vp,value,unit,tag,low,high,source,date,note_zh
+vp_isl,v4p_072,8192.0,tok,Derived,,,v22.6 活頁簿 Calib!C15,2026-12-12,輸入長度（decode 起始上下文）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_isl,v4p_130,8192.0,tok,Derived,,,v22.6 活頁簿 Calib!D15,2026-12-12,輸入長度（decode 起始上下文）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_isl,v12,8192.0,tok,Derived,,,v22.6 活頁簿 Calib!E15,2026-12-12,輸入長度（decode 起始上下文）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_isl,v13,8192.0,tok,Derived,,,v22.6 活頁簿 Calib!F15,2026-12-12,輸入長度（decode 起始上下文）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_isl,v14,8192.0,tok,Derived,,,v22.6 活頁簿 Calib!G15,2026-12-12,輸入長度（decode 起始上下文）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_isl,v1,800.0,tok,Derived,,,v22.6 活頁簿 Calib!C110,2026-12-12,輸入長度（decode 起始上下文）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_isl,v2,800.0,tok,Derived,,,v22.6 活頁簿 Calib!C110,2026-12-12,輸入長度（decode 起始上下文）。V2 MLPerf v6.0 server GB200
+vp_isl,v3,800.0,tok,Derived,,,v22.6 活頁簿 Calib!C110,2026-12-12,輸入長度（decode 起始上下文）。V3 MLPerf v6.0 server GB300
+vp_isl,v4,800.0,tok,Derived,,,v22.6 活頁簿 Calib!C110,2026-12-12,輸入長度（decode 起始上下文）。V4 MLPerf v6.1 interactive GB300
+vp_isl,v5,800.0,tok,Derived,,,v22.6 活頁簿 Calib!C110,2026-12-12,輸入長度（decode 起始上下文）。V5 MLPerf v6.0 interactive GB200
+vp_isl,v6,800.0,tok,Derived,,,v22.6 活頁簿 Calib!C110,2026-12-12,輸入長度（decode 起始上下文）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_isl,v7,2000.0,tok,Derived,,,v22.6 活頁簿 Calib!F161,2026-12-12,輸入長度（decode 起始上下文）。V7 LMSYS H100 decode（條件對齊）
+vp_isl,v8,2000.0,tok,Derived,,,v22.6 活頁簿 Calib!G161,2026-12-12,輸入長度（decode 起始上下文）。V8 LMSYS GB200 decode（條件對齊）
+vp_isl,v15,4989.0,tok,Derived,,,v22.6 活頁簿 Calib!E161,2026-12-12,輸入長度（decode 起始上下文）。V15 DeepSeek 線上服務 H800 decode
+vp_isl,v21,800.0,tok,Derived,,,v22.6 活頁簿 Calib!D212,2026-12-12,輸入長度（decode 起始上下文）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_isl,v22,1000.0,tok,Derived,,,v22.6 活頁簿 Calib!E212,2026-12-12,輸入長度（decode 起始上下文）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_osl,v4p_072,1024.0,tok,Derived,,,v22.6 活頁簿 Calib!C16,2026-12-12,輸出長度。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_osl,v4p_130,1024.0,tok,Derived,,,v22.6 活頁簿 Calib!D16,2026-12-12,輸出長度。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_osl,v12,1024.0,tok,Derived,,,v22.6 活頁簿 Calib!E16,2026-12-12,輸出長度。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_osl,v13,1024.0,tok,Derived,,,v22.6 活頁簿 Calib!F16,2026-12-12,輸出長度。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_osl,v14,1024.0,tok,Derived,,,v22.6 活頁簿 Calib!G16,2026-12-12,輸出長度。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_osl,v1,3880.0,tok,Derived,,,v22.6 活頁簿 Calib!C111,2026-12-12,輸出長度。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_osl,v2,3880.0,tok,Derived,,,v22.6 活頁簿 Calib!C111,2026-12-12,輸出長度。V2 MLPerf v6.0 server GB200
+vp_osl,v3,3880.0,tok,Derived,,,v22.6 活頁簿 Calib!C111,2026-12-12,輸出長度。V3 MLPerf v6.0 server GB300
+vp_osl,v4,3880.0,tok,Derived,,,v22.6 活頁簿 Calib!C111,2026-12-12,輸出長度。V4 MLPerf v6.1 interactive GB300
+vp_osl,v5,3880.0,tok,Derived,,,v22.6 活頁簿 Calib!C111,2026-12-12,輸出長度。V5 MLPerf v6.0 interactive GB200
+vp_osl,v6,3880.0,tok,Derived,,,v22.6 活頁簿 Calib!C111,2026-12-12,輸出長度。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_osl,v7,2000.0,tok,Derived,,,v22.6 活頁簿 Calib!F162,2026-12-12,輸出長度。V7 LMSYS H100 decode（條件對齊）
+vp_osl,v8,2000.0,tok,Derived,,,v22.6 活頁簿 Calib!G162,2026-12-12,輸出長度。V8 LMSYS GB200 decode（條件對齊）
+vp_osl,v15,0.0,tok,Derived,,,v22.6 活頁簿 Calib!E162,2026-12-12,輸出長度。V15 DeepSeek 線上服務 H800 decode
+vp_osl,v21,3880.0,tok,Derived,,,v22.6 活頁簿 Calib!D213,2026-12-12,輸出長度。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_osl,v22,2000.0,tok,Derived,,,v22.6 活頁簿 Calib!E213,2026-12-12,輸出長度。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_slo_tps,v4p_072,72.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!C14,2026-12-12,每用戶速度下限（0＝無 SLO）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_slo_tps,v4p_130,130.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!D14,2026-12-12,每用戶速度下限（0＝無 SLO）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_slo_tps,v12,50.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!E14,2026-12-12,每用戶速度下限（0＝無 SLO）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_slo_tps,v13,27.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!F14,2026-12-12,每用戶速度下限（0＝無 SLO）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_slo_tps,v14,27.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!G14,2026-12-12,每用戶速度下限（0＝無 SLO）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_slo_tps,v1,12.5,tok/s/user,Derived,,,v22.6 活頁簿 Calib!G118,2026-12-12,每用戶速度下限（0＝無 SLO）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_slo_tps,v2,12.5,tok/s/user,Derived,,,v22.6 活頁簿 Calib!H118,2026-12-12,每用戶速度下限（0＝無 SLO）。V2 MLPerf v6.0 server GB200
+vp_slo_tps,v3,12.5,tok/s/user,Derived,,,v22.6 活頁簿 Calib!F118,2026-12-12,每用戶速度下限（0＝無 SLO）。V3 MLPerf v6.0 server GB300
+vp_slo_tps,v4,66.6666666666667,tok/s/user,Derived,,,v22.6 活頁簿 Calib!C118,2026-12-12,每用戶速度下限（0＝無 SLO）。V4 MLPerf v6.1 interactive GB300
+vp_slo_tps,v5,66.6666666666667,tok/s/user,Derived,,,v22.6 活頁簿 Calib!D118,2026-12-12,每用戶速度下限（0＝無 SLO）。V5 MLPerf v6.0 interactive GB200
+vp_slo_tps,v6,66.6666666666667,tok/s/user,Derived,,,v22.6 活頁簿 Calib!E118,2026-12-12,每用戶速度下限（0＝無 SLO）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_slo_tps,v7,10.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!F164,2026-12-12,每用戶速度下限（0＝無 SLO）。V7 LMSYS H100 decode（條件對齊）
+vp_slo_tps,v8,10.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!G164,2026-12-12,每用戶速度下限（0＝無 SLO）。V8 LMSYS GB200 decode（條件對齊）
+vp_slo_tps,v15,21.0,tok/s/user,Derived,,,v22.6 活頁簿 Calib!E164,2026-12-12,每用戶速度下限（0＝無 SLO）。V15 DeepSeek 線上服務 H800 decode
+vp_slo_tps,v21,0.0,tok/s/user,Derived,,,L 節無 SLO,2026-12-12,每用戶速度下限（0＝無 SLO）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_slo_tps,v22,0.0,tok/s/user,Derived,,,L 節無 SLO,2026-12-12,每用戶速度下限（0＝無 SLO）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_mtp,v4p_072,1.0,1＝有,Derived,,,v22.6 活頁簿 Calib!C13,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_mtp,v4p_130,1.0,1＝有,Derived,,,v22.6 活頁簿 Calib!D13,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_mtp,v12,1.0,1＝有,Derived,,,v22.6 活頁簿 Calib!E13,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_mtp,v13,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!F13,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_mtp,v14,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!G13,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_mtp,v1,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!G119,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_mtp,v2,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!H119,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V2 MLPerf v6.0 server GB200
+vp_mtp,v3,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!F119,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V3 MLPerf v6.0 server GB300
+vp_mtp,v4,1.0,1＝有,Derived,,,v22.6 活頁簿 Calib!C119,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V4 MLPerf v6.1 interactive GB300
+vp_mtp,v5,1.0,1＝有,Derived,,,v22.6 活頁簿 Calib!D119,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V5 MLPerf v6.0 interactive GB200
+vp_mtp,v6,1.0,1＝有,Derived,,,v22.6 活頁簿 Calib!E119,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_mtp,v7,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!F166,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V7 LMSYS H100 decode（條件對齊）
+vp_mtp,v8,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!G166,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V8 LMSYS GB200 decode（條件對齊）
+vp_mtp,v15,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!E166,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V15 DeepSeek 線上服務 H800 decode
+vp_mtp,v21,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!D216,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_mtp,v22,0.0,1＝有,Derived,,,v22.6 活頁簿 Calib!E216,2026-12-12,推測解碼（1＝有；草稿數讀 perf.mtp_drafts）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_fixed_batch,v4p_072,0.0,序列/GPU,Derived,,,F 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_fixed_batch,v4p_130,0.0,序列/GPU,Derived,,,F 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_fixed_batch,v12,0.0,序列/GPU,Derived,,,F 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_fixed_batch,v13,0.0,序列/GPU,Derived,,,F 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_fixed_batch,v14,0.0,序列/GPU,Derived,,,F 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_fixed_batch,v1,0.0,序列/GPU,Derived,,,H 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_fixed_batch,v2,0.0,序列/GPU,Derived,,,H 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V2 MLPerf v6.0 server GB200
+vp_fixed_batch,v3,0.0,序列/GPU,Derived,,,H 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V3 MLPerf v6.0 server GB300
+vp_fixed_batch,v4,0.0,序列/GPU,Derived,,,H 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V4 MLPerf v6.1 interactive GB300
+vp_fixed_batch,v5,0.0,序列/GPU,Derived,,,H 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V5 MLPerf v6.0 interactive GB200
+vp_fixed_batch,v6,0.0,序列/GPU,Derived,,,H 節無固定批次,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_fixed_batch,v7,0.0,序列/GPU,Derived,,,v22.6 活頁簿 Calib!F165,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V7 LMSYS H100 decode（條件對齊）
+vp_fixed_batch,v8,0.0,序列/GPU,Derived,,,v22.6 活頁簿 Calib!G165,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V8 LMSYS GB200 decode（條件對齊）
+vp_fixed_batch,v15,0.0,序列/GPU,Derived,,,v22.6 活頁簿 Calib!E165,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V15 DeepSeek 線上服務 H800 decode
+vp_fixed_batch,v21,0.0,序列/GPU,Derived,,,v22.6 活頁簿 Calib!D215,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_fixed_batch,v22,128.0,序列/GPU,Derived,,,v22.6 活頁簿 Calib!E215,2026-12-12,固定批次（0＝由速度下限與 HBM 決定）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_ep_width,v4p_072,0.0,GPU,Derived,,,F 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_ep_width,v4p_130,0.0,GPU,Derived,,,F 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_ep_width,v12,0.0,GPU,Derived,,,F 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_ep_width,v13,0.0,GPU,Derived,,,F 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_ep_width,v14,0.0,GPU,Derived,,,F 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_ep_width,v1,0.0,GPU,Derived,,,H 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_ep_width,v2,0.0,GPU,Derived,,,H 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V2 MLPerf v6.0 server GB200
+vp_ep_width,v3,0.0,GPU,Derived,,,H 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V3 MLPerf v6.0 server GB300
+vp_ep_width,v4,0.0,GPU,Derived,,,H 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V4 MLPerf v6.1 interactive GB300
+vp_ep_width,v5,0.0,GPU,Derived,,,H 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V5 MLPerf v6.0 interactive GB200
+vp_ep_width,v6,0.0,GPU,Derived,,,H 節依容量規則,2026-12-12,EP 寬度設定（0＝依容量規則）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_ep_width,v7,0.0,GPU,Derived,,,v22.6 活頁簿 Calib!F163,2026-12-12,EP 寬度設定（0＝依容量規則）。V7 LMSYS H100 decode（條件對齊）
+vp_ep_width,v8,0.0,GPU,Derived,,,v22.6 活頁簿 Calib!G163,2026-12-12,EP 寬度設定（0＝依容量規則）。V8 LMSYS GB200 decode（條件對齊）
+vp_ep_width,v15,144.0,GPU,Derived,,,v22.6 活頁簿 Calib!E163,2026-12-12,EP 寬度設定（0＝依容量規則）。V15 DeepSeek 線上服務 H800 decode
+vp_ep_width,v21,0.0,GPU,Derived,,,v22.6 活頁簿 Calib!D214,2026-12-12,EP 寬度設定（0＝依容量規則）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_ep_width,v22,8.0,GPU,Derived,,,v22.6 活頁簿 Calib!E214,2026-12-12,EP 寬度設定（0＝依容量規則）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_hbm_gb,v4p_072,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_hbm_gb,v4p_130,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_hbm_gb,v12,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_hbm_gb,v13,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_hbm_gb,v14,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_hbm_gb,v1,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_hbm_gb,v2,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V2 MLPerf v6.0 server GB200
+vp_hbm_gb,v3,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V3 MLPerf v6.0 server GB300
+vp_hbm_gb,v4,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V4 MLPerf v6.1 interactive GB300
+vp_hbm_gb,v5,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V5 MLPerf v6.0 interactive GB200
+vp_hbm_gb,v6,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_hbm_gb,v7,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V7 LMSYS H100 decode（條件對齊）
+vp_hbm_gb,v8,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V8 LMSYS GB200 decode（條件對齊）
+vp_hbm_gb,v15,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V15 DeepSeek 線上服務 H800 decode
+vp_hbm_gb,v21,0.0,GB/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_hbm_gb,v22,141.0,GB/GPU,Derived,,,v22.6 活頁簿 Calib!E220（SRC_HW_067，H200）,2026-12-12,HBM 容量覆寫（0＝用 perf 規格）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_hbm_bw_tbs,v4p_072,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_hbm_bw_tbs,v4p_130,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_hbm_bw_tbs,v12,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_hbm_bw_tbs,v13,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_hbm_bw_tbs,v14,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_hbm_bw_tbs,v1,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_hbm_bw_tbs,v2,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V2 MLPerf v6.0 server GB200
+vp_hbm_bw_tbs,v3,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V3 MLPerf v6.0 server GB300
+vp_hbm_bw_tbs,v4,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V4 MLPerf v6.1 interactive GB300
+vp_hbm_bw_tbs,v5,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V5 MLPerf v6.0 interactive GB200
+vp_hbm_bw_tbs,v6,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_hbm_bw_tbs,v7,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V7 LMSYS H100 decode（條件對齊）
+vp_hbm_bw_tbs,v8,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V8 LMSYS GB200 decode（條件對齊）
+vp_hbm_bw_tbs,v15,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V15 DeepSeek 線上服務 H800 decode
+vp_hbm_bw_tbs,v21,0.0,TB/s/GPU,Derived,,,用 perf 規格,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_hbm_bw_tbs,v22,4.8,TB/s/GPU,Derived,,,v22.6 活頁簿 Calib!E221（SRC_HW_068，H200）,2026-12-12,HBM 頻寬覆寫（0＝用 perf 規格）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_arch_sol,v4p_072,1.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib 第 30–41 列＝Arch Sol 欄,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_arch_sol,v4p_130,1.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib 第 30–41 列＝Arch Sol 欄,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_arch_sol,v12,1.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib 第 30–41 列＝Arch Sol 欄,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_arch_sol,v13,1.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib 第 30–41 列＝Arch Sol 欄,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_arch_sol,v14,1.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib 第 30–41 列＝Arch Sol 欄,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_arch_sol,v1,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib H 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_arch_sol,v2,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib H 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V2 MLPerf v6.0 server GB200
+vp_arch_sol,v3,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib H 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V3 MLPerf v6.0 server GB300
+vp_arch_sol,v4,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib H 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V4 MLPerf v6.1 interactive GB300
+vp_arch_sol,v5,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib H 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V5 MLPerf v6.0 interactive GB200
+vp_arch_sol,v6,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib H 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_arch_sol,v7,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib J 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V7 LMSYS H100 decode（條件對齊）
+vp_arch_sol,v8,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib J 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V8 LMSYS GB200 decode（條件對齊）
+vp_arch_sol,v15,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib J 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V15 DeepSeek 線上服務 H800 decode
+vp_arch_sol,v21,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib L 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_arch_sol,v22,0.0,1＝Sol,Derived,,,v22.6 活頁簿 Calib L 節＝R1 架構,2026-12-12,架構：1＝perf Sol（DeepSeek V4-Pro）；0＝DeepSeek-R1（校準台 r1_fp8）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_mode,v4p_072,1.0,類別,Derived,,,v22.6 活頁簿 Calib 第 85 列：總 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_mode,v4p_130,1.0,類別,Derived,,,v22.6 活頁簿 Calib 第 85 列：總 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_mode,v12,1.0,類別,Derived,,,v22.6 活頁簿 Calib 第 85 列：總 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_mode,v13,1.0,類別,Derived,,,v22.6 活頁簿 Calib 第 85 列：總 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_mode,v14,1.0,類別,Derived,,,v22.6 活頁簿 Calib 第 85 列：總 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_mode,v1,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 148 列：輸出 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_mode,v2,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 148 列：輸出 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V2 MLPerf v6.0 server GB200
+vp_mode,v3,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 148 列：輸出 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V3 MLPerf v6.0 server GB300
+vp_mode,v4,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 148 列：輸出 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V4 MLPerf v6.1 interactive GB300
+vp_mode,v5,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 148 列：輸出 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V5 MLPerf v6.0 interactive GB200
+vp_mode,v6,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 148 列：輸出 token 含 prefill 分攤,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_mode,v7,3.0,類別,Derived,,,v22.6 活頁簿 Calib 第 194 列：decode-only,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V7 LMSYS H100 decode（條件對齊）
+vp_mode,v8,3.0,類別,Derived,,,v22.6 活頁簿 Calib 第 194 列：decode-only,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V8 LMSYS GB200 decode（條件對齊）
+vp_mode,v15,3.0,類別,Derived,,,v22.6 活頁簿 Calib 第 194 列：decode-only,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V15 DeepSeek 線上服務 H800 decode
+vp_mode,v21,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 248 列：輸出 token 含 prefill 分攤（批次口徑；GB300、H100 的 CAL_BatchEtaD＝1）,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_mode,v22,2.0,類別,Derived,,,v22.6 活頁簿 Calib 第 248 列：輸出 token 含 prefill 分攤（批次口徑；GB300、H100 的 CAL_BatchEtaD＝1）,2026-12-12,輸出口徑：1＝總 token 含 prefill 分攤；2＝輸出 token 含 prefill 分攤；3＝decode-only。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_meas,v4p_072,9384.4,tok/s/GPU,Interested-party,,,"v22.6 DB_Evidence E202／SRC_PERF_009 原寫值（活頁簿入模值為內插後 9,342.1，Calib!C17）",2026-12-12,實測值（口徑見 vp_mode）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_meas,v4p_130,3473.9,tok/s/GPU,Interested-party,,,"v22.6 DB_Evidence E203／SRC_PERF_010 原寫值（活頁簿入模值為內插後 3,405.2，Calib!D17）",2026-12-12,實測值（口徑見 vp_mode）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_meas,v12,11200.0,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!E17（SRC_PERF_004）,2026-12-12,實測值（口徑見 vp_mode）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_meas,v13,6182.0,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!F17（SRC_PERF_001）,2026-12-12,實測值（口徑見 vp_mode）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_meas,v14,2189.0,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!G17（SRC_PERF_002）,2026-12-12,實測值（口徑見 vp_mode）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_meas,v1,556.0,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!G120,2026-12-12,實測值（口徑見 vp_mode）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_meas,v2,4668.1,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!H120,2026-12-12,實測值（口徑見 vp_mode）。V2 MLPerf v6.0 server GB200
+vp_meas,v3,5561.6,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!F120,2026-12-12,實測值（口徑見 vp_mode）。V3 MLPerf v6.0 server GB300
+vp_meas,v4,3520.91666666667,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!C120,2026-12-12,實測值（口徑見 vp_mode）。V4 MLPerf v6.1 interactive GB300
+vp_meas,v5,3337.75,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!D120,2026-12-12,實測值（口徑見 vp_mode）。V5 MLPerf v6.0 interactive GB200
+vp_meas,v6,9065.97222222222,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!E120,2026-12-12,實測值（口徑見 vp_mode）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_meas,v7,2785.0,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!F167,2026-12-12,實測值（口徑見 vp_mode）。V7 LMSYS H100 decode（條件對齊）
+vp_meas,v8,13386.0,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!G167,2026-12-12,實測值（口徑見 vp_mode）。V8 LMSYS GB200 decode（條件對齊）
+vp_meas,v15,1850.0,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!E167,2026-12-12,實測值（口徑見 vp_mode）。V15 DeepSeek 線上服務 H800 decode
+vp_meas,v21,8987.2,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!D217,2026-12-12,實測值（口徑見 vp_mode）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_meas,v22,1436.2,tok/s/GPU,Interested-party,,,v22.6 活頁簿 Calib!E217,2026-12-12,實測值（口徑見 vp_mode）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_pass_lo,v4p_072,0.67,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_pass_lo,v4p_130,0.67,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_pass_lo,v12,0.9,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_pass_lo,v13,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_pass_lo,v14,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_pass_lo,v1,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_pass_lo,v2,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V2 MLPerf v6.0 server GB200
+vp_pass_lo,v3,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V3 MLPerf v6.0 server GB300
+vp_pass_lo,v4,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V4 MLPerf v6.1 interactive GB300
+vp_pass_lo,v5,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V5 MLPerf v6.0 interactive GB200
+vp_pass_lo,v6,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_pass_lo,v7,0.5,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V7 LMSYS H100 decode（條件對齊）
+vp_pass_lo,v8,0.5,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V8 LMSYS GB200 decode（條件對齊）
+vp_pass_lo,v15,0.5,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V15 DeepSeek 線上服務 H800 decode
+vp_pass_lo,v21,0.5,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_pass_lo,v22,0.5,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶下限。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_pass_hi,v4p_072,1.5,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_pass_hi,v4p_130,1.5,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_pass_hi,v12,1.1,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_pass_hi,v13,3.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_pass_hi,v14,3.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_pass_hi,v1,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_pass_hi,v2,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V2 MLPerf v6.0 server GB200
+vp_pass_hi,v3,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V3 MLPerf v6.0 server GB300
+vp_pass_hi,v4,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V4 MLPerf v6.1 interactive GB300
+vp_pass_hi,v5,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V5 MLPerf v6.0 interactive GB200
+vp_pass_hi,v6,1.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_pass_hi,v7,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V7 LMSYS H100 decode（條件對齊）
+vp_pass_hi,v8,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V8 LMSYS GB200 decode（條件對齊）
+vp_pass_hi,v15,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V15 DeepSeek 線上服務 H800 decode
+vp_pass_hi,v21,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_pass_hi,v22,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,通過帶上限。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_warn_hi,v4p_072,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_warn_hi,v4p_130,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_warn_hi,v12,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_warn_hi,v13,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_warn_hi,v14,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_warn_hi,v1,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_warn_hi,v2,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V2 MLPerf v6.0 server GB200
+vp_warn_hi,v3,2.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V3 MLPerf v6.0 server GB300
+vp_warn_hi,v4,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V4 MLPerf v6.1 interactive GB300
+vp_warn_hi,v5,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V5 MLPerf v6.0 interactive GB200
+vp_warn_hi,v6,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_warn_hi,v7,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V7 LMSYS H100 decode（條件對齊）
+vp_warn_hi,v8,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V8 LMSYS GB200 decode（條件對齊）
+vp_warn_hi,v15,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V15 DeepSeek 線上服務 H800 decode
+vp_warn_hi,v21,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_warn_hi,v22,0.0,x,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,警示上限（0＝無警示帶；MLPerf server：>1 警示、>2 失敗）。V22 TensorRT-LLM H200 8 GPU（批次口徑）
+vp_count,v4p_072,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V4-Pro 錨點 72 tok/s/user（GB300，FP4，MTP）
+vp_count,v4p_130,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V4-Pro 錨點 130 tok/s/user（GB300，FP4，MTP）
+vp_count,v12,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V12 GB300 SGLang＋MTP 50 tok/s（V4-Pro）
+vp_count,v13,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V13 GB300 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_count,v14,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V14 GB200 vLLM 無 MTP 27 tok/s（舊軟體）
+vp_count,v1,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V1 MLPerf v5.1 server Hopper（H100 規格）
+vp_count,v2,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V2 MLPerf v6.0 server GB200
+vp_count,v3,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V3 MLPerf v6.0 server GB300
+vp_count,v4,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V4 MLPerf v6.1 interactive GB300
+vp_count,v5,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V5 MLPerf v6.0 interactive GB200
+vp_count,v6,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V6 MLPerf v6.1 interactive VR200（預覽）
+vp_count,v7,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V7 LMSYS H100 decode（條件對齊）
+vp_count,v8,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V8 LMSYS GB200 decode（條件對齊）
+vp_count,v15,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V15 DeepSeek 線上服務 H800 decode
+vp_count,v21,0.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V21 MLPerf v6.0 offline GB300（批次口徑；清單未列，只作參考、不計入通過項數）
+vp_count,v22,1.0,1＝計入,Decision,,,v22.6 活頁簿 Checks V 節判準（V4-Pro 兩錨點的 0.67–1.5 為 chat 端段 1B-2 停損規則）,2026-12-12,是否計入通過項數。V22 TensorRT-LLM H200 8 GPU（批次口徑）

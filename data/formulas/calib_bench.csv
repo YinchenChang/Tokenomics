@@ -37,7 +37,8 @@ exp_params,pt,@perf.exp_params,B,沿用 perf 的 exp_params 算式（同一份�
 kv_bpt,pt,@perf.kv_bpt,B,沿用 perf 的 kv_bpt 算式（同一份文字）
 ctx_decode,pt,@perf.ctx_decode,tok,沿用 perf 的 ctx_decode 算式（同一份文字）
 ctx_prefill,pt,@perf.ctx_prefill,tok,沿用 perf 的 ctx_prefill 算式（同一份文字）
-accepted_per_step,,@perf.accepted_per_step,tok,沿用 perf 的 accepted_per_step 算式（同一份文字）
+mtp_drafts,pt,"where(bchip == ""TPUv7"", tpu_mtp_drafts, perf.mtp_drafts)",tok,MTP 草稿數：NVIDIA 點讀 perf.mtp_drafts（P1-Z：R1 FP8 前緣點全是 MTP 配置；草稿數未寫，擬合另跑 perf 區間兩端當情境）；TPU v7 讀 tpu_mtp_drafts（無 MTP）
+accepted_per_step,pt,@perf.accepted_per_step,tok,沿用 perf 的 accepted_per_step 算式（同一份文字）
 eta_p,pt,@perf.eta_p,%,沿用 perf 的 eta_p 算式（同一份文字）
 eta_d,pt,@perf.eta_d,%,沿用 perf 的 eta_d 算式（同一份文字）
 layer_lat_us,pt,@perf.layer_lat_us,µs,沿用 perf 的 layer_lat_us 算式（同一份文字）

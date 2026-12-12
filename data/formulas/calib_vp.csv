@@ -1,0 +1,77 @@
+name,dims,expr,unit,note_zh
+h_wb,,perf.h_wb,x,沿用 perf 的值
+h_kv,,perf.h_kv,x,沿用 perf 的值
+h_flop,,perf.h_flop,x,沿用 perf 的值
+h_etad,,perf.h_etad,x,沿用 perf 的值
+h_tl,,perf.h_tl,x,沿用 perf 的值
+draft_accept,,perf.draft_accept,%,沿用 perf 的值
+prod_derate,,perf.prod_derate,x,沿用 perf 的值
+hbm_reserve,,perf.hbm_reserve,%,沿用 perf 的值
+nonexp_hbm_cap,,perf.nonexp_hbm_cap,%,沿用 perf 的值
+exp_hbm_cap,,perf.exp_hbm_cap,%,沿用 perf 的值
+ep_bytes_per_elem,,perf.ep_bytes_per_elem,B,沿用 perf 的值
+kv_read_eff,,perf.kv_read_eff,%,沿用 perf 的值
+ep_link_eff,,perf.ep_link_eff,%,沿用 perf 的值
+spec_expert_bpp,vp,perf.spec_expert_bpp,B,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+spec_nonexp_bpp,vp,perf.spec_nonexp_bpp,B,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+peak_pf,vp,perf.peak_pf,PF/GPU,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+ep_bw_tbs,vp,perf.ep_bw_tbs,TB/s/GPU,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+ep_width_base,vp,perf.ep_width_base,GPU,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+arch_scale_gen,vp,perf.arch_scale_gen,x,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+calib_eta_p,vp,perf.calib_eta_p,%,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+calib_eta_d,vp,perf.calib_eta_d,%,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+calib_layer_lat_us,vp,perf.calib_layer_lat_us,µs,perf 該晶片的值（vp 經 dims.csv map 對應到 chip）；tools/calib_vp_eval.py 以不同參數組替換 calib_eta_d、calib_layer_lat_us
+hbm_gb,vp,"where(vp_hbm_gb > 0, vp_hbm_gb, perf.hbm_gb)",GB/GPU,HBM 容量（V22 用 H200 的 141 GB）
+hbm_bw_tbs,vp,"where(vp_hbm_bw_tbs > 0, vp_hbm_bw_tbs, perf.hbm_bw_tbs)",TB/s/GPU,HBM 頻寬（V22 用 H200 的 4.8 TB/s）
+arch_active_params,vp,"where(vp_arch_sol == 1, perf.arch_active_params[tier=Sol], calib_bench.arch_active_params[bset=r1_fp8])",B,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+layers,vp,"where(vp_arch_sol == 1, perf.layers[tier=Sol], calib_bench.layers[bset=r1_fp8])",層,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+d_model,vp,"where(vp_arch_sol == 1, perf.d_model[tier=Sol], calib_bench.d_model[bset=r1_fp8])",,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+routed_experts,vp,"where(vp_arch_sol == 1, perf.routed_experts[tier=Sol], calib_bench.routed_experts[bset=r1_fp8])",,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+full_attn_frac,vp,"where(vp_arch_sol == 1, perf.full_attn_frac[tier=Sol], calib_bench.full_attn_frac[bset=r1_fp8])",%,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+full_attn_span,vp,"where(vp_arch_sol == 1, perf.full_attn_span[tier=Sol], calib_bench.full_attn_span[bset=r1_fp8])",tok,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+other_compress,vp,"where(vp_arch_sol == 1, perf.other_compress[tier=Sol], calib_bench.other_compress[bset=r1_fp8])",x,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+other_window,vp,"where(vp_arch_sol == 1, perf.other_window[tier=Sol], calib_bench.other_window[bset=r1_fp8])",tok,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+arch_nonexp_params,vp,"where(vp_arch_sol == 1, perf.arch_nonexp_params[tier=Sol], calib_bench.arch_nonexp_params[bset=r1_fp8])",B,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+arch_exp_params,vp,"where(vp_arch_sol == 1, perf.arch_exp_params[tier=Sol], calib_bench.arch_exp_params[bset=r1_fp8])",B,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+arch_kv_bpt,vp,"where(vp_arch_sol == 1, perf.arch_kv_bpt[tier=Sol], calib_bench.arch_kv_bpt[bset=r1_fp8])",B,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+attn_flops_per_tok,vp,"where(vp_arch_sol == 1, perf.attn_flops_per_tok[tier=Sol], calib_bench.attn_flops_per_tok[bset=r1_fp8])",FLOP,架構：Sol＝perf 的 Sol（DeepSeek V4-Pro）；否則 DeepSeek-R1（校準台 r1_fp8）
+isl,vp,vp_isl,tok,輸入長度
+osl,vp,vp_osl,tok,輸出長度
+slo_tps,vp,vp_slo_tps,tok/s,每用戶速度下限（0＝無）
+mtp_drafts,vp,vp_mtp * perf.mtp_drafts,tok,草稿數＝有無 MTP × perf 的草稿數（活頁簿 Serving!C6）
+expert_bpp,vp,@perf.expert_bpp,B,沿用 perf 的 expert_bpp 算式（同一份文字）
+nonexp_bpp,vp,@perf.nonexp_bpp,B,沿用 perf 的 nonexp_bpp 算式（同一份文字）
+active_params,vp,@perf.active_params,B,沿用 perf 的 active_params 算式（同一份文字）
+nonexp_params,vp,@perf.nonexp_params,B,沿用 perf 的 nonexp_params 算式（同一份文字）
+exp_params,vp,@perf.exp_params,B,沿用 perf 的 exp_params 算式（同一份文字）
+kv_bpt,vp,@perf.kv_bpt,B,沿用 perf 的 kv_bpt 算式（同一份文字）
+ctx_decode,vp,@perf.ctx_decode,tok,沿用 perf 的 ctx_decode 算式（同一份文字）
+ctx_prefill,vp,@perf.ctx_prefill,tok,沿用 perf 的 ctx_prefill 算式（同一份文字）
+accepted_per_step,vp,@perf.accepted_per_step,tok,沿用 perf 的 accepted_per_step 算式（同一份文字）
+eta_p,vp,@perf.eta_p,%,沿用 perf 的 eta_p 算式（同一份文字）
+eta_d,vp,@perf.eta_d,%,沿用 perf 的 eta_d 算式（同一份文字）
+layer_lat_us,vp,@perf.layer_lat_us,µs,沿用 perf 的 layer_lat_us 算式（同一份文字）
+attended_decode,vp,@perf.attended_decode,tok,沿用 perf 的 attended_decode 算式（同一份文字）
+flops_decode_g,vp,@perf.flops_decode_g,GFLOP,沿用 perf 的 flops_decode_g 算式（同一份文字）
+attended_prefill,vp,@perf.attended_prefill,tok,沿用 perf 的 attended_prefill 算式（同一份文字）
+flops_prefill_g,vp,@perf.flops_prefill_g,GFLOP,沿用 perf 的 flops_prefill_g 算式（同一份文字）
+hbm_avail_gb,vp,@perf.hbm_avail_gb,GB,沿用 perf 的 hbm_avail_gb 算式（同一份文字）
+attn_tp,vp,@perf.attn_tp,,沿用 perf 的 attn_tp 算式（同一份文字）
+ep_width,vp,"where(vp_ep_width > 0, vp_ep_width, max(ep_width_base, ceil(exp_params * expert_bpp / (exp_hbm_cap * hbm_avail_gb))))",GPU,EP 寬度：有設定就用設定（J、L 節），否則同 perf 的容量規則
+weight_gb,vp,@perf.weight_gb,GB,沿用 perf 的 weight_gb 算式（同一份文字）
+prefill_tps_gpu,vp,@perf.prefill_tps_gpu,tok/s,沿用 perf 的 prefill_tps_gpu 算式（同一份文字）
+t_fixed_ms,vp,@perf.t_fixed_ms,ms,沿用 perf 的 t_fixed_ms 算式（同一份文字）
+t_seq_compute_ms,vp,@perf.t_seq_compute_ms,ms,沿用 perf 的 t_seq_compute_ms 算式（同一份文字）
+t_seq_kv_ms,vp,@perf.t_seq_kv_ms,ms,沿用 perf 的 t_seq_kv_ms 算式（同一份文字）
+t_seq_ep_ms,vp,@perf.t_seq_ep_ms,ms,沿用 perf 的 t_seq_ep_ms 算式（同一份文字）
+t_seq_ms,vp,@perf.t_seq_ms,ms,沿用 perf 的 t_seq_ms 算式（同一份文字）
+batch_hbm,vp,@perf.batch_hbm,序列/GPU,沿用 perf 的 batch_hbm 算式（同一份文字）
+batch_slo,vp,"where(slo_tps > 0, (1000 * accepted_per_step / slo_tps - t_fixed_ms) / t_seq_ms, batch_hbm)",序列/GPU,速度下限允許的批次（無 SLO 時＝HBM 容量上限；活頁簿 Calib 第 81、146、192 列）
+batch,vp,"where(vp_fixed_batch > 0, min(vp_fixed_batch, batch_hbm), max(0, min(batch_slo, batch_hbm)))",序列/GPU,採用批次（固定批次者取固定值與容量較小者；活頁簿 Calib 第 83、146、193、243 列）
+decode_tps_gpu,vp,@perf.decode_tps_gpu,tok/s,沿用 perf 的 decode_tps_gpu 算式（同一份文字）
+pred_tps,vp,"where(decode_tps_gpu > 0, where(vp_mode == 1, (isl + osl) / (isl / prefill_tps_gpu + osl / decode_tps_gpu), where(vp_mode == 2, osl / (isl / prefill_tps_gpu + osl / decode_tps_gpu), decode_tps_gpu)), 0)",tok/s/GPU,模型值（口徑依 vp_mode：1 總 token、2 輸出 token，都含 prefill 分攤；3 decode-only）
+ratio,vp,pred_tps / vp_meas,x,模型 ÷ 實測
+status,vp,"where(and(ratio >= vp_pass_lo, ratio <= vp_pass_hi), ""通過"", where(and(vp_warn_hi > 0, ratio > vp_pass_hi, ratio <= vp_warn_hi), ""警示"", ""失敗""))",,判定（v22.6 Checks V 節判準）
+passed,vp,"where(status == ""通過"", 1, 0)",1＝通過,通過記 1
+n_pass,,"sum_over(passed * vp_count, vp)",項,通過項數（只計 vp_count＝1 的點）
+n_count,,"sum_over(vp_count, vp)",項,計入的驗證點數

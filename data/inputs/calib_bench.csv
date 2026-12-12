@@ -57,7 +57,7 @@ full_attn_span,,q35_fp8,0,tok,Derived,,,同上,,0＝不設跨度上限,,跨度�
 other_compress,,q35_fp8,1,x,Derived,,,同上,,full_attn_frac＝1 時不起作用，填 1 只為公式有值,,其他層壓縮比（不起作用）,
 other_window,,q35_fp8,0,tok,Derived,,,同上,,full_attn_frac＝1 時不起作用,,其他層滑動窗（不起作用）,
 cache_hit,,,0,%,Assumed,0,0.1,工作單 B.3；P1-X (a)：只有 AgentX 的總 token 含快取命中，8K/1K 固定長度測試的輸出占比 0.111 與無快取口徑一致,,8K/1K 固定長度測試不含前綴快取命中，設 0。區間上緣 0.1 為建置代理設定，待 Project 判斷,,快取命中率,
-mtp_drafts,,,0,tok,Assumed,0,3,compare 頁不顯示是否用 MTP（P1-X (c)）；T-A 文章明寫無 MTP,,設 0；上緣 3 取 perf 的 MTP 草稿數。MTP 會明顯改變結果（P0-A），是本校準最大的未知之一,,MTP 草稿數,
+tpu_mtp_drafts,,,0,tok,Interested-party（SemiAnalysis）,,,TPU v7 文章（T-A）明寫無 MTP（段 1B-1 證據表；P0-B）,2026-12-12,TPU v7 各點（T-A、T-B、T-F）用 0 草稿；段 1B-2 起 NVIDIA 點的草稿數改讀 perf.mtp_drafts（P1-Z：前緣點全是 MTP 配置；草稿數頁面未寫），本列只管 TPU。段 1B-1 的 mtp_drafts（0，Assumed 0–3）由本列與算式 mtp_drafts 取代,,TPU 的 MTP 草稿數,
 arch_scale_gen,,,1,x,Derived,,,定義,,基準測試的模型就是該模型本身，不乘世代規模倍數,,模型規模倍數（定義＝1）,
 bs_fp8_bpp,,,1,B,Derived,,,定義：FP8＝每參數 1 byte,,FP8 資料集的專家權重 bytes/param,,FP8 每參數 bytes,
 b_peak_fp8_pf,H100,,1.979,PF/GPU,Interested-party（NVIDIA）,,,v22.6 活頁簿 Spec_Rack!C40（SRC_HW_040；FP8 dense，訓練基準列）,,FP8 資料集用的計算峰值；perf 的 peak_pf 是 NVFP4 口徑（GB200 10、GB300 15），不適用 FP8 資料集,,FP8 dense 峰值,

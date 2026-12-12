@@ -1,0 +1,4 @@
+name,chip,tier,value,unit,tag,low,high,source,date,note_zh
+slo_tps,,Luna,84.3000593119602,tok/s,Derived,,,v22.6 活頁簿 Serving!C21,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =SQRT(SRC_PERF_066*SRC_PERF_067)
+slo_tps,,Sol,43.31166124729,tok/s,Derived,,,v22.6 活頁簿 Serving!D21,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =SQRT(SRC_PERF_068*SRC_PERF_069)
+slo_tps,,Astra,40.8313604965595,tok/s,Derived,,,v22.6 活頁簿 Serving!E21,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =SQRT(SRC_PERF_070*SRC_PERF_071)

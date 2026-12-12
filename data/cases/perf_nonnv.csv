@@ -1,0 +1,5 @@
+name,low_case,note_zh
+calib_eta_d,low,解碼效率：悲觀取下緣
+calib_layer_lat_us,low,每層延遲與解碼效率成對（段 1B-2 第三輪）：low 欄是與效率 low 同一組假設的延遲；悲觀情境也取 low 欄
+cand_power_kw_per_chip,high,每顆攤功率（TPU v7、Trainium3）：越大每 GW 顆數越少，悲觀取上緣
+trn2_rack_kw,high,Trainium2 每櫃功率：悲觀取上緣（27 kW）

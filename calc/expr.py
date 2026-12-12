@@ -4,6 +4,7 @@
 + - * / ^、比較（== != < <= > >=）、括號，以及 FUNCS 列出的函式。
 不使用 Python eval。
 """
+import itertools
 import math
 import re
 
@@ -17,7 +18,7 @@ _TOKEN_RE = re.compile(r"""
     (?P<ws>\s+)
   | (?P<num>(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?)
   | (?P<str>"[^"]*")
-  | (?P<name>[A-Za-z_][A-Za-z0-9_]*)
+  | (?P<name>[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?)
   | (?P<op>==|!=|<=|>=|[-+*/^(),<>\[\]=])
 """, re.VERBOSE)
 
@@ -46,6 +47,7 @@ FUNCS = {
     "ceil": (1, 1), "floor": (1, 1), "sqrt": (1, 1), "abs": (1, 1),
     "isnum": (1, 1), "concat": (1, None),
     "and": (1, None), "or": (1, None), "not": (1, 1),
+    "sum_over": (2, None),  # sum_over(x, 維度1[, 維度2…])：沿列出的維度加總（規格 v0.2 第 4.3 節）
 }
 
 _CMP = ("==", "!=", "<", "<=", ">", ">=")
@@ -129,7 +131,13 @@ class _Parser:
             return node
         if kind == "name":
             self.i += 1
-            if self.peek() == ("op", "("):
+            if "." in val:  # 跨模組引用 模組.名稱（規格 v0.2 第 7.4 節）
+                mod, _, base = val.partition(".")
+                if self.peek() == ("op", "("):
+                    raise CalcError(f"{val}( ：函式名稱不可帶模組前綴")
+                if re.match(r"^\$?[A-Za-z]{1,3}\$?\d+$", base):
+                    raise CalcError(f"{val} 看起來像儲存格位址；算式只能用名稱")
+            if "." not in val and self.peek() == ("op", "("):
                 if val not in FUNCS:
                     raise CalcError(f"未列於規格的函式 {val}()")
                 self.i += 1
@@ -143,8 +151,14 @@ class _Parser:
                 lo, hi = FUNCS[val]
                 if len(args) < lo or (hi is not None and len(args) > hi):
                     raise CalcError(f"函式 {val}() 參數數目不對：{len(args)}")
+                if val == "sum_over":
+                    names = [a[1] for a in args[1:] if a[0] == "dim"]
+                    if len(names) != len(args) - 1:
+                        raise CalcError("sum_over(x, 維度…)：第 2 個起的參數必須是維度名稱")
+                    if len(set(names)) != len(names):
+                        raise CalcError("sum_over：同一維度列了兩次")
                 return ("call", val, args)
-            if val in self.dim_names:
+            if "." not in val and val in self.dim_names:
                 return ("dim", val)
             if re.match(r"^\$?[A-Za-z]{1,3}\$?\d+$", val):
                 raise CalcError(f"{val} 看起來像儲存格位址；算式只能用名稱")
@@ -189,6 +203,38 @@ def refs(node, out=None):
     return out
 
 
+def required_dims(node, ref_dims, maps_to=None):
+    """算式需要本格提供的維度（廣播檢查用）。ref_dims(name, sel) → 該引用未被指定掉的維度集合。
+    sum_over(x, d…) 內的 d 由函式自己走訪，不需要外層提供；d 必須是 x 需要的維度，否則報錯。
+    maps_to＝{維度: 可對應到的維度集合}（dims.csv map 欄）；被加總維度可對應到的維度也一併由函式提供。"""
+    maps_to = maps_to or {}
+    t = node[0]
+    if t == "ref":
+        return set(ref_dims(node[1], node[2]))
+    if t == "dim":
+        return {node[1]}
+    if t == "neg":
+        return required_dims(node[1], ref_dims, maps_to)
+    if t == "bin":
+        return required_dims(node[2], ref_dims, maps_to) | required_dims(node[3], ref_dims, maps_to)
+    if t == "call":
+        if node[1] == "sum_over":
+            inner = required_dims(node[2][0], ref_dims, maps_to)
+            summed = [a[1] for a in node[2][1:]]
+            missing = [d for d in summed if d not in inner]
+            if missing:
+                raise CalcError(f"sum_over：被加總的維度 {missing} 不在 x 的維度 {sorted(inner)} 內")
+            covered = set(summed)
+            for d in summed:
+                covered |= set(maps_to.get(d, ()))
+            return {d for d in inner if d not in covered}
+        out = set()
+        for a in node[2]:
+            out |= required_dims(a, ref_dims, maps_to)
+        return out
+    return set()
+
+
 def dims_used(node, out=None):
     if out is None:
         out = set()
@@ -217,8 +263,16 @@ def _num(v, what):
     return v
 
 
-def evaluate(node, lookup, coords):
-    """lookup(name, sel, coords) → 值；coords 為本格的 {維度: 鍵}。"""
+def _extend(coords, extra):
+    if hasattr(coords, "extended"):
+        return coords.extended(extra)
+    d = dict(coords)
+    d.update(extra)
+    return d
+
+
+def evaluate(node, lookup, coords, dim_keys=None):
+    """lookup(name, sel, coords) → 值；coords 為本格的 {維度: 鍵}；dim_keys＝{維度: [鍵…]}（sum_over 用）。"""
     t = node[0]
     if t == "num":
         return node[1]
@@ -229,11 +283,11 @@ def evaluate(node, lookup, coords):
     if t == "ref":
         return lookup(node[1], node[2], coords)
     if t == "neg":
-        return -_num(evaluate(node[1], lookup, coords), "負號")
+        return -_num(evaluate(node[1], lookup, coords, dim_keys), "負號")
     if t == "bin":
         op = node[1]
-        a = evaluate(node[2], lookup, coords)
-        b = evaluate(node[3], lookup, coords)
+        a = evaluate(node[2], lookup, coords, dim_keys)
+        b = evaluate(node[3], lookup, coords, dim_keys)
         if op in ("==", "!="):
             if isinstance(a, bool) or isinstance(b, bool):
                 raise CalcError("真假值不可再比較")
@@ -266,13 +320,13 @@ def evaluate(node, lookup, coords):
     if t == "call":
         f, args = node[1], node[2]
         if f == "where":
-            c = evaluate(args[0], lookup, coords)
+            c = evaluate(args[0], lookup, coords, dim_keys)
             if not isinstance(c, bool):
                 raise CalcError(f"where 的條件需要真假值，得到 {c!r}")
-            return evaluate(args[1] if c else args[2], lookup, coords)
+            return evaluate(args[1] if c else args[2], lookup, coords, dim_keys)
         if f == "and":
             for a in args:
-                v = evaluate(a, lookup, coords)
+                v = evaluate(a, lookup, coords, dim_keys)
                 if not isinstance(v, bool):
                     raise CalcError("and 需要真假值")
                 if not v:
@@ -280,13 +334,26 @@ def evaluate(node, lookup, coords):
             return True
         if f == "or":
             for a in args:
-                v = evaluate(a, lookup, coords)
+                v = evaluate(a, lookup, coords, dim_keys)
                 if not isinstance(v, bool):
                     raise CalcError("or 需要真假值")
                 if v:
                     return True
             return False
-        vals = [evaluate(a, lookup, coords) for a in args]
+        if f == "sum_over":
+            if dim_keys is None:
+                raise CalcError("sum_over 需要維度表")
+            dims = [a[1] for a in args[1:]]
+            total = 0.0
+            for combo in itertools.product(*[dim_keys[d] for d in dims]):
+                extra = dict(zip(dims, combo))
+                v = evaluate(args[0], lookup, _extend(coords, extra), dim_keys)
+                if not _isnum(v):
+                    where = ", ".join(f"{d}={k}" for d, k in extra.items())
+                    raise CalcError(f"sum_over 的被加總值在 [{where}] 不是數值：{v!r}")
+                total += v
+            return total
+        vals = [evaluate(a, lookup, coords, dim_keys) for a in args]
         if f == "not":
             if not isinstance(vals[0], bool):
                 raise CalcError("not 需要真假值")

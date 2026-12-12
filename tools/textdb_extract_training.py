@@ -9,10 +9,11 @@
   data/inputs/_bridge_<頁>_training.csv    其他上游頁的算式格；perf 模組已有同頁橋接檔，為了不改它的檔，另開一個
 
 本檔只含「哪一格對應哪個名稱」的位址表，不含任何參數值；所有數值都從活頁簿讀出。
-分類規則同段 1A（規格 docs/plan/20261212_文字資料庫規格_v0.1.md 第 8 節），差異寫在段 1C 報告：
-  1. 與 perf 模組同名、同一格的輸入（Arch 第 7、16–19 列、Inputs!E5）直接複製 data/inputs/perf.csv 的列。
+分類規則同段 1A（規格 v0.2 第 8 節），差異寫在段 1C 報告：
+  1. 與 perf 模組同名同格的值（Arch 第 7、16–19、30 列、Tech_Registry!E22、Inputs!E5）不重抽，
+     算式以跨模組引用 perf.<名稱> 讀取（規格 v0.2 第 7.4 節）。
   2. 同一名稱有部分格是上游算式時（Spec_Rack!F40），該格放在 training.csv、tag 為 Derived，
-     不放橋接表——橋接表會被每個模組讀入，只放部分格會讓其他模組報「缺格」。
+     不放橋接表——perf 模組讀全部橋接檔，只放部分格會讓 perf 報「缺格」。
 """
 import csv
 import os
@@ -86,12 +87,8 @@ UPSTREAM = [
     ("pb_flops_prefill_g", "gen,tier", "Perf_Batch", 67, col_pb, None, "GFLOP"),
 ]
 
-# 與 perf 模組同名同格（Arch、Inputs）：直接複製 data/inputs/perf.csv 的列（不含已在橋接表的格）
-FROM_PERF = ["arch_active_params", "full_attn_frac", "full_attn_span", "other_compress",
-             "other_window", "ctl_gw"]
-
 TAGS = ["Interested-party", "Verified", "Analogy", "Assumed", "Derived", "Decision"]
-HDR = ["name", "chip", "tier", "gen", "value", "unit", "tag", "low", "high", "source", "date", "note_zh"]
+HDR = ["name", "tier", "gen", "value", "unit", "tag", "low", "high", "source", "date", "note_zh"]
 NUM = r"([0-9][0-9,]*(?:\.[0-9]+)?)"
 RANGE_RE = re.compile(r"區間\s*" + NUM + r"\s*[–\-~]\s*" + NUM)
 TIER_RANGE_RE = r"{tier}\s*\[(\w[\w-]*)，區間\s*" + NUM + r"\s*[–\-~]\s*" + NUM
@@ -141,7 +138,7 @@ class Extractor:
             note += "；SRC 無低／高，區間待補"
         src = f"{sid}（{ref}；SRC 表 {ss}!{sa}）：{clean(g('J'))}" if ref else \
             f"{sid}（{VER} 活頁簿 {ss}!{sa}）：{clean(g('J'))}"
-        return [name, "", tier, gen, repr(sv), unit, tag, lo, hi, src, clean(g("I")), note]
+        return [name, tier, gen, repr(sv), unit, tag, lo, hi, src, clean(g("I")), note]
 
     # ---------------------------------------------------------------- Train_In
     def train_in(self):
@@ -203,13 +200,13 @@ class Extractor:
                         notes.append("low／high 取自 Train_In H 欄文字「區間…」")
                 if tag in ("Analogy", "Assumed") and not (lo and hi):
                     notes.append("區間待補")
-                self.main.append([name, "", tier, gen, repr(v), unit, tag, lo, hi,
+                self.main.append([name, tier, gen, repr(v), unit, tag, lo, hi,
                                   f"{ref}；來源欄：{srctext}", "", "；".join(notes)])
         for name, sid, cite in SRC_ONLY:
             r = self.src_row(sid, None, name, "", "", None, "")
             ss, sa = self.dn[sid].attr_text.split("!")
-            r[5] = clean(self.wbf[ss][f"F{re.sub(r'[A-Z$]', '', sa)}"].value)
-            r[11] = f"{cite} 的算式引用此 SRC；" + r[11]
+            r[4] = clean(self.wbf[ss][f"F{re.sub(r'[A-Z$]', '', sa)}"].value)
+            r[10] = f"{cite} 的算式引用此 SRC；" + r[10]
             self.main.append(r)
 
     # ---------------------------------------------------------------- 上游頁
@@ -232,10 +229,10 @@ class Extractor:
                     self.main.append(self.src_row(m.group(1), ref, name, tier, gen, v, unit))
                     continue
                 if isinstance(f, str) and f.startswith("="):
-                    row_ = [name, "", tier, gen, repr(v), unit, "Derived", "", "", ref, TODAY,
+                    row_ = [name, tier, gen, repr(v), unit, "Derived", "", "", ref, TODAY,
                             f"過渡期橋接：上游頁尚未搬家；活頁簿算式 {f}"]
                     if self.mixed(name, sheet, row, dims):
-                        row_[11] = ("上游算式格；同名其他格為常數或 SRC 引用，為免全域橋接表只含部分格，"
+                        row_[10] = ("上游算式格；同名其他格為常數或 SRC 引用，為免全域橋接表只含部分格，"
                                     f"放在本輸入表（tag Derived）；活頁簿算式 {f}")
                         self.main.append(row_)
                     else:
@@ -249,7 +246,7 @@ class Extractor:
                                  if tcol else "來源頁沒有標記欄，tag 留空")
                 if tag in ("Analogy", "Assumed"):
                     notes.append("區間待補")
-                self.main.append([name, "", tier, gen, repr(v), unit, tag, "", "",
+                self.main.append([name, tier, gen, repr(v), unit, tag, "", "",
                                   ref + (f"；來源欄：{ttext}" if ttext else ""), "", "；".join(notes)])
 
     def mixed(self, name, sheet, row, dims):
@@ -263,43 +260,23 @@ class Extractor:
             kinds.add(isinstance(f, str) and f.startswith("=") and not re.match(r"^=SRC_[A-Z]+_\d+$", f))
         return len(kinds) > 1
 
-    # ---------------------------------------------------------------- perf 同名格
-    def from_perf(self):
-        """複製 perf.csv 的列：(a) FROM_PERF 名稱（本模組會用到）；(b) 名稱有部分格在 perf 的橋接表——
-        計算器會把所有橋接表讀進每個模組，不補齊其餘格會報「缺格」，故一併複製（本模組不使用）。"""
-        bridged, bnames = set(), set()
-        for path in os.listdir(os.path.join(REPO, "data", "inputs")):
-            if path.startswith("_bridge_") and "_training" not in path and path != "_bridge_Perf_Batch.csv":
-                with open(os.path.join(REPO, "data", "inputs", path), encoding="utf-8") as fh:
-                    for r in csv.DictReader(fh):
-                        bridged.add((r["name"], r.get("tier", ""), r.get("chip", "")))
-                        bnames.add(r["name"])
-        with open(os.path.join(REPO, "data", "inputs", "perf.csv"), encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                if (r["name"], r["tier"], r["chip"]) in bridged:
-                    continue
-                if r["name"] in FROM_PERF:
-                    why = "與 perf 模組同名同格，列複製自 data/inputs/perf.csv（段 1C）"
-                elif r["name"] in bnames:
-                    why = ("本模組不使用；此名稱有部分格在 perf 的橋接表，計算器會把所有橋接表讀進每個模組，"
-                           "為免「缺格」錯誤而複製 data/inputs/perf.csv 的其餘格（段 1C；待 Project 判斷）")
-                else:
-                    continue
-                note = (r["note_zh"] + "；" if r["note_zh"] else "") + why
-                self.main.append([r["name"], r["chip"], r["tier"], "", r["value"], r["unit"], r["tag"],
-                                  r["low"], r["high"], r["source"], r["date"], note])
-
     # ---------------------------------------------------------------- dims
     def dims(self):
         path = os.path.join(REPO, "data", "dims.csv")
         with open(path, encoding="utf-8") as fh:
-            have = {(r["dim"], r["key"]) for r in csv.DictReader(fh)}
+            rd = csv.DictReader(fh)
+            have = {(r["dim"], r["key"]) for r in rd}
+            has_map = "map" in (rd.fieldnames or [])
         add = []
         for i, (k, gi) in enumerate(GENS, 1):
             if ("gen", k) not in have:
                 label = clean(self.wbv["Spec_Rack"][f"{col_c(gi)}4"].value)
-                add.append(["gen", k, i, label,
-                            f"v22.6 Training 世代索引 {gi}（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）"])
+                row = ["gen", k, i, label,
+                       f"v22.6 Training 世代索引 {gi}（段 1C 訓練模組；perf 的 chip 尚無 Rubin Ultra，待合併）"]
+                if has_map:
+                    chips = {r_k for r_d, r_k in have if r_d == "chip"}
+                    row.append(f"chip={k}" if k in chips else "")
+                add.append(row)
         if add:
             with open(path, "a", newline="", encoding="utf-8") as fh:
                 csv.writer(fh, lineterminator="\n").writerows(add)
@@ -324,7 +301,6 @@ def main(wb_path):
     e.dims()
     e.train_in()
     e.upstream()
-    e.from_perf()
     e.write()
 
 

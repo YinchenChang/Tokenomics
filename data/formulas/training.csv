@@ -1,8 +1,14 @@
 name,dims,expr,unit,note_zh
 train_peak_pf,gen,fp8_peak_pf * h_tpk,PF/GPU,訓練用峰值（MFU 分母）；v22.6 Training 第 12 列
 mfu_pre,gen,mfu_pre_base * mfu_gen_mult * h_mfu,%,預訓練 MFU（採用）；第 16 列
-gpus_per_gw,gen,dc_gpus / ctl_gw,顆,每 GW GPU 數；第 18 列
-active_params,"tier,gen",arch_active_params * arch_scale_gen,B,啟用參數（已乘模型規模倍數 ARCH_ScaleGen）；第 22 列
+gpus_per_gw,gen,dc_gpus / perf.ctl_gw,顆,每 GW GPU 數；第 18 列
+active_params,"tier,gen",perf.arch_active_params * arch_scale_gen,B,啟用參數（已乘模型規模倍數 ARCH_ScaleGen）；第 22 列
+attn_flops_per_tok,tier,perf.attn_flops_per_tok,FLOP,注意力 FLOPs／被注意 token；第 23 列（Arch 第 30 列，perf 模組橋接值，跨模組引用）
+full_attn_frac,tier,perf.full_attn_frac,%,全注意力層比例；第 24 列（Arch 第 16 列，跨模組引用 perf）
+full_attn_span,tier,perf.full_attn_span,tok,全注意力跨度上限；第 25 列（Arch 第 17 列，跨模組引用 perf）
+other_compress,tier,perf.other_compress,x,其他層壓縮比；第 26 列（Arch 第 18 列，跨模組引用 perf）
+other_window,tier,perf.other_window,tok,其他層滑動窗；第 27 列（Arch 第 19 列，跨模組引用 perf）
+h_flop,,perf.h_flop,x,FLOPs/token 倍數（H_FLOP）；第 28 列（Tech_Registry!E22，perf 模組橋接值，跨模組引用）
 pre_tokens,tier,pre_tokens_base * h_tok,T,預訓練 token；第 31 列
 pre_attended,tier,pre_seq_len / 2,tok,平均被注意 token（dense 注意力＝平均位置）；第 33 列
 pre_flops_per_tok_g,"tier,gen",3 * (2 * active_params * 1e9 + attn_flops_per_tok * pre_attended) * h_flop / 1e9,GFLOP,訓練 FLOPs/token（3＝前向 1＋反向 2）；第 34 列｜活頁簿 W 欄：物理慣例：3＝前向 1＋反向 2（訓練 FLOPs＝3 × 前向），不外露；若日後要改為 Tech_Registry 條目再外露

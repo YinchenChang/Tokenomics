@@ -1,0 +1,506 @@
+section,group,bchip,bset,pt,metric,value,unit,note_zh
+current,r1fp8,GB300,r1_fp8,,n_points,6.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,,n_reachable,2.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,,gmean_ratio,0.3474163663280325,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,,gsd_ratio,1.2871280495604616,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,,monotonic_vs_interactivity,-1.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,,rms_log_resid,5.674963041775609,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_045,pred_tps,3891.7148528514267,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_045,ratio,0.44716934997718333,x,SLO（算力）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_057,pred_tps,2308.3210453318375,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_057,ratio,0.26991593139988745,x,SLO（算力）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_071,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_071,ratio,0.0,x,SLO 不可達
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_094,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_094,ratio,0.0,x,SLO 不可達
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_097,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_097,ratio,0.0,x,SLO 不可達
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_130,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB300,r1_fp8,r1fp8_GB300_130,ratio,0.0,x,SLO 不可達
+current,r1fp4,GB300,r1_fp4,,n_points,3.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB300,r1_fp4,,n_reachable,0.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB300,r1_fp4,,rms_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.0,x,SLO 不可達
+current,r1fp4,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.0,x,SLO 不可達
+current,r1fp4,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
+current,q35fp8,GB300,q35_fp8,,n_points,3.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,GB300,q35_fp8,,n_reachable,0.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,GB300,q35_fp8,,rms_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,GB300,q35_fp8,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,GB300,q35_fp8,q35fp8_GB300_084,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,GB300,q35_fp8,q35fp8_GB300_084,ratio,0.0,x,SLO 不可達
+current,q35fp8,GB300,q35_fp8,q35fp8_GB300_121,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,GB300,q35_fp8,q35fp8_GB300_121,ratio,0.0,x,SLO 不可達
+current,q35fp8,GB300,q35_fp8,q35fp8_GB300_158,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,GB300,q35_fp8,q35fp8_GB300_158,ratio,0.0,x,SLO 不可達
+current,r1fp8,GB200,r1_fp8,,n_points,6.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,,n_reachable,2.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,,gmean_ratio,0.30850676754713846,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,,gsd_ratio,1.5804941573403137,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,,monotonic_vs_interactivity,-1.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,,rms_log_resid,5.68702302628135,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_054,pred_tps,3076.7127361677335,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_054,ratio,0.48759314360819866,x,SLO（算力）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_065,pred_tps,1182.3045864197163,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_065,ratio,0.19519639861642996,x,SLO（算力）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_077,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_077,ratio,0.0,x,SLO 不可達
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_099,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_099,ratio,0.0,x,SLO 不可達
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_100,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_100,ratio,0.0,x,SLO 不可達
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_133,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,GB200,r1_fp8,r1fp8_GB200_133,ratio,0.0,x,SLO 不可達
+current,r1fp4,GB200,r1_fp4,,n_points,3.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB200,r1_fp4,,n_reachable,0.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB200,r1_fp4,,rms_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.0,x,SLO 不可達
+current,r1fp4,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.0,x,SLO 不可達
+current,r1fp4,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp4,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
+current,r1fp8,H100,r1_fp8,,n_points,6.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,,n_reachable,1.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,,gmean_ratio,0.0904051600069361,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,,gsd_ratio,1.0,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,,rms_log_resid,6.3817709895965615,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_045,pred_tps,66.80941324512577,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_045,ratio,0.09040516000693609,x,SLO（算力）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_054,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_054,ratio,0.0,x,SLO 不可達
+current,r1fp8,H100,r1_fp8,r1fp8_H100_071,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_071,ratio,0.0,x,SLO 不可達
+current,r1fp8,H100,r1_fp8,r1fp8_H100_077,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_077,ratio,0.0,x,SLO 不可達
+current,r1fp8,H100,r1_fp8,r1fp8_H100_097,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_097,ratio,0.0,x,SLO 不可達
+current,r1fp8,H100,r1_fp8,r1fp8_H100_100,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,r1fp8,H100,r1_fp8,r1fp8_H100_100,ratio,0.0,x,SLO 不可達
+current,q35fp8,H100,q35_fp8,,n_points,3.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,H100,q35_fp8,,n_reachable,0.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,H100,q35_fp8,,rms_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,H100,q35_fp8,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,H100,q35_fp8,q35fp8_H100_084,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,H100,q35_fp8,q35fp8_H100_084,ratio,0.0,x,SLO 不可達
+current,q35fp8,H100,q35_fp8,q35fp8_H100_121,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,H100,q35_fp8,q35fp8_H100_121,ratio,0.0,x,SLO 不可達
+current,q35fp8,H100,q35_fp8,q35fp8_H100_158,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,H100,q35_fp8,q35fp8_H100_158,ratio,0.0,x,SLO 不可達
+current,q35fp8,TPUv7,q35_fp8,,n_points,2.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,,n_reachable,1.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,,gmean_ratio,1.8573882884687427,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,,gsd_ratio,1.0,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,,monotonic_vs_interactivity,0.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,,rms_log_resid,4.904103188206934,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,17392.583933221307,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,1.8573882884687427,x,SLO（算力）
+current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.0,x,SLO 不可達
+current,q35fix,TPUv7,q35_fp8,,n_points,6.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,,n_reachable,4.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,,gmean_ratio,3.938574571627408,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,,gsd_ratio,1.1700605403873348,x,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,,monotonic_vs_interactivity,0.0,,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,,rms_log_resid,4.144261277947454,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,,max_abs_log_resid,6.907755278982137,ln,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,ratio,0.0,x,SLO 不可達
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,pred_tps,0.0,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,ratio,0.0,x,SLO 不可達
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,pred_tps,6587.416820117568,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,ratio,3.0217508349163156,x,SLO（算力）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,pred_tps,12924.004032834759,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,ratio,4.455016902045763,x,SLO（算力）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,pred_tps,14926.472734036091,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,ratio,4.061625233751317,x,SLO（算力）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,pred_tps,16309.995839478888,tok/s/顆,現值（perf 的 η_d、每層延遲；TPU 借 GB300）
+current,q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,ratio,4.400970275088745,x,SLO（算力）
+fit_b1,r1fp8,GB300,,,eta_d_fit,0.057592652060885256,%,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8,GB300,,,layer_lat_us_fit,32.0133035018269,µs,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8,GB300,,,eta_d_current,0.0357550334998836,%,
+fit_b1,r1fp8,GB300,,,layer_lat_us_current,161.185338133698,µs,
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,,n_points,6.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,,gmean_ratio,0.9976961314053879,x,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,,gsd_ratio,1.0503466990867933,x,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,,rms_log_resid,0.049174422881967245,ln,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.0788051445664933,ln,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_045,pred_tps,8394.267383136925,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_045,ratio,0.9645257248232707,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_057,pred_tps,7903.929407404489,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_057,ratio,0.9242199961885511,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_071,pred_tps,7263.556765095109,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_071,ratio,1.0134724103662773,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_094,pred_tps,6011.622506639128,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_094,ratio,1.0608121592798885,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_097,pred_tps,5826.182768485992,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_097,ratio,1.0539404429243835,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_130,pred_tps,3323.7137633923876,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_130,ratio,0.9764141490576932,x,SLO（算力）
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,n_reachable,2.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,gmean_ratio,1.6842230219383671,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,gsd_ratio,1.0056712661163683,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,rms_log_resid,4.010846269542663,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,20991.005777162976,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.6747252096029182,x,SLO（算力）
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,9136.220725840134,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_162,ratio,1.6937746988950935,x,SLO（算力）
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,n_reachable,3.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,gmean_ratio,2.7972383326184085,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,gsd_ratio,1.3048713565625054,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,monotonic_vs_interactivity,1.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,rms_log_resid,1.0624954829052506,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,max_abs_log_resid,1.341313066895638,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_084,pred_tps,22144.952700032525,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_084,ratio,1.9955801297677322,x,SLO（算力）
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_121,pred_tps,18533.666010023735,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_121,ratio,2.8681005896044156,x,SLO（算力）
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_158,pred_tps,13686.315960685377,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_158,ratio,3.824061458699463,x,SLO（算力）
+fit_b1,r1fp8,GB200,,,eta_d_fit,0.03829487909525251,%,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8,GB200,,,layer_lat_us_fit,22.642350486963505,µs,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8,GB200,,,eta_d_current,0.0411182885248662,%,
+fit_b1,r1fp8,GB200,,,layer_lat_us_current,161.185338133698,µs,
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,,n_points,6.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,,n_reachable,6.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,,gmean_ratio,1.0003486819573475,x,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,,gsd_ratio,1.0142785830420344,x,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,,rms_log_resid,0.014181889738273938,ln,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.025718710827456585,ln,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_054,pred_tps,6474.389952912308,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_054,ratio,1.0260522904773863,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_065,pred_tps,6088.142968453522,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_065,ratio,1.0051416490760314,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_077,pred_tps,5635.754883892195,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_077,ratio,0.9875161878206054,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_099,pred_tps,4709.2540681231285,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_099,ratio,0.9895469779624141,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_100,pred_tps,4663.792757327566,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_100,ratio,0.9864197879288421,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_133,pred_tps,2964.5874852506745,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_133,ratio,1.0080202261988012,x,SLO（算力）
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,n_reachable,2.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,gmean_ratio,1.21838335325612,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,gsd_ratio,1.2268274580536556,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,rms_log_resid,3.9949426211818064,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,11452.626640783155,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.9931171211223686,x,SLO（算力）
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,6265.975870064717,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.4947461522100947,x,SLO（算力）
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
+fit_b1,r1fp8,H100,,,eta_d_fit,0.00676620178379862,%,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8,H100,,,layer_lat_us_fit,23.24375389072755,µs,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8,H100,,,eta_d_current,0.0429060401998604,%,
+fit_b1,r1fp8,H100,,,layer_lat_us_current,241.778007200547,µs,
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,,n_points,6.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,,n_reachable,6.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,,gmean_ratio,0.9964173038972337,x,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,,gsd_ratio,1.255997732559354,x,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,,rms_log_resid,0.22795851931858396,ln,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.3302925523498255,ln,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_045,pred_tps,531.8007020488166,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_045,ratio,0.7196220596059764,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_054,pred_tps,472.9885641697513,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_054,ratio,0.8537699714255439,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_071,pred_tps,355.36906316870545,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_071,ratio,1.2646585877889873,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_077,pred_tps,311.6680266534037,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_077,ratio,1.3913751189884092,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_097,pred_tps,156.90059016384444,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_097,ratio,1.0188350010639249,x,SLO（算力）
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_100,pred_tps,132.39363416339592,tok/s/顆,B1（R1 FP8）擬合；MTP＝0
+fit_b1,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_100,ratio,0.8885478802912478,x,SLO（算力）
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,,n_reachable,3.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,,gmean_ratio,0.48404843760019794,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,,gsd_ratio,1.652411117826792,x,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,,monotonic_vs_interactivity,-1.0,,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,,rms_log_resid,0.8824356984687263,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,,max_abs_log_resid,1.4258269358891318,ln,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_084,pred_tps,1375.9436142429827,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_084,ratio,0.7614519171239528,x,SLO（算力）
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_121,pred_tps,854.0867245796385,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_121,ratio,0.6198016869228146,x,SLO（算力）
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_158,pred_tps,258.33288486379945,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_158,ratio,0.24030966033841808,x,SLO（算力）
+fit_own,r1fp4,GB300,,,eta_d_fit,0.018725395449251524,%,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4,GB300,,,layer_lat_us_fit,15.084507676209931,µs,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4,GB300,,,eta_d_current,0.0357550334998836,%,
+fit_own,r1fp4,GB300,,,layer_lat_us_current,161.185338133698,µs,
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,,n_points,3.0,,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,,n_reachable,3.0,,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,,gmean_ratio,0.9954449905113187,x,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,,gsd_ratio,1.1412857020300595,x,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,,monotonic_vs_interactivity,0.0,,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,,rms_log_resid,0.13223427015042052,ln,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,,max_abs_log_resid,0.16321898316666922,ln,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,10646.44430821365,tok/s/顆,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,r1fp4_GB300_093,ratio,0.8494051626147797,x,SLO（算力）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,6331.909988795725,tok/s/顆,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,r1fp4_GB300_162,ratio,1.173880235223531,x,SLO（算力）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,1053.5683540230236,tok/s/顆,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.9892660601155151,x,SLO（算力）
+fit_own,r1fp4,GB200,,,eta_d_fit,0.024771014191762822,%,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4,GB200,,,layer_lat_us_fit,14.80509706450781,µs,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4,GB200,,,eta_d_current,0.0411182885248662,%,
+fit_own,r1fp4,GB200,,,layer_lat_us_current,161.185338133698,µs,
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,,n_points,3.0,,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,,n_reachable,3.0,,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,,gmean_ratio,0.9909048013360221,x,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,,gsd_ratio,1.2376869239336363,x,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,,monotonic_vs_interactivity,0.0,,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,,rms_log_resid,0.2134399050729019,ln,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,,max_abs_log_resid,0.2658092987406635,ln,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,8840.261706645524,tok/s/顆,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.7665853023452588,x,SLO（算力）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,5416.702116652246,tok/s/顆,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,r1fp4_GB200_162,ratio,1.2921522224838373,x,SLO（算力）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,994.0360696864274,tok/s/顆,r1fp4 自身擬合（只作區間參考）
+fit_own,r1fp4（擬合內）,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.9822490807178136,x,SLO（算力）
+fit_own,q35fp8,GB300,,,eta_d_fit,0.02004339380478824,%,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8,GB300,,,layer_lat_us_fit,45.16761914892077,µs,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8,GB300,,,eta_d_current,0.0357550334998836,%,
+fit_own,q35fp8,GB300,,,layer_lat_us_current,161.185338133698,µs,
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,,n_points,3.0,,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,,n_reachable,3.0,,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,,gmean_ratio,0.998474091506792,x,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,,gsd_ratio,1.0788531225472837,x,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,,monotonic_vs_interactivity,0.0,,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,,rms_log_resid,0.0759139140868287,ln,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,,max_abs_log_resid,0.09945447063336363,ln,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,q35fp8_GB300_084,pred_tps,10207.73883782754,tok/s/顆,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,q35fp8_GB300_084,ratio,0.919864723603455,x,SLO（算力）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,q35fp8_GB300_121,pred_tps,7137.719574672029,tok/s/顆,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,q35fp8_GB300_121,ratio,1.1045681793054827,x,SLO（算力）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,q35fp8_GB300_158,pred_tps,3506.3527645807426,tok/s/顆,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,GB300,q35_fp8,q35fp8_GB300_158,ratio,0.9797018062533508,x,SLO（算力）
+fit_own,q35fp8,H100,,,eta_d_fit,0.00790622087581852,%,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8,H100,,,layer_lat_us_fit,6.390407461428662e-08,µs,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8,H100,,,eta_d_current,0.0429060401998604,%,
+fit_own,q35fp8,H100,,,layer_lat_us_current,241.778007200547,µs,
+fit_own,q35fp8（擬合內）,H100,q35_fp8,,n_points,3.0,,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,,n_reachable,3.0,,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,,gmean_ratio,1.0018393249628872,x,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,,gsd_ratio,1.0547868820387225,x,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,,monotonic_vs_interactivity,0.0,,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,,rms_log_resid,0.05337038485566622,ln,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,,max_abs_log_resid,0.07216328994514586,ln,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,q35fp8_H100_084,pred_tps,1854.917196583493,tok/s/顆,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,q35fp8_H100_084,ratio,1.0265175409980591,x,SLO（算力）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,q35fp8_H100_121,pred_tps,1450.8322009295664,tok/s/顆,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,q35fp8_H100_121,ratio,1.0528535565526607,x,SLO（算力）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,q35fp8_H100_158,pred_tps,1000.1573840180455,tok/s/顆,q35fp8 自身擬合（只作區間參考）
+fit_own,q35fp8（擬合內）,H100,q35_fp8,q35fp8_H100_158,ratio,0.9303789618772517,x,SLO（算力）
+fit_tpu,T-A＋T-B,TPUv7,,,eta_d_fit,0.0133248053619704,%,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B,TPUv7,,,layer_lat_us_fit,97.23839257425777,µs,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B,TPUv7,,,eta_d_current,0.0357550334998836,%,
+fit_tpu,T-A＋T-B,TPUv7,,,layer_lat_us_current,161.185338133698,µs,
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,n_points,2.0,,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,n_reachable,2.0,,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,gmean_ratio,0.9999999999998248,x,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,gsd_ratio,1.0000000000001734,x,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,monotonic_vs_interactivity,-1.0,,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,rms_log_resid,2.464296252276183e-13,ln,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,,max_abs_log_resid,3.4849900742989737e-13,ln,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,9363.999999999982,tok/s/顆,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,0.9999999999999981,x,SLO（算力）
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,1856.999999999353,tok/s/顆,兩點兩參數恰好解：粗校準，不是擬合
+fit_tpu,T-A＋T-B（擬合內）,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.9999999999996515,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,n_points,6.0,,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,n_reachable,6.0,,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,gmean_ratio,2.2802906571547537,x,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,gsd_ratio,1.186077032678425,x,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,monotonic_vs_interactivity,0.0,,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,rms_log_resid,0.8417821253627371,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,,max_abs_log_resid,0.9611613451959086,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,pred_tps,1393.3349326367666,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_104,ratio,1.5797448215836356,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,pred_tps,3507.884375355452,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_085,ratio,2.429282808417903,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,pred_tps,5609.544699756313,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_064,ratio,2.573185642090052,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,pred_tps,7585.335549122426,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_042,ratio,2.614731316484807,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,pred_tps,8335.071544800485,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_033,ratio,2.268046678857275,x,SLO（算力）
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,pred_tps,8896.751669514126,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-A＋T-B→樣本外 q35fix,TPUv7,q35_fp8,q35fix_TPUv7_026,ratio,2.400634557343261,x,SLO（算力）
+fit_tpu,T-F,TPUv7,,,eta_d_fit,0.004518218146541571,%,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F,TPUv7,,,layer_lat_us_fit,84.84145450149235,µs,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F,TPUv7,,,eta_d_current,0.0357550334998836,%,
+fit_tpu,T-F,TPUv7,,,layer_lat_us_current,161.185338133698,µs,
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,n_points,6.0,,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,n_reachable,6.0,,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,gmean_ratio,0.999551971241779,x,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,gsd_ratio,1.0612597204473035,x,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,monotonic_vs_interactivity,0.0,,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,rms_log_resid,0.059458306801712796,ln,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,,max_abs_log_resid,0.09509754087321746,ln,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_104,pred_tps,850.3020179964917,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_104,ratio,0.9640612448939815,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_085,pred_tps,1546.9803068026622,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_085,ratio,1.0713160019409018,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_064,pred_tps,2290.8260922971704,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_064,ratio,1.0508376570170506,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_042,pred_tps,3042.147760083327,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_042,ratio,1.0486548638687787,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_033,pred_tps,3341.619573782591,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_033,ratio,0.9092842377639704,x,SLO（算力）
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_026,pred_tps,3571.4749848491524,tok/s/顆,測試夾具（非發布值）擬合：只當下緣
+fit_tpu,T-F（擬合內）,TPUv7,q35_fp8,q35fix_TPUv7_026,ratio,0.9637007514433763,x,SLO（算力）
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,n_points,2.0,,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,n_reachable,2.0,,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,gmean_ratio,0.46514374390260177,x,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,gsd_ratio,1.15643856629102,x,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,monotonic_vs_interactivity,1.0,,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,rms_log_resid,0.7790865261511061,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,,max_abs_log_resid,0.9107538753998147,ln,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,pred_tps,3766.3963697383874,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_020,ratio,0.4022208852774869,x,SLO（算力）
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,pred_tps,998.8991751384556,tok/s/顆,用擬合參數預測、未參與擬合
+fit_tpu,T-F→樣本外 q35fp8,TPUv7,q35_fp8,q35fp8_TPUv7_100,ratio,0.5379101643179621,x,SLO（算力）
+fit_b1_mtp,r1fp8,GB300,,,eta_d_fit,0.09094776537082361,%,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8,GB300,,,layer_lat_us_fit,180.6566873284803,µs,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8,GB300,,,eta_d_current,0.0357550334998836,%,
+fit_b1_mtp,r1fp8,GB300,,,layer_lat_us_current,161.185338133698,µs,
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,,n_points,6.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,,n_reachable,6.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,,gmean_ratio,0.997696169829085,x,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,,gsd_ratio,1.0503467009857494,x,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,,monotonic_vs_interactivity,0.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,,rms_log_resid,0.04917442288149969,ln,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,,max_abs_log_resid,0.07880500044943634,ln,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_045,pred_tps,8394.26865732603,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_045,ratio,0.9645258712313031,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_057,pred_tps,7903.930546495616,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_057,ratio,0.9242201293844265,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_071,pred_tps,7263.55769793575,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_071,ratio,1.0134725405240337,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_094,pred_tps,6011.622938709228,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_094,ratio,1.0608122355230682,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_097,pred_tps,5826.183115405214,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_097,ratio,1.0539405056811169,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_130,pred_tps,3323.712684248827,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB300,r1_fp8,r1fp8_GB300_130,ratio,0.9764138320354956,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,n_reachable,2.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,gmean_ratio,0.9993665221223008,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,gsd_ratio,1.546092140347034,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,monotonic_vs_interactivity,-1.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,rms_log_resid,4.0040315523893915,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_093,pred_tps,19366.442897396588,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_093,ratio,1.5451127251792396,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_162,pred_tps,3486.585876516859,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_162,ratio,0.646382253710949,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_231,pred_tps,0.0,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB300,r1_fp4,r1fp4_GB300_231,ratio,0.0,x,SLO 不可達
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,n_reachable,3.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,gmean_ratio,2.068244831060631,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,gsd_ratio,1.1048677197601289,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,monotonic_vs_interactivity,0.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,rms_log_resid,0.7335111333392706,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,,max_abs_log_resid,0.8549034900688627,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_084,pred_tps,20458.000631914758,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_084,ratio,1.8435613798247055,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_121,pred_tps,15193.114890045337,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_121,ratio,2.351147460545549,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_158,pred_tps,7305.165699789421,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,GB300,q35_fp8,q35fp8_GB300_158,ratio,2.0411192231878794,x,SLO（算力）
+fit_b1_mtp,r1fp8,GB200,,,eta_d_fit,0.06047355527022951,%,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8,GB200,,,layer_lat_us_fit,158.0326743186795,µs,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8,GB200,,,eta_d_current,0.0411182885248662,%,
+fit_b1_mtp,r1fp8,GB200,,,layer_lat_us_current,161.185338133698,µs,
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,,n_points,6.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,,n_reachable,6.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,,gmean_ratio,1.0003486815129436,x,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,,gsd_ratio,1.014278583053114,x,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,,monotonic_vs_interactivity,0.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,,rms_log_resid,0.014181889738273562,ln,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,,max_abs_log_resid,0.025718708244679235,ln,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_054,pred_tps,6474.3899361904005,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_054,ratio,1.0260522878273217,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_065,pred_tps,6088.142954407718,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_065,ratio,1.005141646757094,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_077,pred_tps,5635.754873251287,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_077,ratio,0.9875161859560692,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_099,pred_tps,4709.254065366546,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_099,ratio,0.9895469773831783,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_100,pred_tps,4663.792754989357,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_100,ratio,0.986419787434297,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_133,pred_tps,2964.5875006640813,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,GB200,r1_fp8,r1fp8_GB200_133,ratio,1.008020231439674,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,n_reachable,2.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,gmean_ratio,0.9224528897431953,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,gsd_ratio,1.0068282441862766,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,monotonic_vs_interactivity,1.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,rms_log_resid,3.9887427725363085,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,,max_abs_log_resid,6.907755278982137,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_093,pred_tps,10565.582348274298,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_093,ratio,0.916196873766415,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_162,pred_tps,3893.3268049771355,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_162,ratio,0.9287516233246983,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_231,pred_tps,0.0,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 r1fp4,GB200,r1_fp4,r1fp4_GB200_231,ratio,0.0,x,SLO 不可達
+fit_b1_mtp,r1fp8,H100,,,eta_d_fit,0.01068493187904653,%,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8,H100,,,layer_lat_us_fit,229.5640888624944,µs,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8,H100,,,eta_d_current,0.0429060401998604,%,
+fit_b1_mtp,r1fp8,H100,,,layer_lat_us_current,241.778007200547,µs,
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,,n_points,6.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,,n_reachable,6.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,,gmean_ratio,0.996417597603242,x,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,,gsd_ratio,1.2559977383937828,x,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,,monotonic_vs_interactivity,0.0,,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,,rms_log_resid,0.2279585193225255,ln,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,,max_abs_log_resid,0.3302940660880254,ln,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_045,pred_tps,531.8023656246526,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_045,ratio,0.7196243107234811,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_054,pred_tps,472.9899269145681,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_054,ratio,0.853772431253733,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_071,pred_tps,355.36978583246304,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_071,ratio,1.264661159546132,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_077,pred_tps,311.66849843755836,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_077,ratio,1.3913772251676713,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_097,pred_tps,156.9001165532702,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_097,ratio,1.0188319256705858,x,SLO（算力）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_100,pred_tps,132.3930027133534,tok/s/顆,MTP 敏感度：mtp_drafts＝3（區間上緣）
+fit_b1_mtp,r1fp8（擬合內）,H100,r1_fp8,r1fp8_H100_100,ratio,0.8885436423714994,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,,n_points,3.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,,n_reachable,2.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,,gmean_ratio,0.3557799681711024,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,,gsd_ratio,1.626882202209538,x,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,,monotonic_vs_interactivity,-1.0,,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,,rms_log_resid,4.0958018153088736,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,,max_abs_log_resid,6.907755278982137,ln,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_084,pred_tps,1045.9134613032782,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_084,ratio,0.5788120981202425,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_121,pred_tps,301.35236311143467,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_121,ratio,0.21868821706199904,x,SLO（算力）
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_158,pred_tps,0.0,tok/s/顆,用擬合參數預測、未參與擬合
+fit_b1_mtp,r1fp8→樣本外 q35fp8,H100,q35_fp8,q35fp8_H100_158,ratio,0.0,x,SLO 不可達

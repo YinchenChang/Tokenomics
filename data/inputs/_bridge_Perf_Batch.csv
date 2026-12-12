@@ -1,81 +1,81 @@
-name,chip,tier,gen,value,unit,tag,low,high,source,date,note_zh
-pb_gpu_s_per_m_prefill,,Luna,H100,108.884175050246,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!C101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/C75
-pb_gpu_s_per_m_prefill,,Sol,H100,443.292452124732,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!D101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/D75
-pb_gpu_s_per_m_prefill,,Terra,H100,261.226748634985,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!F101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/F75
-pb_gpu_s_per_m_prefill,,Astra,H100,1349.05735894843,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!E101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/E75
-pb_gpu_s_per_m_prefill,,Luna,GB200,10.7686449124693,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!G101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/G75
-pb_gpu_s_per_m_prefill,,Sol,GB200,43.841623515136,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!H101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/H75
-pb_gpu_s_per_m_prefill,,Terra,GB200,25.83532544,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!J101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/J75
-pb_gpu_s_per_m_prefill,,Astra,GB200,133.4217728,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!I101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/I75
-pb_gpu_s_per_m_prefill,,Luna,GB300,7.17909660831289,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!K101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/K75
-pb_gpu_s_per_m_prefill,,Sol,GB300,29.2277490100907,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!L101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/L75
-pb_gpu_s_per_m_prefill,,Terra,GB300,17.2235502933333,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!N101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/N75
-pb_gpu_s_per_m_prefill,,Astra,GB300,88.9478485333333,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!M101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/M75
-pb_gpu_s_per_m_prefill,,Luna,VR200,3.07675568927695,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!O101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/O75
-pb_gpu_s_per_m_prefill,,Sol,VR200,12.5261781471817,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!P101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/P75
-pb_gpu_s_per_m_prefill,,Terra,VR200,7.38152155428572,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!R101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/R75
-pb_gpu_s_per_m_prefill,,Astra,VR200,38.1205065142857,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!Q101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/Q75
-pb_gpu_s_per_m_prefill,,Luna,RubinUltra,1.53837784463848,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!S101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/S75
-pb_gpu_s_per_m_prefill,,Sol,RubinUltra,6.26308907359086,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!T101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/T75
-pb_gpu_s_per_m_prefill,,Terra,RubinUltra,3.69076077714286,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!V101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/V75
-pb_gpu_s_per_m_prefill,,Astra,RubinUltra,19.0602532571429,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!U101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/U75
-pb_gpu_s_per_m_decode,,Luna,H100,686.193880880384,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!C103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(C88),IF(C88>0,IF(C77=""是"",1000000/C88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Sol,H100,3115.68164154595,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!D103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(D88),IF(D88>0,IF(D77=""是"",1000000/D88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Terra,H100,1706.51516702568,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!F103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(F88),IF(F88>0,IF(F77=""是"",1000000/F88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Astra,H100,13707.0750991662,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!E103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(E88),IF(E88>0,IF(E77=""是"",1000000/E88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Luna,GB200,66.0000823246516,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!G103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(G88),IF(G88>0,IF(G77=""是"",1000000/G88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Sol,GB200,286.70899563966,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!H103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(H88),IF(H88>0,IF(H77=""是"",1000000/H88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Terra,GB200,162.026892697928,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!J103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(J88),IF(J88>0,IF(J77=""是"",1000000/J88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Astra,GB200,1251.2572469934,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!I103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(I88),IF(I88>0,IF(I77=""是"",1000000/I88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Luna,GB300,103.725612228742,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!K103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(K88),IF(K88>0,IF(K77=""是"",1000000/K88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Sol,GB300,450.591348627815,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!L103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(L88),IF(L88>0,IF(L77=""是"",1000000/L88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Terra,GB300,254.641176960109,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!N103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(N88),IF(N88>0,IF(N77=""是"",1000000/N88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Astra,GB300,2040.35012947353,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!M103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(M88),IF(M88>0,IF(M77=""是"",1000000/M88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Luna,VR200,58.862530178693,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!O103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(O88),IF(O88>0,IF(O77=""是"",1000000/O88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Sol,VR200,248.860047861003,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!P103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(P88),IF(P88>0,IF(P77=""是"",1000000/P88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Terra,VR200,142.813919911358,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!R103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(R88),IF(R88>0,IF(R77=""是"",1000000/R88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Astra,VR200,1060.88763337202,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!Q103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(Q88),IF(Q88>0,IF(Q77=""是"",1000000/Q88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Luna,RubinUltra,22.0320896725315,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!S103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(S88),IF(S88>0,IF(S77=""是"",1000000/S88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Sol,RubinUltra,92.4186867627377,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!T103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(T88),IF(T88>0,IF(T77=""是"",1000000/T88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Terra,RubinUltra,53.2928038557575,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!V103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(V88),IF(V88>0,IF(V77=""是"",1000000/V88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_gpu_s_per_m_decode,,Astra,RubinUltra,387.579742794027,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!U103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(U88),IF(U88>0,IF(U77=""是"",1000000/U88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
-pb_flops_decode_g,,Luna,H100,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!C65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*C28*1000000000+C35*C64)*C10/1000000000
-pb_flops_decode_g,,Sol,H100,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!D65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*D28*1000000000+D35*D64)*D10/1000000000
-pb_flops_decode_g,,Terra,H100,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!F65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*F28*1000000000+F35*F64)*F10/1000000000
-pb_flops_decode_g,,Astra,H100,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!E65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*E28*1000000000+E35*E64)*E10/1000000000
-pb_flops_decode_g,,Luna,GB200,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!G65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*G28*1000000000+G35*G64)*G10/1000000000
-pb_flops_decode_g,,Sol,GB200,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!H65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*H28*1000000000+H35*H64)*H10/1000000000
-pb_flops_decode_g,,Terra,GB200,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!J65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*J28*1000000000+J35*J64)*J10/1000000000
-pb_flops_decode_g,,Astra,GB200,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!I65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*I28*1000000000+I35*I64)*I10/1000000000
-pb_flops_decode_g,,Luna,GB300,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!K65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*K28*1000000000+K35*K64)*K10/1000000000
-pb_flops_decode_g,,Sol,GB300,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!L65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*L28*1000000000+L35*L64)*L10/1000000000
-pb_flops_decode_g,,Terra,GB300,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!N65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*N28*1000000000+N35*N64)*N10/1000000000
-pb_flops_decode_g,,Astra,GB300,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!M65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*M28*1000000000+M35*M64)*M10/1000000000
-pb_flops_decode_g,,Luna,VR200,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!O65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*O28*1000000000+O35*O64)*O10/1000000000
-pb_flops_decode_g,,Sol,VR200,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!P65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*P28*1000000000+P35*P64)*P10/1000000000
-pb_flops_decode_g,,Terra,VR200,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!R65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*R28*1000000000+R35*R64)*R10/1000000000
-pb_flops_decode_g,,Astra,VR200,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!Q65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*Q28*1000000000+Q35*Q64)*Q10/1000000000
-pb_flops_decode_g,,Luna,RubinUltra,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!S65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*S28*1000000000+S35*S64)*S10/1000000000
-pb_flops_decode_g,,Sol,RubinUltra,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!T65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*T28*1000000000+T35*T64)*T10/1000000000
-pb_flops_decode_g,,Terra,RubinUltra,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!V65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*V28*1000000000+V35*V64)*V10/1000000000
-pb_flops_decode_g,,Astra,RubinUltra,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!U65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*U28*1000000000+U35*U64)*U10/1000000000
-pb_flops_prefill_g,,Luna,H100,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!C67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*C28*1000000000+C35*C66)*C10/1000000000
-pb_flops_prefill_g,,Sol,H100,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!D67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*D28*1000000000+D35*D66)*D10/1000000000
-pb_flops_prefill_g,,Terra,H100,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!F67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*F28*1000000000+F35*F66)*F10/1000000000
-pb_flops_prefill_g,,Astra,H100,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!E67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*E28*1000000000+E35*E66)*E10/1000000000
-pb_flops_prefill_g,,Luna,GB200,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!G67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*G28*1000000000+G35*G66)*G10/1000000000
-pb_flops_prefill_g,,Sol,GB200,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!H67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*H28*1000000000+H35*H66)*H10/1000000000
-pb_flops_prefill_g,,Terra,GB200,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!J67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*J28*1000000000+J35*J66)*J10/1000000000
-pb_flops_prefill_g,,Astra,GB200,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!I67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*I28*1000000000+I35*I66)*I10/1000000000
-pb_flops_prefill_g,,Luna,GB300,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!K67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*K28*1000000000+K35*K66)*K10/1000000000
-pb_flops_prefill_g,,Sol,GB300,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!L67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*L28*1000000000+L35*L66)*L10/1000000000
-pb_flops_prefill_g,,Terra,GB300,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!N67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*N28*1000000000+N35*N66)*N10/1000000000
-pb_flops_prefill_g,,Astra,GB300,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!M67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*M28*1000000000+M35*M66)*M10/1000000000
-pb_flops_prefill_g,,Luna,VR200,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!O67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*O28*1000000000+O35*O66)*O10/1000000000
-pb_flops_prefill_g,,Sol,VR200,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!P67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*P28*1000000000+P35*P66)*P10/1000000000
-pb_flops_prefill_g,,Terra,VR200,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!R67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*R28*1000000000+R35*R66)*R10/1000000000
-pb_flops_prefill_g,,Astra,VR200,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!Q67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*Q28*1000000000+Q35*Q66)*Q10/1000000000
-pb_flops_prefill_g,,Luna,RubinUltra,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!S67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*S28*1000000000+S35*S66)*S10/1000000000
-pb_flops_prefill_g,,Sol,RubinUltra,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!T67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*T28*1000000000+T35*T66)*T10/1000000000
-pb_flops_prefill_g,,Terra,RubinUltra,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!V67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*V28*1000000000+V35*V66)*V10/1000000000
-pb_flops_prefill_g,,Astra,RubinUltra,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!U67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*U28*1000000000+U35*U66)*U10/1000000000
+name,tier,gen,value,unit,tag,low,high,source,date,note_zh
+pb_gpu_s_per_m_prefill,Luna,H100,108.884175050246,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!C101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/C75
+pb_gpu_s_per_m_prefill,Sol,H100,443.292452124732,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!D101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/D75
+pb_gpu_s_per_m_prefill,Terra,H100,261.226748634985,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!F101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/F75
+pb_gpu_s_per_m_prefill,Astra,H100,1349.05735894843,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!E101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/E75
+pb_gpu_s_per_m_prefill,Luna,GB200,10.7686449124693,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!G101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/G75
+pb_gpu_s_per_m_prefill,Sol,GB200,43.841623515136,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!H101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/H75
+pb_gpu_s_per_m_prefill,Terra,GB200,25.83532544,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!J101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/J75
+pb_gpu_s_per_m_prefill,Astra,GB200,133.4217728,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!I101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/I75
+pb_gpu_s_per_m_prefill,Luna,GB300,7.17909660831289,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!K101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/K75
+pb_gpu_s_per_m_prefill,Sol,GB300,29.2277490100907,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!L101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/L75
+pb_gpu_s_per_m_prefill,Terra,GB300,17.2235502933333,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!N101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/N75
+pb_gpu_s_per_m_prefill,Astra,GB300,88.9478485333333,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!M101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/M75
+pb_gpu_s_per_m_prefill,Luna,VR200,3.07675568927695,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!O101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/O75
+pb_gpu_s_per_m_prefill,Sol,VR200,12.5261781471817,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!P101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/P75
+pb_gpu_s_per_m_prefill,Terra,VR200,7.38152155428572,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!R101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/R75
+pb_gpu_s_per_m_prefill,Astra,VR200,38.1205065142857,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!Q101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/Q75
+pb_gpu_s_per_m_prefill,Luna,RubinUltra,1.53837784463848,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!S101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/S75
+pb_gpu_s_per_m_prefill,Sol,RubinUltra,6.26308907359086,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!T101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/T75
+pb_gpu_s_per_m_prefill,Terra,RubinUltra,3.69076077714286,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!V101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/V75
+pb_gpu_s_per_m_prefill,Astra,RubinUltra,19.0602532571429,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!U101,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =1000000/U75
+pb_gpu_s_per_m_decode,Luna,H100,686.193880880384,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!C103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(C88),IF(C88>0,IF(C77=""是"",1000000/C88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Sol,H100,3115.68164154595,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!D103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(D88),IF(D88>0,IF(D77=""是"",1000000/D88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Terra,H100,1706.51516702568,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!F103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(F88),IF(F88>0,IF(F77=""是"",1000000/F88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Astra,H100,13707.0750991662,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!E103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(E88),IF(E88>0,IF(E77=""是"",1000000/E88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Luna,GB200,66.0000823246516,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!G103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(G88),IF(G88>0,IF(G77=""是"",1000000/G88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Sol,GB200,286.70899563966,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!H103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(H88),IF(H88>0,IF(H77=""是"",1000000/H88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Terra,GB200,162.026892697928,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!J103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(J88),IF(J88>0,IF(J77=""是"",1000000/J88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Astra,GB200,1251.2572469934,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!I103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(I88),IF(I88>0,IF(I77=""是"",1000000/I88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Luna,GB300,103.725612228742,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!K103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(K88),IF(K88>0,IF(K77=""是"",1000000/K88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Sol,GB300,450.591348627815,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!L103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(L88),IF(L88>0,IF(L77=""是"",1000000/L88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Terra,GB300,254.641176960109,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!N103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(N88),IF(N88>0,IF(N77=""是"",1000000/N88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Astra,GB300,2040.35012947353,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!M103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(M88),IF(M88>0,IF(M77=""是"",1000000/M88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Luna,VR200,58.862530178693,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!O103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(O88),IF(O88>0,IF(O77=""是"",1000000/O88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Sol,VR200,248.860047861003,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!P103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(P88),IF(P88>0,IF(P77=""是"",1000000/P88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Terra,VR200,142.813919911358,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!R103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(R88),IF(R88>0,IF(R77=""是"",1000000/R88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Astra,VR200,1060.88763337202,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!Q103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(Q88),IF(Q88>0,IF(Q77=""是"",1000000/Q88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Luna,RubinUltra,22.0320896725315,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!S103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(S88),IF(S88>0,IF(S77=""是"",1000000/S88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Sol,RubinUltra,92.4186867627377,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!T103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(T88),IF(T88>0,IF(T77=""是"",1000000/T88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Terra,RubinUltra,53.2928038557575,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!V103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(V88),IF(V88>0,IF(V77=""是"",1000000/V88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_gpu_s_per_m_decode,Astra,RubinUltra,387.579742794027,GPU-s/M,Derived,,,v22.6 活頁簿 Perf_Batch!U103,2026-12-12,"過渡期橋接：上游頁尚未搬家；活頁簿算式 =IF(ISNUMBER(U88),IF(U88>0,IF(U77=""是"",1000000/U88,""TTFT 不可達""),""SLO 不可達""),""SLO 不可達"")"
+pb_flops_decode_g,Luna,H100,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!C65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*C28*1000000000+C35*C64)*C10/1000000000
+pb_flops_decode_g,Sol,H100,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!D65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*D28*1000000000+D35*D64)*D10/1000000000
+pb_flops_decode_g,Terra,H100,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!F65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*F28*1000000000+F35*F64)*F10/1000000000
+pb_flops_decode_g,Astra,H100,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!E65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*E28*1000000000+E35*E64)*E10/1000000000
+pb_flops_decode_g,Luna,GB200,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!G65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*G28*1000000000+G35*G64)*G10/1000000000
+pb_flops_decode_g,Sol,GB200,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!H65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*H28*1000000000+H35*H64)*H10/1000000000
+pb_flops_decode_g,Terra,GB200,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!J65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*J28*1000000000+J35*J64)*J10/1000000000
+pb_flops_decode_g,Astra,GB200,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!I65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*I28*1000000000+I35*I64)*I10/1000000000
+pb_flops_decode_g,Luna,GB300,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!K65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*K28*1000000000+K35*K64)*K10/1000000000
+pb_flops_decode_g,Sol,GB300,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!L65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*L28*1000000000+L35*L64)*L10/1000000000
+pb_flops_decode_g,Terra,GB300,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!N65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*N28*1000000000+N35*N64)*N10/1000000000
+pb_flops_decode_g,Astra,GB300,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!M65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*M28*1000000000+M35*M64)*M10/1000000000
+pb_flops_decode_g,Luna,VR200,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!O65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*O28*1000000000+O35*O64)*O10/1000000000
+pb_flops_decode_g,Sol,VR200,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!P65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*P28*1000000000+P35*P64)*P10/1000000000
+pb_flops_decode_g,Terra,VR200,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!R65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*R28*1000000000+R35*R64)*R10/1000000000
+pb_flops_decode_g,Astra,VR200,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!Q65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*Q28*1000000000+Q35*Q64)*Q10/1000000000
+pb_flops_decode_g,Luna,RubinUltra,32.807321837568,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!S65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*S28*1000000000+S35*S64)*S10/1000000000
+pb_flops_decode_g,Sol,RubinUltra,133.311744712704,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!T65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*T28*1000000000+T35*T64)*T10/1000000000
+pb_flops_decode_g,Terra,RubinUltra,78.006147072,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!V65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*V28*1000000000+V35*V64)*V10/1000000000
+pb_flops_decode_g,Astra,RubinUltra,521.0612736,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!U65,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*U28*1000000000+U35*U64)*U10/1000000000
+pb_flops_prefill_g,Luna,H100,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!C67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*C28*1000000000+C35*C66)*C10/1000000000
+pb_flops_prefill_g,Sol,H100,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!D67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*D28*1000000000+D35*D66)*D10/1000000000
+pb_flops_prefill_g,Terra,H100,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!F67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*F28*1000000000+F35*F66)*F10/1000000000
+pb_flops_prefill_g,Astra,H100,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!E67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*E28*1000000000+E35*E66)*E10/1000000000
+pb_flops_prefill_g,Luna,GB200,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!G67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*G28*1000000000+G35*G66)*G10/1000000000
+pb_flops_prefill_g,Sol,GB200,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!H67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*H28*1000000000+H35*H66)*H10/1000000000
+pb_flops_prefill_g,Terra,GB200,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!J67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*J28*1000000000+J35*J66)*J10/1000000000
+pb_flops_prefill_g,Astra,GB200,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!I67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*I28*1000000000+I35*I66)*I10/1000000000
+pb_flops_prefill_g,Luna,GB300,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!K67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*K28*1000000000+K35*K66)*K10/1000000000
+pb_flops_prefill_g,Sol,GB300,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!L67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*L28*1000000000+L35*L66)*L10/1000000000
+pb_flops_prefill_g,Terra,GB300,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!N67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*N28*1000000000+N35*N66)*N10/1000000000
+pb_flops_prefill_g,Astra,GB300,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!M67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*M28*1000000000+M35*M66)*M10/1000000000
+pb_flops_prefill_g,Luna,VR200,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!O67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*O28*1000000000+O35*O66)*O10/1000000000
+pb_flops_prefill_g,Sol,VR200,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!P67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*P28*1000000000+P35*P66)*P10/1000000000
+pb_flops_prefill_g,Terra,VR200,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!R67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*R28*1000000000+R35*R66)*R10/1000000000
+pb_flops_prefill_g,Astra,VR200,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!Q67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*Q28*1000000000+Q35*Q66)*Q10/1000000000
+pb_flops_prefill_g,Luna,RubinUltra,32.305934737408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!S67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*S28*1000000000+S35*S66)*S10/1000000000
+pb_flops_prefill_g,Sol,RubinUltra,131.524870545408,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!T67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*T28*1000000000+T35*T66)*T10/1000000000
+pb_flops_prefill_g,Terra,RubinUltra,77.50597632,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!V67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*V28*1000000000+V35*V66)*V10/1000000000
+pb_flops_prefill_g,Astra,RubinUltra,400.2653184,GFLOP,Derived,,,v22.6 活頁簿 Perf_Batch!U67,2026-12-12,過渡期橋接：上游頁尚未搬家；活頁簿算式 =(2*U28*1000000000+U35*U66)*U10/1000000000

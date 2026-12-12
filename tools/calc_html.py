@@ -14,6 +14,7 @@ sys.path.insert(0, REPO)
 
 from calc import load  # noqa: E402
 from calc.expr import refs  # noqa: E402
+from calc.model import parse_tag  # noqa: E402
 
 KEY_OUTPUTS = ["tok_gw_year", "rack_tps", "prefill_tps_gpu", "decode_tps_gpu", "batch", "binding"]
 
@@ -48,7 +49,8 @@ def fmt(v):
 
 def tag_span(t):
     t = t or ""
-    cls = t if t else "none"
+    prim = parse_tag(t)[0]
+    cls = " ".join(prim) if prim else "none"
     return f'<span class="tag {cls}">{html.escape(t) if t else "未標"}</span>'
 
 
@@ -84,16 +86,19 @@ def link_expr(m, text):
             return f'<a href="#f-{w}">{w}</a>'
         if w in m.inputs:
             return f'<a href="#i-{w}">{w}</a>'
+        if "." in w:  # 跨模組引用：連到該模組的檢視頁
+            mod, _, n = w.partition(".")
+            return f'<a href="20261212_{mod}_文字資料庫_檢視.html#{"f" if n in m.ext[mod].formulas else "i"}-{n}">{w}</a>'
         return w
     parts = re.split(r'("[^"]*")', text)
     return "".join(html.escape(p) if p.startswith('"') else
-                   re.sub(r"[A-Za-z_][A-Za-z0-9_]*", rep, html.escape(p)) for p in parts)
+                   re.sub(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?", rep, html.escape(p)) for p in parts)
 
 
 def transitive_inputs(m, name, memo):
     if name in memo:
         return memo[name]
-    if name in m.inputs:
+    if name in m.inputs or "." in name:  # 跨模組名稱視為本模組的外來輸入
         memo[name] = {name}
         return memo[name]
     out = set()
@@ -104,6 +109,12 @@ def transitive_inputs(m, name, memo):
 
 
 def input_tags(m, name):
+    if "." in name:
+        mod, _, n = name.partition(".")
+        o = m.ext[mod]
+        if n in o.formulas:
+            return [f"{mod} 算式"]
+        return sorted({(c.get("tag") or "") for c in o.inputs[n]["cells"].values()})
     return sorted({(c.get("tag") or "") for c in m.inputs[name]["cells"].values()})
 
 
@@ -113,7 +124,7 @@ def build(module, out_path):
     memo = {}
     h = [f"<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'>"
          f"<title>{module} — 文字資料庫檢視</title><style>{CSS}</style></head><body>"]
-    h.append(f"<h1>{module} 模組 — 文字資料庫檢視（段 1A 搬家版）</h1>")
+    h.append(f"<h1>{module} 模組 — 文字資料庫檢視（{'段 1A 搬家版' if module == 'perf' else '規格 v0.2'}）</h1>")
     h.append("<p class=muted>本頁由 <code>python3 tools/calc_html.py "
              f"{module}</code> 產生，數字來自 <code>data/results/{module}.csv</code>"
              f"（<code>python -m calc build {module}</code>）。算式來自 <code>data/formulas/{module}.csv</code>，"
@@ -149,6 +160,8 @@ def build(module, out_path):
         h.append(grid(m, n))
         h.append("<div>直接用到：" + "、".join(
             f"<a href='#{'f' if d in m.formulas else 'i'}-{d}'>{d}</a>" for d in direct) + "</div>")
+        if f.get("reused_from"):
+            h.append(f"<div class=muted>本列算式沿用 <code>{f['reused_from']}</code>（同一份文字，名稱在本模組解析）</div>")
         h.append("<div>追溯到的輸入：" + "　".join(
             f"<a href='#i-{d}'>{d}</a>" + "".join(tag_span(t) for t in input_tags(m, d)) for d in ti) + "</div></div>")
 

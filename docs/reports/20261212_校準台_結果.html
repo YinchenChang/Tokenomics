@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>校準台結果（段 1B-1）</title><style>
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;margin:24px;max-width:1200px;color:#222;line-height:1.5}
+h1{font-size:22px} h2{font-size:18px;margin-top:32px;border-bottom:1px solid #ccc}
+h3{font-size:15px;margin:20px 0 4px}
+table{border-collapse:collapse;margin:6px 0;font-size:13px}
+td,th{border:1px solid #ccc;padding:3px 8px;text-align:right;vertical-align:top}
+th{background:#f3f3f3} td.l,th.l{text-align:left}
+code{background:#f6f6f6;padding:1px 4px;border-radius:3px;font-size:13px}
+.expr{display:block;padding:6px 8px;white-space:pre-wrap;word-break:break-word}
+.tag{display:inline-block;padding:0 6px;border-radius:8px;font-size:12px;margin-right:2px}
+.Verified{background:#d8f0d8}.Interested-party{background:#fde9c8}.Analogy{background:#dfe8fb}
+.Assumed{background:#f8d7d7}.Derived{background:#e6e6e6}.Decision{background:#efe0f7}.none{background:#fff;border:1px dashed #999}
+.muted{color:#666;font-size:12px} .sec{margin-bottom:18px}
+</style></head><body>
+<h1>校準台結果：用 InferenceX 實測點檢驗每種晶片的解碼效率（段 1B-1；只量測，不寫回）</h1>
+<p class=muted>數字來源：<code>data/results/calib_bench.csv</code>（模型預測，沿用 perf 同一組解碼／prefill 算式）、<code>data/results/calib_fit.csv</code>（擬合）、<code>data/inputs/evidence_inferencex.csv</code>（實測）。每個模型數字的算式與輸入追溯見 <a href='20261212_calib_bench_文字資料庫_檢視.html'>calib_bench 檢視頁</a>。所有 InferenceX 數字屬 Interested-party（SemiAnalysis 量測；TPU 由 Google、Trainium3 由 Amazon 提交）。「有效算力」＝η_d × 該資料集用的計算峰值（PF/顆），用來跨精度比較同一顆晶片的解碼效率。</p>
+<h2>結論</h2><ol>
+<li><b>用現值（perf 的 η_d 與每層延遲）去跑 InferenceX 的 DeepSeek-R1 8K/1K FP8 曲線，大部分點跑不到。</b>GB300 六點只有 2 點、GB200 2 點、H100 1 點在 SLO 內；其餘點模型認為「每用戶速度做不到」，但實測做到了。原因：現值的每層延遲（GB300 161 µs）是在「有 MTP」的錨點上擬合的，套到「不用 MTP」的設定時，光是固定延遲就超過高互動度要求的每步時間。</li>
+<li><b>重新擬合兩個參數後，三顆 NVIDIA 晶片的曲線都能重現</b>（擬合內殘差：GB300 0.05、GB200 0.01、H100 0.23，對數均方根）。擬合後殘差沒有隨互動度單調變化，所以「小批次擬合、套到大批次偏低」的結構缺口在這組資料上看不到；看得到的是「現值套到無 MTP 設定時高互動度做不到」。</li>
+<li><b>但兩個參數的絕對值分不出來，因為不知道 InferenceX 這些點用不用 MTP。</b>GB300：假設不用 MTP，每層延遲 32 µs、有效算力 0.288 PF/顆；假設用 3 個草稿，每層延遲 181 µs、有效算力 0.455 PF/顆。兩種假設的擬合殘差完全相同——這是資料本身的性質（分不出來），不是工作沒做完。</li>
+<li><b>樣本外：</b>用 R1 FP8 擬合的 GB300 參數去預測 R1 FP4，模型約為實測的 1.68 倍（不用 MTP 的假設；最高互動度 231 tok/s/user 那點仍做不到）；改用 3 個草稿的假設則約 1.00 倍。預測 Qwen3.5 FP8 約 2.80 倍——但 Qwen3.5 的架構（層數、d_model、專家數、注意力）本機沒有證據，是 Assumed，所以這個樣本外誤差主要在檢驗架構假設，不能拿來否定參數。</li>
+<li><b>TPU v7（粗校準，不是擬合）：</b>兩點恰好解得有效算力 0.061 PF/顆、每層延遲 97 µs；測試夾具 T-F（非發布值）給的下緣是 0.021 PF/顆。借 GB300 現值時，模型在 20 tok/s/user 預測 17,392.6 tok/s/顆，實測 9,364。架構同樣是 Qwen3.5（Assumed）。</li>
+<li><b>Trainium3：</b>8K/1K 口徑仍沒有任何點。AgentX（GLM-5.3 FP4、含快取命中輸入）同一張表裡，Trainium3 每顆約為 GB300 的 0.18–0.26 倍，VR200 約為 GB300 的 1.83 倍。<b>更正</b>：先前由每美元效能換算的「Trainium3 每顆約 GB300 的 0.30–1.04 倍」上緣不成立，以這份絕對值為準。</li>
+<li><b>本段不寫回 perf。</b>建議與理由見報告「待 Project 判斷」。</li></ol>
+<h2>每種晶片一列</h2>
+<table><tr><th class=l>晶片</th><th class=l>現值（perf）</th><th class=l>估計值（R1 FP8；不用 MTP）</th><th class=l>區間（各擬合組）</th><th>依據點數</th><th class=l>樣本外誤差（模型÷實測，幾何平均）</th><th class=l>判讀</th></tr>
+<tr><td class=l>GB300 NVL72</td><td class=l>η_d 3.58%（以 perf 峰值 15 PF 計；有效算力 0.536 PF/顆）；每層延遲 161 µs</td><td class=l>有效算力 0.288 PF/顆（η_d 5.76%，以 FP8 峰值 5 PF 計）；每層延遲 32 µs</td><td class=l>有效算力 0.100–0.455 PF/顆；每層延遲 15.1–181 µs</td><td>6</td><td class=l>R1 FP4：1.68 倍（2/3 點做得到）；Qwen3.5 FP8：2.80 倍（3/3 點做得到）</td><td class=l>曲線夠擬合；參數絕對值受 MTP 未知影響，分不出來</td></tr>
+<tr><td class=l>GB200 NVL72</td><td class=l>η_d 4.11%（以 perf 峰值 10 PF 計；有效算力 0.411 PF/顆）；每層延遲 161 µs</td><td class=l>有效算力 0.191 PF/顆（η_d 3.83%，以 FP8 峰值 5 PF 計）；每層延遲 23 µs</td><td class=l>有效算力 0.191–0.302 PF/顆；每層延遲 14.8–158 µs</td><td>6</td><td class=l>R1 FP4：1.22 倍（2/3 點做得到）</td><td class=l>曲線夠擬合；參數絕對值受 MTP 未知影響，分不出來</td></tr>
+<tr><td class=l>H100</td><td class=l>η_d 4.29%（以 perf 峰值 1.979 PF 計；有效算力 0.085 PF/顆）；每層延遲 242 µs</td><td class=l>有效算力 0.013 PF/顆（η_d 0.68%，以 FP8 峰值 1.979 PF 計）；每層延遲 23 µs</td><td class=l>有效算力 0.013–0.021 PF/顆；每層延遲 6.39e-08–230 µs</td><td>6</td><td class=l>Qwen3.5 FP8：0.48 倍（3/3 點做得到）</td><td class=l>曲線夠擬合（擬合內殘差較大）；Qwen3.5 樣本外差約 2 倍</td></tr>
+<tr><td class=l>TPU v7</td><td class=l>借 GB300：η_d 3.58%（有效算力 0.165 PF/顆，以 FP8 4.614 PF 計）；每層延遲 161 µs</td><td class=l>有效算力 0.061 PF/顆（η_d 1.33%）；每層延遲 97 µs（兩點恰好解）</td><td class=l>下緣（T-F 夾具）0.021 PF/顆、85 µs；上緣無</td><td>2（＋6 夾具）</td><td class=l>兩點解預測 T-F：2.28 倍（夾具本身與發布值差約 2 倍，原因分不出）</td><td class=l>粗校準</td></tr>
+<tr><td class=l>VR200 NVL72</td><td class=l>沿用 GB300：η_d 3.58%；每層延遲 161 µs</td><td class=l>沒有同口徑點，維持沿用 GB300（Analogy）</td><td class=l>同 GB300 的區間（R1 FP8 擬合 η_d 5.76%–9.09%，以 FP8 峰值計）</td><td>0</td><td class=l>—；AgentX 同表實測 VR200÷GB300 每顆 1.83 倍，perf 預測 2.41–2.96 倍（各層級；條件不同）</td><td class=l>沒有資料（Analogy）</td></tr>
+<tr><td class=l>Trainium3</td><td class=l>不在 perf</td><td class=l>無 8K/1K 點，無法估</td><td class=l>—</td><td>0</td><td class=l>AgentX 同表實測 Trn3÷GB300 每顆 0.18–0.26 倍；P0-C 引擎（Sol）0.156 倍</td><td class=l>沒有資料</td></tr></table>
+<h2>每個點：實測與模型（每顆每秒 token）</h2>
+<p class=muted>模型（現值）＝<a href='20261212_calib_bench_文字資料庫_檢視.html#f-pred_tps'>pred_tps</a>；模型（擬合）＝R1 FP8 擬合組（不用 MTP）的參數；R1 FP4、Qwen3.5 的點對這組參數是樣本外。0＝SLO 做不到。</p>
+<table><tr><th class=l>點</th><th>每用戶 tok/s</th><th>實測</th><th>模型（現值）</th><th>模型÷實測（現值）</th><th>模型（擬合）</th><th>模型÷實測（擬合）</th><th class=l>綁定（現值）</th></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB300 NVL72｜45 tok/s/user</td><td>45</td><td>8,703</td><td>3,891.71</td><td>0.45</td><td>8,394.27</td><td>0.96</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB300 NVL72｜57 tok/s/user</td><td>57</td><td>8,552</td><td>2,308.32</td><td>0.27</td><td>7,903.93</td><td>0.92</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB300 NVL72｜71 tok/s/user</td><td>71</td><td>7,167</td><td>0</td><td>0.00</td><td>7,263.56</td><td>1.01</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB300 NVL72｜94 tok/s/user</td><td>94</td><td>5,667</td><td>0</td><td>0.00</td><td>6,011.62</td><td>1.06</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB300 NVL72｜97 tok/s/user</td><td>97</td><td>5,528</td><td>0</td><td>0.00</td><td>5,826.18</td><td>1.05</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB300 NVL72｜130 tok/s/user</td><td>130</td><td>3,404</td><td>0</td><td>0.00</td><td>3,323.71</td><td>0.98</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB200 NVL72｜54 tok/s/user</td><td>54</td><td>6,310</td><td>3,076.71</td><td>0.49</td><td>6,474.39</td><td>1.03</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB200 NVL72｜65 tok/s/user</td><td>65</td><td>6,057</td><td>1,182.3</td><td>0.20</td><td>6,088.14</td><td>1.01</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB200 NVL72｜77 tok/s/user</td><td>77</td><td>5,707</td><td>0</td><td>0.00</td><td>5,635.75</td><td>0.99</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB200 NVL72｜99 tok/s/user</td><td>99</td><td>4,759</td><td>0</td><td>0.00</td><td>4,709.25</td><td>0.99</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB200 NVL72｜100 tok/s/user</td><td>100</td><td>4,728</td><td>0</td><td>0.00</td><td>4,663.79</td><td>0.99</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜GB200 NVL72｜133 tok/s/user</td><td>133</td><td>2,941</td><td>0</td><td>0.00</td><td>2,964.59</td><td>1.01</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜H100｜45 tok/s/user</td><td>45</td><td>739</td><td>66.8094</td><td>0.09</td><td>531.801</td><td>0.72</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜H100｜54 tok/s/user</td><td>54</td><td>554</td><td>0</td><td>0.00</td><td>472.989</td><td>0.85</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜H100｜71 tok/s/user</td><td>71</td><td>281</td><td>0</td><td>0.00</td><td>355.369</td><td>1.26</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜H100｜77 tok/s/user</td><td>77</td><td>224</td><td>0</td><td>0.00</td><td>311.668</td><td>1.39</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜H100｜97 tok/s/user</td><td>97</td><td>154</td><td>0</td><td>0.00</td><td>156.901</td><td>1.02</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP8｜H100｜100 tok/s/user</td><td>100</td><td>149</td><td>0</td><td>0.00</td><td>132.394</td><td>0.89</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜93 tok/s/user</td><td>93</td><td>12,534</td><td>0</td><td>0.00</td><td>20,991</td><td>1.67</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜162 tok/s/user</td><td>162</td><td>5,394</td><td>0</td><td>0.00</td><td>9,136.22</td><td>1.69</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP4｜GB300 NVL72｜231 tok/s/user</td><td>231</td><td>1,065</td><td>0</td><td>0.00</td><td>0</td><td>0.00</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜93 tok/s/user</td><td>93</td><td>11,532</td><td>0</td><td>0.00</td><td>11,452.6</td><td>0.99</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜162 tok/s/user</td><td>162</td><td>4,192</td><td>0</td><td>0.00</td><td>6,265.98</td><td>1.49</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>DeepSeek-R1 8K/1K FP4｜GB200 NVL72｜231 tok/s/user</td><td>231</td><td>1,012</td><td>0</td><td>0.00</td><td>0</td><td>0.00</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜84 tok/s/user</td><td>84</td><td>11,097</td><td>0</td><td>0.00</td><td>22,145</td><td>2.00</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜121 tok/s/user</td><td>121</td><td>6,462</td><td>0</td><td>0.00</td><td>18,533.7</td><td>2.87</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜GB300 NVL72｜158 tok/s/user</td><td>158</td><td>3,579</td><td>0</td><td>0.00</td><td>13,686.3</td><td>3.82</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜H100｜84 tok/s/user</td><td>84</td><td>1,807</td><td>0</td><td>0.00</td><td>1,375.94</td><td>0.76</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜H100｜121 tok/s/user</td><td>121</td><td>1,378</td><td>0</td><td>0.00</td><td>854.087</td><td>0.62</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜H100｜158 tok/s/user</td><td>158</td><td>1,075</td><td>0</td><td>0.00</td><td>258.333</td><td>0.24</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜TPU v7 Ironwood｜20 tok/s/user</td><td>20</td><td>9,364</td><td>17,392.6</td><td>1.86</td><td>9,364</td><td>1.00</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8｜TPU v7 Ironwood｜100 tok/s/user</td><td>100</td><td>1,857</td><td>0</td><td>0.00</td><td>1,857</td><td>1.00</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜104 tok/s/user</td><td>104</td><td>882</td><td>0</td><td>0.00</td><td>1,393.33</td><td>1.58</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜85 tok/s/user</td><td>85</td><td>1,444</td><td>0</td><td>0.00</td><td>3,507.88</td><td>2.43</td><td class=l>SLO 不可達</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜64 tok/s/user</td><td>64</td><td>2,180</td><td>6,587.42</td><td>3.02</td><td>5,609.54</td><td>2.57</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜42 tok/s/user</td><td>42</td><td>2,901</td><td>12,924</td><td>4.46</td><td>7,585.34</td><td>2.61</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜33 tok/s/user</td><td>33</td><td>3,675</td><td>14,926.5</td><td>4.06</td><td>8,335.07</td><td>2.27</td><td class=l>SLO（算力）</td></tr>
+<tr><td class=l>Qwen3.5-397B-A17B 8K/1K FP8（測試夾具，非發布值）｜TPU v7 Ironwood｜26 tok/s/user</td><td>26</td><td>3,706</td><td>16,310</td><td>4.40</td><td>8,896.75</td><td>2.40</td><td class=l>SLO（算力）</td></tr>
+</table>
+<h2>AgentX 同表跨晶片比值（GLM-5.3 FP4；含快取命中輸入；P90 互動度；與 8K/1K 口徑不同，不擬合）</h2><table><tr><th class=l>比值</th><th>值</th><th class=l>算式</th></tr>
+<tr><td class=l><a href='20261212_calib_bench_文字資料庫_檢視.html#f-agx_vr_over_gb300_meas'>agx_vr_over_gb300_meas</a><br><span class=muted>AgentX GLM-5.3 FP4 同表實測：VR200（203 tok/s/user）÷ GB300（199）每顆比</span></td><td>1.828</td><td class=l><code>ix_chip_tps[ixpt=agx_VR200_203] / ix_chip_tps[ixpt=agx_GB300_199]</code></td></tr>
+<tr><td class=l><a href='20261212_calib_bench_文字資料庫_檢視.html#f-agx_trn3_over_gb300_meas_hi'>agx_trn3_over_gb300_meas_hi</a><br><span class=muted>同表實測：Trainium3（144 tok/s/user）÷ GB300（168）每顆比；Trainium3 互動度較低，對它有利，所以是上緣</span></td><td>0.258</td><td class=l><code>ix_chip_tps[ixpt=agx_Trn3_144] / ix_chip_tps[ixpt=agx_GB300_168]</code></td></tr>
+<tr><td class=l><a href='20261212_calib_bench_文字資料庫_檢視.html#f-agx_trn3_over_gb300_meas_lo'>agx_trn3_over_gb300_meas_lo</a><br><span class=muted>同表實測：Trainium3（188）÷ GB300（168）每顆比；Trainium3 互動度較高，是下緣</span></td><td>0.178</td><td class=l><code>ix_chip_tps[ixpt=agx_Trn3_188] / ix_chip_tps[ixpt=agx_GB300_168]</code></td></tr>
+<tr><td class=l><a href='20261212_calib_bench_文字資料庫_檢視.html#f-p0c_trn3_over_gb300'>p0c_trn3_over_gb300</a><br><span class=muted>P0-C 引擎每顆比 Trainium3÷GB300（Sol）；只作並列</span></td><td>0.156</td><td class=l><code>p0c_engine_trn3_over_gb300</code></td></tr>
+<tr><td class=l>perf_vr_over_gb300[Luna]</td><td>2.408</td><td class=l><code>(perf.rack_tps[chip=VR200] / perf.gpus_per_rack[chip=VR200]) / (perf.rack_tps[chip=GB300] / perf.gpus_per_rack[chip=GB300])</code></td></tr>
+<tr><td class=l>perf_vr_over_gb300[Sol]</td><td>2.508</td><td class=l><code>(perf.rack_tps[chip=VR200] / perf.gpus_per_rack[chip=VR200]) / (perf.rack_tps[chip=GB300] / perf.gpus_per_rack[chip=GB300])</code></td></tr>
+<tr><td class=l>perf_vr_over_gb300[Terra]</td><td>2.500</td><td class=l><code>(perf.rack_tps[chip=VR200] / perf.gpus_per_rack[chip=VR200]) / (perf.rack_tps[chip=GB300] / perf.gpus_per_rack[chip=GB300])</code></td></tr>
+<tr><td class=l>perf_vr_over_gb300[Astra]</td><td>2.961</td><td class=l><code>(perf.rack_tps[chip=VR200] / perf.gpus_per_rack[chip=VR200]) / (perf.rack_tps[chip=GB300] / perf.gpus_per_rack[chip=GB300])</code></td></tr>
+</table>
+<h2>基準測試模型的架構輸入（data/inputs/calib_bench.csv）</h2><table><tr><th class=l>名稱</th><th class=l>資料集</th><th>值</th><th class=l>標記</th><th>低</th><th>高</th><th class=l>來源</th></tr>
+<tr><td class=l>bm_total_params</td><td class=l>r1_fp8</td><td>671</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C24（SRC_MOD_020；Calib 第 100 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_total_params</td><td class=l>q35_fp8</td><td>397</td><td class=l><span class="tag Interested-party">Interested-party（Alibaba）</span></td><td></td><td></td><td class=l>模型名稱 Qwen3.5-397B-A17B（docs/evidence/20261212_第0階段_P0-B/README.md I3；Google for Developers 2026-07-14 文章標題）</td></tr>
+<tr><td class=l>arch_active_params</td><td class=l>r1_fp8</td><td>37</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C25（SRC_MOD_021；Calib 第 101 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>arch_active_params</td><td class=l>q35_fp8</td><td>17</td><td class=l><span class="tag Interested-party">Interested-party（Alibaba）</span></td><td></td><td></td><td class=l>同上（名稱 A17B）</td></tr>
+<tr><td class=l>layers</td><td class=l>r1_fp8</td><td>61</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C26（SRC_MOD_022；Calib 第 102 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>layers</td><td class=l>q35_fp8</td><td>60</td><td class=l><span class="tag Assumed">Assumed</span></td><td>48</td><td>64</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>d_model</td><td class=l>r1_fp8</td><td>7,168</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C27（SRC_MOD_023；Calib 第 103 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>d_model</td><td class=l>q35_fp8</td><td>4,096</td><td class=l><span class="tag Assumed">Assumed</span></td><td>3072</td><td>6144</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bm_routed_total</td><td class=l>r1_fp8</td><td>256</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C28（SRC_MOD_024；Calib 第 104 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_routed_total</td><td class=l>q35_fp8</td><td>512</td><td class=l><span class="tag Assumed">Assumed</span></td><td>128</td><td>512</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>routed_experts</td><td class=l>r1_fp8</td><td>8</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C29（SRC_MOD_025；Calib 第 105 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>routed_experts</td><td class=l>q35_fp8</td><td>10</td><td class=l><span class="tag Assumed">Assumed</span></td><td>8</td><td>12</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bm_shared_experts</td><td class=l>r1_fp8</td><td>1</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C30（SRC_MOD_026；Calib 第 106 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_shared_experts</td><td class=l>q35_fp8</td><td>1</td><td class=l><span class="tag Assumed">Assumed</span></td><td>0</td><td>1</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bm_kv_bytes_layer</td><td class=l>r1_fp8</td><td>576</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C32（SRC_MOD_028；Calib 第 108 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_kv_bytes_layer</td><td class=l>q35_fp8</td><td>1,024</td><td class=l><span class="tag Assumed">Assumed</span></td><td>512</td><td>2048</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bm_kv_layers</td><td class=l>r1_fp8</td><td>61</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C26（SRC_MOD_022；Calib 第 108 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_kv_layers</td><td class=l>q35_fp8</td><td>15</td><td class=l><span class="tag Assumed">Assumed</span></td><td>12</td><td>60</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bm_attn_heads</td><td class=l>r1_fp8</td><td>128</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C53（SRC_MOD_049；Calib 第 109 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_attn_heads</td><td class=l>q35_fp8</td><td>32</td><td class=l><span class="tag Assumed">Assumed</span></td><td>16</td><td>64</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bm_qk_dim</td><td class=l>r1_fp8</td><td>192</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C54（SRC_MOD_050；Calib 第 109 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_qk_dim</td><td class=l>q35_fp8</td><td>256</td><td class=l><span class="tag Assumed">Assumed</span></td><td>128</td><td>256</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bm_v_dim</td><td class=l>r1_fp8</td><td>128</td><td class=l><span class="tag Verified">Verified</span></td><td></td><td></td><td class=l>v22.6 活頁簿 SRC_Model!C55（SRC_MOD_051；Calib 第 109 列引用）：HF config.json／arXiv 2412.19437</td></tr>
+<tr><td class=l>bm_v_dim</td><td class=l>q35_fp8</td><td>256</td><td class=l><span class="tag Assumed">Assumed</span></td><td>128</td><td>256</td><td class=l>建置代理記憶（未核）</td></tr>
+<tr><td class=l>bs_fp4</td><td class=l>r1_fp8</td><td>0</td><td class=l><span class="tag Interested-party">Interested-party（SemiAnalysis）</span></td><td></td><td></td><td class=l>evidence_inferencex.csv 各點的 compare 頁（頁面固定一種精度）</td></tr>
+<tr><td class=l>bs_fp4</td><td class=l>q35_fp8</td><td>0</td><td class=l><span class="tag Interested-party">Interested-party（SemiAnalysis）</span></td><td></td><td></td><td class=l>evidence_inferencex.csv 各點的 compare 頁（頁面固定一種精度）</td></tr>
+<tr><td class=l>isl</td><td class=l>r1_fp8</td><td>8,192</td><td class=l><span class="tag Interested-party">Interested-party（SemiAnalysis）</span></td><td></td><td></td><td class=l>InferenceX 8K/1K 固定長度測試（P1-X (a)：輸出占 1024／9216＝11.1%，TPU 原始檔 0.111 相符）</td></tr>
+<tr><td class=l>isl</td><td class=l>q35_fp8</td><td>8,192</td><td class=l><span class="tag Interested-party">Interested-party（SemiAnalysis）</span></td><td></td><td></td><td class=l>InferenceX 8K/1K 固定長度測試（P1-X (a)：輸出占 1024／9216＝11.1%，TPU 原始檔 0.111 相符）</td></tr>
+<tr><td class=l>osl</td><td class=l>r1_fp8</td><td>1,024</td><td class=l><span class="tag Interested-party">Interested-party（SemiAnalysis）</span></td><td></td><td></td><td class=l>同上</td></tr>
+<tr><td class=l>osl</td><td class=l>q35_fp8</td><td>1,024</td><td class=l><span class="tag Interested-party">Interested-party（SemiAnalysis）</span></td><td></td><td></td><td class=l>同上</td></tr>
+<tr><td class=l>full_attn_frac</td><td class=l>r1_fp8</td><td>1</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>表示法（Calib 第 108–109、136 列的 R1 寫法）</td></tr>
+<tr><td class=l>full_attn_frac</td><td class=l>q35_fp8</td><td>1</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>表示法（Calib 第 108–109、136 列的 R1 寫法）</td></tr>
+<tr><td class=l>full_attn_span</td><td class=l>r1_fp8</td><td>0</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>同上</td></tr>
+<tr><td class=l>full_attn_span</td><td class=l>q35_fp8</td><td>0</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>同上</td></tr>
+<tr><td class=l>other_compress</td><td class=l>r1_fp8</td><td>1</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>同上</td></tr>
+<tr><td class=l>other_compress</td><td class=l>q35_fp8</td><td>1</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>同上</td></tr>
+<tr><td class=l>other_window</td><td class=l>r1_fp8</td><td>0</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>同上</td></tr>
+<tr><td class=l>other_window</td><td class=l>q35_fp8</td><td>0</td><td class=l><span class="tag Derived">Derived</span></td><td></td><td></td><td class=l>同上</td></tr>
+</table>
+<p class=muted>R1 FP4 與 R1 FP8 用同一組架構值（表中省略）。Qwen3.5 的 Assumed 項：活頁簿與本機證據檔都沒有，本段不上網，值為建置代理對公開模型卡的記憶（未核），待補讀模型卡。</p>
+</body></html>

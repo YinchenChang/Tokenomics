@@ -1,0 +1,33 @@
+name,tier,value,unit,tag,low,high,source,date,note_zh
+sv_mtp_drafts,,3.0,tok,Analogy,1.0,5.0,v22.6 活頁簿 Serving!C6；來源欄：Analogy｜DeepSeek MTP；區間 1–5,,low／high 取自活頁簿說明欄文字「區間…」
+sv_draft_accept,,0.7,%,Interested-party,,,SRC_PERF_005（v22.6 活頁簿 Serving!C7；SRC 表 SRC_Perf!C9）：pytorch.org/blog/serving-deepseek-v4-on-gb300-with-sglang-…,2026-06-23,引用 SRC_PERF_005（MTP 草稿接受率（修正後））；SRC 來源等級 1、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+sv_hbm_reserve,,0.1,%,Assumed,0.05,0.2,v22.6 活頁簿 Serving!C9；來源欄：Assumed｜區間 5–20%,,low／high 取自活頁簿說明欄文字「區間…」
+sv_nonexp_hbm_cap,,0.2,%,Assumed,,,v22.6 活頁簿 Serving!C10；來源欄：Assumed｜超過時自動以注意力 TP 切分,,區間待補
+sv_exp_hbm_cap,,0.4,%,Assumed,,,v22.6 活頁簿 Serving!C11；來源欄：Assumed｜超過時自動加寬 EP,,區間待補
+sv_ep_bytes_per_elem,,3.0,B,Analogy,,,v22.6 活頁簿 Serving!C12；來源欄：Analogy｜FP8 dispatch 1 B＋BF16 combine 2 B,,區間待補
+sv_kv_read_eff,,0.7,%,Analogy,0.5,0.85,v22.6 活頁簿 Serving!C13；來源欄：Analogy｜區間 0.5–0.85,,low／high 取自活頁簿說明欄文字「區間…」
+sv_ep_link_eff,,0.7,%,Analogy,0.5,0.85,v22.6 活頁簿 Serving!C14；來源欄：Analogy｜區間 0.5–0.85,,low／high 取自活頁簿說明欄文字「區間…」
+sv_cache_load_tbs,,0.1,TB/s/GPU,Assumed,0.05,0.4,v22.6 活頁簿 Serving!C15；來源欄：Assumed｜主機記憶體／SSD 經 NIC 載入；區間 0.05–0.4。未計快取儲存成本,,low／high 取自活頁簿說明欄文字「區間…」
+sv_peak_case,,1.0,選擇,Decision,,,v22.6 活頁簿 Serving!C16；來源欄：Decision｜J2：基準 1,,
+sv_base_util,,0.6,%,Assumed,0.4,0.8,v22.6 活頁簿 Serving!C17；來源欄：Assumed｜J6：Andy 尚未給值，暫沿用 OpenAI v0.5 的 60%（區間 40–80%）。Unit_Cost 同時輸出 100% 版 ｜暫定、待證據（D13）；區間 0.4–0.8,,low／high 取自活頁簿說明欄文字「區間…」
+sv_prod_derate,,1.0,x,Assumed,0.7,1.0,v22.6 活頁簿 Serving!C18；來源欄：Assumed｜待 Andy 決定。基準測試為固定長度、穩態負載；生產環境另有長度變異、路由不均、故障。1.0＝不折減。作用：η_p、η_d 乘此值，每層延遲除以此值。第二來源（MLPerf、DeepSeek 自揭）目前均高於本模型，見 Calib H 節 ｜暫定、待證據（D13）；區間 0.7–1.0；基準 1.0 在區間端點（1.0＝主路徑不折減，折減改由 C28 表達；J3（第 2 批 2-2 段，v7.0；chat 端預設，可撤回）：C18 固定 1.0，不再作為折減入口；生產折減一律由 C28 `CTL_ProdDerate` 表達，情境 b_prod_derate 的輸入改為 CTL_ProdDerate）,,low／high 取自活頁簿說明欄文字「區間…」
+sv_slo_tps_terra,,67.4,tok/s,,,,v22.6 活頁簿 Serving!F21；來源欄：SLO 為兩個第三方量測商中位數的幾何平均（v10.2 E2）：Luna＝GPT-6 Luna √(116.5×61)＝84.3；Sol＝GPT-6.1 Sol √(50.7×37)＝43.3；Astra＝GPT-6 Astra √(52.1×32)＝40.8 tok/s。區間取兩家之中較低者到較高者（Luna 61–116.5、Sol 37–50.7、Astra 32–52.1）。Derived（第三方量測 Verified → 幾何平均）。兩家系統性相差 1.5–2 倍（AA 探測請求、OpenRouter 實際流量）。舊口徑 120／65／55（GPT-5.6 時代，S26）留作情境 slo_v10。首 token 時間 SLO（第 22 列）不改｜,,活頁簿標記欄為「SLO 為兩個第三方量測商中位數的幾何平均（v10.2 E2）：Luna＝GPT-6 Luna √(」，無法對應到單一標記，tag 留空；混合列：sv_slo_tps 為算式，本格在活頁簿為常數，以純量輸入 sv_slo_tps_terra 表示
+sv_ttft_max_s,Luna,2.0,s,Assumed,,,v22.6 活頁簿 Serving!C22；來源欄：Assumed｜,,區間待補
+sv_ttft_max_s,Sol,3.0,s,Assumed,,,v22.6 活頁簿 Serving!D22；來源欄：Assumed｜,,區間待補
+sv_ttft_max_s,Astra,5.0,s,Assumed,,,v22.6 活頁簿 Serving!E22；來源欄：Assumed｜,,區間待補
+sv_ttft_max_s,Terra,3.0,s,Assumed,,,v22.6 活頁簿 Serving!F22；來源欄：Assumed｜,,區間待補
+sv_isl,Luna,8192.0,tok,Assumed,,,v22.6 活頁簿 Serving!C23；來源欄：Assumed：Astra 用於長任務；上下文敏感度見 Sens_Perf｜,,區間待補
+sv_isl,Sol,16384.0,tok,Assumed,,,v22.6 活頁簿 Serving!D23；來源欄：Assumed：Astra 用於長任務；上下文敏感度見 Sens_Perf｜,,區間待補
+sv_isl,Astra,32768.0,tok,Assumed,,,v22.6 活頁簿 Serving!E23；來源欄：Assumed：Astra 用於長任務；上下文敏感度見 Sens_Perf｜,,區間待補
+sv_isl,Terra,16384.0,tok,Assumed,,,v22.6 活頁簿 Serving!F23；來源欄：Assumed：Astra 用於長任務；上下文敏感度見 Sens_Perf｜,,區間待補
+sv_osl,Luna,1024.0,tok,Assumed,,,v22.6 活頁簿 Serving!C24；來源欄：Assumed｜,,區間待補
+sv_osl,Sol,2048.0,tok,Assumed,,,v22.6 活頁簿 Serving!D24；來源欄：Assumed｜,,區間待補
+sv_osl,Astra,4096.0,tok,Assumed,,,v22.6 活頁簿 Serving!E24；來源欄：Assumed｜,,區間待補
+sv_osl,Terra,2048.0,tok,Assumed,,,v22.6 活頁簿 Serving!F24；來源欄：Assumed｜,,區間待補
+sv_prod_derate_x1,,0.85,x,Assumed,0.7,1.0,v22.6 活頁簿 Serving!C28；來源欄：Assumed｜v5.19 X1：只驅動 Interface G 節的 _Prod 並列輸出（Perf_Prod 第 50 列）；Serving!C18 維持 1.0（G0-11），不受影響。0.85＝C18 區間 0.7–1.0 的中點，不是估計值；Andy 日後給 C18 值時，本格可保留作並列情境 ｜暫定、待證據（D13）；區間 0.7–1.0（C18 區間的中點）；v6.1 起同時作為 Alloc_In C24 純利用率的生產折減（D13）,,low／high 取自活頁簿說明欄文字「區間…」
+sv_slo_aa_luna,,116.5,tok/s/user,Verified,,,SRC_PERF_066（SRC 表 v22.6 活頁簿 SRC_Perf!C70）：https://artificialanalysis.ai/models/gpt-6-luna/providers,2026-10,SRC_PERF_066（輸出速度（AA 中位）：GPT-6 Luna）為活頁簿算式 （Serving 頁） 的運算元；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+sv_slo_or_luna,,61.0,tok/s/user,Verified,,,SRC_PERF_067（SRC 表 v22.6 活頁簿 SRC_Perf!C71）：https://openrouter.ai/models/openai/gpt-6-luna,2026-10,SRC_PERF_067（輸出速度（OpenRouter P50）：GPT-6 Luna）為活頁簿算式 （Serving 頁） 的運算元；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+sv_slo_aa_sol,,50.7,tok/s/user,Verified,,,SRC_PERF_068（SRC 表 v22.6 活頁簿 SRC_Perf!C72）：https://artificialanalysis.ai/models/gpt-6-1-sol-medium/providers,2026-10,SRC_PERF_068（輸出速度（AA 中位）：GPT-6.1 Sol (medium)）為活頁簿算式 （Serving 頁） 的運算元；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+sv_slo_or_sol,,37.0,tok/s/user,Verified,,,SRC_PERF_069（SRC 表 v22.6 活頁簿 SRC_Perf!C73）：https://openrouter.ai/models/openai/gpt-6.1-sol,2026-10,SRC_PERF_069（輸出速度（OpenRouter P50）：GPT-6.1 Sol）為活頁簿算式 （Serving 頁） 的運算元；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+sv_slo_aa_astra,,52.1,tok/s/user,Verified,,,SRC_PERF_070（SRC 表 v22.6 活頁簿 SRC_Perf!C74）：https://artificialanalysis.ai/ko/models/gpt-6-astra-high/providers,2026-10,SRC_PERF_070（輸出速度（AA 中位）：GPT-6 Astra (high)）為活頁簿算式 （Serving 頁） 的運算元；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+sv_slo_or_astra,,32.0,tok/s/user,Verified,,,SRC_PERF_071（SRC 表 v22.6 活頁簿 SRC_Perf!C75）：https://openrouter.ai/models/openai/gpt-6-astra,2026-10,SRC_PERF_071（輸出速度（OpenRouter P50）：GPT-6 Astra）為活頁簿算式 （Serving 頁） 的運算元；SRC 來源等級 2、立場 中立、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）

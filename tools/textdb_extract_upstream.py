@@ -109,7 +109,6 @@ SPEC_RACK = dict(
         (50, "sr_ru_px_mult_hi", "x", "in", L_ONE("C")),
     ],
     operands=[
-        ("sr_peak_case", ("Serving", "C16"), "選擇", None),
         ("sr_hopper_ib_gbps", "SRC_HW_060", None, None),
         ("sr_vr200_gpu_kw", "SRC_HW_046", None, None),
         ("sr_hbm4_pj_per_bit", "SRC_HW_034", None, None),

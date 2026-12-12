@@ -30,7 +30,7 @@ cache_store,,,v22.6 Cache_Store 頁搬家（段 2D-2）：快取儲存成本；�
 rl_validate_step,,,強化學習單步驗證（段 3B）：INTELLECT-3、LlamaRL 405B、RollArt Qwen3-8B 代入 rl_compute 與 perf_batch 的同一組算式（@ 沿用），算每步 GPU 秒的預測 ÷ 實際與時間分解；另列「併發上限」對照；不讀橋接檔
 amortize,,,v22.6 Amortize 頁搬家（段 2E）：訓練攤提（自下而上、由上而下、下游預設 (c)、(d)）；讀 training、fleet_1gw、cache_store、cap_in、serving、price_frontier、unit_cost（段 2F 起；不讀橋接檔）
 harness,,,v22.6 Harness 頁搬家（段 2E）：每成功任務的 token、成本與營收；讀 workload、har_in、cap_in、cache_store、price_frontier、unit_cost（段 2F 起；不讀橋接檔）
-theory_rev,,theory_rev_bridge,v22.6 Theory_Rev 頁搬家（段 2F）：每 GW 理論營收、全成本與理論毛利率（單一層級滿載與 1 GW 參考機隊）；讀 perf、serving、price_frontier、amortize、fleet_1gw、dc_cost；讀 _Prod 複本頁與 Interface 的 IFW_* 列（未搬）的格凍結在 theory_rev_bridge
+theory_rev,,,v22.6 Theory_Rev 頁搬家（段 2F）：每 GW 理論營收、全成本與理論毛利率（單一層級滿載與 1 GW 參考機隊）；讀 perf、serving、price_frontier、amortize、fleet_1gw、dc_cost；第 90–107 列讀 _Prod 複本頁的列（段 2F 凍結）已在段 F2 整列搬到 theory_rev_prod，本模組沒有橋接
 cap_in_px,,,v22.6 Cap_In 頁「牌價回讀」的格（段 A）：只讀 cap_in 與 price_frontier 的公式格（段 2C 當時凍結）；排在 price_frontier 之後、alloc 之前；沒有輸入與橋接
 alloc,,,v22.6 Alloc 頁計算核心搬家（段 A）：需求 D、服務 GW、研發 GW 年、Q1／Q2、校準反推、支出路線、機隊口徑單價、研發世代組合、2025 單價與機隊損益兩平、token 路線對照、區間情境表、推論支出區間；讀 alloc_in、cap_in、cap_in_px、price_frontier、perf、dc_cost、training、serving、calib_v22、inputs_global；G、H、O、P 節未搬
 sens_perf,,,v22.6 Sens_Perf 頁搬家（段 E）：效能敏感度，16 個情境 × VR200、GB300（維度 spscn × hgen）；與 Perf 同一條公式的列以 @perf.名稱 沿用算式，上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、calib_v22、tech_registry、inputs_global、perf（Energy 與快取命中率）；情境改動的常數在 sens_perf.csv；不讀橋接檔
@@ -41,3 +41,7 @@ training_prod,,,v22.6 Training_Prod 頁搬家（段 F1）：Training 改讀 perf
 unit_cost_prod,,,v22.6 Unit_Cost_Prod 頁搬家（段 F1）：Unit_Cost 改讀 perf_prod（生產折減後的每 M token GPU 秒）的鏡像；鏈上的列以 @unit_cost.名稱 沿用算式，只覆寫讀 Perf_Prod 的兩個連結名稱；每 GPU 小時持有成本讀 unit_cost；沒有輸入與橋接
 cap_in_b,,,v22.6 Cap_In 頁 B 段（段 B）：讀 Alloc 核心的公式格（段 2C 當時凍結），加上第 268 列整列；讀 alloc、cap_in、cap_in_px、price_frontier 等；排在 alloc 之後；沒有輸入與橋接（仍等 _Prod 複本頁的格留在 cap_in_bridge）
 alloc_in_b,,,v22.6 Alloc_In 頁 κ 推導表中讀 Alloc、Sens_Perf 的格（段 B）：Alloc_In 排在 alloc 之前，這幾格讀 Alloc 的需求 token或 sens_perf 的每 token GPU 秒，所以另成排在後面的小模組；沒有輸入與橋接（讀 D37 的格仍在 alloc_in_bridge）
+fleet_1gw_prod,,,v22.6 Fleet_1GW_Prod 頁搬家（段 F2）：Fleet_1GW 改讀 perf_prod（生產折減後的每 GW 年產出）的鏡像；鏈上的列以 @fleet_1gw.名稱 沿用算式，只覆寫每 GW 年產出的連結名稱；鏈外的值讀 fleet_1gw；沒有輸入與橋接
+amortize_prod,,,v22.6 Amortize_Prod 頁搬家（段 F2）：Amortize 改讀 training_prod、unit_cost_prod、fleet_1gw_prod 的鏡像；算式文字與 amortize 相同，只把在 _Prod 鏈上的跨模組引用換成 _Prod 模組；Interface_Prod 第 60、69、78 列的研發計畫成本＝am_prog_cost；沒有輸入與橋接
+theory_rev_prod,,,v22.6 Theory_Rev_Prod 頁搬家（段 F2）：Theory_Rev 改讀 perf_prod、amortize_prod、fleet_1gw_prod 的鏡像；另含 Theory_Rev 第 90–107 列讀 _Prod 的列（IFW_*_Life 別名與自我檢查，段 2F 原凍結在 theory_rev_bridge，theory_rev 回頭讀本模組會成環，所以整列搬來）與 Interface 的 IFW_*_Life 列；沒有輸入與橋接
+alloc_prod,,,v22.6 Alloc 頁 H 節（生產折減下的付費產能比，第 114–116 列；段 F2）與 L1 上讀 _Prod 的名稱（機隊營收重解比、VR200 每 GW 付費 token 實際產出與營收）；讀 alloc、fleet_1gw、fleet_1gw_prod、theory_rev、theory_rev_prod、cap_in、cap_in_px、alloc_in；排在 alloc 與 _Prod 模組之後（alloc 不讀它）；沒有輸入與橋接

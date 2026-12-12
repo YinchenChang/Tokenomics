@@ -1,0 +1,396 @@
+name,tier,gen,cost,value,unit
+tr_tok_gw_year,Luna,H100,,101751709928.23613,M tok/年
+tr_tok_gw_year,Luna,GB200,,530271601514.3016,M tok/年
+tr_tok_gw_year,Luna,GB300,,686718616628.0691,M tok/年
+tr_tok_gw_year,Luna,VR200,,992959245135.968,M tok/年
+tr_tok_gw_year,Luna,RubinUltra,,1337651980795.5413,M tok/年
+tr_tok_gw_year,Sol,H100,,26792506585.94246,M tok/年
+tr_tok_gw_year,Sol,GB200,,134211447108.45006,M tok/年
+tr_tok_gw_year,Sol,GB300,,173916692578.3548,M tok/年
+tr_tok_gw_year,Sol,VR200,,262223800714.12625,M tok/年
+tr_tok_gw_year,Sol,RubinUltra,,357423824607.9457,M tok/年
+tr_tok_gw_year,Terra,H100,,40213711517.96987,M tok/年
+tr_tok_gw_year,Terra,GB200,,211980754517.27393,M tok/年
+tr_tok_gw_year,Terra,GB300,,274200855303.44785,M tok/年
+tr_tok_gw_year,Terra,VR200,,412852414176.19794,M tok/年
+tr_tok_gw_year,Terra,RubinUltra,,561541044579.0679,M tok/年
+tr_tok_gw_year,Astra,H100,,4922169701.519358,M tok/年
+tr_tok_gw_year,Astra,GB200,,26454520304.8426,M tok/年
+tr_tok_gw_year,Astra,GB300,,30467960042.79446,M tok/年
+tr_tok_gw_year,Astra,VR200,,55366124692.11152,M tok/年
+tr_tok_gw_year,Astra,RubinUltra,,78738073685.40242,M tok/年
+tr_tok_gw_util,Luna,H100,,61051025956.94167,M tok/年
+tr_tok_gw_util,Luna,GB200,,318162960908.58093,M tok/年
+tr_tok_gw_util,Luna,GB300,,412031169976.84143,M tok/年
+tr_tok_gw_util,Luna,VR200,,595775547081.5808,M tok/年
+tr_tok_gw_util,Luna,RubinUltra,,802591188477.3247,M tok/年
+tr_tok_gw_util,Sol,H100,,16075503951.565475,M tok/年
+tr_tok_gw_util,Sol,GB200,,80526868265.07004,M tok/年
+tr_tok_gw_util,Sol,GB300,,104350015547.01288,M tok/年
+tr_tok_gw_util,Sol,VR200,,157334280428.47574,M tok/年
+tr_tok_gw_util,Sol,RubinUltra,,214454294764.7674,M tok/年
+tr_tok_gw_util,Terra,H100,,24128226910.78192,M tok/年
+tr_tok_gw_util,Terra,GB200,,127188452710.36435,M tok/年
+tr_tok_gw_util,Terra,GB300,,164520513182.0687,M tok/年
+tr_tok_gw_util,Terra,VR200,,247711448505.71875,M tok/年
+tr_tok_gw_util,Terra,RubinUltra,,336924626747.44073,M tok/年
+tr_tok_gw_util,Astra,H100,,2953301820.9116144,M tok/年
+tr_tok_gw_util,Astra,GB200,,15872712182.90556,M tok/年
+tr_tok_gw_util,Astra,GB300,,18280776025.676674,M tok/年
+tr_tok_gw_util,Astra,VR200,,33219674815.26691,M tok/年
+tr_tok_gw_util,Astra,RubinUltra,,47242844211.24145,M tok/年
+tr_rev_gw,Luna,H100,,4.905789108006692,$B/年
+tr_rev_gw,Luna,GB200,,25.56616148100953,$B/年
+tr_rev_gw,Luna,GB300,,33.10899356969464,$B/年
+tr_rev_gw,Luna,VR200,,47.87387507215548,$B/年
+tr_rev_gw,Luna,RubinUltra,,64.49266083408904,$B/年
+tr_rev_gw,Sol,H100,,25.206390196054663,$B/年
+tr_rev_gw,Sol,GB200,,126.26612943962982,$B/年
+tr_rev_gw,Sol,GB300,,163.6208243777162,$B/年
+tr_rev_gw,Sol,VR200,,246.70015171184997,$B/年
+tr_rev_gw,Sol,RubinUltra,,336.2643341911553,$B/年
+tr_rev_gw,Terra,H100,,18.916529898053028,$B/年
+tr_rev_gw,Terra,GB200,,99.71574692492565,$B/年
+tr_rev_gw,Terra,GB300,,128.98408233474186,$B/年
+tr_rev_gw,Terra,VR200,,194.2057756284835,$B/年
+tr_rev_gw,Terra,RubinUltra,,264.14890736999354,$B/年
+tr_rev_gw,Astra,H100,,18.523109020757644,$B/年
+tr_rev_gw,Astra,GB200,,99.55365081118367,$B/年
+tr_rev_gw,Astra,GB300,,114.6570272330441,$B/年
+tr_rev_gw,Astra,VR200,,208.35380044135405,$B/年
+tr_rev_gw,Astra,RubinUltra,,296.3071188929064,$B/年
+tr_serve_cost,Luna,H100,Low,0.11125370710818495,$/M
+tr_serve_cost,Luna,H100,Base,0.1589546488521838,$/M
+tr_serve_cost,Luna,H100,High,0.24671771015265698,$/M
+tr_serve_cost,Luna,GB200,Low,0.02080157398777449,$/M
+tr_serve_cost,Luna,GB200,Base,0.027770845877405272,$/M
+tr_serve_cost,Luna,GB200,High,0.040950654330850156,$/M
+tr_serve_cost,Luna,GB300,Low,0.020480276569286804,$/M
+tr_serve_cost,Luna,GB300,Base,0.026448304123656216,$/M
+tr_serve_cost,Luna,GB300,High,0.0405401748485531,$/M
+tr_serve_cost,Luna,VR200,Low,0.015507720839098843,$/M
+tr_serve_cost,Luna,VR200,Base,0.020561357578777556,$/M
+tr_serve_cost,Luna,VR200,High,0.029843702010902678,$/M
+tr_serve_cost,Luna,RubinUltra,Low,0.01263570260691696,$/M
+tr_serve_cost,Luna,RubinUltra,Base,0.019198904033945616,$/M
+tr_serve_cost,Luna,RubinUltra,High,0.031195071123632474,$/M
+tr_serve_cost,Sol,H100,Low,0.42247368796599943,$/M
+tr_serve_cost,Sol,H100,Base,0.6036238049293741,$/M
+tr_serve_cost,Sol,H100,High,0.9369146842786199,$/M
+tr_serve_cost,Sol,GB200,Low,0.08213582534610504,$/M
+tr_serve_cost,Sol,GB200,Base,0.10966345347563272,$/M
+tr_serve_cost,Sol,GB200,High,0.16172181361288623,$/M
+tr_serve_cost,Sol,GB300,Low,0.08080835285186204,$/M
+tr_serve_cost,Sol,GB300,Base,0.10436418381019569,$/M
+tr_serve_cost,Sol,GB300,High,0.15998485942844615,$/M
+tr_serve_cost,Sol,VR200,Low,0.05864318022422194,$/M
+tr_serve_cost,Sol,VR200,Base,0.07776209385571253,$/M
+tr_serve_cost,Sol,VR200,High,0.1128790503441266,$/M
+tr_serve_cost,Sol,RubinUltra,Low,0.04717665566259856,$/M
+tr_serve_cost,Sol,RubinUltra,Base,0.07169405924319644,$/M
+tr_serve_cost,Sol,RubinUltra,High,0.11650677346935315,$/M
+tr_serve_cost,Terra,H100,Low,0.2814794451367303,$/M
+tr_serve_cost,Terra,H100,Base,0.4021720986551738,$/M
+tr_serve_cost,Terra,H100,High,0.6242297009160038,$/M
+tr_serve_cost,Terra,GB200,Low,0.05200948742058863,$/M
+tr_serve_cost,Terra,GB200,Base,0.06943913064067195,$/M
+tr_serve_cost,Terra,GB200,High,0.1024008750941162,$/M
+tr_serve_cost,Terra,GB300,Low,0.051261876655229244,$/M
+tr_serve_cost,Terra,GB300,Base,0.06620378750898898,$/M
+tr_serve_cost,Terra,GB300,High,0.10148503817613069,$/M
+tr_serve_cost,Terra,VR200,Low,0.03725845653367462,$/M
+tr_serve_cost,Terra,VR200,Base,0.049404329022590614,$/M
+tr_serve_cost,Terra,VR200,High,0.07171344573958656,$/M
+tr_serve_cost,Terra,RubinUltra,Low,0.03004410667676585,$/M
+tr_serve_cost,Terra,RubinUltra,Base,0.04565598162821954,$/M
+tr_serve_cost,Terra,RubinUltra,High,0.07419124183365307,$/M
+tr_serve_cost,Astra,H100,Low,2.2998494699656304,$/M
+tr_serve_cost,Astra,H100,Base,3.285929138254711,$/M
+tr_serve_cost,Astra,H100,High,5.100177813671953,$/M
+tr_serve_cost,Astra,GB200,Low,0.4169717387964652,$/M
+tr_serve_cost,Astra,GB200,Base,0.5566701525935833,$/M
+tr_serve_cost,Astra,GB200,High,0.8208582003917361,$/M
+tr_serve_cost,Astra,GB300,Low,0.46156075582816114,$/M
+tr_serve_cost,Astra,GB300,Base,0.5960673405780219,$/M
+tr_serve_cost,Astra,GB300,High,0.9136679861304535,$/M
+tr_serve_cost,Astra,VR200,Low,0.27821193459427923,$/M
+tr_serve_cost,Astra,VR200,Base,0.3688658683042802,$/M
+tr_serve_cost,Astra,VR200,High,0.5353758649996037,$/M
+tr_serve_cost,Astra,RubinUltra,Low,0.21483807154937562,$/M
+tr_serve_cost,Astra,RubinUltra,Base,0.3264083584228411,$/M
+tr_serve_cost,Astra,RubinUltra,High,0.5303356366664294,$/M
+tr_full_cost_bu,Luna,H100,Low,0.17387322865512173,$/M
+tr_full_cost_bu,Luna,H100,Base,0.24842541959280512,$/M
+tr_full_cost_bu,Luna,H100,High,0.38559102396311384,$/M
+tr_full_cost_bu,Luna,GB200,Low,0.024027083137472253,$/M
+tr_full_cost_bu,Luna,GB200,Base,0.032077579098428594,$/M
+tr_full_cost_bu,Luna,GB200,High,0.0473021242734422,$/M
+tr_full_cost_bu,Luna,GB300,Low,0.024665827295862756,$/M
+tr_full_cost_bu,Luna,GB300,Base,0.031854185108392025,$/M
+tr_full_cost_bu,Luna,GB300,High,0.04882753318623417,$/M
+tr_full_cost_bu,Luna,VR200,Low,0.0173346216624601,$/M
+tr_full_cost_bu,Luna,VR200,Base,0.022984022717489012,$/M
+tr_full_cost_bu,Luna,VR200,High,0.03336064635097228,$/M
+tr_full_cost_bu,Luna,RubinUltra,Low,0.013555191414956536,$/M
+tr_full_cost_bu,Luna,RubinUltra,Base,0.02059640094554671,$/M
+tr_full_cost_bu,Luna,RubinUltra,High,0.033466267424823136,$/M
+tr_full_cost_bu,Sol,H100,Low,0.6489681915521228,$/M
+tr_full_cost_bu,Sol,H100,Base,0.9272391457009485,$/M
+tr_full_cost_bu,Sol,H100,High,1.4392187820396165,$/M
+tr_full_cost_bu,Sol,GB200,Low,0.09599116795728374,$/M
+tr_full_cost_bu,Sol,GB200,Base,0.12816325042019094,$/M
+tr_full_cost_bu,Sol,GB200,High,0.1890048836818278,$/M
+tr_full_cost_bu,Sol,GB300,Low,0.09786685037009071,$/M
+tr_full_cost_bu,Sol,GB300,Base,0.12639622054467678,$/M
+tr_full_cost_bu,Sol,GB300,High,0.19376055368497086,$/M
+tr_full_cost_bu,Sol,VR200,Low,0.06565780095243538,$/M
+tr_full_cost_bu,Sol,VR200,Base,0.08706422831326815,$/M
+tr_full_cost_bu,Sol,VR200,High,0.12638281056600636,$/M
+tr_full_cost_bu,Sol,RubinUltra,Low,0.0508469454089634,$/M
+tr_full_cost_bu,Sol,RubinUltra,Base,0.07727239640225544,$/M
+tr_full_cost_bu,Sol,RubinUltra,High,0.12557262443279746,$/M
+tr_full_cost_bu,Terra,H100,Low,0.6903625942299811,$/M
+tr_full_cost_bu,Terra,H100,Base,0.9863843313341557,$/M
+tr_full_cost_bu,Terra,H100,High,1.5310229256657797,$/M
+tr_full_cost_bu,Terra,GB200,Low,0.07583693175182221,$/M
+tr_full_cost_bu,Terra,GB200,Base,0.10125378107594446,$/M
+tr_full_cost_bu,Terra,GB200,High,0.14932038127279065,$/M
+tr_full_cost_bu,Terra,GB300,Low,0.08095863929761576,$/M
+tr_full_cost_bu,Terra,GB300,Base,0.10455887503841901,$/M
+tr_full_cost_bu,Terra,GB300,High,0.16028440044974232,$/M
+tr_full_cost_bu,Terra,VR200,Low,0.049673624055081696,$/M
+tr_full_cost_bu,Terra,VR200,Base,0.06586816392854708,$/M
+tr_full_cost_bu,Terra,VR200,High,0.09561373227243378,$/M
+tr_full_cost_bu,Terra,RubinUltra,Low,0.03647460839906117,$/M
+tr_full_cost_bu,Terra,RubinUltra,Base,0.05542946252149262,$/M
+tr_full_cost_bu,Terra,RubinUltra,High,0.09007499332554585,$/M
+tr_full_cost_bu,Astra,H100,Low,4.399783076604196,$/M
+tr_full_cost_bu,Astra,H100,Base,6.286314220233608,$/M
+tr_full_cost_bu,Astra,H100,High,9.757267672099779,$/M
+tr_full_cost_bu,Astra,GB200,Low,0.5833358614352202,$/M
+tr_full_cost_bu,Astra,GB200,Base,0.7788012520579456,$/M
+tr_full_cost_bu,Astra,GB200,High,1.1484519771958601,$/M
+tr_full_cost_bu,Astra,GB300,Low,0.6536693720242143,$/M
+tr_full_cost_bu,Astra,GB300,Base,0.8441867358834341,$/M
+tr_full_cost_bu,Astra,GB300,High,1.2940415728281236,$/M
+tr_full_cost_bu,Astra,VR200,Low,0.3503846322831769,$/M
+tr_full_cost_bu,Astra,VR200,Base,0.4645745550713878,$/M
+tr_full_cost_bu,Astra,VR200,High,0.6743146390144481,$/M
+tr_full_cost_bu,Astra,RubinUltra,Low,0.2548214555293588,$/M
+tr_full_cost_bu,Astra,RubinUltra,Base,0.38717761971110054,$/M
+tr_full_cost_bu,Astra,RubinUltra,High,0.6290971582971693,$/M
+tr_fleet_rev_total,,H100,,4.20320429139283,$B/年
+tr_fleet_rev_total,,GB200,,22.136039286492984,$B/年
+tr_fleet_rev_total,,GB300,,26.66029239627715,$B/年
+tr_fleet_rev_total,,VR200,,44.88739393431042,$B/年
+tr_fleet_rev_total,,RubinUltra,,62.6348992348977,$B/年
+tr_rev_gw_life_luna,,H100,Low,4.905789108006692,$B/年
+tr_rev_gw_life_luna,,H100,Base,4.905789108006692,$B/年
+tr_rev_gw_life_luna,,H100,High,4.905789108006692,$B/年
+tr_rev_gw_life_luna,,GB200,Low,25.56616148100953,$B/年
+tr_rev_gw_life_luna,,GB200,Base,25.56616148100953,$B/年
+tr_rev_gw_life_luna,,GB200,High,25.56616148100953,$B/年
+tr_rev_gw_life_luna,,GB300,Low,33.10899356969464,$B/年
+tr_rev_gw_life_luna,,GB300,Base,33.10899356969464,$B/年
+tr_rev_gw_life_luna,,GB300,High,33.10899356969464,$B/年
+tr_rev_gw_life_luna,,VR200,Low,47.87387507215548,$B/年
+tr_rev_gw_life_luna,,VR200,Base,47.87387507215548,$B/年
+tr_rev_gw_life_luna,,VR200,High,47.87387507215548,$B/年
+tr_rev_gw_life_luna,,RubinUltra,Low,64.49266083408904,$B/年
+tr_rev_gw_life_luna,,RubinUltra,Base,64.49266083408904,$B/年
+tr_rev_gw_life_luna,,RubinUltra,High,64.49266083408904,$B/年
+tr_rev_gw_life_sol,,H100,Low,25.206390196054663,$B/年
+tr_rev_gw_life_sol,,H100,Base,25.206390196054663,$B/年
+tr_rev_gw_life_sol,,H100,High,25.206390196054663,$B/年
+tr_rev_gw_life_sol,,GB200,Low,126.26612943962982,$B/年
+tr_rev_gw_life_sol,,GB200,Base,126.26612943962982,$B/年
+tr_rev_gw_life_sol,,GB200,High,126.26612943962982,$B/年
+tr_rev_gw_life_sol,,GB300,Low,163.6208243777162,$B/年
+tr_rev_gw_life_sol,,GB300,Base,163.6208243777162,$B/年
+tr_rev_gw_life_sol,,GB300,High,163.6208243777162,$B/年
+tr_rev_gw_life_sol,,VR200,Low,246.70015171184997,$B/年
+tr_rev_gw_life_sol,,VR200,Base,246.70015171184997,$B/年
+tr_rev_gw_life_sol,,VR200,High,246.70015171184997,$B/年
+tr_rev_gw_life_sol,,RubinUltra,Low,336.2643341911553,$B/年
+tr_rev_gw_life_sol,,RubinUltra,Base,336.2643341911553,$B/年
+tr_rev_gw_life_sol,,RubinUltra,High,336.2643341911553,$B/年
+tr_rev_gw_life_astra,,H100,Low,18.523109020757644,$B/年
+tr_rev_gw_life_astra,,H100,Base,18.523109020757644,$B/年
+tr_rev_gw_life_astra,,H100,High,18.523109020757644,$B/年
+tr_rev_gw_life_astra,,GB200,Low,99.55365081118367,$B/年
+tr_rev_gw_life_astra,,GB200,Base,99.55365081118367,$B/年
+tr_rev_gw_life_astra,,GB200,High,99.55365081118367,$B/年
+tr_rev_gw_life_astra,,GB300,Low,114.6570272330441,$B/年
+tr_rev_gw_life_astra,,GB300,Base,114.6570272330441,$B/年
+tr_rev_gw_life_astra,,GB300,High,114.6570272330441,$B/年
+tr_rev_gw_life_astra,,VR200,Low,208.35380044135405,$B/年
+tr_rev_gw_life_astra,,VR200,Base,208.35380044135405,$B/年
+tr_rev_gw_life_astra,,VR200,High,208.35380044135405,$B/年
+tr_rev_gw_life_astra,,RubinUltra,Low,296.3071188929064,$B/年
+tr_rev_gw_life_astra,,RubinUltra,Base,296.3071188929064,$B/年
+tr_rev_gw_life_astra,,RubinUltra,High,296.3071188929064,$B/年
+tr_fleet_rev_life,,H100,Low,4.20320429139283,$B/年
+tr_fleet_rev_life,,H100,Base,4.20320429139283,$B/年
+tr_fleet_rev_life,,H100,High,4.20320429139283,$B/年
+tr_fleet_rev_life,,GB200,Low,22.136039286492984,$B/年
+tr_fleet_rev_life,,GB200,Base,22.136039286492984,$B/年
+tr_fleet_rev_life,,GB200,High,22.136039286492984,$B/年
+tr_fleet_rev_life,,GB300,Low,26.66029239627715,$B/年
+tr_fleet_rev_life,,GB300,Base,26.66029239627715,$B/年
+tr_fleet_rev_life,,GB300,High,26.66029239627715,$B/年
+tr_fleet_rev_life,,VR200,Low,44.88739393431042,$B/年
+tr_fleet_rev_life,,VR200,Base,44.88739393431042,$B/年
+tr_fleet_rev_life,,VR200,High,44.88739393431042,$B/年
+tr_fleet_rev_life,,RubinUltra,Low,62.6348992348977,$B/年
+tr_fleet_rev_life,,RubinUltra,Base,62.6348992348977,$B/年
+tr_fleet_rev_life,,RubinUltra,High,62.6348992348977,$B/年
+tr_chk_life_alias_luna,,H100,Low,0.0,旗標
+tr_chk_life_alias_luna,,H100,Base,0.0,旗標
+tr_chk_life_alias_luna,,H100,High,0.0,旗標
+tr_chk_life_alias_luna,,GB200,Low,0.0,旗標
+tr_chk_life_alias_luna,,GB200,Base,0.0,旗標
+tr_chk_life_alias_luna,,GB200,High,0.0,旗標
+tr_chk_life_alias_luna,,GB300,Low,0.0,旗標
+tr_chk_life_alias_luna,,GB300,Base,0.0,旗標
+tr_chk_life_alias_luna,,GB300,High,0.0,旗標
+tr_chk_life_alias_luna,,VR200,Low,0.0,旗標
+tr_chk_life_alias_luna,,VR200,Base,0.0,旗標
+tr_chk_life_alias_luna,,VR200,High,0.0,旗標
+tr_chk_life_alias_luna,,RubinUltra,Low,0.0,旗標
+tr_chk_life_alias_luna,,RubinUltra,Base,0.0,旗標
+tr_chk_life_alias_luna,,RubinUltra,High,0.0,旗標
+tr_chk_life_alias_sol,,H100,Low,0.0,旗標
+tr_chk_life_alias_sol,,H100,Base,0.0,旗標
+tr_chk_life_alias_sol,,H100,High,0.0,旗標
+tr_chk_life_alias_sol,,GB200,Low,0.0,旗標
+tr_chk_life_alias_sol,,GB200,Base,0.0,旗標
+tr_chk_life_alias_sol,,GB200,High,0.0,旗標
+tr_chk_life_alias_sol,,GB300,Low,0.0,旗標
+tr_chk_life_alias_sol,,GB300,Base,0.0,旗標
+tr_chk_life_alias_sol,,GB300,High,0.0,旗標
+tr_chk_life_alias_sol,,VR200,Low,0.0,旗標
+tr_chk_life_alias_sol,,VR200,Base,0.0,旗標
+tr_chk_life_alias_sol,,VR200,High,0.0,旗標
+tr_chk_life_alias_sol,,RubinUltra,Low,0.0,旗標
+tr_chk_life_alias_sol,,RubinUltra,Base,0.0,旗標
+tr_chk_life_alias_sol,,RubinUltra,High,0.0,旗標
+tr_chk_life_alias_astra,,H100,Low,0.0,旗標
+tr_chk_life_alias_astra,,H100,Base,0.0,旗標
+tr_chk_life_alias_astra,,H100,High,0.0,旗標
+tr_chk_life_alias_astra,,GB200,Low,0.0,旗標
+tr_chk_life_alias_astra,,GB200,Base,0.0,旗標
+tr_chk_life_alias_astra,,GB200,High,0.0,旗標
+tr_chk_life_alias_astra,,GB300,Low,0.0,旗標
+tr_chk_life_alias_astra,,GB300,Base,0.0,旗標
+tr_chk_life_alias_astra,,GB300,High,0.0,旗標
+tr_chk_life_alias_astra,,VR200,Low,0.0,旗標
+tr_chk_life_alias_astra,,VR200,Base,0.0,旗標
+tr_chk_life_alias_astra,,VR200,High,0.0,旗標
+tr_chk_life_alias_astra,,RubinUltra,Low,0.0,旗標
+tr_chk_life_alias_astra,,RubinUltra,Base,0.0,旗標
+tr_chk_life_alias_astra,,RubinUltra,High,0.0,旗標
+tr_chk_life_alias_fleet,,H100,Low,0.0,旗標
+tr_chk_life_alias_fleet,,H100,Base,0.0,旗標
+tr_chk_life_alias_fleet,,H100,High,0.0,旗標
+tr_chk_life_alias_fleet,,GB200,Low,0.0,旗標
+tr_chk_life_alias_fleet,,GB200,Base,0.0,旗標
+tr_chk_life_alias_fleet,,GB200,High,0.0,旗標
+tr_chk_life_alias_fleet,,GB300,Low,0.0,旗標
+tr_chk_life_alias_fleet,,GB300,Base,0.0,旗標
+tr_chk_life_alias_fleet,,GB300,High,0.0,旗標
+tr_chk_life_alias_fleet,,VR200,Low,0.0,旗標
+tr_chk_life_alias_fleet,,VR200,Base,0.0,旗標
+tr_chk_life_alias_fleet,,VR200,High,0.0,旗標
+tr_chk_life_alias_fleet,,RubinUltra,Low,0.0,旗標
+tr_chk_life_alias_fleet,,RubinUltra,Base,0.0,旗標
+tr_chk_life_alias_fleet,,RubinUltra,High,0.0,旗標
+tr_chk_prod_rev_luna,,H100,Low,0.0,旗標
+tr_chk_prod_rev_luna,,H100,Base,0.0,旗標
+tr_chk_prod_rev_luna,,H100,High,0.0,旗標
+tr_chk_prod_rev_luna,,GB200,Low,0.0,旗標
+tr_chk_prod_rev_luna,,GB200,Base,0.0,旗標
+tr_chk_prod_rev_luna,,GB200,High,0.0,旗標
+tr_chk_prod_rev_luna,,GB300,Low,0.0,旗標
+tr_chk_prod_rev_luna,,GB300,Base,0.0,旗標
+tr_chk_prod_rev_luna,,GB300,High,0.0,旗標
+tr_chk_prod_rev_luna,,VR200,Low,0.0,旗標
+tr_chk_prod_rev_luna,,VR200,Base,0.0,旗標
+tr_chk_prod_rev_luna,,VR200,High,0.0,旗標
+tr_chk_prod_rev_luna,,RubinUltra,Low,0.0,旗標
+tr_chk_prod_rev_luna,,RubinUltra,Base,0.0,旗標
+tr_chk_prod_rev_luna,,RubinUltra,High,0.0,旗標
+tr_chk_prod_rev_sol,,H100,Low,0.0,旗標
+tr_chk_prod_rev_sol,,H100,Base,0.0,旗標
+tr_chk_prod_rev_sol,,H100,High,0.0,旗標
+tr_chk_prod_rev_sol,,GB200,Low,0.0,旗標
+tr_chk_prod_rev_sol,,GB200,Base,0.0,旗標
+tr_chk_prod_rev_sol,,GB200,High,0.0,旗標
+tr_chk_prod_rev_sol,,GB300,Low,0.0,旗標
+tr_chk_prod_rev_sol,,GB300,Base,0.0,旗標
+tr_chk_prod_rev_sol,,GB300,High,0.0,旗標
+tr_chk_prod_rev_sol,,VR200,Low,0.0,旗標
+tr_chk_prod_rev_sol,,VR200,Base,0.0,旗標
+tr_chk_prod_rev_sol,,VR200,High,0.0,旗標
+tr_chk_prod_rev_sol,,RubinUltra,Low,0.0,旗標
+tr_chk_prod_rev_sol,,RubinUltra,Base,0.0,旗標
+tr_chk_prod_rev_sol,,RubinUltra,High,0.0,旗標
+tr_chk_prod_rev_astra,,H100,Low,0.0,旗標
+tr_chk_prod_rev_astra,,H100,Base,0.0,旗標
+tr_chk_prod_rev_astra,,H100,High,0.0,旗標
+tr_chk_prod_rev_astra,,GB200,Low,0.0,旗標
+tr_chk_prod_rev_astra,,GB200,Base,0.0,旗標
+tr_chk_prod_rev_astra,,GB200,High,0.0,旗標
+tr_chk_prod_rev_astra,,GB300,Low,0.0,旗標
+tr_chk_prod_rev_astra,,GB300,Base,0.0,旗標
+tr_chk_prod_rev_astra,,GB300,High,0.0,旗標
+tr_chk_prod_rev_astra,,VR200,Low,0.0,旗標
+tr_chk_prod_rev_astra,,VR200,Base,0.0,旗標
+tr_chk_prod_rev_astra,,VR200,High,0.0,旗標
+tr_chk_prod_rev_astra,,RubinUltra,Low,0.0,旗標
+tr_chk_prod_rev_astra,,RubinUltra,Base,0.0,旗標
+tr_chk_prod_rev_astra,,RubinUltra,High,0.0,旗標
+tr_chk_prod_front_luna,,H100,Low,0.0,旗標
+tr_chk_prod_front_luna,,H100,Base,0.0,旗標
+tr_chk_prod_front_luna,,H100,High,0.0,旗標
+tr_chk_prod_front_luna,,GB200,Low,0.0,旗標
+tr_chk_prod_front_luna,,GB200,Base,0.0,旗標
+tr_chk_prod_front_luna,,GB200,High,0.0,旗標
+tr_chk_prod_front_luna,,GB300,Low,0.0,旗標
+tr_chk_prod_front_luna,,GB300,Base,0.0,旗標
+tr_chk_prod_front_luna,,GB300,High,0.0,旗標
+tr_chk_prod_front_luna,,VR200,Low,0.0,旗標
+tr_chk_prod_front_luna,,VR200,Base,0.0,旗標
+tr_chk_prod_front_luna,,VR200,High,0.0,旗標
+tr_chk_prod_front_luna,,RubinUltra,Low,0.0,旗標
+tr_chk_prod_front_luna,,RubinUltra,Base,0.0,旗標
+tr_chk_prod_front_luna,,RubinUltra,High,0.0,旗標
+tr_chk_prod_front_sol,,H100,Low,0.0,旗標
+tr_chk_prod_front_sol,,H100,Base,0.0,旗標
+tr_chk_prod_front_sol,,H100,High,0.0,旗標
+tr_chk_prod_front_sol,,GB200,Low,0.0,旗標
+tr_chk_prod_front_sol,,GB200,Base,0.0,旗標
+tr_chk_prod_front_sol,,GB200,High,0.0,旗標
+tr_chk_prod_front_sol,,GB300,Low,0.0,旗標
+tr_chk_prod_front_sol,,GB300,Base,0.0,旗標
+tr_chk_prod_front_sol,,GB300,High,0.0,旗標
+tr_chk_prod_front_sol,,VR200,Low,0.0,旗標
+tr_chk_prod_front_sol,,VR200,Base,0.0,旗標
+tr_chk_prod_front_sol,,VR200,High,0.0,旗標
+tr_chk_prod_front_sol,,RubinUltra,Low,0.0,旗標
+tr_chk_prod_front_sol,,RubinUltra,Base,0.0,旗標
+tr_chk_prod_front_sol,,RubinUltra,High,0.0,旗標
+tr_chk_prod_front_astra,,H100,Low,0.0,旗標
+tr_chk_prod_front_astra,,H100,Base,0.0,旗標
+tr_chk_prod_front_astra,,H100,High,0.0,旗標
+tr_chk_prod_front_astra,,GB200,Low,0.0,旗標
+tr_chk_prod_front_astra,,GB200,Base,0.0,旗標
+tr_chk_prod_front_astra,,GB200,High,0.0,旗標
+tr_chk_prod_front_astra,,GB300,Low,0.0,旗標
+tr_chk_prod_front_astra,,GB300,Base,0.0,旗標
+tr_chk_prod_front_astra,,GB300,High,0.0,旗標
+tr_chk_prod_front_astra,,VR200,Low,0.0,旗標
+tr_chk_prod_front_astra,,VR200,Base,0.0,旗標
+tr_chk_prod_front_astra,,VR200,High,0.0,旗標
+tr_chk_prod_front_astra,,RubinUltra,Low,0.0,旗標
+tr_chk_prod_front_astra,,RubinUltra,Base,0.0,旗標
+tr_chk_prod_front_astra,,RubinUltra,High,0.0,旗標

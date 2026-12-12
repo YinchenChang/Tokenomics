@@ -889,216 +889,216 @@ theory_rev,Theory_Rev,D77,,,label,dims:task:rchat
 theory_rev,Theory_Rev,E77,,,label,dims:task:agent1
 theory_rev,Theory_Rev,F77,,,label,dims:task:multiagent
 theory_rev,Theory_Rev,G77,,,label,dims:task:coding
-theory_rev,Theory_Rev,C90,tr_rev_gw_life_luna,gen=H100;cost=Low,bridge,Interface!C236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D90,tr_rev_gw_life_luna,gen=H100;cost=Base,bridge,Interface!D236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E90,tr_rev_gw_life_luna,gen=H100;cost=High,bridge,Interface!E236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F90,tr_rev_gw_life_luna,gen=GB200;cost=Low,bridge,Interface!F236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G90,tr_rev_gw_life_luna,gen=GB200;cost=Base,bridge,Interface!G236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H90,tr_rev_gw_life_luna,gen=GB200;cost=High,bridge,Interface!H236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I90,tr_rev_gw_life_luna,gen=GB300;cost=Low,bridge,Interface!I236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J90,tr_rev_gw_life_luna,gen=GB300;cost=Base,bridge,Interface!J236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K90,tr_rev_gw_life_luna,gen=GB300;cost=High,bridge,Interface!K236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L90,tr_rev_gw_life_luna,gen=VR200;cost=Low,bridge,Interface!L236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M90,tr_rev_gw_life_luna,gen=VR200;cost=Base,bridge,Interface!M236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N90,tr_rev_gw_life_luna,gen=VR200;cost=High,bridge,Interface!N236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O90,tr_rev_gw_life_luna,gen=RubinUltra;cost=Low,bridge,Interface!O236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P90,tr_rev_gw_life_luna,gen=RubinUltra;cost=Base,bridge,Interface!P236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q90,tr_rev_gw_life_luna,gen=RubinUltra;cost=High,bridge,Interface!Q236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C91,tr_rev_gw_life_sol,gen=H100;cost=Low,bridge,Interface!C241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D91,tr_rev_gw_life_sol,gen=H100;cost=Base,bridge,Interface!D241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E91,tr_rev_gw_life_sol,gen=H100;cost=High,bridge,Interface!E241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F91,tr_rev_gw_life_sol,gen=GB200;cost=Low,bridge,Interface!F241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G91,tr_rev_gw_life_sol,gen=GB200;cost=Base,bridge,Interface!G241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H91,tr_rev_gw_life_sol,gen=GB200;cost=High,bridge,Interface!H241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I91,tr_rev_gw_life_sol,gen=GB300;cost=Low,bridge,Interface!I241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J91,tr_rev_gw_life_sol,gen=GB300;cost=Base,bridge,Interface!J241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K91,tr_rev_gw_life_sol,gen=GB300;cost=High,bridge,Interface!K241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L91,tr_rev_gw_life_sol,gen=VR200;cost=Low,bridge,Interface!L241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M91,tr_rev_gw_life_sol,gen=VR200;cost=Base,bridge,Interface!M241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N91,tr_rev_gw_life_sol,gen=VR200;cost=High,bridge,Interface!N241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O91,tr_rev_gw_life_sol,gen=RubinUltra;cost=Low,bridge,Interface!O241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P91,tr_rev_gw_life_sol,gen=RubinUltra;cost=Base,bridge,Interface!P241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q91,tr_rev_gw_life_sol,gen=RubinUltra;cost=High,bridge,Interface!Q241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C92,tr_rev_gw_life_astra,gen=H100;cost=Low,bridge,Interface!C246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D92,tr_rev_gw_life_astra,gen=H100;cost=Base,bridge,Interface!D246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E92,tr_rev_gw_life_astra,gen=H100;cost=High,bridge,Interface!E246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F92,tr_rev_gw_life_astra,gen=GB200;cost=Low,bridge,Interface!F246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G92,tr_rev_gw_life_astra,gen=GB200;cost=Base,bridge,Interface!G246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H92,tr_rev_gw_life_astra,gen=GB200;cost=High,bridge,Interface!H246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I92,tr_rev_gw_life_astra,gen=GB300;cost=Low,bridge,Interface!I246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J92,tr_rev_gw_life_astra,gen=GB300;cost=Base,bridge,Interface!J246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K92,tr_rev_gw_life_astra,gen=GB300;cost=High,bridge,Interface!K246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L92,tr_rev_gw_life_astra,gen=VR200;cost=Low,bridge,Interface!L246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M92,tr_rev_gw_life_astra,gen=VR200;cost=Base,bridge,Interface!M246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N92,tr_rev_gw_life_astra,gen=VR200;cost=High,bridge,Interface!N246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O92,tr_rev_gw_life_astra,gen=RubinUltra;cost=Low,bridge,Interface!O246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P92,tr_rev_gw_life_astra,gen=RubinUltra;cost=Base,bridge,Interface!P246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q92,tr_rev_gw_life_astra,gen=RubinUltra;cost=High,bridge,Interface!Q246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C93,tr_fleet_rev_life,gen=H100;cost=Low,bridge,Interface!C251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D93,tr_fleet_rev_life,gen=H100;cost=Base,bridge,Interface!D251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E93,tr_fleet_rev_life,gen=H100;cost=High,bridge,Interface!E251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F93,tr_fleet_rev_life,gen=GB200;cost=Low,bridge,Interface!F251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G93,tr_fleet_rev_life,gen=GB200;cost=Base,bridge,Interface!G251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H93,tr_fleet_rev_life,gen=GB200;cost=High,bridge,Interface!H251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I93,tr_fleet_rev_life,gen=GB300;cost=Low,bridge,Interface!I251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J93,tr_fleet_rev_life,gen=GB300;cost=Base,bridge,Interface!J251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K93,tr_fleet_rev_life,gen=GB300;cost=High,bridge,Interface!K251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L93,tr_fleet_rev_life,gen=VR200;cost=Low,bridge,Interface!L251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M93,tr_fleet_rev_life,gen=VR200;cost=Base,bridge,Interface!M251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N93,tr_fleet_rev_life,gen=VR200;cost=High,bridge,Interface!N251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O93,tr_fleet_rev_life,gen=RubinUltra;cost=Low,bridge,Interface!O251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P93,tr_fleet_rev_life,gen=RubinUltra;cost=Base,bridge,Interface!P251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q93,tr_fleet_rev_life,gen=RubinUltra;cost=High,bridge,Interface!Q251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C96,tr_chk_life_alias_luna,gen=H100;cost=Low,bridge,Interface!C236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D96,tr_chk_life_alias_luna,gen=H100;cost=Base,bridge,Interface!D236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E96,tr_chk_life_alias_luna,gen=H100;cost=High,bridge,Interface!E236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F96,tr_chk_life_alias_luna,gen=GB200;cost=Low,bridge,Interface!F236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G96,tr_chk_life_alias_luna,gen=GB200;cost=Base,bridge,Interface!G236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H96,tr_chk_life_alias_luna,gen=GB200;cost=High,bridge,Interface!H236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I96,tr_chk_life_alias_luna,gen=GB300;cost=Low,bridge,Interface!I236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J96,tr_chk_life_alias_luna,gen=GB300;cost=Base,bridge,Interface!J236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K96,tr_chk_life_alias_luna,gen=GB300;cost=High,bridge,Interface!K236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L96,tr_chk_life_alias_luna,gen=VR200;cost=Low,bridge,Interface!L236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M96,tr_chk_life_alias_luna,gen=VR200;cost=Base,bridge,Interface!M236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N96,tr_chk_life_alias_luna,gen=VR200;cost=High,bridge,Interface!N236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O96,tr_chk_life_alias_luna,gen=RubinUltra;cost=Low,bridge,Interface!O236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P96,tr_chk_life_alias_luna,gen=RubinUltra;cost=Base,bridge,Interface!P236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q96,tr_chk_life_alias_luna,gen=RubinUltra;cost=High,bridge,Interface!Q236 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C97,tr_chk_life_alias_sol,gen=H100;cost=Low,bridge,Interface!C241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D97,tr_chk_life_alias_sol,gen=H100;cost=Base,bridge,Interface!D241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E97,tr_chk_life_alias_sol,gen=H100;cost=High,bridge,Interface!E241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F97,tr_chk_life_alias_sol,gen=GB200;cost=Low,bridge,Interface!F241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G97,tr_chk_life_alias_sol,gen=GB200;cost=Base,bridge,Interface!G241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H97,tr_chk_life_alias_sol,gen=GB200;cost=High,bridge,Interface!H241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I97,tr_chk_life_alias_sol,gen=GB300;cost=Low,bridge,Interface!I241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J97,tr_chk_life_alias_sol,gen=GB300;cost=Base,bridge,Interface!J241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K97,tr_chk_life_alias_sol,gen=GB300;cost=High,bridge,Interface!K241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L97,tr_chk_life_alias_sol,gen=VR200;cost=Low,bridge,Interface!L241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M97,tr_chk_life_alias_sol,gen=VR200;cost=Base,bridge,Interface!M241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N97,tr_chk_life_alias_sol,gen=VR200;cost=High,bridge,Interface!N241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O97,tr_chk_life_alias_sol,gen=RubinUltra;cost=Low,bridge,Interface!O241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P97,tr_chk_life_alias_sol,gen=RubinUltra;cost=Base,bridge,Interface!P241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q97,tr_chk_life_alias_sol,gen=RubinUltra;cost=High,bridge,Interface!Q241 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C98,tr_chk_life_alias_astra,gen=H100;cost=Low,bridge,Interface!C246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D98,tr_chk_life_alias_astra,gen=H100;cost=Base,bridge,Interface!D246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E98,tr_chk_life_alias_astra,gen=H100;cost=High,bridge,Interface!E246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F98,tr_chk_life_alias_astra,gen=GB200;cost=Low,bridge,Interface!F246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G98,tr_chk_life_alias_astra,gen=GB200;cost=Base,bridge,Interface!G246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H98,tr_chk_life_alias_astra,gen=GB200;cost=High,bridge,Interface!H246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I98,tr_chk_life_alias_astra,gen=GB300;cost=Low,bridge,Interface!I246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J98,tr_chk_life_alias_astra,gen=GB300;cost=Base,bridge,Interface!J246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K98,tr_chk_life_alias_astra,gen=GB300;cost=High,bridge,Interface!K246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L98,tr_chk_life_alias_astra,gen=VR200;cost=Low,bridge,Interface!L246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M98,tr_chk_life_alias_astra,gen=VR200;cost=Base,bridge,Interface!M246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N98,tr_chk_life_alias_astra,gen=VR200;cost=High,bridge,Interface!N246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O98,tr_chk_life_alias_astra,gen=RubinUltra;cost=Low,bridge,Interface!O246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P98,tr_chk_life_alias_astra,gen=RubinUltra;cost=Base,bridge,Interface!P246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q98,tr_chk_life_alias_astra,gen=RubinUltra;cost=High,bridge,Interface!Q246 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C99,tr_chk_life_alias_fleet,gen=H100;cost=Low,bridge,Interface!C251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D99,tr_chk_life_alias_fleet,gen=H100;cost=Base,bridge,Interface!D251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E99,tr_chk_life_alias_fleet,gen=H100;cost=High,bridge,Interface!E251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F99,tr_chk_life_alias_fleet,gen=GB200;cost=Low,bridge,Interface!F251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G99,tr_chk_life_alias_fleet,gen=GB200;cost=Base,bridge,Interface!G251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H99,tr_chk_life_alias_fleet,gen=GB200;cost=High,bridge,Interface!H251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I99,tr_chk_life_alias_fleet,gen=GB300;cost=Low,bridge,Interface!I251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J99,tr_chk_life_alias_fleet,gen=GB300;cost=Base,bridge,Interface!J251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K99,tr_chk_life_alias_fleet,gen=GB300;cost=High,bridge,Interface!K251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L99,tr_chk_life_alias_fleet,gen=VR200;cost=Low,bridge,Interface!L251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M99,tr_chk_life_alias_fleet,gen=VR200;cost=Base,bridge,Interface!M251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N99,tr_chk_life_alias_fleet,gen=VR200;cost=High,bridge,Interface!N251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O99,tr_chk_life_alias_fleet,gen=RubinUltra;cost=Low,bridge,Interface!O251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P99,tr_chk_life_alias_fleet,gen=RubinUltra;cost=Base,bridge,Interface!P251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q99,tr_chk_life_alias_fleet,gen=RubinUltra;cost=High,bridge,Interface!Q251 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C102,tr_chk_prod_rev_luna,gen=H100;cost=Low,bridge,Interface!C235 轉接到 Theory_Rev_Prod!C11：讀尚未搬家的頁 Theory_Rev_Prod（C11）
-theory_rev,Theory_Rev,D102,tr_chk_prod_rev_luna,gen=H100;cost=Base,bridge,Interface!D235 轉接到 Theory_Rev_Prod!D11：讀尚未搬家的頁 Theory_Rev_Prod（D11）
-theory_rev,Theory_Rev,E102,tr_chk_prod_rev_luna,gen=H100;cost=High,bridge,Interface!E235 轉接到 Theory_Rev_Prod!E11：讀尚未搬家的頁 Theory_Rev_Prod（E11）
-theory_rev,Theory_Rev,F102,tr_chk_prod_rev_luna,gen=GB200;cost=Low,bridge,Interface!F235 轉接到 Theory_Rev_Prod!F11：讀尚未搬家的頁 Theory_Rev_Prod（F11）
-theory_rev,Theory_Rev,G102,tr_chk_prod_rev_luna,gen=GB200;cost=Base,bridge,Interface!G235 轉接到 Theory_Rev_Prod!G11：讀尚未搬家的頁 Theory_Rev_Prod（G11）
-theory_rev,Theory_Rev,H102,tr_chk_prod_rev_luna,gen=GB200;cost=High,bridge,Interface!H235 轉接到 Theory_Rev_Prod!H11：讀尚未搬家的頁 Theory_Rev_Prod（H11）
-theory_rev,Theory_Rev,I102,tr_chk_prod_rev_luna,gen=GB300;cost=Low,bridge,Interface!I235 轉接到 Theory_Rev_Prod!I11：讀尚未搬家的頁 Theory_Rev_Prod（I11）
-theory_rev,Theory_Rev,J102,tr_chk_prod_rev_luna,gen=GB300;cost=Base,bridge,Interface!J235 轉接到 Theory_Rev_Prod!J11：讀尚未搬家的頁 Theory_Rev_Prod（J11）
-theory_rev,Theory_Rev,K102,tr_chk_prod_rev_luna,gen=GB300;cost=High,bridge,Interface!K235 轉接到 Theory_Rev_Prod!K11：讀尚未搬家的頁 Theory_Rev_Prod（K11）
-theory_rev,Theory_Rev,L102,tr_chk_prod_rev_luna,gen=VR200;cost=Low,bridge,Interface!L235 轉接到 Theory_Rev_Prod!L11：讀尚未搬家的頁 Theory_Rev_Prod（L11）
-theory_rev,Theory_Rev,M102,tr_chk_prod_rev_luna,gen=VR200;cost=Base,bridge,Interface!M235 轉接到 Theory_Rev_Prod!M11：讀尚未搬家的頁 Theory_Rev_Prod（M11）
-theory_rev,Theory_Rev,N102,tr_chk_prod_rev_luna,gen=VR200;cost=High,bridge,Interface!N235 轉接到 Theory_Rev_Prod!N11：讀尚未搬家的頁 Theory_Rev_Prod（N11）
-theory_rev,Theory_Rev,O102,tr_chk_prod_rev_luna,gen=RubinUltra;cost=Low,bridge,Interface!O235 轉接到 Theory_Rev_Prod!O11：讀尚未搬家的頁 Theory_Rev_Prod（O11）
-theory_rev,Theory_Rev,P102,tr_chk_prod_rev_luna,gen=RubinUltra;cost=Base,bridge,Interface!P235 轉接到 Theory_Rev_Prod!P11：讀尚未搬家的頁 Theory_Rev_Prod（P11）
-theory_rev,Theory_Rev,Q102,tr_chk_prod_rev_luna,gen=RubinUltra;cost=High,bridge,Interface!Q235 轉接到 Theory_Rev_Prod!Q11：讀尚未搬家的頁 Theory_Rev_Prod（Q11）
-theory_rev,Theory_Rev,C103,tr_chk_prod_rev_sol,gen=H100;cost=Low,bridge,Interface!C240 轉接到 Theory_Rev_Prod!C29：讀尚未搬家的頁 Theory_Rev_Prod（C29）
-theory_rev,Theory_Rev,D103,tr_chk_prod_rev_sol,gen=H100;cost=Base,bridge,Interface!D240 轉接到 Theory_Rev_Prod!D29：讀尚未搬家的頁 Theory_Rev_Prod（D29）
-theory_rev,Theory_Rev,E103,tr_chk_prod_rev_sol,gen=H100;cost=High,bridge,Interface!E240 轉接到 Theory_Rev_Prod!E29：讀尚未搬家的頁 Theory_Rev_Prod（E29）
-theory_rev,Theory_Rev,F103,tr_chk_prod_rev_sol,gen=GB200;cost=Low,bridge,Interface!F240 轉接到 Theory_Rev_Prod!F29：讀尚未搬家的頁 Theory_Rev_Prod（F29）
-theory_rev,Theory_Rev,G103,tr_chk_prod_rev_sol,gen=GB200;cost=Base,bridge,Interface!G240 轉接到 Theory_Rev_Prod!G29：讀尚未搬家的頁 Theory_Rev_Prod（G29）
-theory_rev,Theory_Rev,H103,tr_chk_prod_rev_sol,gen=GB200;cost=High,bridge,Interface!H240 轉接到 Theory_Rev_Prod!H29：讀尚未搬家的頁 Theory_Rev_Prod（H29）
-theory_rev,Theory_Rev,I103,tr_chk_prod_rev_sol,gen=GB300;cost=Low,bridge,Interface!I240 轉接到 Theory_Rev_Prod!I29：讀尚未搬家的頁 Theory_Rev_Prod（I29）
-theory_rev,Theory_Rev,J103,tr_chk_prod_rev_sol,gen=GB300;cost=Base,bridge,Interface!J240 轉接到 Theory_Rev_Prod!J29：讀尚未搬家的頁 Theory_Rev_Prod（J29）
-theory_rev,Theory_Rev,K103,tr_chk_prod_rev_sol,gen=GB300;cost=High,bridge,Interface!K240 轉接到 Theory_Rev_Prod!K29：讀尚未搬家的頁 Theory_Rev_Prod（K29）
-theory_rev,Theory_Rev,L103,tr_chk_prod_rev_sol,gen=VR200;cost=Low,bridge,Interface!L240 轉接到 Theory_Rev_Prod!L29：讀尚未搬家的頁 Theory_Rev_Prod（L29）
-theory_rev,Theory_Rev,M103,tr_chk_prod_rev_sol,gen=VR200;cost=Base,bridge,Interface!M240 轉接到 Theory_Rev_Prod!M29：讀尚未搬家的頁 Theory_Rev_Prod（M29）
-theory_rev,Theory_Rev,N103,tr_chk_prod_rev_sol,gen=VR200;cost=High,bridge,Interface!N240 轉接到 Theory_Rev_Prod!N29：讀尚未搬家的頁 Theory_Rev_Prod（N29）
-theory_rev,Theory_Rev,O103,tr_chk_prod_rev_sol,gen=RubinUltra;cost=Low,bridge,Interface!O240 轉接到 Theory_Rev_Prod!O29：讀尚未搬家的頁 Theory_Rev_Prod（O29）
-theory_rev,Theory_Rev,P103,tr_chk_prod_rev_sol,gen=RubinUltra;cost=Base,bridge,Interface!P240 轉接到 Theory_Rev_Prod!P29：讀尚未搬家的頁 Theory_Rev_Prod（P29）
-theory_rev,Theory_Rev,Q103,tr_chk_prod_rev_sol,gen=RubinUltra;cost=High,bridge,Interface!Q240 轉接到 Theory_Rev_Prod!Q29：讀尚未搬家的頁 Theory_Rev_Prod（Q29）
-theory_rev,Theory_Rev,C104,tr_chk_prod_rev_astra,gen=H100;cost=Low,bridge,Interface!C245 轉接到 Theory_Rev_Prod!C47：讀尚未搬家的頁 Theory_Rev_Prod（C47）
-theory_rev,Theory_Rev,D104,tr_chk_prod_rev_astra,gen=H100;cost=Base,bridge,Interface!D245 轉接到 Theory_Rev_Prod!D47：讀尚未搬家的頁 Theory_Rev_Prod（D47）
-theory_rev,Theory_Rev,E104,tr_chk_prod_rev_astra,gen=H100;cost=High,bridge,Interface!E245 轉接到 Theory_Rev_Prod!E47：讀尚未搬家的頁 Theory_Rev_Prod（E47）
-theory_rev,Theory_Rev,F104,tr_chk_prod_rev_astra,gen=GB200;cost=Low,bridge,Interface!F245 轉接到 Theory_Rev_Prod!F47：讀尚未搬家的頁 Theory_Rev_Prod（F47）
-theory_rev,Theory_Rev,G104,tr_chk_prod_rev_astra,gen=GB200;cost=Base,bridge,Interface!G245 轉接到 Theory_Rev_Prod!G47：讀尚未搬家的頁 Theory_Rev_Prod（G47）
-theory_rev,Theory_Rev,H104,tr_chk_prod_rev_astra,gen=GB200;cost=High,bridge,Interface!H245 轉接到 Theory_Rev_Prod!H47：讀尚未搬家的頁 Theory_Rev_Prod（H47）
-theory_rev,Theory_Rev,I104,tr_chk_prod_rev_astra,gen=GB300;cost=Low,bridge,Interface!I245 轉接到 Theory_Rev_Prod!I47：讀尚未搬家的頁 Theory_Rev_Prod（I47）
-theory_rev,Theory_Rev,J104,tr_chk_prod_rev_astra,gen=GB300;cost=Base,bridge,Interface!J245 轉接到 Theory_Rev_Prod!J47：讀尚未搬家的頁 Theory_Rev_Prod（J47）
-theory_rev,Theory_Rev,K104,tr_chk_prod_rev_astra,gen=GB300;cost=High,bridge,Interface!K245 轉接到 Theory_Rev_Prod!K47：讀尚未搬家的頁 Theory_Rev_Prod（K47）
-theory_rev,Theory_Rev,L104,tr_chk_prod_rev_astra,gen=VR200;cost=Low,bridge,Interface!L245 轉接到 Theory_Rev_Prod!L47：讀尚未搬家的頁 Theory_Rev_Prod（L47）
-theory_rev,Theory_Rev,M104,tr_chk_prod_rev_astra,gen=VR200;cost=Base,bridge,Interface!M245 轉接到 Theory_Rev_Prod!M47：讀尚未搬家的頁 Theory_Rev_Prod（M47）
-theory_rev,Theory_Rev,N104,tr_chk_prod_rev_astra,gen=VR200;cost=High,bridge,Interface!N245 轉接到 Theory_Rev_Prod!N47：讀尚未搬家的頁 Theory_Rev_Prod（N47）
-theory_rev,Theory_Rev,O104,tr_chk_prod_rev_astra,gen=RubinUltra;cost=Low,bridge,Interface!O245 轉接到 Theory_Rev_Prod!O47：讀尚未搬家的頁 Theory_Rev_Prod（O47）
-theory_rev,Theory_Rev,P104,tr_chk_prod_rev_astra,gen=RubinUltra;cost=Base,bridge,Interface!P245 轉接到 Theory_Rev_Prod!P47：讀尚未搬家的頁 Theory_Rev_Prod（P47）
-theory_rev,Theory_Rev,Q104,tr_chk_prod_rev_astra,gen=RubinUltra;cost=High,bridge,Interface!Q245 轉接到 Theory_Rev_Prod!Q47：讀尚未搬家的頁 Theory_Rev_Prod（Q47）
-theory_rev,Theory_Rev,C105,tr_chk_prod_front_luna,gen=H100;cost=Low,bridge,Interface!C255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D105,tr_chk_prod_front_luna,gen=H100;cost=Base,bridge,Interface!D255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E105,tr_chk_prod_front_luna,gen=H100;cost=High,bridge,Interface!E255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F105,tr_chk_prod_front_luna,gen=GB200;cost=Low,bridge,Interface!F255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G105,tr_chk_prod_front_luna,gen=GB200;cost=Base,bridge,Interface!G255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H105,tr_chk_prod_front_luna,gen=GB200;cost=High,bridge,Interface!H255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I105,tr_chk_prod_front_luna,gen=GB300;cost=Low,bridge,Interface!I255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J105,tr_chk_prod_front_luna,gen=GB300;cost=Base,bridge,Interface!J255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K105,tr_chk_prod_front_luna,gen=GB300;cost=High,bridge,Interface!K255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L105,tr_chk_prod_front_luna,gen=VR200;cost=Low,bridge,Interface!L255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M105,tr_chk_prod_front_luna,gen=VR200;cost=Base,bridge,Interface!M255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N105,tr_chk_prod_front_luna,gen=VR200;cost=High,bridge,Interface!N255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O105,tr_chk_prod_front_luna,gen=RubinUltra;cost=Low,bridge,Interface!O255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P105,tr_chk_prod_front_luna,gen=RubinUltra;cost=Base,bridge,Interface!P255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q105,tr_chk_prod_front_luna,gen=RubinUltra;cost=High,bridge,Interface!Q255 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C106,tr_chk_prod_front_sol,gen=H100;cost=Low,bridge,Interface!C260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D106,tr_chk_prod_front_sol,gen=H100;cost=Base,bridge,Interface!D260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E106,tr_chk_prod_front_sol,gen=H100;cost=High,bridge,Interface!E260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F106,tr_chk_prod_front_sol,gen=GB200;cost=Low,bridge,Interface!F260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G106,tr_chk_prod_front_sol,gen=GB200;cost=Base,bridge,Interface!G260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H106,tr_chk_prod_front_sol,gen=GB200;cost=High,bridge,Interface!H260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I106,tr_chk_prod_front_sol,gen=GB300;cost=Low,bridge,Interface!I260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J106,tr_chk_prod_front_sol,gen=GB300;cost=Base,bridge,Interface!J260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K106,tr_chk_prod_front_sol,gen=GB300;cost=High,bridge,Interface!K260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L106,tr_chk_prod_front_sol,gen=VR200;cost=Low,bridge,Interface!L260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M106,tr_chk_prod_front_sol,gen=VR200;cost=Base,bridge,Interface!M260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N106,tr_chk_prod_front_sol,gen=VR200;cost=High,bridge,Interface!N260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O106,tr_chk_prod_front_sol,gen=RubinUltra;cost=Low,bridge,Interface!O260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P106,tr_chk_prod_front_sol,gen=RubinUltra;cost=Base,bridge,Interface!P260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q106,tr_chk_prod_front_sol,gen=RubinUltra;cost=High,bridge,Interface!Q260 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,C107,tr_chk_prod_front_astra,gen=H100;cost=Low,bridge,Interface!C265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,D107,tr_chk_prod_front_astra,gen=H100;cost=Base,bridge,Interface!D265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,E107,tr_chk_prod_front_astra,gen=H100;cost=High,bridge,Interface!E265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,F107,tr_chk_prod_front_astra,gen=GB200;cost=Low,bridge,Interface!F265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,G107,tr_chk_prod_front_astra,gen=GB200;cost=Base,bridge,Interface!G265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,H107,tr_chk_prod_front_astra,gen=GB200;cost=High,bridge,Interface!H265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,I107,tr_chk_prod_front_astra,gen=GB300;cost=Low,bridge,Interface!I265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,J107,tr_chk_prod_front_astra,gen=GB300;cost=Base,bridge,Interface!J265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,K107,tr_chk_prod_front_astra,gen=GB300;cost=High,bridge,Interface!K265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,L107,tr_chk_prod_front_astra,gen=VR200;cost=Low,bridge,Interface!L265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,M107,tr_chk_prod_front_astra,gen=VR200;cost=Base,bridge,Interface!M265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,N107,tr_chk_prod_front_astra,gen=VR200;cost=High,bridge,Interface!N265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,O107,tr_chk_prod_front_astra,gen=RubinUltra;cost=Low,bridge,Interface!O265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,P107,tr_chk_prod_front_astra,gen=RubinUltra;cost=Base,bridge,Interface!P265 在 Interface 頁上另有運算（未搬）
-theory_rev,Theory_Rev,Q107,tr_chk_prod_front_astra,gen=RubinUltra;cost=High,bridge,Interface!Q265 在 Interface 頁上另有運算（未搬）
+theory_rev,Theory_Rev,C90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q90,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q91,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q92,,,moved,段 F2：改由 theory_rev_prod.tr_rev_gw_life_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q93,,,moved,段 F2：改由 theory_rev_prod.tr_fleet_rev_life 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q96,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q97,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q98,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q99,,,moved,段 F2：改由 theory_rev_prod.tr_chk_life_alias_fleet 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q102,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q103,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q104,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_rev_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q105,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_luna 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q106,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_sol 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,C107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,D107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,E107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,F107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,G107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,H107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,I107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,J107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,K107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,L107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,M107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,N107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,O107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,P107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
+theory_rev,Theory_Rev,Q107,,,moved,段 F2：改由 theory_rev_prod.tr_chk_prod_front_astra 算出（見 textdb_prodf2_cellmap.csv）
 theory_rev,Theory_Rev,C110,tr_tok_gw_util,gen=H100;tier=Terra,ok,
 theory_rev,Theory_Rev,D110,tr_tok_gw_util,gen=H100;tier=Terra,ok,重複格：算式同 C110
 theory_rev,Theory_Rev,E110,tr_tok_gw_util,gen=H100;tier=Terra,ok,重複格：算式同 C110

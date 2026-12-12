@@ -1,0 +1,10 @@
+name,dims,expr,unit,note_zh
+fl_paid_gw,,fleet_1gw.fl_paid_gw,GW,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Fleet_1GW_Prod 的公式寫成「Fleet_1GW!格」
+fl_tok_gw_year,"tier,gen",perf_prod.tok_gw_year,M tok/年,"v22.6 Fleet_1GW_Prod 的上游連結；覆寫（與主模組不同）：連結名稱：本頁讀 Perf_Prod 第 98 列（經 Interface_Prod 第 21、31、41 列與 Perf_Prod!C98:V98），主頁讀 Perf 第 98 列；主模組的寫法：where(gen == ""RubinUltra"", perf.tok_gw_year_ru, perf.tok_gw_year)"
+fl_servable,gen,@fleet_1gw.fl_servable,旗標,可服務。v22.6 Fleet_1GW_Prod 第 18 列；算式沿用 fleet_1gw.fl_servable（各欄公式與 Fleet_1GW 同列逐字相同，只有引用的頁名換成本頁或 Fleet_1GW）
+fl_paid_tok_total,gen,@fleet_1gw.fl_paid_tok_total,M tok/年,付費服務 token 總量。v22.6 Fleet_1GW_Prod 第 19 列；算式沿用 fleet_1gw.fl_paid_tok_total（各欄公式與 Fleet_1GW 同列逐字相同，只有引用的頁名換成本頁或 Fleet_1GW）
+fl_paid_tok,"tier,gen",@fleet_1gw.fl_paid_tok,M tok/年,Luna。v22.6 Fleet_1GW_Prod 第 21、24、27、55 列；算式沿用 fleet_1gw.fl_paid_tok（各欄公式與 Fleet_1GW 同列逐字相同，只有引用的頁名換成本頁或 Fleet_1GW）
+fl_reach,"tier,gen",@fleet_1gw.fl_reach,旗標,Luna。v22.6 Fleet_1GW_Prod 第 38、39、40、52 列；算式沿用 fleet_1gw.fl_reach（各欄公式與 Fleet_1GW 同列逐字相同，只有引用的頁名換成本頁或 Fleet_1GW）
+fl_paid_w_kept,gen,@fleet_1gw.fl_paid_w_kept,%,付費組合：保留層級的權重合計。v22.6 Fleet_1GW_Prod 第 41 列；算式沿用 fleet_1gw.fl_paid_w_kept（各欄公式與 Fleet_1GW 同列逐字相同，只有引用的頁名換成本頁或 Fleet_1GW）
+fl_free_w_kept,gen,@fleet_1gw.fl_free_w_kept,%,免費組合：保留層級的權重合計。v22.6 Fleet_1GW_Prod 第 42 列；算式沿用 fleet_1gw.fl_free_w_kept（各欄公式與 Fleet_1GW 同列逐字相同，只有引用的頁名換成本頁或 Fleet_1GW）
+fl_paid_w,"tier,gen",@fleet_1gw.fl_paid_w,%,Luna。v22.6 Fleet_1GW_Prod 第 44、45、46、53 列；算式沿用 fleet_1gw.fl_paid_w（各欄公式與 Fleet_1GW 同列逐字相同，只有引用的頁名換成本頁或 Fleet_1GW）

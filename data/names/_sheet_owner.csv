@@ -22,7 +22,7 @@ Fleet_1GW,fleet_1gw,段 2D-2（第 43 列排除層級文字未搬）；段 2F：
 Cache_Store,cache_store,段 2D-2；段 2F：Unit_Cost 第 8 列改讀 unit_cost，橋接檔移除
 Amortize,amortize,段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除
 Harness,harness,段 2E；段 2F：Unit_Cost 的格改讀 unit_cost，橋接檔移除
-Theory_Rev,theory_rev,段 2F（D、E 節與自我檢查列讀 _Prod 複本頁與 Interface 的 IFW_* 列，為凍結值，在 theory_rev_bridge）
+Theory_Rev,theory_rev,段 2F；段 F2：D、E 節與自我檢查列（第 90–107 列，讀 _Prod 複本頁）改成算式並搬到 theory_rev_prod，橋接檔移除
 Cap_In,cap_in_px,段 A（牌價回讀：只等 Price_Frontier 的凍結格改成算式）
 Alloc,alloc,段 A（A–F、I–L、N、Q 節與 O 節 4 個區間端點常數；G、H、O、P 節未搬）
 Sens_Perf,sens_perf,段 E（C:AH 共 32 欄＝16 情境 × VR200、GB300；沒有凍結格）
@@ -33,3 +33,8 @@ Training_Prod,training_prod,段 F1（Training 的生產折減鏡像；左半 300
 Unit_Cost_Prod,unit_cost_prod,段 F1（Unit_Cost 的生產折減鏡像；左半 240 格由算式算出，右半自我檢查副本 240 格以折減改回 Serving!C18 重算比對；沒有凍結格）
 Cap_In,cap_in_b,段 B（B 段：讀 Alloc 核心的凍結格改成算式；第 268 列整列由 cap_in 移來）
 Alloc_In,alloc_in_b,段 B（κ 推導表中讀 Alloc、Sens_Perf 的格改成算式）
+Fleet_1GW_Prod,fleet_1gw_prod,段 F2（Fleet_1GW 的生產折減鏡像；左半 240 格由算式算出，右半自我檢查副本 240 格以折減改回 Serving!C18 重算比對；沒有凍結格）
+Amortize_Prod,amortize_prod,段 F2（Amortize 的生產折減鏡像；左半 240 格由算式算出，右半自我檢查副本 240 格以折減改回 Serving!C18 重算比對；沒有凍結格）
+Theory_Rev_Prod,theory_rev_prod,段 F2（Theory_Rev 的生產折減鏡像；左半 255 格由算式算出，右半自我檢查副本 255 格以折減改回 Serving!C18 重算比對；第 90–96 列自我檢查 105 格由測試重算；沒有凍結格）
+Theory_Rev,theory_rev_prod,段 F2（第 90–93、96–99、102–107 列：讀 _Prod 的 IFW_*_Life 別名與自我檢查，由 theory_rev 的凍結值改成算式）
+Alloc,alloc_prod,段 F2（H 節第 114–116 列：生產折減下的付費產能比）

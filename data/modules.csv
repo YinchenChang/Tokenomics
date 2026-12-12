@@ -35,5 +35,9 @@ cap_in_px,,,v22.6 Cap_In 頁「牌價回讀」的格（段 A）：只讀 cap_in 
 alloc,,,v22.6 Alloc 頁計算核心搬家（段 A）：需求 D、服務 GW、研發 GW 年、Q1／Q2、校準反推、支出路線、機隊口徑單價、研發世代組合、2025 單價與機隊損益兩平、token 路線對照、區間情境表、推論支出區間；讀 alloc_in、cap_in、cap_in_px、price_frontier、perf、dc_cost、training、serving、calib_v22、inputs_global；G、H、O、P 節未搬
 sens_perf,,,v22.6 Sens_Perf 頁搬家（段 E）：效能敏感度，16 個情境 × VR200、GB300（維度 spscn × hgen）；與 Perf 同一條公式的列以 @perf.名稱 沿用算式，上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、calib_v22、tech_registry、inputs_global、perf（Energy 與快取命中率）；情境改動的常數在 sens_perf.csv；不讀橋接檔
 alloc_sens,,,v22.6 Alloc 頁 G 節（敏感度表）搬家（段 C）：15 個情境 × 情境列／檢查列（維度 alscn × alrow），服務世代四欄用 chip；輸入端點讀 alloc_in，核心的中間量讀 alloc；與核心同一條公式的欄以 @alloc.名稱 沿用算式；「全 GB200」「全 VR200」兩個情境的世代占比常數在 alloc_sens.csv；另含 L1 上讀 G 節的低／高端；不讀橋接檔；排在 alloc 之後
+perf_prod,,,v22.6 Perf_Prod 頁搬家（段 F1）：Perf 套上生產折減開關（CTL_ProdDerate＝serving.sv_prod_derate_x1）後的鏡像；鏈上的列以 @perf.名稱 沿用算式，只覆寫折減開關一列；鏈外的值讀 perf（Rubin Ultra 讀 _ru 名稱）；世代用 gen 五鍵；沒有輸入與橋接
+perf_batch_prod,,,v22.6 Perf_Batch_Prod 頁搬家（段 F1）：Perf_Batch 套上生產折減開關後的鏡像；鏈上的列以 @perf_batch.名稱 沿用算式，只覆寫折減開關一列；鏈外的值讀 perf_batch；沒有輸入與橋接
+training_prod,,,v22.6 Training_Prod 頁搬家（段 F1）：Training 改讀 perf_batch_prod（生產折減後的 rollout GPU 秒）的鏡像；鏈上的列以 @training.名稱 沿用算式，只覆寫讀 Perf_Batch_Prod 的兩個連結名稱；鏈外的值讀 training；沒有輸入與橋接
+unit_cost_prod,,,v22.6 Unit_Cost_Prod 頁搬家（段 F1）：Unit_Cost 改讀 perf_prod（生產折減後的每 M token GPU 秒）的鏡像；鏈上的列以 @unit_cost.名稱 沿用算式，只覆寫讀 Perf_Prod 的兩個連結名稱；每 GPU 小時持有成本讀 unit_cost；沒有輸入與橋接
 cap_in_b,,,v22.6 Cap_In 頁 B 段（段 B）：讀 Alloc 核心的公式格（段 2C 當時凍結），加上第 268 列整列；讀 alloc、cap_in、cap_in_px、price_frontier 等；排在 alloc 之後；沒有輸入與橋接（仍等 _Prod 複本頁的格留在 cap_in_bridge）
 alloc_in_b,,,v22.6 Alloc_In 頁 κ 推導表中讀 Alloc、Sens_Perf 的格（段 B）：Alloc_In 排在 alloc 之前，這幾格讀 Alloc 的需求 token或 sens_perf 的每 token GPU 秒，所以另成排在後面的小模組；沒有輸入與橋接（讀 D37 的格仍在 alloc_in_bridge）

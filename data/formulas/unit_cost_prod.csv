@@ -1,0 +1,6 @@
+name,dims,expr,unit,note_zh
+uc_gpu_hr_econ,"gen,cost",unit_cost.uc_gpu_hr_econ,$/GPU-hr,主頁的值（不在折減鏈上，不受折減影響），供沿用的算式以同名讀取；v22.6 Unit_Cost_Prod 的公式寫成「Unit_Cost!格」
+uc_gpu_s_fresh,"tier,gen",perf_prod.gpu_s_per_m_prefill,GPU-s,GPU 秒／M 新鮮 prefill。v22.6 Unit_Cost_Prod 第 13、26、39、52 列；覆寫（與主頁不同）：連結列：本頁讀 Perf_Prod 第 101 列，主頁讀 Perf 第 101 列
+uc_gpu_s_decode,"tier,gen",perf_prod.gpu_s_per_m_decode,GPU-s,GPU 秒／M decode。v22.6 Unit_Cost_Prod 第 15、28、41、54 列；覆寫（與主頁不同）：連結列：本頁讀 Perf_Prod 第 103 列，主頁讀 Perf 第 103 列
+uc_cost_fresh_econ_full,"tier,gen,cost",@unit_cost.uc_cost_fresh_econ_full,$/M,新鮮 prefill $/M — 經濟、100%。v22.6 Unit_Cost_Prod 第 16、29、42、55 列；算式沿用 unit_cost.uc_cost_fresh_econ_full（各欄公式與 Unit_Cost 同列逐字相同，只有引用的頁名換成本頁或 Unit_Cost）
+uc_cost_decode_econ_full,"tier,gen,cost",@unit_cost.uc_cost_decode_econ_full,$/M,decode。v22.6 Unit_Cost_Prod 第 18、31、44、57 列；算式沿用 unit_cost.uc_cost_decode_econ_full（各欄公式與 Unit_Cost 同列逐字相同，只有引用的頁名換成本頁或 Unit_Cost）

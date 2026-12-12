@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "ac263536d9a8c148e83bf0a0b6aa7552509c6b57",
+ "github_sha": "ac263536d9a8c148e83bf0a0b6aa7552509c6b57",
+ "ref": "refs/heads/claude/value-nonnv-eta8",
+ "event": "push",
+ "run_id": 48982894058,
+ "run_number": 1058,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 150659646438,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-12T14:15:21Z",
+   "completed_at": "2026-12-12T14:16:23Z",
+   "seconds": 62,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150659646740,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-12T14:22:42Z",
+   "completed_at": "2026-12-12T15:11:47Z",
+   "seconds": 2945,
+   "python": "3.11.18"
+  },
+  {
+   "id": 150681825114,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-12T15:15:04Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-12T15:15:16Z",
+ "errors": []
+}

@@ -24,6 +24,8 @@ sft_flops,"tier,gen",sft_flops_per_tok_g * 1e9 * sft_tokens * 1e12,FLOP,SFT FLOP
 sft_gpuh,"tier,gen",sft_flops / (train_peak_pf * 1e15 * mfu_pre * sft_mfu_coef * goodput) / 3600,GPU-hr,SFT GPU 小時；第 51 列
 rl_sample_isl,tier,rollout_ref_isl,tok,"RL 每樣本輸入；第 54 列（活頁簿讀 Perf_Batch 第 43 列，該列＝INDEX(Train_In!C32:F32,層級)，此處直接寫成 Train_In 輸入）"
 rl_sample_osl,tier,rollout_ref_osl,tok,"RL 每樣本輸出；第 55 列（活頁簿讀 Perf_Batch 第 44 列，該列＝INDEX(Train_In!C33:F33,層級)）"
+rl_rollout_out_tokens,tier,rl_tasks * grpo_group * rl_sample_osl * rl_epochs / 1e12,T,RL rollout 輸出 token＝題數 × 每題樣本數 × 每次輸出長度 × 輪數（段 1E，2026-12-12 起由下而上）。v22.6 倒推值（Train_In C34:F34）：Luna 2.36、Sol 2.36、Terra 2.36、Astra 9.6 T，2026-12-12 起停用；原 H34 說明：J9 由「VR200 上 RL ÷ 預訓練 GPU 小時約 Luna／Sol 0.3、Astra 1.0」反解，校準目標不是證據；Terra 原標 Assumed 區間 1.5–5 T。第 53 列
+rl_rollout_in_tokens,tier,rl_tasks * grpo_group * rl_sample_isl * rl_epochs / 1e12,T,RL rollout 輸入 token（每個樣本各算一次 prompt）＝題數 × 每題樣本數 × 每次輸入長度 × 輪數（段 1E 新增，顯示用）；prefill 實際每題只算一次，見 rl_prefill_fresh_t
 rl_samples,tier,rl_rollout_out_tokens * 1e12 / rl_sample_osl,個,RL 樣本數；第 56 列
 rl_prefill_fresh_t,tier,rl_samples * rl_sample_isl / grpo_group / 1e12,T,新鮮 prefill token（每題一次）；第 58 列
 rollout_eff,"gen,tier",rollout_eff_base * h_roll,%,rollout 效率（採用）；第 64 列
@@ -33,7 +35,9 @@ rl_trainer_tokens_t,tier,rl_samples * (rl_sample_isl + rl_sample_osl) / 1e12,T,t
 rl_trainer_attended,tier,"full_attn_frac * where(full_attn_span == 0, (rl_sample_isl + rl_sample_osl) / 2, min((rl_sample_isl + rl_sample_osl) / 2, full_attn_span)) + (1 - full_attn_frac) * ((rl_sample_isl + rl_sample_osl) / 2 / other_compress + other_window)",tok,trainer 平均被注意 token；第 68 列
 rl_trainer_flops_per_tok_g,"tier,gen",3 * (2 * active_params * 1e9 + attn_flops_per_tok * rl_trainer_attended) * h_flop / 1e9,GFLOP,trainer FLOPs/token；第 69 列｜活頁簿 W 欄：物理慣例：3＝前向 1＋反向 2（訓練 FLOPs＝3 × 前向），不外露
 rl_trainer_flops,"tier,gen",rl_trainer_flops_per_tok_g * 1e9 * rl_trainer_tokens_t * 1e12,FLOP,trainer FLOPs；第 70 列
-rl_trainer_gpuh,"tier,gen",rl_trainer_flops / (train_peak_pf * 1e15 * mfu_pre * rl_trainer_mfu_coef * goodput) / 3600,GPU-hr,trainer GPU 小時；第 72 列
+rl_trainer_gpuh_eff,"tier,gen",rl_trainer_flops / (train_peak_pf * 1e15 * mfu_pre * rl_trainer_mfu_coef * goodput) / 3600,GPU-hr,trainer 有效 GPU 小時（實際在算的時間）；即 v22.6 第 72 列的算式
+rl_trainer_gpuh,"tier,gen",rl_trainer_gpuh_eff / (1 - rl_trainer_idle_frac),GPU-hr,trainer 掛帳 GPU 小時＝有效小時 ÷（1 − 閒置比例）（段 1E：加入 trainer 等 rollout 資料的閒置）；第 72 列（v22.6 等於有效小時）
+rl_trainer_idle_gpuh,"tier,gen",rl_trainer_gpuh - rl_trainer_gpuh_eff,GPU-hr,其中：trainer 等資料的閒置 GPU 小時（段 1E 新增，顯示用）
 ref_model_fwd_on,,ref_model_fwd,,參考模型前向（0／1）；第 73 列（Train_In!C10 的單位「選擇」，Training 第 73 列無單位，故另列一個名稱）
 ref_fwd_gpuh,"tier,gen",ref_model_fwd_on * rl_trainer_gpuh / 3,GPU-hr,參考模型前向 GPU 小時（÷3＝訓練 FLOPs 折回前向）；第 74 列｜活頁簿 W 欄：物理慣例：÷3＝訓練 FLOPs 折回前向（前向 1＋反向 2），不外露；v15.0 B20 口徑：本列『推論型』標籤下以 trainer GPU 小時 ÷ 3（訓練 MFU 折回前向）計價，與第 97、100 列的 decode 計價不同口徑；基準為 0（Train_In C10＝0 關閉），保留不改（Decisions SL46-04）
 rl_gpuh,"tier,gen","where(isnum(rl_rollout_gpuh), rl_rollout_gpuh + rl_trainer_gpuh + ref_fwd_gpuh, ""SLO 不可達"")",GPU-hr,RL GPU 小時合計；第 75 列
@@ -41,6 +45,9 @@ rl_flops,"tier,gen",rl_rollout_flops + rl_trainer_flops * (1 + ref_model_fwd_on 
 rl_mfu,"tier,gen","where(isnum(rl_gpuh), rl_flops / (rl_gpuh * 3600 * train_peak_pf * 1e15), ""SLO 不可達"")",%,RL 有效 MFU（FLOPs ÷ GPU 小時 ÷ 訓練峰值）；第 77 列
 rl_over_pre_gpuh,"tier,gen","where(isnum(rl_gpuh), rl_gpuh / pre_gpuh, ""SLO 不可達"")",x,RL ÷ 預訓練（GPU 小時）；第 78 列
 rl_over_pre_flops,"tier,gen",rl_flops / pre_flops,x,RL ÷ 預訓練（FLOPs）；第 79 列｜活頁簿 W 欄：顯示用：C79:V79（RL ÷ 預訓練（FLOPs 口徑，TRN_RLRatioF）；與 GPU 小時口徑並列，對照 Grok 4 宣稱值）
+rl_rollout_over_trainer_gpuh,"tier,gen","where(isnum(rl_rollout_gpuh), rl_rollout_gpuh / rl_trainer_gpuh, ""SLO 不可達"")",x,"診斷：rollout ÷ trainer（GPU 小時；trainer 含閒置）（段 1E 新增）。外部證據：Olmo 3（arXiv 2512.13961）以 GPU 數 2.5 倍（20 節點推論 ÷ 8 節點訓練）、以算力約 5 倍（""approximately 5x as much for inference as for training""）；單一來源、非前緣模型"
+rl_rollout_over_trainer_flops,"tier,gen",rl_rollout_flops / rl_trainer_flops,x,診斷：rollout ÷ trainer（FLOPs）（段 1E 新增）。外部證據同上（Olmo 3 以算力約 5 倍）
+rl_env_cost_usd,"tier,gen","where(isnum(rl_gpuh), rl_gpuh * gpu_hr_cost_econ * rl_env_cost_frac_of_gpu, ""SLO 不可達"")",$,對照列：RL 環境 CPU 與沙盒成本＝RL GPU 小時 × 每 GPU 小時經濟成本 × 環境成本占 GPU 成本（段 1E 新增）。不進任何下游合計。用經濟成本（非會計）是因 P0-G 的 49–116 萬美元以經濟成本計；Sandman 原文以隨需牌價計
 teacher_tier_sel,tier,teacher_tier,,教師層級；第 82 列（Train_In!C36:F36 單位「選擇」，Training 第 82 列無單位，故另列一個名稱）
 teacher_tokens_t,tier,distill_out_tokens * 1e12 / rl_sample_osl * (rl_sample_isl + rl_sample_osl) / 1e12,T,教師評分 token（輸入＋輸出）；第 83 列
 teacher_gpu_s_per_m_prefill,"tier,gen","where(teacher_tier_sel == 1, pb_gpu_s_per_m_prefill[tier=Luna], where(teacher_tier_sel == 2, pb_gpu_s_per_m_prefill[tier=Sol], where(teacher_tier_sel == 3, pb_gpu_s_per_m_prefill[tier=Astra], where(teacher_tier_sel == 4, pb_gpu_s_per_m_prefill[tier=Terra], ""教師層級索引無效""))))",GPU-s/M,"教師 prefill GPU 秒／M；第 84 列（活頁簿 INDEX(Perf_Batch!C101:V101,4*(世代-1)+教師層級)；層級索引 1 Luna／2 Sol／3 Astra／4 Terra，計算器沒有依數值查表的函式，以巢狀 where 表達）"

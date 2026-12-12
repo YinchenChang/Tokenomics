@@ -1,0 +1,7 @@
+name,value,note_zh
+rl_tasks,,段 1E 新增；只進 rl_rollout_out_tokens／rl_rollout_in_tokens，基線模式下 rl_rollout_out_tokens 以 v22.6 輸入值覆寫，故不影響活頁簿列
+rl_epochs,,段 1E 新增；同上
+rl_trainer_idle_frac,0,段 1E 新增；v22.6 沒有 trainer 閒置項，等同閒置比例 0
+rl_env_cost_frac_of_gpu,,段 1E 新增；只進對照列 rl_env_cost_usd（不在活頁簿）
+rl_env_sandbox_vcpu,,段 1E 新增；對照輸入，不進任何算式
+rl_env_sandbox_mem_gib,,段 1E 新增；對照輸入，不進任何算式

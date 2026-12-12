@@ -1,0 +1,10 @@
+ext_name,name,select,note_zh
+IF_CostCache_Astra,uc_cost_cached_econ_full,tier=Astra,v22.6 Interface!C44:Q44（15 格）轉接到 Unit_Cost 的 uc_cost_cached_econ_full；15 欄＝世代 × 成本情境
+IF_CostCache_Luna,uc_cost_cached_econ_full,tier=Luna,v22.6 Interface!C24:Q24（15 格）轉接到 Unit_Cost 的 uc_cost_cached_econ_full；15 欄＝世代 × 成本情境
+IF_CostCache_Sol,uc_cost_cached_econ_full,tier=Sol,v22.6 Interface!C34:Q34（15 格）轉接到 Unit_Cost 的 uc_cost_cached_econ_full；15 欄＝世代 × 成本情境
+IF_CostDec_Astra,uc_cost_decode_econ_full,tier=Astra,v22.6 Interface!C45:Q45（15 格）轉接到 Unit_Cost 的 uc_cost_decode_econ_full；15 欄＝世代 × 成本情境
+IF_CostDec_Luna,uc_cost_decode_econ_full,tier=Luna,v22.6 Interface!C25:Q25（15 格）轉接到 Unit_Cost 的 uc_cost_decode_econ_full；15 欄＝世代 × 成本情境
+IF_CostDec_Sol,uc_cost_decode_econ_full,tier=Sol,v22.6 Interface!C35:Q35（15 格）轉接到 Unit_Cost 的 uc_cost_decode_econ_full；15 欄＝世代 × 成本情境
+IF_CostPre_Astra,uc_cost_fresh_econ_full,tier=Astra,v22.6 Interface!C43:Q43（15 格）轉接到 Unit_Cost 的 uc_cost_fresh_econ_full；15 欄＝世代 × 成本情境
+IF_CostPre_Luna,uc_cost_fresh_econ_full,tier=Luna,v22.6 Interface!C23:Q23（15 格）轉接到 Unit_Cost 的 uc_cost_fresh_econ_full；15 欄＝世代 × 成本情境
+IF_CostPre_Sol,uc_cost_fresh_econ_full,tier=Sol,v22.6 Interface!C33:Q33（15 格）轉接到 Unit_Cost 的 uc_cost_fresh_econ_full；15 欄＝世代 × 成本情境

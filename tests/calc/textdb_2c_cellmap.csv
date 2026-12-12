@@ -652,15 +652,15 @@ cap_in,Cap_In,E228,ci_r228_hi,,ok,
 cap_in,Cap_In,C229,ci_r229,,ok,
 cap_in,Cap_In,D229,ci_r229_lo,,ok,
 cap_in,Cap_In,E229,ci_r229_hi,,ok,
-cap_in,Cap_In,C232,ci_r232,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,D232,ci_r232_lo,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,E232,ci_r232_hi,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,C233,ci_r233,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,D233,ci_r233_lo,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,E233,ci_r233_hi,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,C234,ci_r234,,bridge,frozen｜讀到凍結格 C232（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,D234,ci_r234_lo,,bridge,frozen｜讀到凍結格 D232（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,E234,ci_r234_hi,,bridge,frozen｜讀到凍結格 E232（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,C232,ci_r232,,ok,
+cap_in,Cap_In,D232,ci_r232_lo,,ok,
+cap_in,Cap_In,E232,ci_r232_hi,,ok,
+cap_in,Cap_In,C233,ci_r233,,ok,
+cap_in,Cap_In,D233,ci_r233_lo,,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,E233,ci_r233_hi,,ok,
+cap_in,Cap_In,C234,ci_r234,,ok,
+cap_in,Cap_In,D234,ci_r234_lo,,bridge,frozen｜讀到凍結格 D233（讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Pric）
+cap_in,Cap_In,E234,ci_r234_hi,,ok,
 cap_in,Cap_In,C236,ci_r236,,ok,
 cap_in,Cap_In,D236,ci_r236_lo,,ok,
 cap_in,Cap_In,E236,ci_r236_hi,,ok,
@@ -679,9 +679,9 @@ cap_in,Cap_In,E241,ci_r241_hi,,bridge,B｜L1!D105 轉接到 Alloc!C158：讀尚�
 cap_in,Cap_In,C242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,D242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
 cap_in,Cap_In,E242,,,untranslated,B｜文字結果不能凍結為數值輸入｜計算器表達不了：計算器沒有對應的函式 TEXT()
-cap_in,Cap_In,C243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,D243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 D233（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,E243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 E233（計算器表達不了：計算器沒有對應的函式 LN()）
+cap_in,Cap_In,C243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 C241（L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158））
+cap_in,Cap_In,D243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 D233（讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Pric）
+cap_in,Cap_In,E243,,,untranslated,B｜文字結果不能凍結為數值輸入｜讀到凍結格 E241（L1!D105 轉接到 Alloc!C158：讀尚未搬家的頁 Alloc（C158））
 cap_in,Cap_In,C246,ci_r246,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
 cap_in,Cap_In,D246,ci_r246_lo,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（Y98）
 cap_in,Cap_In,E246,ci_r246_hi,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
@@ -782,9 +782,9 @@ cap_in,Cap_In,E304,ci_r304_hi,,ok,
 cap_in,Cap_In,C312,ci_r312,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D312,ci_r312_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,E312,ci_r312_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
-cap_in,Cap_In,C314,ci_r314,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,D314,ci_r314_lo,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,E314,ci_r314_hi,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C314,ci_r314,,ok,
+cap_in,Cap_In,D314,ci_r314_lo,,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,E314,ci_r314_hi,,ok,
 cap_in,Cap_In,C315,ci_r315,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D315,ci_r315_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,E315,ci_r315_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
@@ -798,7 +798,7 @@ cap_in,Cap_In,C326,,,untranslated,B｜文字結果不能凍結為數值輸入｜
 cap_in,Cap_In,C329,ci_r329,,ok,
 cap_in,Cap_In,D330,al_prodderate_lo,,ok,
 cap_in,Cap_In,E330,al_prodderate_hi,,ok,
-cap_in,Cap_In,C331,al_fleetgw25,,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C331,al_fleetgw25,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D331,al_fleetgw25_lo,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,E331,al_fleetgw25_hi,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,C332,ci_r332,,bridge,B｜讀尚未搬家的頁 Alloc（C123）
@@ -908,38 +908,38 @@ cap_in,Cap_In,C307,ci_r307,chip=H100,ok,
 cap_in,Cap_In,D307,ci_r307,chip=GB200,ok,
 cap_in,Cap_In,E307,ci_r307,chip=GB300,ok,
 cap_in,Cap_In,F307,ci_r307,chip=VR200,ok,
-cap_in,Cap_In,C308,ci_r308,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,D308,ci_r308,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,E308,ci_r308,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,F308,ci_r308,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,C309,ci_r309,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,D309,ci_r309,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,E309,ci_r309,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,F309,ci_r309,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,C310,ci_r310,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,D310,ci_r310,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,E310,ci_r310,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
-cap_in,Cap_In,F310,ci_r310,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 LN()
+cap_in,Cap_In,C308,ci_r308,chip=H100,ok,
+cap_in,Cap_In,D308,ci_r308,chip=GB200,ok,
+cap_in,Cap_In,E308,ci_r308,chip=GB300,ok,
+cap_in,Cap_In,F308,ci_r308,chip=VR200,ok,
+cap_in,Cap_In,C309,ci_r309,chip=H100,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,D309,ci_r309,chip=GB200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,E309,ci_r309,chip=GB300,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,F309,ci_r309,chip=VR200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C310,ci_r310,chip=H100,ok,
+cap_in,Cap_In,D310,ci_r310,chip=GB200,ok,
+cap_in,Cap_In,E310,ci_r310,chip=GB300,ok,
+cap_in,Cap_In,F310,ci_r310,chip=VR200,ok,
 cap_in,Cap_In,C311,ci_r311,chip=H100,bridge,B｜讀尚未搬家的頁 Alloc（C18）
 cap_in,Cap_In,D311,ci_r311,chip=GB200,bridge,B｜讀尚未搬家的頁 Alloc（D18）
 cap_in,Cap_In,E311,ci_r311,chip=GB300,bridge,B｜讀尚未搬家的頁 Alloc（E18）
 cap_in,Cap_In,F311,ci_r311,chip=VR200,bridge,B｜讀尚未搬家的頁 Alloc（F18）
-cap_in,Cap_In,C313,l1_ltotalv,chip=H100,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,D313,l1_ltotalv,chip=GB200,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,E313,l1_ltotalv,chip=GB300,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,F313,l1_ltotalv,chip=VR200,bridge,frozen｜讀到凍結格 C233（計算器表達不了：計算器沒有對應的函式 LN()）
-cap_in,Cap_In,C322,l1_ldiscgen,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,D322,l1_ldiscgen,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,E322,l1_ldiscgen,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,F322,l1_ldiscgen,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,C323,ci_r323,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,D323,ci_r323,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,E323,ci_r323,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,F323,ci_r323,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,C324,ci_r324,chip=H100,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,D324,ci_r324,chip=GB200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,E324,ci_r324,chip=GB300,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
-cap_in,Cap_In,F324,ci_r324,chip=VR200,bridge,frozen｜計算器表達不了：計算器沒有對應的函式 EXP()（只支援 EXP(a*LN(b)) → b ^ a）
+cap_in,Cap_In,C313,l1_ltotalv,chip=H100,ok,
+cap_in,Cap_In,D313,l1_ltotalv,chip=GB200,ok,
+cap_in,Cap_In,E313,l1_ltotalv,chip=GB300,ok,
+cap_in,Cap_In,F313,l1_ltotalv,chip=VR200,ok,
+cap_in,Cap_In,C322,l1_ldiscgen,chip=H100,ok,
+cap_in,Cap_In,D322,l1_ldiscgen,chip=GB200,ok,
+cap_in,Cap_In,E322,l1_ldiscgen,chip=GB300,ok,
+cap_in,Cap_In,F322,l1_ldiscgen,chip=VR200,ok,
+cap_in,Cap_In,C323,ci_r323,chip=H100,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,D323,ci_r323,chip=GB200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,E323,ci_r323,chip=GB300,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,F323,ci_r323,chip=VR200,bridge,frozen｜讀到凍結格 D228（Interface!C90 轉接到 Price_Frontier!C45：讀尚未搬家的頁 Price_Frontier（）
+cap_in,Cap_In,C324,ci_r324,chip=H100,ok,
+cap_in,Cap_In,D324,ci_r324,chip=GB200,ok,
+cap_in,Cap_In,E324,ci_r324,chip=GB300,ok,
+cap_in,Cap_In,F324,ci_r324,chip=VR200,ok,
 cap_in,Cap_In,C356,cap_tokgwpaidmix25,chip=H100,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,D356,cap_tokgwpaidmix25,chip=GB200,bridge,B｜讀尚未搬家的頁 Alloc（C123）
 cap_in,Cap_In,E356,cap_tokgwpaidmix25,chip=GB300,bridge,B｜讀尚未搬家的頁 Alloc（C123）

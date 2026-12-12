@@ -1,21 +1,48 @@
-"""讀輸入表與算式表、檢查、依相依順序計算、寫結果表（規格 v0.1 第 2–7 節）。"""
+"""讀輸入表與算式表、檢查、依相依順序計算、寫結果表（規格 v0.2 第 2–7 節）。
+
+v0.2（A 段）新增：輸入表選用欄（source2、label_zh、tag_note）、標記的括號說明與「／」雙標記、
+過渡標記（待證據、—）、跨維度加總 sum_over。"""
 import csv
 import glob
 import itertools
 import os
 import re
 
-from .expr import FUNCS, CalcError, dims_used, evaluate, parse, refs
+from .expr import FUNCS, CalcError, evaluate, parse, refs, required_dims
 
 INPUT_FIXED = ["name", "value", "unit", "tag", "low", "high",
                "source", "date", "note_zh"]
+OPTIONAL_COLS = ["source2", "label_zh", "tag_note"]  # 選用欄，不是維度（規格 v0.2 第 3.1 節）
 FORMULA_COLS = ["name", "dims", "expr", "unit", "note_zh"]
 TAGS = {"Verified", "Interested-party", "Analogy", "Assumed", "Derived",
         "Decision"}
 RANGE_TAGS = {"Analogy", "Assumed"}
+TRANSITIONAL_TAGS = {"待證據", "—"}  # 搬家期間的過渡值：只發警告（規格 v0.2 第 3.3 節）
+TAG_PAREN_RE = re.compile(r"^(.*?)\s*[（(](.*)[）)]\s*$")
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 BRIDGE_SOURCE_RE = re.compile(r"^v[0-9.]+ 活頁簿 [A-Za-z_0-9]+![A-Z]+[0-9]+")
 RESERVED = set(FUNCS)
+
+
+def parse_tag(text):
+    """標記文字 → (主標記清單, 錯誤訊息或 None, 是否為過渡值)。
+
+    允許：標準標記；標準標記＋括號說明（例 Interested-party（NVIDIA））；
+    以「／」連接的兩個標準標記（例 Derived／Assumed）；過渡值 待證據、—；空白。"""
+    t = (text or "").strip()
+    if not t:
+        return [], None, False
+    if t in TRANSITIONAL_TAGS:
+        return [], None, True
+    m = TAG_PAREN_RE.match(t)
+    core = m.group(1).strip() if m else t
+    parts = [p.strip() for p in core.split("／")]
+    if len(parts) > 2:
+        return [], f"tag {t!r} 最多兩個標記以「／」連接", False
+    bad = [p for p in parts if p not in TAGS]
+    if bad:
+        return [], f"tag {t!r} 不在規格清單（無法辨識 {bad}）", False
+    return parts, None, False
 
 
 def default_root():
@@ -102,7 +129,7 @@ class Model:
         if missing:
             self.errors.append(f"{rel}：缺欄位 {missing}")
             return
-        dimcols = [c for c in cols if c not in INPUT_FIXED]
+        dimcols = [c for c in cols if c not in INPUT_FIXED and c not in OPTIONAL_COLS]
         for d in dimcols:
             if d not in self.dim_keys:
                 self.errors.append(f"{rel}：欄位 {d} 不是已定義的維度（data/dims.csv）")
@@ -123,10 +150,13 @@ class Model:
                 self.errors.append(str(e))
                 continue
             tag = (r["tag"] or "").strip()
-            if tag and tag not in TAGS:
-                self.errors.append(f"{where}：tag {tag!r} 不在規格清單")
+            prim, terr, transitional = parse_tag(tag)
+            if terr:
+                self.errors.append(f"{where}：{terr}")
+            if transitional:
+                self.warnings.append(f"{where}：{name} tag 為過渡值 {tag!r}（--strict 不通過）")
             if bridge:
-                if tag != "Derived":
+                if prim != ["Derived"]:
                     self.errors.append(f"{where}：橋接表的 tag 必須是 Derived")
                 if not BRIDGE_SOURCE_RE.match(r["source"] or ""):
                     self.errors.append(f"{where}：橋接表 source 須寫「v<版> 活頁簿 <頁>!<格>」")
@@ -138,7 +168,7 @@ class Model:
                         _float(r[b], where)
                     except CalcError as e:
                         self.errors.append(str(e))
-            if tag in RANGE_TAGS and not ((r["low"] or "").strip() and (r["high"] or "").strip()):
+            if set(prim) & RANGE_TAGS and not ((r["low"] or "").strip() and (r["high"] or "").strip()):
                 self.warnings.append(f"{where}：{name} 為 {tag} 但缺 low/high")
             ent = self.inputs.setdefault(name, {"dims": dims, "unit": r["unit"], "cells": {}, "files": set()})
             ent["files"].add(rel)
@@ -153,6 +183,7 @@ class Model:
             row = dict(r)
             row["_where"] = where
             row["_value"] = val
+            row["_tags"] = prim
             ent["cells"][coords] = row
 
     def _check_input_coverage(self):
@@ -205,24 +236,35 @@ class Model:
     def _check_formulas(self):
         for name, f in self.formulas.items():
             where = f["where"]
+            bad = False
             for _, rn, sel in refs(f["ast"]):
                 if rn not in self.inputs and rn not in self.formulas:
                     self.errors.append(f"{where}：{name} 用到未定義的名稱 {rn}")
+                    bad = True
                     continue
                 rd = self.dims_of(rn)
                 for d, k in sel.items():
                     if d not in rd:
                         self.errors.append(f"{where}：{rn}[{d}=…] 但 {rn} 沒有維度 {d}")
+                        bad = True
                     elif k not in self.dim_keys[d]:
                         self.errors.append(f"{where}：{rn}[{d}={k}] 鍵未定義")
-                free = [d for d in rd if d not in sel]
-                extra = [d for d in free if d not in f["dims"]]
-                if extra:
-                    self.errors.append(
-                        f"{where}：維度不符：{name} 宣告 {list(f['dims'])}，但 {rn} 帶有 {extra}")
-            for d in dims_used(f["ast"]):
-                if d not in f["dims"]:
-                    self.errors.append(f"{where}：{name} 使用維度變數 {d} 但未宣告該維度")
+                        bad = True
+            if bad:
+                continue
+
+            def ref_dims(rn, sel):
+                return [d for d in self.dims_of(rn) if d not in sel]
+            try:
+                need = required_dims(f["ast"], ref_dims)
+            except CalcError as e:
+                self.errors.append(f"{where}：{name} {e}")
+                continue
+            extra = sorted(d for d in need if d not in f["dims"])
+            if extra:
+                self.errors.append(
+                    f"{where}：維度不符：{name} 宣告 {list(f['dims'])}，但算式需要維度 {extra}"
+                    "（名稱帶有的維度或維度變數，未被 [維度=鍵] 指定、也未被 sum_over 加總）")
 
     def _toposort(self):
         deps = {n: sorted({r[1] for r in refs(f["ast"]) if r[1] in self.formulas})
@@ -270,7 +312,7 @@ class Model:
             for combo in itertools.product(*[self.dim_keys[d] for d in f["dims"]]):
                 coords = dict(zip(f["dims"], combo))
                 try:
-                    out[combo] = evaluate(f["ast"], lookup, coords)
+                    out[combo] = evaluate(f["ast"], lookup, coords, self.dim_keys)
                 except CalcError as e:
                     raise CalcError(f"{f['where']}：{name}{list(combo)} 計算失敗：{e}")
             vals[name] = out

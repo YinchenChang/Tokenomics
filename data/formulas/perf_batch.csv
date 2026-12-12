@@ -1,0 +1,117 @@
+name,dims,expr,unit,note_zh
+h_flop,,perf.h_flop,x,FLOPs/token 倍數（H_FLOP）。v22.6 Perf_Batch 第 10 列
+h_kv,,perf.h_kv,x,KV bytes/token 倍數（H_KV）。v22.6 Perf_Batch 第 11 列
+h_wb,,perf.h_wb,x,權重 bytes/param 倍數（H_WB）。v22.6 Perf_Batch 第 12 列
+peak_pf,gen,spec_rack.sr_peak_pf,PF/GPU,計算用峰值。v22.6 Perf_Batch 第 14 列
+hbm_gb,gen,spec_rack.sr_hbm_gb,GB/GPU,HBM 容量。v22.6 Perf_Batch 第 15 列
+hbm_bw_tbs,gen,spec_rack.sr_hbm_bw_tbs,TB/s/GPU,HBM 頻寬。v22.6 Perf_Batch 第 16 列
+ep_bw_tbs,gen,spec_rack.sr_ep_bw_tbs,TB/s/GPU,EP 通訊頻寬（單向）。v22.6 Perf_Batch 第 17 列
+ep_width_base,gen,spec_rack.sr_ep_width_base,GPU,decode EP 基準寬度。v22.6 Perf_Batch 第 18 列
+spec_expert_bpp,gen,spec_rack.sr_expert_bpp,B,上游值（Spec_Rack 第 30 列（供第 19 列沿用 perf 算式）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+expert_bpp,gen,@perf.expert_bpp,B,專家權重 bytes/param（含 H_WB）。v22.6 Perf_Batch 第 19 列；算式沿用 perf.expert_bpp（與 Perf 第 19 列相同）
+spec_nonexp_bpp,gen,spec_rack.sr_nonexp_bpp,B,上游值（Spec_Rack 第 31 列（供第 20 列沿用 perf 算式）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+nonexp_bpp,gen,@perf.nonexp_bpp,B,非專家權重 bytes/param（含 H_WB）。v22.6 Perf_Batch 第 20 列；算式沿用 perf.nonexp_bpp（與 Perf 第 20 列相同）
+prefill_gpus,gen,spec_rack.sr_prefill_gpus,GPU,每 prefill 實例 GPU 數。v22.6 Perf_Batch 第 21 列
+gpus_per_rack,gen,spec_rack.sr_gpus_per_rack,顆,GPU 封裝／架。v22.6 Perf_Batch 第 22 列
+gpu_power_w,gen,spec_rack.sr_gpu_power_w,W,GPU 功率。v22.6 Perf_Batch 第 23 列
+hbm_pj_per_b,gen,spec_rack.sr_hbm_pj_per_b,pJ/B,HBM 存取能量。v22.6 Perf_Batch 第 24 列
+dc_racks,gen,dc_cost.dcc_racks,架,上游值（DC_Cost 第 12 列（活頁簿讀基準成本情境欄；本名稱只隨世代變）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+ctl_gw,,inputs_global.ig_ctl_gw,GW,上游值（Inputs!E5（CTL_GW）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+racks_per_gw,gen,@perf.racks_per_gw,架,每 GW 機架數（功率情境）。v22.6 Perf_Batch 第 25 列；算式沿用 perf.racks_per_gw（與 Perf 第 25 列相同）
+rack_design_kw,gen,dc_cost.dcc_rack_design_kw,kW,每架配電設計功率。v22.6 Perf_Batch 第 26 列；活頁簿讀 DC_Cost 第 11 列基準成本情境欄；本名稱只隨世代變
+arch_active_params,tier,arch.ar_active_params,B,上游值（Arch 第 7 列），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+arch_scale_gen,gen,spec_rack.sr_scale_gen,x,上游值（Spec_Rack 第 44 列（ARCH_ScaleGen）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+active_params,"gen,tier",@perf.active_params,B,啟用參數。v22.6 Perf_Batch 第 28 列；算式沿用 perf.active_params（與 Perf 第 28 列相同）
+layers,tier,arch.ar_layers,層,層數。v22.6 Perf_Batch 第 29 列
+d_model,tier,arch.ar_d_model,,d_model。v22.6 Perf_Batch 第 30 列
+routed_experts,tier,arch.ar_active_experts,,啟用 routed experts。v22.6 Perf_Batch 第 31 列；讀 Arch 第 13 列「每 token 啟用 routed experts」（名稱沿用 perf）
+arch_nonexp_params,tier,arch.ar_nonexp_params,B,上游值（Arch 第 28 列），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+nonexp_params,"gen,tier",@perf.nonexp_params,B,非專家參數。v22.6 Perf_Batch 第 32 列；算式沿用 perf.nonexp_params（與 Perf 第 32 列相同）
+arch_exp_params,tier,arch.ar_exp_params,B,上游值（Arch 第 29 列），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+exp_params,"gen,tier",@perf.exp_params,B,專家參數。v22.6 Perf_Batch 第 33 列；算式沿用 perf.exp_params（與 Perf 第 33 列相同）
+arch_kv_bpt,tier,arch.ar_kv_bpt,B,上游值（Arch 第 25 列），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+kv_bpt,tier,@perf.kv_bpt,B,KV bytes/token（含 H_KV）。v22.6 Perf_Batch 第 34 列；算式沿用 perf.kv_bpt（與 Perf 第 34 列相同）
+attn_flops_per_tok,tier,arch.ar_attn_flops_per_tok,FLOP,注意力 FLOPs／被注意 token。v22.6 Perf_Batch 第 35 列
+full_attn_frac,tier,arch.ar_full_attn_frac,%,全注意力層比例。v22.6 Perf_Batch 第 36 列
+full_attn_span,tier,arch.ar_full_attn_span,tok,全注意力跨度上限。v22.6 Perf_Batch 第 37 列
+other_compress,tier,arch.ar_other_compress,x,其他層壓縮比。v22.6 Perf_Batch 第 38 列
+other_window,tier,arch.ar_other_window,tok,其他層滑動窗。v22.6 Perf_Batch 第 39 列
+slo_tps,tier,ti_batch_tps_floor,tok/s,SLO：每用戶 decode 速度下限。v22.6 Perf_Batch 第 41 列；與 Perf 不同：讀 Train_In 第 31 列（批次推論速度下限），不讀 Serving SLO
+ttft_max_s,tier,serving.sv_ttft_max_s,s,TTFT 上限。v22.6 Perf_Batch 第 42 列
+isl,tier,ti_rollout_isl,tok,參考 ISL。v22.6 Perf_Batch 第 43 列；與 Perf 不同：讀 Train_In 第 32 列（rollout 參考輸入）
+osl,tier,ti_rollout_osl,tok,參考 OSL（含思考）。v22.6 Perf_Batch 第 44 列；與 Perf 不同：讀 Train_In 第 33 列（rollout 參考輸出）
+ctx_decode,tier,@perf.ctx_decode,tok,decode 平均上下文。v22.6 Perf_Batch 第 45 列；算式沿用 perf.ctx_decode（與 Perf 第 45 列相同）
+ctx_prefill,tier,@perf.ctx_prefill,tok,prefill 平均位置。v22.6 Perf_Batch 第 46 列；算式沿用 perf.ctx_prefill（與 Perf 第 46 列相同）
+mtp_drafts,,serving.sv_mtp_drafts,tok,MTP 草稿數。v22.6 Perf_Batch 第 47 列
+draft_accept,,serving.sv_draft_accept,%,草稿接受率。v22.6 Perf_Batch 第 48 列
+accepted_per_step,,@perf.accepted_per_step,tok,每步期望接受 token。v22.6 Perf_Batch 第 49 列；算式沿用 perf.accepted_per_step（與 Perf 第 49 列相同）
+prod_derate,,serving.sv_prod_derate,x,實測→生產效率折減。v22.6 Perf_Batch 第 50 列
+calib_eta_p,gen,pbc_calib_eta_p,%,上游值（Calib 第 72 列（橋接）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+eta_p,gen,@perf.eta_p,%,η_p（prefill 占峰值；含折減）。v22.6 Perf_Batch 第 51 列；算式沿用 perf.eta_p（與 Perf 第 51 列相同）
+h_etad,,perf.h_etad,x,η_d 倍數（Tech_Registry H_ETAD；Sens_Perf 情境覆寫）。v22.6 Perf_Batch 第 52 列
+calib_eta_d,gen,pbc_calib_eta_d,%,上游值（Calib 第 70 列（橋接）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+eta_d,gen,calib_eta_d * h_etad * prod_derate * pbc_cal_batch_eta_d,%,η_d（decode 每序列算力效率；含折減）。v22.6 Perf_Batch 第 53 列；與 Perf 不同：多乘批次口徑 η_d 倍數（Calib 第 156 列 CAL_BatchEtaD，橋接）
+h_tl,,perf.h_tl,x,每層延遲倍數（Tech_Registry H_TL；Sens_Perf 情境覆寫）。v22.6 Perf_Batch 第 54 列
+calib_layer_lat_us,gen,pbc_calib_layer_lat_us,µs,上游值（Calib 第 71 列（橋接）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+layer_lat_us,gen,@perf.layer_lat_us,µs,每層每次前向固定延遲（含折減）。v22.6 Perf_Batch 第 55 列；算式沿用 perf.layer_lat_us（與 Perf 第 55 列相同）
+hbm_reserve,,serving.sv_hbm_reserve,%,HBM 保留比例。v22.6 Perf_Batch 第 56 列
+nonexp_hbm_cap,,serving.sv_nonexp_hbm_cap,%,非專家權重占 HBM 上限。v22.6 Perf_Batch 第 57 列
+exp_hbm_cap,,serving.sv_exp_hbm_cap,%,專家權重占 HBM 上限。v22.6 Perf_Batch 第 58 列
+ep_bytes_per_elem,,serving.sv_ep_bytes_per_elem,B,EP 啟用值 bytes/元素。v22.6 Perf_Batch 第 59 列
+kv_read_eff,,serving.sv_kv_read_eff,%,KV 讀取效率。v22.6 Perf_Batch 第 60 列
+ep_link_eff,,serving.sv_ep_link_eff,%,EP 通訊效率。v22.6 Perf_Batch 第 61 列
+cache_load_tbs,,serving.sv_cache_load_tbs,TB/s,快取載入頻寬。v22.6 Perf_Batch 第 62 列
+attended_decode,tier,@perf.attended_decode,tok,decode 被注意 token 數。v22.6 Perf_Batch 第 64 列；算式沿用 perf.attended_decode（與 Perf 第 64 列相同）
+flops_decode_g,"gen,tier",@perf.flops_decode_g,GFLOP,decode FLOPs/token。v22.6 Perf_Batch 第 65 列；算式沿用 perf.flops_decode_g（與 Perf 第 65 列相同）
+attended_prefill,tier,@perf.attended_prefill,tok,prefill 被注意 token 數。v22.6 Perf_Batch 第 66 列；算式沿用 perf.attended_prefill（與 Perf 第 66 列相同）
+flops_prefill_g,"gen,tier",@perf.flops_prefill_g,GFLOP,prefill FLOPs/token。v22.6 Perf_Batch 第 67 列；算式沿用 perf.flops_prefill_g（與 Perf 第 67 列相同）
+hbm_avail_gb,gen,@perf.hbm_avail_gb,GB,可用 HBM。v22.6 Perf_Batch 第 69 列；算式沿用 perf.hbm_avail_gb（與 Perf 第 69 列相同）
+attn_tp,"gen,tier",@perf.attn_tp,,注意力 TP 度（自動）。v22.6 Perf_Batch 第 70 列；算式沿用 perf.attn_tp（與 Perf 第 70 列相同）
+ep_width,"gen,tier",@perf.ep_width,GPU,decode EP 寬度（自動）。v22.6 Perf_Batch 第 71 列；算式沿用 perf.ep_width（與 Perf 第 71 列相同）
+weight_gb,"gen,tier",@perf.weight_gb,GB,每 GPU 權重。v22.6 Perf_Batch 第 72 列；算式沿用 perf.weight_gb（與 Perf 第 72 列相同）
+weight_frac,"gen,tier",@perf.weight_frac,%,權重占可用 HBM。v22.6 Perf_Batch 第 73 列；算式沿用 perf.weight_frac（與 Perf 第 73 列相同）
+prefill_tps_gpu,"gen,tier",@perf.prefill_tps_gpu,tok/s,prefill tok/s（每 prefill GPU）。v22.6 Perf_Batch 第 75 列；算式沿用 perf.prefill_tps_gpu（與 Perf 第 75 列相同）
+ttft_s,"gen,tier",isl * flops_prefill_g * 1e9 / (eta_p * peak_pf * 1e15 * prefill_gpus),s,TTFT（計算部分）。v22.6 Perf_Batch 第 76 列；與 Perf 不同：批次推論無服務快取，prefill 計全 ISL（不乘 1 − 快取命中率）
+ttft_ok,"gen,tier",@perf.ttft_ok,,TTFT 符合上限。v22.6 Perf_Batch 第 77 列；算式沿用 perf.ttft_ok（與 Perf 第 77 列相同）
+t_fixed_ms,"gen,tier",@perf.t_fixed_ms,ms,每步固定延遲（權重讀取＋逐層延遲）。v22.6 Perf_Batch 第 79 列；算式沿用 perf.t_fixed_ms（與 Perf 第 79 列相同）
+t_seq_compute_ms,"gen,tier",@perf.t_seq_compute_ms,ms,每序列每步 — 算力項。v22.6 Perf_Batch 第 80 列；算式沿用 perf.t_seq_compute_ms（與 Perf 第 80 列相同）
+t_seq_kv_ms,"gen,tier",@perf.t_seq_kv_ms,ms,每序列每步 — KV 讀取項。v22.6 Perf_Batch 第 81 列；算式沿用 perf.t_seq_kv_ms（與 Perf 第 81 列相同）
+t_seq_ep_ms,"gen,tier",@perf.t_seq_ep_ms,ms,每序列每步 — EP 通訊項。v22.6 Perf_Batch 第 82 列；算式沿用 perf.t_seq_ep_ms（與 Perf 第 82 列相同）
+t_seq_ms,"gen,tier",@perf.t_seq_ms,ms,每序列每步（取最大，假設三者可重疊）。v22.6 Perf_Batch 第 83 列；算式沿用 perf.t_seq_ms（與 Perf 第 83 列相同）
+seq_bind,"gen,tier",@perf.seq_bind,,每序列綁定項。v22.6 Perf_Batch 第 84 列；算式沿用 perf.seq_bind（與 Perf 第 84 列相同）
+batch_slo,"gen,tier",@perf.batch_slo,序列/GPU,SLO 允許的批次上限。v22.6 Perf_Batch 第 85 列；算式沿用 perf.batch_slo（與 Perf 第 85 列相同）
+batch_hbm,"gen,tier",@perf.batch_hbm,序列/GPU,HBM 容量允許的批次上限。v22.6 Perf_Batch 第 86 列；算式沿用 perf.batch_hbm（與 Perf 第 86 列相同）
+batch,"gen,tier",@perf.batch,序列/GPU,採用批次 B*。v22.6 Perf_Batch 第 87 列；算式沿用 perf.batch（與 Perf 第 87 列相同）
+decode_tps_gpu,"gen,tier",@perf.decode_tps_gpu,tok/s,decode tok/s（每 decode GPU）。v22.6 Perf_Batch 第 88 列；算式沿用 perf.decode_tps_gpu（與 Perf 第 88 列相同）
+user_tps,"gen,tier",@perf.user_tps,tok/s,實際每用戶速度。v22.6 Perf_Batch 第 89 列；算式沿用 perf.user_tps（與 Perf 第 89 列相同）
+binding,"gen,tier",@perf.binding,,綁定約束（文字「SLO 不可達」＝decode 不可達；「TTFT 不可達」＝首 token 時間超過上限；兩者皆不符時顯示 SLO；v6.2）。v22.6 Perf_Batch 第 90 列；算式沿用 perf.binding（與 Perf 第 90 列相同）
+kv_frac_hbm,"gen,tier",@perf.kv_frac_hbm,%,KV 占可用 HBM。v22.6 Perf_Batch 第 91 列；算式沿用 perf.kv_frac_hbm（與 Perf 第 91 列相同）
+gpu_s_per_req,"gen,tier","where(isnum(decode_tps_gpu), where(decode_tps_gpu > 0, where(ttft_ok == ""是"", isl / prefill_tps_gpu + osl / decode_tps_gpu, ""TTFT 不可達""), ""SLO 不可達""), ""SLO 不可達"")",GPU-s,每請求 GPU 秒（文字「SLO 不可達」＝decode 不可達；「TTFT 不可達」＝首 token 時間超過上限；兩者皆不符時顯示 SLO；v6.0 D8、v6.2）。v22.6 Perf_Batch 第 93 列；與 Perf 不同：prefill 計全 ISL（無服務快取）
+prefill_share,"gen,tier","where(isnum(gpu_s_per_req), where(gpu_s_per_req > 0, (isl / prefill_tps_gpu) / gpu_s_per_req, 0), gpu_s_per_req)",%,prefill GPU 占比。v22.6 Perf_Batch 第 94 列；與 Perf 不同：prefill 計全 ISL（無服務快取）
+rack_tps,"gen,tier",@perf.rack_tps,tok/s,每架總 tok/s。v22.6 Perf_Batch 第 95 列；算式沿用 perf.rack_tps（與 Perf 第 95 列相同）
+rack_decode_tps,"gen,tier",@perf.rack_decode_tps,tok/s,每架 decode tok/s。v22.6 Perf_Batch 第 96 列；算式沿用 perf.rack_decode_tps（與 Perf 第 96 列相同）
+rack_prefill_tps,"gen,tier",@perf.rack_prefill_tps,tok/s,每架 prefill tok/s。v22.6 Perf_Batch 第 97 列；算式沿用 perf.rack_prefill_tps（與 Perf 第 97 列相同）
+tok_gw_year,"gen,tier",@perf.tok_gw_year,M tok/年,每 GW 總產出。v22.6 Perf_Batch 第 98 列；算式沿用 perf.tok_gw_year（與 Perf 第 98 列相同）
+tok_gw_year_decode,"gen,tier",@perf.tok_gw_year_decode,M tok/年,每 GW decode 產出。v22.6 Perf_Batch 第 99 列；算式沿用 perf.tok_gw_year_decode（與 Perf 第 99 列相同）
+gpu_s_per_m_prefill,"gen,tier",@perf.gpu_s_per_m_prefill,GPU-s/M,新鮮 prefill。v22.6 Perf_Batch 第 101 列；算式沿用 perf.gpu_s_per_m_prefill（與 Perf 第 101 列相同）
+gpu_s_per_m_cached,tier,@perf.gpu_s_per_m_cached,GPU-s/M,快取命中 prefill（KV 載入）。v22.6 Perf_Batch 第 102 列；算式沿用 perf.gpu_s_per_m_cached（與 Perf 第 102 列相同）
+gpu_s_per_m_decode,"gen,tier",@perf.gpu_s_per_m_decode,GPU-s/M,decode（含思考 token；文字「SLO 不可達」＝decode 不可達；「TTFT 不可達」＝首 token 時間超過上限；v6.3 K3）。v22.6 Perf_Batch 第 103 列；算式沿用 perf.gpu_s_per_m_decode（與 Perf 第 103 列相同）
+energy_compute_frac,,perf.energy_compute_frac,%,上游值（Energy!C5），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+compute_pj_per_flop,gen,@perf.compute_pj_per_flop,pJ/FLOP,運算能量。v22.6 Perf_Batch 第 107 列；算式沿用 perf.compute_pj_per_flop（與 Perf 第 107 列相同）
+ep_pj_ib,,perf.ep_pj_ib,pJ/B,上游值（Energy!C7），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+ep_pj_nvlink,,perf.ep_pj_nvlink,pJ/B,上游值（Energy!C6），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+ep_pj_per_b,gen,"where(gen == ""H100"", ep_pj_ib, ep_pj_nvlink)",pJ/B,EP 通訊能量。v22.6 Perf_Batch 第 108 列；算式同 Perf 第 108 列（活頁簿以世代索引＝1 判斷）；本模組用 gen 維度（含 Rubin Ultra），perf 用 chip，故另寫
+decode_gflop_per_tok,"gen,tier",@perf.decode_gflop_per_tok,GFLOP,decode FLOPs/接受 token（含草稿驗證）。v22.6 Perf_Batch 第 109 列；算式沿用 perf.decode_gflop_per_tok（與 Perf 第 109 列相同）
+decode_hbm_gb_per_tok,"gen,tier",@perf.decode_hbm_gb_per_tok,GB,decode HBM 讀取/接受 token。v22.6 Perf_Batch 第 110 列；算式沿用 perf.decode_hbm_gb_per_tok（與 Perf 第 110 列相同）
+decode_ep_gb_per_tok,tier,@perf.decode_ep_gb_per_tok,GB,decode EP 傳輸/接受 token。v22.6 Perf_Batch 第 111 列；算式沿用 perf.decode_ep_gb_per_tok（與 Perf 第 111 列相同）
+decode_j_per_tok_floor,"gen,tier",@perf.decode_j_per_tok_floor,J/tok,decode 物理下限能量。v22.6 Perf_Batch 第 112 列；算式沿用 perf.decode_j_per_tok_floor（與 Perf 第 112 列相同）
+prefill_j_per_tok_floor,"gen,tier",@perf.prefill_j_per_tok_floor,J/tok,prefill 物理下限能量。v22.6 Perf_Batch 第 113 列；算式沿用 perf.prefill_j_per_tok_floor（與 Perf 第 113 列相同）
+rack_power_floor_kw,"gen,tier",@perf.rack_power_floor_kw,kW,物理下限功率（每架）。v22.6 Perf_Batch 第 114 列；算式沿用 perf.rack_power_floor_kw（與 Perf 第 114 列相同）
+power_util,,inputs_global.ig_avg_draw_frac[cost=Base],%,上游值（Inputs!E10），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+rack_avg_kw,gen,@perf.rack_avg_kw,kW,機架平均用電（Block 1 假設）。v22.6 Perf_Batch 第 115 列；算式沿用 perf.rack_avg_kw（與 Perf 第 115 列相同）
+energy_closure,"gen,tier",@perf.energy_closure,%,閉合比（下限 ÷ 平均用電；須 ≤ 100%）。v22.6 Perf_Batch 第 116 列；算式沿用 perf.energy_closure（與 Perf 第 116 列相同）
+tok_per_j,"gen,tier",@perf.tok_per_j,tok/J,tokens／焦耳（總 token，平均用電口徑）。v22.6 Perf_Batch 第 117 列；算式沿用 perf.tok_per_j（與 Perf 第 117 列相同）
+decode_j_per_tok_actual,"gen,tier",@perf.decode_j_per_tok_actual,J/tok,每 decode token 實際能量（平均用電口徑）。v22.6 Perf_Batch 第 118 列；算式沿用 perf.decode_j_per_tok_actual（與 Perf 第 118 列相同）
+mfu_decode,"gen,tier","where(decode_tps_gpu > 0, decode_tps_gpu * flops_decode_g * 1e9 / (peak_pf * 1e15), 0)",%,decode 有效 MFU（對 Perf 計算用峰值）。v22.6 Perf_Batch 第 120 列；Perf_Batch 專屬閱讀列：decode 有效 MFU（接受 token 的模型 FLOPs ÷ 計算用峰值）
+fp8_train_pf,gen,spec_rack.sr_fp8_pf,PF/GPU,上游值（Spec_Rack 第 40 列（FP8 訓練峰值）），供沿用的算式以 perf 的名稱讀取；不是 Perf_Batch 的一列
+mfu_decode_fp8peak,"gen,tier","where(decode_tps_gpu > 0, decode_tps_gpu * flops_decode_g * 1e9 / (fp8_train_pf * 1e15), 0)",%,decode 有效 MFU（對 FP8 訓練峰值）。v22.6 Perf_Batch 第 121 列；Perf_Batch 專屬閱讀列：decode 有效 MFU（對 FP8 訓練峰值）

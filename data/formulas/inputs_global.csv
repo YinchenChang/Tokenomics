@@ -1,0 +1,2 @@
+name,dims,expr,unit,note_zh
+ig_it_maint_rate,cost,"where(ig_wacc == 0, (ig_it_maint_warr * min(ig_warranty_yr, ig_it_life_yr) + ig_it_maint_post * (ig_it_life_yr - min(ig_warranty_yr, ig_it_life_yr))) / ig_it_life_yr, (ig_it_maint_warr * (1 - (1 + ig_wacc) ^ (-min(ig_warranty_yr, ig_it_life_yr))) + ig_it_maint_post * ((1 + ig_wacc) ^ (-min(ig_warranty_yr, ig_it_life_yr)) - (1 + ig_wacc) ^ (-ig_it_life_yr))) / (1 - (1 + ig_wacc) ^ (-ig_it_life_yr)))",% IT 資本/年,IT 維護（壽命期等值；由兩段費率計算）：保固期內費率與保固期滿後費率，依 WACC 折現加權成壽命期單一費率；WACC＝0 時為年數加權平均。v22.6 Inputs 第 30 列（v5.31 X17）

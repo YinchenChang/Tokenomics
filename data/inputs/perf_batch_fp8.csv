@@ -1,0 +1,5 @@
+name,pbx,value,unit,tag,low,high,source,date,note_zh
+expert_bpp,VR200_Sol_fp8,1.0,B,,,,v22.6 活頁簿 Perf_Batch!W19,,FP8 rollout 情境欄的常數（C:V 欄同列為 Spec_Rack 值 × H_WB）；Perf_Batch 沒有標記欄，tag 留空；活頁簿 Y 欄：（空白）
+expert_bpp,VR200_Astra_fp8,1.0,B,,,,v22.6 活頁簿 Perf_Batch!X19,,FP8 rollout 情境欄的常數（C:V 欄同列為 Spec_Rack 值 × H_WB）；Perf_Batch 沒有標記欄，tag 留空；活頁簿 Y 欄：（空白）
+nonexp_bpp,VR200_Sol_fp8,1.0,B,,,,v22.6 活頁簿 Perf_Batch!W20,,FP8 rollout 情境欄的常數（C:V 欄同列為 Spec_Rack 值 × H_WB）；Perf_Batch 沒有標記欄，tag 留空；活頁簿 Y 欄：（空白）
+nonexp_bpp,VR200_Astra_fp8,1.0,B,,,,v22.6 活頁簿 Perf_Batch!X20,,FP8 rollout 情境欄的常數（C:V 欄同列為 Spec_Rack 值 × H_WB）；Perf_Batch 沒有標記欄，tag 留空；活頁簿 Y 欄：（空白）

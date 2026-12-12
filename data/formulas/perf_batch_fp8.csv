@@ -1,0 +1,113 @@
+name,dims,expr,unit,note_zh
+h_flop,pbx,perf_batch.h_flop,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 10 列 W、X 欄
+h_kv,pbx,perf_batch.h_kv,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 11 列 W、X 欄
+h_wb,pbx,perf_batch.h_wb,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 12 列 W、X 欄
+peak_pf,pbx,spec_rack.sr_fp8_pf[gen=VR200],PF/GPU,計算用峰值：FP8 rollout 情境固定用 VR200 FP8 峰值（=Spec_Rack!$F$40）。v22.6 Perf_Batch 第 14 列 W、X 欄（與 C:V 欄不同）
+hbm_gb,pbx,perf_batch.hbm_gb,GB/GPU,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 15 列 W、X 欄
+hbm_bw_tbs,pbx,perf_batch.hbm_bw_tbs,TB/s/GPU,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 16 列 W、X 欄
+ep_bw_tbs,pbx,perf_batch.ep_bw_tbs,TB/s/GPU,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 17 列 W、X 欄
+ep_width_base,pbx,perf_batch.ep_width_base,GPU,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 18 列 W、X 欄
+prefill_gpus,pbx,perf_batch.prefill_gpus,GPU,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 21 列 W、X 欄
+gpus_per_rack,pbx,perf_batch.gpus_per_rack,顆,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 22 列 W、X 欄
+gpu_power_w,pbx,perf_batch.gpu_power_w,W,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 23 列 W、X 欄
+hbm_pj_per_b,pbx,perf_batch.hbm_pj_per_b,pJ/B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 24 列 W、X 欄
+dc_racks,pbx,perf_batch.dc_racks,架,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+ctl_gw,pbx,perf_batch.ctl_gw,GW,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+racks_per_gw,pbx,@perf_batch.racks_per_gw,架,算式沿用 perf_batch.racks_per_gw（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 25 列 W、X 欄
+rack_design_kw,pbx,perf_batch.rack_design_kw,kW,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 26 列 W、X 欄
+arch_active_params,pbx,perf_batch.arch_active_params,B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+arch_scale_gen,pbx,perf_batch.arch_scale_gen,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+active_params,pbx,@perf_batch.active_params,B,算式沿用 perf_batch.active_params（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 28 列 W、X 欄
+layers,pbx,perf_batch.layers,層,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 29 列 W、X 欄
+d_model,pbx,perf_batch.d_model,,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 30 列 W、X 欄
+routed_experts,pbx,perf_batch.routed_experts,,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 31 列 W、X 欄
+arch_nonexp_params,pbx,perf_batch.arch_nonexp_params,B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+nonexp_params,pbx,@perf_batch.nonexp_params,B,算式沿用 perf_batch.nonexp_params（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 32 列 W、X 欄
+arch_exp_params,pbx,perf_batch.arch_exp_params,B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+exp_params,pbx,@perf_batch.exp_params,B,算式沿用 perf_batch.exp_params（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 33 列 W、X 欄
+arch_kv_bpt,pbx,perf_batch.arch_kv_bpt,B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+kv_bpt,pbx,@perf_batch.kv_bpt,B,算式沿用 perf_batch.kv_bpt（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 34 列 W、X 欄
+attn_flops_per_tok,pbx,perf_batch.attn_flops_per_tok,FLOP,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 35 列 W、X 欄
+full_attn_frac,pbx,perf_batch.full_attn_frac,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 36 列 W、X 欄
+full_attn_span,pbx,perf_batch.full_attn_span,tok,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 37 列 W、X 欄
+other_compress,pbx,perf_batch.other_compress,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 38 列 W、X 欄
+other_window,pbx,perf_batch.other_window,tok,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 39 列 W、X 欄
+slo_tps,pbx,perf_batch.slo_tps,tok/s,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 41 列 W、X 欄
+ttft_max_s,pbx,perf_batch.ttft_max_s,s,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 42 列 W、X 欄
+isl,pbx,perf_batch.isl,tok,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 43 列 W、X 欄
+osl,pbx,perf_batch.osl,tok,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 44 列 W、X 欄
+ctx_decode,pbx,@perf_batch.ctx_decode,tok,算式沿用 perf_batch.ctx_decode（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 45 列 W、X 欄
+ctx_prefill,pbx,@perf_batch.ctx_prefill,tok,算式沿用 perf_batch.ctx_prefill（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 46 列 W、X 欄
+mtp_drafts,pbx,perf_batch.mtp_drafts,tok,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 47 列 W、X 欄
+draft_accept,pbx,perf_batch.draft_accept,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 48 列 W、X 欄
+accepted_per_step,pbx,@perf_batch.accepted_per_step,tok,算式沿用 perf_batch.accepted_per_step（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 49 列 W、X 欄
+prod_derate,pbx,perf_batch.prod_derate,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 50 列 W、X 欄
+calib_eta_p,pbx,perf_batch.calib_eta_p,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+eta_p,pbx,@perf_batch.eta_p,%,算式沿用 perf_batch.eta_p（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 51 列 W、X 欄
+h_etad,pbx,perf_batch.h_etad,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 52 列 W、X 欄
+calib_eta_d,pbx,perf_batch.calib_eta_d,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+eta_d,pbx,calib_eta_d * h_etad * prod_derate,%,η_d（含折減）：FP8 rollout 情境不乘批次口徑 η_d 倍數。v22.6 Perf_Batch 第 53 列 W、X 欄（與 C:V 欄不同）
+h_tl,pbx,perf_batch.h_tl,x,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 54 列 W、X 欄
+calib_layer_lat_us,pbx,perf_batch.calib_layer_lat_us,µs,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+layer_lat_us,pbx,@perf_batch.layer_lat_us,µs,算式沿用 perf_batch.layer_lat_us（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 55 列 W、X 欄
+hbm_reserve,pbx,perf_batch.hbm_reserve,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 56 列 W、X 欄
+nonexp_hbm_cap,pbx,perf_batch.nonexp_hbm_cap,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 57 列 W、X 欄
+exp_hbm_cap,pbx,perf_batch.exp_hbm_cap,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 58 列 W、X 欄
+ep_bytes_per_elem,pbx,perf_batch.ep_bytes_per_elem,B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 59 列 W、X 欄
+kv_read_eff,pbx,perf_batch.kv_read_eff,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 60 列 W、X 欄
+ep_link_eff,pbx,perf_batch.ep_link_eff,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 61 列 W、X 欄
+cache_load_tbs,pbx,perf_batch.cache_load_tbs,TB/s,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。v22.6 Perf_Batch 第 62 列 W、X 欄
+attended_decode,pbx,@perf_batch.attended_decode,tok,算式沿用 perf_batch.attended_decode（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 64 列 W、X 欄
+flops_decode_g,pbx,@perf_batch.flops_decode_g,GFLOP,算式沿用 perf_batch.flops_decode_g（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 65 列 W、X 欄
+attended_prefill,pbx,@perf_batch.attended_prefill,tok,算式沿用 perf_batch.attended_prefill（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 66 列 W、X 欄
+flops_prefill_g,pbx,@perf_batch.flops_prefill_g,GFLOP,算式沿用 perf_batch.flops_prefill_g（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 67 列 W、X 欄
+hbm_avail_gb,pbx,@perf_batch.hbm_avail_gb,GB,算式沿用 perf_batch.hbm_avail_gb（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 69 列 W、X 欄
+attn_tp,pbx,@perf_batch.attn_tp,,算式沿用 perf_batch.attn_tp（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 70 列 W、X 欄
+ep_width,pbx,@perf_batch.ep_width,GPU,算式沿用 perf_batch.ep_width（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 71 列 W、X 欄
+weight_gb,pbx,@perf_batch.weight_gb,GB,算式沿用 perf_batch.weight_gb（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 72 列 W、X 欄
+weight_frac,pbx,@perf_batch.weight_frac,%,算式沿用 perf_batch.weight_frac（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 73 列 W、X 欄
+prefill_tps_gpu,pbx,@perf_batch.prefill_tps_gpu,tok/s,算式沿用 perf_batch.prefill_tps_gpu（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 75 列 W、X 欄
+ttft_s,pbx,@perf_batch.ttft_s,s,算式沿用 perf_batch.ttft_s（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 76 列 W、X 欄
+ttft_ok,pbx,@perf_batch.ttft_ok,,算式沿用 perf_batch.ttft_ok（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 77 列 W、X 欄
+t_fixed_ms,pbx,@perf_batch.t_fixed_ms,ms,算式沿用 perf_batch.t_fixed_ms（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 79 列 W、X 欄
+t_seq_compute_ms,pbx,@perf_batch.t_seq_compute_ms,ms,算式沿用 perf_batch.t_seq_compute_ms（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 80 列 W、X 欄
+t_seq_kv_ms,pbx,@perf_batch.t_seq_kv_ms,ms,算式沿用 perf_batch.t_seq_kv_ms（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 81 列 W、X 欄
+t_seq_ep_ms,pbx,@perf_batch.t_seq_ep_ms,ms,算式沿用 perf_batch.t_seq_ep_ms（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 82 列 W、X 欄
+t_seq_ms,pbx,@perf_batch.t_seq_ms,ms,算式沿用 perf_batch.t_seq_ms（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 83 列 W、X 欄
+seq_bind,pbx,@perf_batch.seq_bind,,算式沿用 perf_batch.seq_bind（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 84 列 W、X 欄
+batch_slo,pbx,@perf_batch.batch_slo,序列/GPU,算式沿用 perf_batch.batch_slo（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 85 列 W、X 欄
+batch_hbm,pbx,@perf_batch.batch_hbm,序列/GPU,算式沿用 perf_batch.batch_hbm（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 86 列 W、X 欄
+batch,pbx,@perf_batch.batch,序列/GPU,算式沿用 perf_batch.batch（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 87 列 W、X 欄
+decode_tps_gpu,pbx,@perf_batch.decode_tps_gpu,tok/s,算式沿用 perf_batch.decode_tps_gpu（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 88 列 W、X 欄
+user_tps,pbx,@perf_batch.user_tps,tok/s,算式沿用 perf_batch.user_tps（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 89 列 W、X 欄
+binding,pbx,@perf_batch.binding,,算式沿用 perf_batch.binding（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 90 列 W、X 欄
+kv_frac_hbm,pbx,@perf_batch.kv_frac_hbm,%,算式沿用 perf_batch.kv_frac_hbm（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 91 列 W、X 欄
+gpu_s_per_req,pbx,@perf_batch.gpu_s_per_req,GPU-s,算式沿用 perf_batch.gpu_s_per_req（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 93 列 W、X 欄
+prefill_share,pbx,@perf_batch.prefill_share,%,算式沿用 perf_batch.prefill_share（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 94 列 W、X 欄
+rack_tps,pbx,@perf_batch.rack_tps,tok/s,算式沿用 perf_batch.rack_tps（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 95 列 W、X 欄
+rack_decode_tps,pbx,@perf_batch.rack_decode_tps,tok/s,算式沿用 perf_batch.rack_decode_tps（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 96 列 W、X 欄
+rack_prefill_tps,pbx,@perf_batch.rack_prefill_tps,tok/s,算式沿用 perf_batch.rack_prefill_tps（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 97 列 W、X 欄
+tok_gw_year,pbx,@perf_batch.tok_gw_year,M tok/年,算式沿用 perf_batch.tok_gw_year（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 98 列 W、X 欄
+tok_gw_year_decode,pbx,@perf_batch.tok_gw_year_decode,M tok/年,算式沿用 perf_batch.tok_gw_year_decode（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 99 列 W、X 欄
+gpu_s_per_m_prefill,pbx,@perf_batch.gpu_s_per_m_prefill,GPU-s/M,算式沿用 perf_batch.gpu_s_per_m_prefill（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 101 列 W、X 欄
+gpu_s_per_m_cached,pbx,@perf_batch.gpu_s_per_m_cached,GPU-s/M,算式沿用 perf_batch.gpu_s_per_m_cached（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 102 列 W、X 欄
+gpu_s_per_m_decode,pbx,@perf_batch.gpu_s_per_m_decode,GPU-s/M,算式沿用 perf_batch.gpu_s_per_m_decode（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 103 列 W、X 欄
+energy_compute_frac,pbx,perf_batch.energy_compute_frac,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+compute_pj_per_flop,pbx,@perf_batch.compute_pj_per_flop,pJ/FLOP,算式沿用 perf_batch.compute_pj_per_flop（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 107 列 W、X 欄
+ep_pj_ib,pbx,perf_batch.ep_pj_ib,pJ/B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+ep_pj_nvlink,pbx,perf_batch.ep_pj_nvlink,pJ/B,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+ep_pj_per_b,pbx,@perf_batch.ep_pj_per_b,pJ/B,算式沿用 perf_batch.ep_pj_per_b（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 108 列 W、X 欄
+decode_gflop_per_tok,pbx,@perf_batch.decode_gflop_per_tok,GFLOP,算式沿用 perf_batch.decode_gflop_per_tok（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 109 列 W、X 欄
+decode_hbm_gb_per_tok,pbx,@perf_batch.decode_hbm_gb_per_tok,GB,算式沿用 perf_batch.decode_hbm_gb_per_tok（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 110 列 W、X 欄
+decode_ep_gb_per_tok,pbx,@perf_batch.decode_ep_gb_per_tok,GB,算式沿用 perf_batch.decode_ep_gb_per_tok（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 111 列 W、X 欄
+decode_j_per_tok_floor,pbx,@perf_batch.decode_j_per_tok_floor,J/tok,算式沿用 perf_batch.decode_j_per_tok_floor（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 112 列 W、X 欄
+prefill_j_per_tok_floor,pbx,@perf_batch.prefill_j_per_tok_floor,J/tok,算式沿用 perf_batch.prefill_j_per_tok_floor（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 113 列 W、X 欄
+rack_power_floor_kw,pbx,@perf_batch.rack_power_floor_kw,kW,算式沿用 perf_batch.rack_power_floor_kw（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 114 列 W、X 欄
+power_util,pbx,perf_batch.power_util,%,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+rack_avg_kw,pbx,@perf_batch.rack_avg_kw,kW,算式沿用 perf_batch.rack_avg_kw（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 115 列 W、X 欄
+energy_closure,pbx,@perf_batch.energy_closure,%,算式沿用 perf_batch.energy_closure（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 116 列 W、X 欄
+tok_per_j,pbx,@perf_batch.tok_per_j,tok/J,算式沿用 perf_batch.tok_per_j（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 117 列 W、X 欄
+decode_j_per_tok_actual,pbx,@perf_batch.decode_j_per_tok_actual,J/tok,算式沿用 perf_batch.decode_j_per_tok_actual（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 118 列 W、X 欄
+mfu_decode,pbx,@perf_batch.mfu_decode,%,算式沿用 perf_batch.mfu_decode（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 120 列 W、X 欄
+fp8_train_pf,pbx,perf_batch.fp8_train_pf,PF/GPU,讀 perf_batch 同名值（VR200、同層級；本列在 C:V 欄只是連結上游）。上游值（不是 Perf_Batch 的一列）
+mfu_decode_fp8peak,pbx,@perf_batch.mfu_decode_fp8peak,%,算式沿用 perf_batch.mfu_decode_fp8peak（W、X 欄與 C:V 欄同一條公式）。v22.6 Perf_Batch 第 121 列 W、X 欄

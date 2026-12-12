@@ -8,6 +8,7 @@
   data/names/_sheet_owner.csv        已搬家的活頁簿頁 → 文字模組（只有這些頁的格才算「已在文字模組」）
   tests/calc/perf_rowmap.csv、training_rowmap.csv、*cellmap*.csv、data/inputs/<模組>.csv 的 source 欄
   data/src/*.csv（段 2B-A 的來源登錄）、data/names/*.csv（各模組的下游名稱對照，僅作對照）
+  data/names/_interface_gov.csv      治理欄名稱段：Interface 每一列的四個治理標註欄（信心、用途、層級、更新日）存成資料欄
 寫：
   data/names/_interface_map.csv        一個名稱一列（分類、轉接來源、是否已可由文字模組產生）
   data/names/_interface_map_cells.csv  一個儲存格一列（快照會讀的每一格的轉接鏈與文字模組位置）
@@ -21,6 +22,8 @@
             Interface 上的文字表頭常數（IF_HdrCost）經段 A 的「常數格已在文字模組」規則出值。
   operation 在 Interface／L1 上另有運算（不是單純引用）；名稱本身在計算頁時（RNG_StaleFlag）亦記此類
             段 2F 起：這類格的公式若已就地翻成某個模組的算式（格對照表 status=face），視為已在文字模組
+（治理欄名稱段）IFC_ 名稱的格：值取 data/names/_interface_gov.csv 同一列的欄位，記成 gov.<欄>[name=<介面名稱>]；
+            分類欄照舊記活頁簿的事實（信心、用途、更新日在活頁簿是公式＝另有運算；層級是常數）。
 INDEX 的索引以活頁簿快取值計算（例：Unit_Cost 第 6 列的世代索引，常數），索引用到的格記在 index_from。
 本檔沒有任何數值參數；版面常數（第幾列是表頭、L1 的 D／E／F 欄）與 import_tokenomics.py 的讀法相同。
 """
@@ -357,6 +360,17 @@ def src_records():
     return out
 
 
+GOV_FIELDS = {"IFC_Conf": "conf", "IFC_Use": "use", "IFC_Layer": "layer", "IFC_Updated": "updated"}
+
+
+def gov_table():
+    """治理標註表：{Interface 列號: 該列}。檔案不存在時回傳空表（IFC_ 名稱即不可出值）。"""
+    path = rel("data/names/_interface_gov.csv")
+    if not os.path.exists(path):
+        return {}
+    return {int(r["xlsx_row"]): r for r in read_csv(path)}
+
+
 def downstream_names():
     out = []
     for ln in open(rel("data/names/_downstream_names.txt"), encoding="utf-8"):
@@ -392,6 +406,7 @@ def build(xlsx):
     tix = text_index(wb)
     ncsv = names_csv_entries()
     srcs = src_records()
+    gov = gov_table()
     name_rows, cell_rows = [], []
     for n in downstream_names():
         if n not in wb.names:
@@ -412,6 +427,11 @@ def build(xlsx):
                 rec = srcs.get((csh, r))
                 if rec is not None:
                     tgt = f"src.{csh}.{rec['src_id']}[col={get_column_letter(c)}]"
+            elif n in GOV_FIELDS:
+                # 治理欄名稱段：這一格的值是治理標註表同一列的欄位（鍵＝快照用的介面名稱）
+                grow = gov.get(r)
+                if grow is not None and role == f"by_name:{grow['ext_name']}":
+                    tgt = f"gov.{GOV_FIELDS[n]}[name={grow['ext_name']}]"
             elif cls == "forward" and fin and (fin[0], a1(fin[1], fin[2])) in tix:
                 mod, nm, co, why = tix[(fin[0], a1(fin[1], fin[2]))]
                 tgt = f"{mod}.{nm}" + ("[" + ",".join(f"{k}={v}" for k, v in co.items()) + "]" if co else "")

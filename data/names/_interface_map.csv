@@ -1,8 +1,8 @@
 ext_name,prefix,sheet,ref,n_cells,class,class_counts,source_sheets,textdb_cells,producible,textdb_names,names_csv,blocking_sheets,note_zh
-IFC_Conf,IFC,Interface,Interface!R6:R461,356,另有運算,另有運算=356,,0/356,no,,,Interface,
-IFC_Layer,IFC,Interface,Interface!T6:T461,356,常數,常數=356,,0/356,no,,,Interface,
-IFC_Updated,IFC,Interface,Interface!U6:U461,356,另有運算,另有運算=356,,0/356,no,,,Interface,
-IFC_Use,IFC,Interface,Interface!S6:S461,356,另有運算,另有運算=356,,0/356,no,,,Interface,
+IFC_Conf,IFC,Interface,Interface!R6:R461,356,另有運算,另有運算=356,,356/356,yes,gov.conf,,,
+IFC_Layer,IFC,Interface,Interface!T6:T461,356,常數,常數=356,,356/356,yes,gov.layer,,,
+IFC_Updated,IFC,Interface,Interface!U6:U461,356,另有運算,另有運算=356,,356/356,yes,gov.updated,,,
+IFC_Use,IFC,Interface,Interface!S6:S461,356,另有運算,另有運算=356,,356/356,yes,gov.use,,,
 IFW_RevGWFleet_100,IFW,Interface,Interface!C248:Q248,15,另有運算,另有運算=15,,15/15,yes,theory_rev.tr_fleet_rev_full_util,theory_rev.tr_fleet_rev_full_util,,
 IFW_RevGWFleet_Life,IFW,Interface,Interface!C251:Q251,15,另有運算,另有運算=15,,15/15,yes,theory_rev_prod.tr_fleet_rev_life,theory_rev_prod.tr_fleet_rev_life,,
 IFW_RevGWFleet_Prod,IFW,Interface,Interface!C250:Q250,15,轉接,轉接=15,Theory_Rev_Prod,15/15,yes,theory_rev_prod.tr_fleet_rev_total,theory_rev_prod.tr_fleet_rev_total,,

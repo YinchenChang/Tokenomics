@@ -1,8 +1,8 @@
 ext_name,value_source,class,textdb_cells,blocking_sheets
-IFC_Conf,xlsx:v22.6,另有運算,0/356,Interface
-IFC_Layer,xlsx:v22.6,常數,0/356,Interface
-IFC_Updated,xlsx:v22.6,另有運算,0/356,Interface
-IFC_Use,xlsx:v22.6,另有運算,0/356,Interface
+IFC_Conf,textdb:gov.conf,另有運算,356/356,
+IFC_Layer,textdb:gov.layer,常數,356/356,
+IFC_Updated,textdb:gov.updated,另有運算,356/356,
+IFC_Use,textdb:gov.use,另有運算,356/356,
 IFW_RevGWFleet_100,textdb:theory_rev.tr_fleet_rev_full_util,另有運算,15/15,
 IFW_RevGWFleet_Life,textdb:theory_rev_prod.tr_fleet_rev_life,另有運算,15/15,
 IFW_RevGWFleet_Prod,textdb:theory_rev_prod.tr_fleet_rev_total,轉接,15/15,

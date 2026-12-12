@@ -214,7 +214,7 @@ L1_PayRatio25,textdb:cap_in_b.ci_r337;cap_in_b.ci_r337_lo;cap_in_b.ci_r337_hi;ca
 L1_PayRatio25_Hi,textdb:cap_in_b.ci_r337_hi;cap_in_b.ci_r337_lo;cap_in_b.l1_ext_none,轉接,5/5,
 L1_PayRatio25_Lo,textdb:cap_in_b.ci_r337_lo;cap_in_b.ci_r337_hi;cap_in_b.l1_ext_none,轉接,5/5,
 L1_PriceReqBE,textdb:cap_in_b.l1_price_req_be;cap_in_b.l1_price_req_be_lo;cap_in_b.l1_price_req_be_hi;cap_in_b.l1_price_real_fleet,另有運算,5/5,
-L1_RevGW_Fleet_VR200,xlsx:v22.6,轉接,1/3,L1
+L1_RevGW_Fleet_VR200,textdb:theory_rev.tr_fleet_rev_total;sens_rev.l1_rev_gw_fleet_vr200_util_lo;sens_rev.l1_rev_gw_fleet_vr200_util_hi,轉接,3/3,
 L1_RevGW_PQ_VR200,textdb:alloc_prod.l1_rev_gw_pq_vr200;alloc_prod.l1_rev_gw_pq_vr200_lo;alloc_prod.l1_rev_gw_pq_vr200_hi;alloc_prod.l1_ext_none,另有運算,5/5,
 L1_RevGW_PQ_VR200_FY,textdb:alloc_prod.l1_rev_gw_pq_vr200_fy;alloc_prod.l1_rev_gw_pq_vr200_fy_lo;alloc_prod.l1_rev_gw_pq_vr200_fy_hi;alloc_prod.l1_ext_none,另有運算,5/5,
 L1_RevGW_PQ_VR200_FY_Hi,textdb:alloc_prod.l1_rev_gw_pq_vr200_fy_hi;alloc_prod.l1_rev_gw_pq_vr200_fy_lo;alloc_prod.l1_ext_none,另有運算,5/5,

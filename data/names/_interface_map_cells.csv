@@ -2805,8 +2805,8 @@ L1_PriceReqBE,range_hi,L1!F93,operation,"=IF(AND(ISNUMBER(L1_FleetBreakeven2025)
 L1_PriceReqBE,ext_lo,L1!M93,operation,=L1_PriceRealFleet,L1!M93→L1!D91,L1!D91,,cap_in_b.l1_price_real_fleet,經轉接到 Interface／L1 上另有運算的格
 L1_PriceReqBE,ext_hi,L1!N93,operation,=L1_PriceRealFleet,L1!N93→L1!D91,L1!D91,,cap_in_b.l1_price_real_fleet,經轉接到 Interface／L1 上另有運算的格
 L1_RevGW_Fleet_VR200,value,L1!D29,forward,"=INDEX(IF_RevGWFleet,1,11)",L1!D29→Interface!M143（INDEX） ; Interface!M143→Theory_Rev!M67,Theory_Rev!M67,,theory_rev.tr_fleet_rev_total[gen=VR200],
-L1_RevGW_Fleet_VR200,range_lo,L1!E29,operation,"=INDEX(IF_RevGWFleet,1,11)*(Sens_Rev!$B$6/IF_Util)",,,,,
-L1_RevGW_Fleet_VR200,range_hi,L1!F29,operation,"=INDEX(IF_RevGWFleet,1,11)*(Sens_Rev!$B$7/IF_Util)",,,,,
+L1_RevGW_Fleet_VR200,range_lo,L1!E29,operation,"=INDEX(IF_RevGWFleet,1,11)*(Sens_Rev!$B$6/IF_Util)",,,,sens_rev.l1_rev_gw_fleet_vr200_util_lo,
+L1_RevGW_Fleet_VR200,range_hi,L1!F29,operation,"=INDEX(IF_RevGWFleet,1,11)*(Sens_Rev!$B$7/IF_Util)",,,,sens_rev.l1_rev_gw_fleet_vr200_util_hi,
 L1_RevGW_PQ_VR200,value,L1!D129,operation,=L1_TokGW_PaidPQ_VR200*L1_PxEff_2026*L1_M/1000000000,,,,alloc_prod.l1_rev_gw_pq_vr200,
 L1_RevGW_PQ_VR200,range_lo,L1!E129,operation,=L1_TokGW_PaidPQ_VR200_Lo*L1_PxEff_2026*L1_M/1000000000,,,,alloc_prod.l1_rev_gw_pq_vr200_lo,
 L1_RevGW_PQ_VR200,range_hi,L1!F129,operation,=L1_TokGW_PaidPQ_VR200_Hi*L1_PxEff_2026*L1_M/1000000000,,,,alloc_prod.l1_rev_gw_pq_vr200_hi,

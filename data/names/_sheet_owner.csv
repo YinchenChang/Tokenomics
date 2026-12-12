@@ -39,3 +39,4 @@ Theory_Rev_Prod,theory_rev_prod,段 F2（Theory_Rev 的生產折減鏡像；左�
 Theory_Rev,theory_rev_prod,段 F2（第 90–93、96–99、102–107 列：讀 _Prod 的 IFW_*_Life 別名與自我檢查，由 theory_rev 的凍結值改成算式）
 Alloc,alloc_prod,段 F2（H 節第 114–116 列：生產折減下的付費產能比）
 Sens_Train,sens_train,段 E2（C:AH 共 32 欄＝16 情境 × Sol、Astra，VR200；沒有凍結格）
+Sens_Rev,sens_rev,段 E3（第 5–17 列 13 個情境、第 20–21 列商業壽命；沒有凍結格；A 欄 5 個 TEXT 標籤只供顯示，放維度標籤）

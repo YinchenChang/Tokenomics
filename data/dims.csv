@@ -368,3 +368,8 @@ mper,fy2026,4,FY2026 預測,v22.6 Cap_In H10／K 節的期間欄（F 欄）,
 rls,intellect3,1,V5 INTELLECT-3（106B／12B MoE；H200 352＋128 顆；每步約 1 500 秒）,段 3B rl_validate_step；P5-R A8、(c) V5,gen=H100;chip=H100
 rls,llamarl405,2,V6 LlamaRL 405B（稠密；H100 512＋512 顆；每步 59.5 秒）,段 3B rl_validate_step；P5-R A9、(c) V6,gen=H100;chip=H100
 rls,rollart8b,3,V8 RollArt Qwen3-8B SWE（32 顆 H800；每步 366 秒）,段 3B rl_validate_step；P5-R A10、(c) V8；H800 計算與記憶體同 H100,gen=H100;chip=H100
+hprof,std,1,標準 harness,v22.6 Harness 的 harness 檔案：標準（不採用選定檔案）,
+hprof,cur,2,現行（Workload）,v22.6 Harness 的 harness 檔案：現行（依 T12 採用比例 w 在標準與選定檔案之間混合）,
+hprof,sel,3,選定檔案全採用,v22.6 Harness 的 harness 檔案：選定檔案全採用,
+hgen,VR200,1,VR200 NVL72,v22.6 Harness D、E、G、H 節列出的世代（只有 VR200 與 GB300；基準成本情境）,gen=VR200;chip=VR200
+hgen,GB300,2,GB300 NVL72,v22.6 Harness D、E、G、H 節列出的世代（只有 VR200 與 GB300；基準成本情境）,gen=GB300;chip=GB300

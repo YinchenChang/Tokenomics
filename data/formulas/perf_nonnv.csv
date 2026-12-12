@@ -31,11 +31,27 @@ arch_nonexp_params,tier,perf.arch_nonexp_params,B,沿用 perf 的值
 arch_exp_params,tier,perf.arch_exp_params,B,沿用 perf 的值
 arch_kv_bpt,tier,perf.arch_kv_bpt,B,沿用 perf 的值
 attn_flops_per_tok,tier,perf.attn_flops_per_tok,FLOP,沿用 perf 的值
+dc_gpus,gen,perf.dc_gpus,顆,沿用 perf 的值
+gpu_hr_cost_acct,gen,perf.gpu_hr_cost_acct,$/GPU-hr,沿用 perf 的值
+gpu_hr_cost_econ,gen,perf.gpu_hr_cost_econ,$/GPU-hr,沿用 perf 的值
+dcc_building_life_yr,cost,perf.dcc_building_life_yr,年,沿用 perf 的值
+dcc_power_fac_life_yr,cost,perf.dcc_power_fac_life_yr,年,沿用 perf 的值
+dcc_mech_life_yr,cost,perf.dcc_mech_life_yr,年,沿用 perf 的值
+dcc_fiber_life_yr,cost,perf.dcc_fiber_life_yr,年,沿用 perf 的值
+dcc_it_maint_rate,cost,perf.dcc_it_maint_rate,% IT 資本/年,沿用 perf 的值
+pb_gpu_s_per_m_prefill,"tier,gen",perf.pb_gpu_s_per_m_prefill,GPU-s/M,沿用 perf 的值
+pb_gpu_s_per_m_decode,"tier,gen",perf.pb_gpu_s_per_m_decode,GPU-s/M,沿用 perf 的值
+pb_flops_decode_g,"tier,gen",perf.pb_flops_decode_g,GFLOP,沿用 perf 的值
+pb_flops_prefill_g,"tier,gen",perf.pb_flops_prefill_g,GFLOP,沿用 perf 的值
 h_flop,,perf.h_flop,x,沿用 perf 的值
 h_kv,,perf.h_kv,x,沿用 perf 的值
 h_wb,,perf.h_wb,x,沿用 perf 的值
 h_etad,,perf.h_etad,x,沿用 perf 的值
 h_tl,,perf.h_tl,x,沿用 perf 的值
+h_tpk,,perf.h_tpk,x,沿用 perf 的值
+h_mfu,,perf.h_mfu,x,沿用 perf 的值
+h_tok,,perf.h_tok,x,沿用 perf 的值
+h_roll,,perf.h_roll,x,沿用 perf 的值
 peak_pf,chip_x,"where(chip_x == ""GB300ref"", perf.peak_pf[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_peak_fp8_pf, where(chip_x == ""Trn3"", trn3_peak_mxfp4_pf, cand_peak_fp8_pf)))",PF/GPU,計算峰值：TPU v7 FP8（無 FP4）；Trainium3 MXFP4（＝MXFP8）；Trainium2 FP8（無 4 位元）；GB300 參考＝perf 的 NVFP4
 hbm_gb,chip_x,"where(chip_x == ""GB300ref"", perf.hbm_gb[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_hbm_gb, cand_hbm_gb))",GB/GPU,HBM 容量（chip_specs_candidates）
 hbm_bw_tbs,chip_x,"where(chip_x == ""GB300ref"", perf.hbm_bw_tbs[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_hbm_bw_tbs, cand_hbm_bw_tbs))",TB/s/GPU,HBM 頻寬（chip_specs_candidates）
@@ -46,7 +62,7 @@ spec_nonexp_bpp,chip_x,"where(chip_x == ""TPUv7"", calib_bench.tpu_nonexp_bpp, w
 prefill_gpus,chip_x,perf.prefill_gpus[chip=GB300],GPU,prefill 顆數：借 perf 的 GB300（只影響 TTFT 判斷）
 gpus_per_rack,chip_x,"where(chip_x == ""GB300ref"", perf.gpus_per_rack[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_chips_per_rack, cand_chips_per_rack))",顆,每架顆數（chip_specs_candidates）
 arch_scale_gen,chip_x,perf.arch_scale_gen[chip=GB300],x,模型規模倍數：借 perf 的 GB300（四顆都是 1）
-calib_eta_p,chip_x,"where(chip_x == ""Trn2h"", perf.calib_eta_p[chip=H100], perf.calib_eta_p[chip=GB300])",%,prefill 效率（本段不動）：借 H100 的那一列用 H100，其餘借 GB300
+calib_eta_p,chip_x,"where(chip_x == ""Trn2h"", perf.calib_eta_p[chip=H100], perf.calib_eta_p[chip=GB300])",%,prefill 效率（本段不動）：借 H100 的那一列連 prefill 也借 H100（代表「軟體成熟度與 H100 同級」的整組假設），其餘借 GB300
 power_kw_per_chip,chip_x,"where(chip_x == ""GB300ref"", perf.rack_design_kw[chip=GB300] / perf.gpus_per_rack[chip=GB300], where(or(chip_x == ""Trn2g"", chip_x == ""Trn2h""), trn2_rack_kw / trn2_chips_per_rack, cand_power_kw_per_chip))",kW/顆,每顆攤功率（IT）：TPU v7、Trainium3 取候選檔；Trainium2＝每櫃功率 ÷ 每櫃顆數；GB300 參考＝perf 每架設計功率 ÷ 每架顆數（只顯示）
 dc_racks,chip_x,"where(chip_x == ""GB300ref"", perf.dc_racks[chip=GB300], ctl_gw * 1e6 / (power_kw_per_chip * gpus_per_rack))",架,每 ctl_gw 機架數：非 NVIDIA＝IT 電力（kW；1 GW＝1e6 kW）÷（每顆攤功率 × 每架顆數）；GB300 參考＝perf
 expert_bpp,chip_x,@perf.expert_bpp,B,沿用 perf 的 expert_bpp 算式（同一份文字）
@@ -119,4 +135,8 @@ nx_tok_per_mw_s_lo,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_mw_s[chip
 nx_tok_per_mw_s_hi,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_mw_s[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_mw_s[chip_x=Trn3]), isnum(trn3_b_tok_per_mw_s_hi)), max(tok_per_mw_s[chip_x=Trn3], trn3_b_tok_per_mw_s_hi), where(isnum(tok_per_mw_s[chip_x=Trn3]), tok_per_mw_s[chip_x=Trn3], trn3_b_tok_per_mw_s_hi)), where(and(isnum(tok_per_mw_s[chip_x=Trn2g]), isnum(tok_per_mw_s[chip_x=Trn2h])), max(tok_per_mw_s[chip_x=Trn2g], tok_per_mw_s[chip_x=Trn2h]), where(isnum(tok_per_mw_s[chip_x=Trn2g]), tok_per_mw_s[chip_x=Trn2g], tok_per_mw_s[chip_x=Trn2h]))))",tok/s/MW,彙總（上緣）：TPU v7＝本身；Trainium3＝甲法與乙法較大者；Trainium2＝借 GB300 與借 H100 較大者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
 nx_tok_per_kwh_lo,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_kwh[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_kwh[chip_x=Trn3]), isnum(trn3_b_tok_per_kwh_lo)), min(tok_per_kwh[chip_x=Trn3], trn3_b_tok_per_kwh_lo), where(isnum(tok_per_kwh[chip_x=Trn3]), trn3_b_tok_per_kwh_lo, tok_per_kwh[chip_x=Trn3])), where(and(isnum(tok_per_kwh[chip_x=Trn2g]), isnum(tok_per_kwh[chip_x=Trn2h])), min(tok_per_kwh[chip_x=Trn2g], tok_per_kwh[chip_x=Trn2h]), where(isnum(tok_per_kwh[chip_x=Trn2g]), tok_per_kwh[chip_x=Trn2h], tok_per_kwh[chip_x=Trn2g]))))",tok/kWh,彙總（下緣）：TPU v7＝本身；Trainium3＝甲法與乙法較小者；Trainium2＝借 GB300 與借 H100 較小者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
 nx_tok_per_kwh_hi,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_kwh[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_kwh[chip_x=Trn3]), isnum(trn3_b_tok_per_kwh_hi)), max(tok_per_kwh[chip_x=Trn3], trn3_b_tok_per_kwh_hi), where(isnum(tok_per_kwh[chip_x=Trn3]), tok_per_kwh[chip_x=Trn3], trn3_b_tok_per_kwh_hi)), where(and(isnum(tok_per_kwh[chip_x=Trn2g]), isnum(tok_per_kwh[chip_x=Trn2h])), max(tok_per_kwh[chip_x=Trn2g], tok_per_kwh[chip_x=Trn2h]), where(isnum(tok_per_kwh[chip_x=Trn2g]), tok_per_kwh[chip_x=Trn2g], tok_per_kwh[chip_x=Trn2h]))))",tok/kWh,彙總（上緣）：TPU v7＝本身；Trainium3＝甲法與乙法較大者；Trainium2＝借 GB300 與借 H100 較大者。任一法不可達時：下緣＝不可達、上緣＝可達者。low 情境的 _lo 與 high 情境的 _hi 即包絡
+nx_tok_gw_year_mid,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_gw_year[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_gw_year[chip_x=Trn3]), isnum(trn3_b_tok_gw_year_lo), isnum(trn3_b_tok_gw_year_hi)), sqrt(tok_gw_year[chip_x=Trn3] * sqrt(trn3_b_tok_gw_year_lo * trn3_b_tok_gw_year_hi)), where(isnum(tok_gw_year[chip_x=Trn3]), trn3_b_tok_gw_year_lo, tok_gw_year[chip_x=Trn3])), where(and(isnum(tok_gw_year[chip_x=Trn2g]), isnum(tok_gw_year[chip_x=Trn2h])), sqrt(tok_gw_year[chip_x=Trn2g] * tok_gw_year[chip_x=Trn2h]), where(isnum(tok_gw_year[chip_x=Trn2g]), tok_gw_year[chip_x=Trn2h], tok_gw_year[chip_x=Trn2g]))))",M tok/年,中心值（只是讓下游能算的中心值，呈現以區間為主）：TPU v7＝base；Trainium3＝甲法與乙法的幾何平均（乙法先取下緣與上緣的幾何平均）；Trainium2＝借 GB300 與借 H100 的幾何平均；任一法不可達時中心值寫不可達（待 Project 判斷）
+nx_tok_per_chip_s_mid,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_chip_s[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_chip_s[chip_x=Trn3]), isnum(trn3_b_tok_per_chip_s_lo), isnum(trn3_b_tok_per_chip_s_hi)), sqrt(tok_per_chip_s[chip_x=Trn3] * sqrt(trn3_b_tok_per_chip_s_lo * trn3_b_tok_per_chip_s_hi)), where(isnum(tok_per_chip_s[chip_x=Trn3]), trn3_b_tok_per_chip_s_lo, tok_per_chip_s[chip_x=Trn3])), where(and(isnum(tok_per_chip_s[chip_x=Trn2g]), isnum(tok_per_chip_s[chip_x=Trn2h])), sqrt(tok_per_chip_s[chip_x=Trn2g] * tok_per_chip_s[chip_x=Trn2h]), where(isnum(tok_per_chip_s[chip_x=Trn2g]), tok_per_chip_s[chip_x=Trn2h], tok_per_chip_s[chip_x=Trn2g]))))",tok/s/顆,中心值（只是讓下游能算的中心值，呈現以區間為主）：TPU v7＝base；Trainium3＝甲法與乙法的幾何平均（乙法先取下緣與上緣的幾何平均）；Trainium2＝借 GB300 與借 H100 的幾何平均；任一法不可達時中心值寫不可達（待 Project 判斷）
+nx_tok_per_mw_s_mid,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_mw_s[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_mw_s[chip_x=Trn3]), isnum(trn3_b_tok_per_mw_s_lo), isnum(trn3_b_tok_per_mw_s_hi)), sqrt(tok_per_mw_s[chip_x=Trn3] * sqrt(trn3_b_tok_per_mw_s_lo * trn3_b_tok_per_mw_s_hi)), where(isnum(tok_per_mw_s[chip_x=Trn3]), trn3_b_tok_per_mw_s_lo, tok_per_mw_s[chip_x=Trn3])), where(and(isnum(tok_per_mw_s[chip_x=Trn2g]), isnum(tok_per_mw_s[chip_x=Trn2h])), sqrt(tok_per_mw_s[chip_x=Trn2g] * tok_per_mw_s[chip_x=Trn2h]), where(isnum(tok_per_mw_s[chip_x=Trn2g]), tok_per_mw_s[chip_x=Trn2h], tok_per_mw_s[chip_x=Trn2g]))))",tok/s/MW,中心值（只是讓下游能算的中心值，呈現以區間為主）：TPU v7＝base；Trainium3＝甲法與乙法的幾何平均（乙法先取下緣與上緣的幾何平均）；Trainium2＝借 GB300 與借 H100 的幾何平均；任一法不可達時中心值寫不可達（待 Project 判斷）
+nx_tok_per_kwh_mid,"nx_chip,tier","where(nx_chip == ""TPUv7"", tok_per_kwh[chip_x=TPUv7], where(nx_chip == ""Trn3"", where(and(isnum(tok_per_kwh[chip_x=Trn3]), isnum(trn3_b_tok_per_kwh_lo), isnum(trn3_b_tok_per_kwh_hi)), sqrt(tok_per_kwh[chip_x=Trn3] * sqrt(trn3_b_tok_per_kwh_lo * trn3_b_tok_per_kwh_hi)), where(isnum(tok_per_kwh[chip_x=Trn3]), trn3_b_tok_per_kwh_lo, tok_per_kwh[chip_x=Trn3])), where(and(isnum(tok_per_kwh[chip_x=Trn2g]), isnum(tok_per_kwh[chip_x=Trn2h])), sqrt(tok_per_kwh[chip_x=Trn2g] * tok_per_kwh[chip_x=Trn2h]), where(isnum(tok_per_kwh[chip_x=Trn2g]), tok_per_kwh[chip_x=Trn2h], tok_per_kwh[chip_x=Trn2g]))))",tok/kWh,中心值（只是讓下游能算的中心值，呈現以區間為主）：TPU v7＝base；Trainium3＝甲法與乙法的幾何平均（乙法先取下緣與上緣的幾何平均）；Trainium2＝借 GB300 與借 H100 的幾何平均；任一法不可達時中心值寫不可達（待 Project 判斷）
 nx_chips_per_gw,nx_chip,"where(nx_chip == ""TPUv7"", chips_per_gw[chip_x=TPUv7], where(nx_chip == ""Trn3"", chips_per_gw[chip_x=Trn3], chips_per_gw[chip_x=Trn2g]))",顆/GW,每 GW 顆數彙總（Trainium2 兩列相同）

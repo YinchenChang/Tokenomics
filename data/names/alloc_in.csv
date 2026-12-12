@@ -57,7 +57,13 @@ AL_g_Lo,al_g_lo,,Alloc_In!$D$13（1 格；對應到 1 格）
 AL_k,al_k,,Alloc_In!$C$8（1 格；對應到 1 格）
 AL_k_Hi,al_k_hi,,Alloc_In!$E$8（1 格；對應到 1 格）
 AL_k_Lo,al_k_lo,,Alloc_In!$D$8（1 格；對應到 1 格）
-CST_TokPerPromptV528,cst_tokperpromptv528,,Alloc_In!$C$25（1 格；對應到 1 格）
 Alloc_In!C5,,,文字常數（同列沒有數值名稱，原文存於此）：C5 為文字「OpenAI」
 Alloc_In!D5,,,文字常數（同列沒有數值名稱，原文存於此）：D5 為文字「—」
 Alloc_In!E5,,,文字常數（同列沒有數值名稱，原文存於此）：E5 為文字「—」
+CST_TokPerPromptV528,cst_tokperpromptv528,,Alloc_In!$C$25（1 格；對應到 1 格）
+L1_GapISL,al_gap_isl,,L1!D72 在 L1 頁上另有運算，公式已就地翻成算式（介面層段）
+L1_GapISL_Hi,al_gap_isl_hi,,L1!F72 在 L1 頁上另有運算，公式已就地翻成算式（介面層段）
+L1_GapISL_Lo,al_gap_isl_lo,,L1!E72 在 L1 頁上另有運算，公式已就地翻成算式（介面層段）
+L1_GapUtil,al_gap_util,,L1!D73 在 L1 頁上另有運算，公式已就地翻成算式（介面層段）
+L1_GapUtil_Hi,al_gap_util_hi,,L1!F73 在 L1 頁上另有運算，公式已就地翻成算式（介面層段）
+L1_GapUtil_Lo,al_gap_util_lo,,L1!E73 在 L1 頁上另有運算，公式已就地翻成算式（介面層段）

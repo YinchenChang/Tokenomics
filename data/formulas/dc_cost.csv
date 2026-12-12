@@ -41,3 +41,28 @@ dcc_rack_hr_econ,"gen,cost",dcc_hold_econ_b * 1000000000 / (dcc_racks * 8760),$/
 dcc_energy_twh,cost,dcc_it_mw * dcc_avg_draw_frac * dcc_pue * 8760 / 1000000,TWh,年用電（設施端）。v22.6 DC_Cost 第 60 列
 dcc_capital_share,"gen,cost",(dcc_it_capital_b + dcc_facility_capital_b) / dcc_hold_econ_b,%,資本回收占經濟口徑。v22.6 DC_Cost 第 61 列
 dcc_power_share,"gen,cost",dcc_power_cost_b / dcc_hold_econ_b,%,電費占經濟口徑。v22.6 DC_Cost 第 62 列
+dcc_racks_per_gw,gen,dcc_racks / dcc_ctl_gw,架,v22.6 Interface 的 IF_RacksPerGW（Interface!C6:Q6；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 機架數＝設施機架數 ÷ IT 電力規模；原算式（首格）：=(DC_Cost!C12)/CTL_GW
+dcc_gpus_per_gw,gen,dcc_gpus / dcc_ctl_gw,顆,v22.6 Interface 的 IF_GPUsPerGW（Interface!C7:Q7；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW GPU 數＝設施 GPU 數 ÷ IT 電力規模；原算式（首格）：=(DC_Cost!C14)/CTL_GW
+dcc_facility_gw_per_gw,"gen,cost",dcc_facility_mw / 1000 / dcc_ctl_gw,GW,v22.6 Interface 的 IF_FacilityGW（Interface!C8:Q8；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW（IT）對應的設施電力 GW＝設施電力 MW ÷ 1000 ÷ IT 電力規模；原算式（首格）：=(DC_Cost!C16/1000)/CTL_GW
+dcc_capex_it_per_gw,"gen,cost",dcc_it_capex_b / dcc_ctl_gw,$B,v22.6 Interface 的 IF_CapexIT（Interface!C9:Q9；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW IT 資本支出；原算式（首格）：=(DC_Cost!C24)/CTL_GW
+dcc_capex_facility_per_gw,"gen,cost",dcc_facility_capex_b / dcc_ctl_gw,$B,v22.6 Interface 的 IF_CapexFacility（Interface!C10:Q10；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 廠房資本支出；原算式（首格）：=(DC_Cost!C32)/CTL_GW
+dcc_capex_total_per_gw,"gen,cost",dcc_capex_b / dcc_ctl_gw,$B,v22.6 Interface 的 IF_CapexTotal（Interface!C11:Q11；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 總資本支出；原算式（首格）：=(DC_Cost!C33)/CTL_GW
+dcc_hold_acct_per_gw,"gen,cost",dcc_hold_acct_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_HoldAcct（Interface!C12:Q12；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年持有成本 — 會計口徑；原算式（首格）：=(DC_Cost!C49)/CTL_GW
+dcc_hold_econ_per_gw,"gen,cost",dcc_hold_econ_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_HoldEcon（Interface!C13:Q13；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年持有成本 — 經濟口徑；原算式（首格）：=(DC_Cost!C55)/CTL_GW
+dcc_power_cost_per_gw,"gen,cost",dcc_power_cost_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_PowerCost（Interface!C15:Q15；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年電費；原算式（首格）：=(DC_Cost!C43)/CTL_GW
+dcc_depr_it_per_gw,"gen,cost",dcc_it_depr_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_DeprIT（Interface!C220:Q220；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年 IT 折舊；原算式（首格）：=(DC_Cost!C39)/CTL_GW
+dcc_depr_fac_per_gw,"gen,cost",dcc_facility_depr_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_DeprFac（Interface!C221:Q221；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年廠房折舊；原算式（首格）：=(DC_Cost!C40)/CTL_GW
+dcc_maint_it_per_gw,"gen,cost",dcc_it_maint_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_MaintIT（Interface!C224:Q224；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年 IT 維護；原算式（首格）：=(DC_Cost!C44)/CTL_GW
+dcc_maint_fac_per_gw,"gen,cost",dcc_facility_maint_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_MaintFac（Interface!C225:Q225；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年廠房維護；原算式（首格）：=(DC_Cost!C45)/CTL_GW
+dcc_staff_sw_per_gw,"gen,cost",dcc_site_opex_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_StaffSW（Interface!C226:Q226；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年人力與軟體；原算式（首格）：=(DC_Cost!C46)/CTL_GW
+dcc_tax_ins_per_gw,"gen,cost",dcc_tax_ins_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_TaxIns（Interface!C227:Q227；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年稅與保險；原算式（首格）：=(DC_Cost!C47)/CTL_GW
+dcc_opex_per_gw,"gen,cost",dcc_opex_b / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_OpexGW（Interface!C228:Q228；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年營運費用合計；原算式（首格）：=(DC_Cost!C48)/CTL_GW
+dcc_maint_it_warr_per_gw,"gen,cost",dcc_it_capex_b * inputs_global.ig_it_maint_warr / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_MaintITWarr（Interface!C313:Q313；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年 IT 維護 — 保固期內費率＝IT 資本支出 × 保固期內費率 ÷ IT 電力規模；原算式（首格）：=(DC_Cost!C24*Inputs!$D$37)/CTL_GW
+dcc_maint_it_post_per_gw,"gen,cost",dcc_it_capex_b * inputs_global.ig_it_maint_post / dcc_ctl_gw,$B/年,v22.6 Interface 的 IF_MaintITPost（Interface!C314:Q314；在 Interface 頁上另有運算，公式就地翻成算式，介面層段）：每 GW 年 IT 維護 — 保固期後費率＝IT 資本支出 × 保固期後費率 ÷ IT 電力規模；原算式（首格）：=(DC_Cost!C24*Inputs!$D$38)/CTL_GW
+dcc_nv_content_per_gw_vr200,,"dcc_rack_capex_b[gen=VR200, cost=Base] / dcc_ctl_gw",$B/GW,v22.6 L1 第 9 列（L1_NvContentGW_VR200）的基準欄（L1!D9；在 L1 頁上另有運算，公式就地翻成算式，介面層段）：每 GW NVIDIA 內容（機架，VR200）＝機架資本支出 ÷ IT 電力規模；原算式：=DC_Cost!M19/CTL_GW
+dcc_nv_content_per_gw_vr200_lo,,"dcc_rack_capex_b[gen=VR200, cost=Low] / dcc_ctl_gw",$B/GW,v22.6 L1 第 9 列（L1_NvContentGW_VR200）的低欄（L1!E9；在 L1 頁上另有運算，公式就地翻成算式，介面層段）：每 GW NVIDIA 內容（機架，VR200）＝機架資本支出 ÷ IT 電力規模；原算式：=DC_Cost!L19/CTL_GW
+dcc_nv_content_per_gw_vr200_hi,,"dcc_rack_capex_b[gen=VR200, cost=High] / dcc_ctl_gw",$B/GW,v22.6 L1 第 9 列（L1_NvContentGW_VR200）的高欄（L1!F9；在 L1 頁上另有運算，公式就地翻成算式，介面層段）：每 GW NVIDIA 內容（機架，VR200）＝機架資本支出 ÷ IT 電力規模；原算式：=DC_Cost!N19/CTL_GW
+dcc_fac_capex_mw_ext_lo,,dcc_src_dc_003 * (1 + dcc_src_dc_004_lo),$M/MW,v22.6 L1 第 10 列（L1_FacCapexMW）的外部低欄（L1!M10；在 L1 頁上另有運算，公式就地翻成算式，介面層段）：每 MW IT 廠房資本支出的外部對照（SRC_DC_003 加上 SRC_DC_004 的加成區間）；原算式：=SRC_DC_003*(1+SRC_DC_004_Lo)
+dcc_fac_capex_mw_ext_hi,,dcc_src_dc_003 * (1 + dcc_src_dc_004_hi),$M/MW,v22.6 L1 第 10 列（L1_FacCapexMW）的外部高欄（L1!N10；在 L1 頁上另有運算，公式就地翻成算式，介面層段）：每 MW IT 廠房資本支出的外部對照（SRC_DC_003 加上 SRC_DC_004 的加成區間）；原算式：=SRC_DC_003*(1+SRC_DC_004_Hi)
+dcc_gpu_hr_gb200_vs_cw_ext,,dcc_src_prc_001 / 4,$/GPU-hr,v22.6 L1 第 30 列（L1_GPUhr_GB200_vsCW）的外部低、外部高欄（L1!M30、N30；在 L1 頁上另有運算，公式就地翻成算式，介面層段）：每 GPU 小時持有成本（GB200）的外部對照：CoreWeave 隨需牌價換算成每 GPU；原算式：=SRC_PRC_001/4
+dcc_gpu_hr_gb300_vs_be_ext,,dcc_src_prc_002 * dcc_src_prc_047,$/GPU-hr,v22.6 L1 第 31 列（L1_GPUhr_GB300_vsBE）的外部低、外部高欄（L1!M31、N31；在 L1 頁上另有運算，公式就地翻成算式，介面層段）：每 GPU 小時持有成本（GB300）的外部對照：新雲損益兩平租金；原算式：=SRC_PRC_002*SRC_PRC_047

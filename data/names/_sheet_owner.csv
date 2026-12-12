@@ -38,3 +38,4 @@ Amortize_Prod,amortize_prod,段 F2（Amortize 的生產折減鏡像；左半 240
 Theory_Rev_Prod,theory_rev_prod,段 F2（Theory_Rev 的生產折減鏡像；左半 255 格由算式算出，右半自我檢查副本 255 格以折減改回 Serving!C18 重算比對；第 90–96 列自我檢查 105 格由測試重算；沒有凍結格）
 Theory_Rev,theory_rev_prod,段 F2（第 90–93、96–99、102–107 列：讀 _Prod 的 IFW_*_Life 別名與自我檢查，由 theory_rev 的凍結值改成算式）
 Alloc,alloc_prod,段 F2（H 節第 114–116 列：生產折減下的付費產能比）
+Sens_Train,sens_train,段 E2（C:AH 共 32 欄＝16 情境 × Sol、Astra，VR200；沒有凍結格）

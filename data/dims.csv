@@ -394,6 +394,24 @@ spscn,derate07,13,生產折減 0.7（兩世代）,v22.6 Sens_Perf 第 3 列 AA �
 spscn,astra_kv1,14,Astra KV 情境 1（混合）,v22.6 Sens_Perf 第 3 列 AC 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
 spscn,astra_kv2,15,Astra KV 情境 2（全層 MLA，基準）,v22.6 Sens_Perf 第 3 列 AE 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
 spscn,astra_kv3,16,Astra KV 情境 3（GQA-8）,v22.6 Sens_Perf 第 3 列 AG 欄起兩欄（左 VR200、右 GB300）；層級索引 3（Astra）,tier=Astra
+stscn,base,1,基準,v22.6 Sens_Train 第 3 列 C 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,mfu018,2,預訓練 MFU 基準 0.18,v22.6 Sens_Train 第 3 列 E 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,mfu035,3,預訓練 MFU 基準 0.35,v22.6 Sens_Train 第 3 列 G 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,nvfp4_peak,4,NVFP4 訓練峰值（J7 替代）,v22.6 Sens_Train 第 3 列 I 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,pre_tok_x05,5,預訓練 token × 0.5,v22.6 Sens_Train 第 3 列 K 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,pre_tok_x167,6,預訓練 token × 1.67,v22.6 Sens_Train 第 3 列 M 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,rl_tok_x03,7,RL rollout token × 0.3,v22.6 Sens_Train 第 3 列 O 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,rl_tok_x3,8,RL rollout token × 3,v22.6 Sens_Train 第 3 列 Q 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,roll_eff060,9,rollout 效率 0.6（v5.5 混合現況；rollout token 不變）,v22.6 Sens_Train 第 3 列 S 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,roll_eff095,10,rollout 效率 0.95（rollout token 不變）,v22.6 Sens_Train 第 3 列 U 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,roll_fp8,11,rollout 精度 FP8（J12 替代）,v22.6 Sens_Train 第 3 列 W 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,synth_x0,12,合成資料 token × 0,v22.6 Sens_Train 第 3 列 Y 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,synth_x3,13,合成資料 token × 3,v22.6 Sens_Train 第 3 列 AA 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,rd_mult44,14,研發倍數 4.4（MiniMax）,v22.6 Sens_Train 第 3 列 AC 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,rd_mult104,15,研發倍數 10.4（OpenAI）,v22.6 Sens_Train 第 3 列 AE 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+stscn,goodput080,16,goodput 0.80,v22.6 Sens_Train 第 3 列 AG 欄起兩欄（左 Sol、右 Astra；世代 VR200）,
+sttier,Sol,1,Sol（中層）,v22.6 Sens_Train 每個情境的左欄（Sol；世代索引 4＝VR200）,tier=Sol;gen=VR200;pbx=VR200_Sol_fp8
+sttier,Astra,2,Astra（頂層）,v22.6 Sens_Train 每個情境的右欄（Astra；世代索引 4＝VR200）,tier=Astra;gen=VR200;pbx=VR200_Astra_fp8
 alscn,base,1,基準,v22.6 Alloc G 節第 81 列（情境列）與第 97 列（檢查列）,
 alscn,nmajor_lo,2,N_major 低,v22.6 Alloc G 節第 82 列（情境列）與第 98 列（檢查列）,
 alscn,nmajor_hi,3,N_major 高,v22.6 Alloc G 節第 83 列（情境列）與第 99 列（檢查列）,

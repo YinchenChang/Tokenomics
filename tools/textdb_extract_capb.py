@@ -1,4 +1,4 @@
-"""從 v22.6 活頁簿抽出「Cap_In B 段」與「Alloc_In κ 推導表中讀 Alloc 的格」，寫成文字資料庫（段 B，搬家用）。
+"""從 v22.6 活頁簿抽出「Cap_In B 段」與「Alloc_In κ 推導表中讀 Alloc、Sens_Perf 的格」，寫成文字資料庫（段 B，搬家用）。
 
 用法：python3 tools/textdb_extract_capb.py [活頁簿路徑] [--probe]
       --probe：只列出 Interface／L1 上「另有運算、且讀到本段模組」的格（用來維護下方 FACES 表），不寫檔。
@@ -8,7 +8,8 @@
    機械判定：每一個凍結格都試翻一次，翻得出來的就搬（遞移：讀到翻不出來的格也算翻不出來）。翻不出來的留在 cap_in_bridge.csv。
    另把第 268 列整列（C 欄原在 cap_in 是算式、D–F 欄凍結，四欄共用名稱 ci_r268）移到本模組；cap_in 不再有 ci_r268。
 2. alloc_in_b：Alloc_In 頁 κ 推導表中凍結的格，同樣機械判定。Alloc_In 排在 alloc 之前，讀 Alloc 的格不能留在 alloc_in（會循環），
-   所以另成一個排在 alloc 之後的小模組。仍等 Sens_Perf 的格留在 alloc_in_bridge.csv。
+   所以另成一個排在 alloc 之後的小模組。併入段 E（sens_perf）之後，只讀 Sens_Perf 的格也翻得出來，一併搬入；
+   讀 D37（留在 alloc_in_bridge，見 KEEP）的格仍凍結。
 名稱：沿用段 2C 的名稱（ci_r<列號>、具名範圍小寫、ai_rq_*），只是換了模組。
 Interface／L1 上另有運算、且讀到本段模組的格（FACES）：公式就地翻成算式放在本段模組（對照表 status=face）。
 
@@ -43,17 +44,17 @@ PREFIX = {"cap_in_b": "cb", "alloc_in_b": "aib"}
 MOD_NOTE = {
     "cap_in_b": "v22.6 Cap_In 頁 B 段（段 B）：讀 Alloc 核心的公式格（段 2C 當時凍結），加上第 268 列整列；"
                 "讀 alloc、cap_in、cap_in_px、price_frontier 等；排在 alloc 之後；沒有輸入與橋接"
-                "（仍等 _Prod 複本頁、Sens_Perf、Alloc 敏感度表的格留在 cap_in_bridge）",
-    "alloc_in_b": "v22.6 Alloc_In 頁 κ 推導表中讀 Alloc 的格（段 B）：Alloc_In 排在 alloc 之前，這幾格讀 Alloc 的需求 token，"
-                  "所以另成排在 alloc 之後的小模組；沒有輸入與橋接（仍等 Sens_Perf 的格留在 alloc_in_bridge）",
+                "（仍等 _Prod 複本頁的格留在 cap_in_bridge）",
+    "alloc_in_b": "v22.6 Alloc_In 頁 κ 推導表中讀 Alloc、Sens_Perf 的格（段 B）：Alloc_In 排在 alloc 之前，這幾格讀 Alloc 的需求 token"
+                  "或 sens_perf 的每 token GPU 秒，所以另成排在後面的小模組；沒有輸入與橋接（讀 D37 的格仍在 alloc_in_bridge）",
 }
 OWNER = [
     ("Cap_In", "cap_in_b", "段 B（B 段：讀 Alloc 核心的凍結格改成算式；第 268 列整列由 cap_in 移來）"),
-    ("Alloc_In", "alloc_in_b", "段 B（κ 推導表中讀 Alloc 的格改成算式）"),
+    ("Alloc_In", "alloc_in_b", "段 B（κ 推導表中讀 Alloc、Sens_Perf 的格改成算式）"),
 ]
 DIM_ORDER = ["chip", "tier", "gen", "rqt", "mper"]
 # 留在原橋接檔的格：Alloc_In D37（=B4_CacheHit，讀 Cap_In）在 alloc_in 裡與 D38:D40 三個輸入共用名稱 ai_rq_chi，
-# 搬走要改 alloc_in 的算式與結果；它唯一的下游 F37 仍等 Sens_Perf → 留到 Sens_Perf 搬家時與整張 κ 表一起處理。
+# 搬走要改 alloc_in 的算式與結果（待 Project 判斷）；F37 讀它，所以 F37 與其下游（G37、H38:I40、H41、H42）仍凍結。
 KEEP = {"alloc_in_b": {"D37"}}
 ROW_MOVE = {"cap_in_b": {"C268": "ci_r268"}}       # 原在 cap_in 是算式的格，整列移到本段模組：格 → cap_in 的算式名稱
 

@@ -17,6 +17,8 @@
   constant  常數格（不是公式）
   forward   直接轉接：公式只是一個引用（=頁!格、=本頁格、=具名單格、=INDEX(範圍, 索引)），
             經 Interface／L1 的轉接一路追到第一個不在 Interface／L1 的格
+  （介面層段）格對照表 status=label 且說明為 dims:<維度>:<鍵> 的文字表頭 → dims.csv 的標籤，記成 dims.<維度>[key=<鍵>]；
+            Interface 上的文字表頭常數（IF_HdrCost）經段 A 的「常數格已在文字模組」規則出值。
   operation 在 Interface／L1 上另有運算（不是單純引用）；名稱本身在計算頁時（RNG_StaleFlag）亦記此類
             段 2F 起：這類格的公式若已就地翻成某個模組的算式（格對照表 status=face），視為已在文字模組
 INDEX 的索引以活頁簿快取值計算（例：Unit_Cost 第 6 列的世代索引，常數），索引用到的格記在 index_from。
@@ -294,6 +296,12 @@ def text_index(wb):
         for row in read_csv(path):
             ok = row.get("status") == "ok" or row.get("kind") in ("data", "mirror")
             face = row.get("status") == "face"
+            m = re.fullmatch(r"dims:([a-z0-9_]+):(.+)", row.get("note_zh", "")) if row.get("status") == "label" else None
+            if m and (row["sheet"] in FACE or row["sheet"] in owner):
+                # 介面層段：文字表頭 → dims.csv 該鍵的標籤（label_zh）；記成 dims.<維度>[key=<鍵>]
+                out.setdefault((row["sheet"], row["cell"]), ("dims", m.group(1), {"key": m.group(2)},
+                                                             os.path.relpath(path, REPO) + "（表頭標籤）"))
+                continue
             if not (ok or face) or not row["name"]:
                 continue
             coords = dict(x.split("=", 1) for x in row["coords"].split(";") if x)

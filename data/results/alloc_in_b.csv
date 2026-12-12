@@ -1,4 +1,10 @@
 name,value,unit
 ai_rq_demand_mtok_api,2365200000.0,M tok/年
+ai_rq_gpu_s_api,0.11990018623753822,GPU 秒
+ai_rq_cap_tok_per_gpu_s_api,53377.731935467964,tok/GPU 秒
 ai_rq_demand_mtok_chat_paid,1460000000.0,M tok/年
+ai_rq_gpu_s_chat_paid,0.1802095399976011,GPU 秒
+ai_rq_cap_tok_per_gpu_s_chat_paid,23861.11190371631,tok/GPU 秒
 ai_rq_demand_mtok_chat_free,2190000000.0,M tok/年
+ai_rq_gpu_s_chat_free,0.11215075838298891,GPU 秒
+ai_rq_cap_tok_per_gpu_s_chat_free,22291.42304559932,tok/GPU 秒

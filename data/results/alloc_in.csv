@@ -5,3 +5,9 @@ ai_rq_chi,ref,0.55,%
 ai_rq_chi,api,0.55,%
 ai_rq_chi,chat_paid,0.8,%
 ai_rq_chi,chat_free,0.8,%
+al_gap_isl,,1.0,x
+al_gap_isl_lo,,0.8333333333333334,x
+al_gap_isl_hi,,1.5384615384615383,x
+al_gap_util,,1.721664275466284,x
+al_gap_util_lo,,1.085972850678733,x
+al_gap_util_hi,,2.3529411764705883,x

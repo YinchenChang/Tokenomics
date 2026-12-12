@@ -33,5 +33,6 @@ harness,,,v22.6 Harness 頁搬家（段 2E）：每成功任務的 token、成�
 theory_rev,,theory_rev_bridge,v22.6 Theory_Rev 頁搬家（段 2F）：每 GW 理論營收、全成本與理論毛利率（單一層級滿載與 1 GW 參考機隊）；讀 perf、serving、price_frontier、amortize、fleet_1gw、dc_cost；讀 _Prod 複本頁與 Interface 的 IFW_* 列（未搬）的格凍結在 theory_rev_bridge
 cap_in_px,,,v22.6 Cap_In 頁「牌價回讀」的格（段 A）：只讀 cap_in 與 price_frontier 的公式格（段 2C 當時凍結）；排在 price_frontier 之後、alloc 之前；沒有輸入與橋接
 alloc,,,v22.6 Alloc 頁計算核心搬家（段 A）：需求 D、服務 GW、研發 GW 年、Q1／Q2、校準反推、支出路線、機隊口徑單價、研發世代組合、2025 單價與機隊損益兩平、token 路線對照、區間情境表、推論支出區間；讀 alloc_in、cap_in、cap_in_px、price_frontier、perf、dc_cost、training、serving、calib_v22、inputs_global；G、H、O、P 節未搬
-cap_in_b,,,v22.6 Cap_In 頁 B 段（段 B）：讀 Alloc 核心的公式格（段 2C 當時凍結），加上第 268 列整列；讀 alloc、cap_in、cap_in_px、price_frontier 等；排在 alloc 之後；沒有輸入與橋接（仍等 _Prod 複本頁、Sens_Perf、Alloc 敏感度表的格留在 cap_in_bridge）
-alloc_in_b,,,v22.6 Alloc_In 頁 κ 推導表中讀 Alloc 的格（段 B）：Alloc_In 排在 alloc 之前，這幾格讀 Alloc 的需求 token，所以另成排在 alloc 之後的小模組；沒有輸入與橋接（仍等 Sens_Perf 的格留在 alloc_in_bridge）
+sens_perf,,,v22.6 Sens_Perf 頁搬家（段 E）：效能敏感度，16 個情境 × VR200、GB300（維度 spscn × hgen）；與 Perf 同一條公式的列以 @perf.名稱 沿用算式，上游以跨模組引用讀取 spec_rack、dc_cost、arch、serving、calib_v22、tech_registry、inputs_global、perf（Energy 與快取命中率）；情境改動的常數在 sens_perf.csv；不讀橋接檔
+cap_in_b,,,v22.6 Cap_In 頁 B 段（段 B）：讀 Alloc 核心的公式格（段 2C 當時凍結），加上第 268 列整列；讀 alloc、cap_in、cap_in_px、price_frontier 等；排在 alloc 之後；沒有輸入與橋接（仍等 _Prod 複本頁的格留在 cap_in_bridge）
+alloc_in_b,,,v22.6 Alloc_In 頁 κ 推導表中讀 Alloc、Sens_Perf 的格（段 B）：Alloc_In 排在 alloc 之前，這幾格讀 Alloc 的需求 token或 sens_perf 的每 token GPU 秒，所以另成排在後面的小模組；沒有輸入與橋接（讀 D37 的格仍在 alloc_in_bridge）

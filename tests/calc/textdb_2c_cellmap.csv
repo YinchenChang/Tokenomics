@@ -271,32 +271,32 @@ alloc_in,Alloc_In,B37,ai_rq_in_tok,rqt=ref,ok,
 alloc_in,Alloc_In,C37,ai_rq_out_tok,rqt=ref,ok,
 alloc_in,Alloc_In,D37,ai_rq_chi,rqt=ref,bridge,frozen｜讀尚未搬家的頁 Cap_In（C13）
 alloc_in,Alloc_In,E37,,,text,meta
-alloc_in,Alloc_In,F37,ai_rq_gpu_s,rqt=ref,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G37,ai_rq_cap_tok_per_gpu_s,rqt=ref,bridge,frozen｜讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,F37,ai_rq_gpu_s_ref,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
+alloc_in,Alloc_In,G37,ai_rq_cap_tok_per_gpu_s_ref,,bridge,frozen｜讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101））
 alloc_in,Alloc_In,H37,,,text,meta
 alloc_in,Alloc_In,I37,,,text,meta
 alloc_in,Alloc_In,B38,ai_rq_in_tok,rqt=api,ok,
 alloc_in,Alloc_In,C38,ai_rq_out_tok,rqt=api,ok,
 alloc_in,Alloc_In,D38,ai_rq_chi,rqt=api,ok,
 alloc_in,Alloc_In,E38,,,moved,段 B：改由 alloc_in_b.ai_rq_demand_mtok_api 算出（見 textdb_capb_cellmap.csv）
-alloc_in,Alloc_In,F38,ai_rq_gpu_s,rqt=api,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G38,ai_rq_cap_tok_per_gpu_s,rqt=api,bridge,frozen｜讀到凍結格 F38（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,F38,,,moved,段 B：改由 alloc_in_b.ai_rq_gpu_s_api 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,G38,,,moved,段 B：改由 alloc_in_b.ai_rq_cap_tok_per_gpu_s_api 算出（見 textdb_capb_cellmap.csv）
 alloc_in,Alloc_In,H38,ai_rq_kappa_api,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
 alloc_in,Alloc_In,I38,ai_rq_w_over_kappa_api,,bridge,B｜讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5））
 alloc_in,Alloc_In,B39,ai_rq_in_tok,rqt=chat_paid,ok,
 alloc_in,Alloc_In,C39,ai_rq_out_tok,rqt=chat_paid,ok,
 alloc_in,Alloc_In,D39,ai_rq_chi,rqt=chat_paid,ok,
 alloc_in,Alloc_In,E39,,,moved,段 B：改由 alloc_in_b.ai_rq_demand_mtok_chat_paid 算出（見 textdb_capb_cellmap.csv）
-alloc_in,Alloc_In,F39,ai_rq_gpu_s,rqt=chat_paid,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G39,ai_rq_cap_tok_per_gpu_s,rqt=chat_paid,bridge,frozen｜讀到凍結格 F39（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,F39,,,moved,段 B：改由 alloc_in_b.ai_rq_gpu_s_chat_paid 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,G39,,,moved,段 B：改由 alloc_in_b.ai_rq_cap_tok_per_gpu_s_chat_paid 算出（見 textdb_capb_cellmap.csv）
 alloc_in,Alloc_In,H39,ai_rq_kappa_chat_paid,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
 alloc_in,Alloc_In,I39,ai_rq_w_over_kappa_chat_paid,,bridge,B｜讀到凍結格 E39（讀尚未搬家的頁 Alloc（C8））
 alloc_in,Alloc_In,B40,ai_rq_in_tok,rqt=chat_free,ok,
 alloc_in,Alloc_In,C40,ai_rq_out_tok,rqt=chat_free,ok,
 alloc_in,Alloc_In,D40,ai_rq_chi,rqt=chat_free,ok,
 alloc_in,Alloc_In,E40,,,moved,段 B：改由 alloc_in_b.ai_rq_demand_mtok_chat_free 算出（見 textdb_capb_cellmap.csv）
-alloc_in,Alloc_In,F40,ai_rq_gpu_s,rqt=chat_free,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（C101）
-alloc_in,Alloc_In,G40,ai_rq_cap_tok_per_gpu_s,rqt=chat_free,bridge,frozen｜讀到凍結格 F40（讀尚未搬家的頁 Sens_Perf（C101））
+alloc_in,Alloc_In,F40,,,moved,段 B：改由 alloc_in_b.ai_rq_gpu_s_chat_free 算出（見 textdb_capb_cellmap.csv）
+alloc_in,Alloc_In,G40,,,moved,段 B：改由 alloc_in_b.ai_rq_cap_tok_per_gpu_s_chat_free 算出（見 textdb_capb_cellmap.csv）
 alloc_in,Alloc_In,H40,ai_rq_kappa_chat_free,,bridge,frozen｜讀到凍結格 G37（讀到凍結格 F37（讀尚未搬家的頁 Sens_Perf（C101）））
 alloc_in,Alloc_In,I40,ai_rq_w_over_kappa_chat_free,,bridge,B｜讀到凍結格 E40（讀尚未搬家的頁 Alloc（C7））
 alloc_in,Alloc_In,H41,al_kappacalc,,bridge,B｜讀到凍結格 E38（讀尚未搬家的頁 Alloc（C5））
@@ -682,9 +682,9 @@ cap_in,Cap_In,E242,,,untranslated,B｜文字結果不能凍結為數值輸入｜
 cap_in,Cap_In,C243,,,moved,段 B：改由 cap_in_b.ci_r243 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,D243,,,moved,段 B：改由 cap_in_b.ci_r243_lo 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,E243,,,moved,段 B：改由 cap_in_b.ci_r243_hi 算出（見 textdb_capb_cellmap.csv）
-cap_in,Cap_In,C246,ci_r246,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
-cap_in,Cap_In,D246,ci_r246_lo,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（Y98）
-cap_in,Cap_In,E246,ci_r246_hi,,bridge,frozen｜讀尚未搬家的頁 Sens_Perf（W98）
+cap_in,Cap_In,C246,,,moved,段 B：改由 cap_in_b.ci_r246 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,D246,,,moved,段 B：改由 cap_in_b.ci_r246_lo 算出（見 textdb_capb_cellmap.csv）
+cap_in,Cap_In,E246,,,moved,段 B：改由 cap_in_b.ci_r246_hi 算出（見 textdb_capb_cellmap.csv）
 cap_in,Cap_In,C248,ci_r248,,ok,
 cap_in,Cap_In,D248,ci_r248_lo,,ok,
 cap_in,Cap_In,E248,ci_r248_hi,,ok,

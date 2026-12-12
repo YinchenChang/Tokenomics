@@ -1,4 +1,4 @@
-"""搬家驗收（段 B）：Cap_In B 段（cap_in_b）與 Alloc_In κ 推導表中讀 Alloc 的格（alloc_in_b）vs v22.6 活頁簿（LibreOffice 重算後存檔的值）。
+"""搬家驗收（段 B）：Cap_In B 段（cap_in_b）與 Alloc_In κ 推導表中讀 Alloc、Sens_Perf 的格（alloc_in_b）vs v22.6 活頁簿（LibreOffice 重算後存檔的值）。
 
 對照表 tests/calc/textdb_capb_cellmap.csv（由 tools/textdb_extract_capb.py 產生）：活頁簿每一格 → 模組、name、維度鍵、狀態。
 狀態：ok＝由新模組的算式算出；face＝L1 上的格，公式已就地翻成本模組的算式，逐格都比。
@@ -26,7 +26,7 @@ ROW_268 = {"C268", "D268", "E268", "F268"}                 # 整列由 cap_in �
 # 自我檢查的殘差格（活頁簿為 0；新程式因浮點運算順序算出 1e-16 量級）：只這兩個名稱改用絕對誤差 ≤ 1e-12
 # （兩格在活頁簿的說明都寫「應為 0；容差 1e-9」）。其他格照 1e-9 相對誤差、活頁簿為 0 時須為 0。段 2D-2 有同型前例。
 RESIDUAL_ABS = {"ci_r252": 1e-12, "ci_r256": 1e-12}        # Cap_In C252（GW(τ) 對 AL_ServeGW 的相對差）、C256（恆等式驗算差）
-EARLIER = ["cap_in", "price_frontier", "cap_in_px", "alloc", "alloc_in", "theory_rev"]   # 排在本段模組之前的模組
+EARLIER = ["cap_in", "price_frontier", "cap_in_px", "alloc", "alloc_in", "theory_rev", "sens_perf"]   # 排在本段模組之前的模組
 
 
 @pytest.fixture(scope="module")
@@ -80,10 +80,10 @@ def test_all_cells_match(wb, models, mod):
 
 
 def test_cell_counts():
-    """段 B 的格數：cap_in_b 184 格（Cap_In）＋30 格（L1）；alloc_in_b 3 格。數字變了表示搬的範圍變了，要一併更新報告。"""
+    """段 B 的格數：cap_in_b 187 格（Cap_In）＋30 格（L1）；alloc_in_b 9 格。數字變了表示搬的範圍變了，要一併更新報告。"""
     cm = cellmap()
     n = lambda mod, st: sum(1 for r in cm if r["module"] == mod and r["status"] == st)  # noqa: E731
-    assert (n("cap_in_b", "ok"), n("cap_in_b", "face"), n("alloc_in_b", "ok"), n("alloc_in_b", "face")) == (184, 30, 3, 0)
+    assert (n("cap_in_b", "ok"), n("cap_in_b", "face"), n("alloc_in_b", "ok"), n("alloc_in_b", "face")) == (187, 30, 9, 0)
 
 
 def test_text_results_computed(wb, models):
@@ -130,7 +130,7 @@ def test_no_bridge_and_no_module_cycle():
         for mod in MODS:
             assert f"{mod}." not in text, f"{early} 讀了 {mod}（模組循環）"
     cb = " ".join(r["expr"] for r in _rows(os.path.join(REPO, "data", "formulas", "cap_in_b.csv")))
-    assert "alloc_in_b." not in cb and "sens_perf." not in cb
+    assert "alloc_in_b." not in cb
     assert "alloc." in cb                                    # 確實讀 alloc（B 段的定義）
 
 

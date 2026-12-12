@@ -1,0 +1,96 @@
+ext_name,name,select,note_zh
+AL_FleetGW25,al_fleetgw25,,Cap_In!$C$331（1 格；對應到 1 格）；含凍結格（橋接）
+AL_FleetGW25_Hi,al_fleetgw25_hi,,Cap_In!$E$331（1 格；對應到 1 格）；含凍結格（橋接）
+AL_FleetGW25_Lo,al_fleetgw25_lo,,Cap_In!$D$331（1 格；對應到 1 格）；含凍結格（橋接）
+AL_ProdDerate_Hi,al_prodderate_hi,,Cap_In!$E$330（1 格；對應到 1 格）
+AL_ProdDerate_Lo,al_prodderate_lo,,Cap_In!$D$330（1 格；對應到 1 格）
+B4_CacheHit,b4_cachehit,,Cap_In!$C$13（1 格；對應到 1 格）
+B4_CompMult,b4_compmult,,Cap_In!$C$15（1 格；對應到 1 格）
+B4_DRAMcost,b4_dramcost,,Cap_In!$C$39（1 格；對應到 1 格）
+B4_DRAMlife,b4_dramlife,,Cap_In!$C$40（1 格；對應到 1 格）
+B4_Disc,b4_disc,,Cap_In!$C$12（1 格；對應到 1 格）
+B4_Disc_Hi,b4_disc_hi,,Cap_In!$E$12（1 格；對應到 1 格）
+B4_Disc_Lo,b4_disc_lo,,Cap_In!$D$12（1 格；對應到 1 格）
+B4_Eps,b4_eps,,Cap_In!$C$14（1 格；對應到 1 格）
+B4_Free,b4_free,,Cap_In!$C$29（1 格；對應到 1 格）
+B4_Hits,b4_hits,,Cap_In!$C$38（1 格；對應到 1 格）
+B4_Life,b4_life,,Cap_In!$C$22:$F$22（4 格；對應到 4 格）
+B4_MixFree,b4_mixfree,,Cap_In!$C$32:$F$32（4 格；對應到 4 格）
+B4_MixFree25,b4_mixfree25,,Cap_In!$C$353:$F$353（4 格；對應到 4 格）
+B4_MixPaid,b4_mixpaid,,Cap_In!$C$31:$F$31（4 格；對應到 4 格）
+B4_MixPaid25,b4_mixpaid25,,Cap_In!$C$352:$F$352（4 格；對應到 4 格）
+B4_Mkt2Cache,ci_mkt_price_cache,,Cap_In!$F$360:$F$363（4 格；對應到 4 格）
+B4_Mkt2China,ci_mkt_china,,Cap_In!$N$360:$N$363（4 格；對應到 4 格）
+B4_Mkt2Country,,,Cap_In!$C$360:$C$363；未對應（範圍內對應到的名稱：無）
+B4_Mkt2In,ci_mkt_price_in,,Cap_In!$E$360:$E$363（4 格；對應到 4 格）
+B4_Mkt2Index,,,Cap_In!$I$360:$I$363；未對應（範圍內對應到的名稱：ci_mkt_index_gemini_4_argon、ci_mkt_index_gemini_4_carbon、ci_mkt_index_gemini_4_hydrogen、ci_mkt_index_gemini_4_neon）
+B4_Mkt2Model,,,Cap_In!$A$360:$A$363；未對應（範圍內對應到的名稱：無）
+B4_Mkt2Open,,,Cap_In!$D$360:$D$363；未對應（範圍內對應到的名稱：無）
+B4_Mkt2Out,ci_mkt_price_out,,Cap_In!$G$360:$G$363（4 格；對應到 4 格）
+B4_Mkt2Peak,ci_mkt_peak,,Cap_In!$H$360:$H$363（4 格；對應到 4 格）
+B4_Mkt2Vendor,,,Cap_In!$B$360:$B$363；未對應（範圍內對應到的名稱：無）
+B4_MktCache,ci_mkt_price_cache,,Cap_In!$F$46:$F$59（14 格；對應到 14 格）
+B4_MktChina,ci_mkt_china,,Cap_In!$N$46:$N$59（14 格；對應到 14 格）
+B4_MktCountry,,,Cap_In!$C$46:$C$59；未對應（範圍內對應到的名稱：無）
+B4_MktIn,ci_mkt_price_in,,Cap_In!$E$46:$E$59（14 格；對應到 14 格）
+B4_MktIndex,,,Cap_In!$I$46:$I$59；未對應（範圍內對應到的名稱：ci_mkt_index_claude_fable_5_1、ci_mkt_index_claude_opus_5、ci_mkt_index_claude_opus_5_5、ci_mkt_index_deepseek_v4_1_flash、ci_mkt_index_deepseek_v4_pro_0813、ci_mkt_index_glm_5_3、ci_mkt_index_glm_5_3_flash、ci_mkt_index_gpt_6_1_terra、ci_mkt_index_gpt_6_2_astra、ci_mkt_index_gpt_6_2_sol、ci_mkt_index_gpt_6_luna、ci_mkt_index_minimax_m3、ci_mkt_index_qwen3_8_max）
+B4_MktModel,,,Cap_In!$A$46:$A$59；未對應（範圍內對應到的名稱：無）
+B4_MktOpen,,,Cap_In!$D$46:$D$59；未對應（範圍內對應到的名稱：無）
+B4_MktOut,ci_mkt_price_out,,Cap_In!$G$46:$G$59（14 格；對應到 14 格）
+B4_MktPeak,ci_mkt_peak,,Cap_In!$H$46:$H$59（14 格；對應到 14 格）
+B4_MktVendor,,,Cap_In!$B$46:$B$59；未對應（範圍內對應到的名稱：無）
+B4_OffPeak,b4_offpeak,,Cap_In!$C$18（1 格；對應到 1 格）
+B4_PeakHrs,b4_peakhrs,,Cap_In!$C$17（1 格；對應到 1 格）
+B4_PeakMode,b4_peakmode,,Cap_In!$C$16（1 格；對應到 1 格）
+B4_PriceCache,b4_pricecache,,Cap_In!$C$7:$F$7（4 格；對應到 4 格）
+B4_PriceFleet,b4_pricefleet,,Cap_In!$C$267:$F$267（4 格；對應到 4 格）；含凍結格（橋接）
+B4_PriceIn,b4_pricein,,Cap_In!$C$6:$F$6（4 格；對應到 4 格）
+B4_PriceOut,b4_priceout,,Cap_In!$C$8:$F$8（4 格；對應到 4 格）
+B4_Retain,b4_retain,,Cap_In!$C$37（1 格；對應到 1 格）
+B4_SSDcost,b4_ssdcost,,Cap_In!$C$41（1 格；對應到 1 格）
+B4_SSDlife,b4_ssdlife,,Cap_In!$C$42（1 格；對應到 1 格）
+B4_Serve,b4_serve,,Cap_In!$C$28（1 格；對應到 1 格）
+B4_StoreTier,b4_storetier,,Cap_In!$C$36（1 格；對應到 1 格）
+B4_TerraFam,b4_terrafam,,Cap_In!$C$354（1 格；對應到 1 格）
+CAP_GenGap_GB200,cap_gengap_gb200,,Cap_In!$C$272（1 格；對應到 1 格）
+CAP_GenGap_GB200_Hi,cap_gengap_gb200_hi,,Cap_In!$E$272（1 格；對應到 1 格）
+CAP_GenGap_GB200_Lo,cap_gengap_gb200_lo,,Cap_In!$D$272（1 格；對應到 1 格）
+CAP_GenGap_GB300,cap_gengap_gb300,,Cap_In!$C$273（1 格；對應到 1 格）
+CAP_GenGap_GB300_Hi,cap_gengap_gb300_hi,,Cap_In!$E$273（1 格；對應到 1 格）
+CAP_GenGap_GB300_Lo,cap_gengap_gb300_lo,,Cap_In!$D$273（1 格；對應到 1 格）
+CAP_GenGap_VR200,cap_gengap_vr200,,Cap_In!$C$274（1 格；對應到 1 格）
+CAP_GenGap_VR200_Hi,cap_gengap_vr200_hi,,Cap_In!$E$274（1 格；對應到 1 格）
+CAP_GenGap_VR200_Lo,cap_gengap_vr200_lo,,Cap_In!$D$274（1 格；對應到 1 格）
+CAP_Price25Mix,cap_price25mix,,Cap_In!$C$281（1 格；對應到 1 格）
+CAP_Price25Mix_Hi,cap_price25mix_hi,,Cap_In!$E$281（1 格；對應到 1 格）
+CAP_Price25Mix_Lo,cap_price25mix_lo,,Cap_In!$D$281（1 格；對應到 1 格）
+CAP_Px25_Astra,cap_px25_astra,,Cap_In!$C$280（1 格；對應到 1 格）
+CAP_Px25_Astra_Hi,cap_px25_astra_hi,,Cap_In!$E$280（1 格；對應到 1 格）
+CAP_Px25_Astra_Lo,cap_px25_astra_lo,,Cap_In!$D$280（1 格；對應到 1 格）
+CAP_Px25_Luna,cap_px25_luna,,Cap_In!$C$278（1 格；對應到 1 格）
+CAP_Px25_Luna_Hi,cap_px25_luna_hi,,Cap_In!$E$278（1 格；對應到 1 格）
+CAP_Px25_Luna_Lo,cap_px25_luna_lo,,Cap_In!$D$278（1 格；對應到 1 格）
+CAP_Px25_Sol,cap_px25_sol,,Cap_In!$C$279（1 格；對應到 1 格）
+CAP_Px25_Sol_Hi,cap_px25_sol_hi,,Cap_In!$E$279（1 格；對應到 1 格）
+CAP_Px25_Sol_Lo,cap_px25_sol_lo,,Cap_In!$D$279（1 格；對應到 1 格）
+CAP_TokGWPaidMix25,cap_tokgwpaidmix25,,Cap_In!$C$356:$F$356（4 格；對應到 4 格）；含凍結格（橋接）
+CTL_Monetize,ctl_monetize,,Cap_In!$C$64（1 格；對應到 1 格）
+CTL_PriceLife,ctl_pricelife,,Cap_In!$C$63（1 格；對應到 1 格）
+L1_LDiscGen,l1_ldiscgen,,Cap_In!$C$322:$F$322（4 格；對應到 4 格）；含凍結格（橋接）
+L1_LTotalV,l1_ltotalv,,Cap_In!$C$313:$F$313（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MAPI_Ser,l1_mapi_ser,,Cap_In!$C$206:$F$206（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MFleet_P25Hi,,,Cap_In!$C$286:$E$286；未對應（範圍內對應到的名稱：l1_mfleet_p25hi、l1_mfleet_p25hi_hi、l1_mfleet_p25hi_lo）
+L1_MFleet_P25Lo,,,Cap_In!$C$285:$E$285；未對應（範圍內對應到的名稱：l1_mfleet_p25lo、l1_mfleet_p25lo_hi、l1_mfleet_p25lo_lo）
+L1_MFleet_Ser,l1_mfleet_ser,,Cap_In!$C$223:$F$223（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MImplied_Ser,l1_mimplied_ser,,Cap_In!$C$209:$F$209（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MSeat_Ser,l1_mseat_ser,,Cap_In!$C$208:$F$208（4 格；對應到 4 格）；含凍結格（橋接）
+L1_MSub_Ser,l1_msub_ser,,Cap_In!$C$207:$F$207（4 格；對應到 4 格）；含凍結格（橋接）
+Cap_In!C95,,,文字常數（同列沒有數值名稱，原文存於此）：C95 為文字「—（無外部 token：OpenAI 未揭露 ChatGPT token 數）」
+Cap_In!D95,,,文字常數（同列沒有數值名稱，原文存於此）：D95 為文字「—」
+Cap_In!E95,,,文字常數（同列沒有數值名稱，原文存於此）：E95 為文字「—」
+Cap_In!C237,,,文字常數（同列沒有數值名稱，原文存於此）：C237 為文字「0.42–0.70」
+Cap_In!D237,,,文字常數（同列沒有數值名稱，原文存於此）：D237 為文字「—」
+Cap_In!E237,,,文字常數（同列沒有數值名稱，原文存於此）：E237 為文字「—」
+Cap_In!D224,,,文字常數（同列沒有數值名稱，原文存於此）：D224 為文字「—」
+Cap_In!E224,,,文字常數（同列沒有數值名稱，原文存於此）：E224 為文字「—」
+Cap_In!F224,,,文字常數（同列沒有數值名稱，原文存於此）：F224 為文字「—」

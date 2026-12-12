@@ -1,0 +1,6 @@
+name,label_zh,value,basis,tag,source,note_zh
+ext_gpt45,GPT-4.5,0.01,成本比（後訓練 ÷ 預訓練）,Analogy,Epoch〈Why GPT-5 used less training compute than GPT-4.5〉2025-09-26（P0-G 第 2 節）,後訓練約 200 萬美元 ÷ 預訓練約 2 億美元；Epoch 舉例用的數字；後訓練不只 RL
+ext_r1,DeepSeek R1,0.0552,GPU 小時比（RL ÷ V3 預訓練）,Interested-party,SRC_MOD_034／040（training 輸入 anchor_r1_rl_gpuh_m ÷ anchor_v3_pre_gpuh_m）,0.147 M ÷ 2.664 M H800 GPU 小時；同 training 算式 anchor_r1_rl_over_v3_pre
+ext_v32,DeepSeek V3.2,0.1,成本比（後訓練預算 ÷ 預訓練成本，「超過」）,Interested-party,arXiv 2512.02556v1（P0-G 第 2 節）,原文「超過預訓練成本的 10%」：這是下限；後訓練不只 RL
+ext_olmo31,Olmo 3.1 Think 32B,0.14,GPU 小時比（RL ÷ 預訓練）,Derived,arXiv 2512.13961；Ai2 部落格（P0-G 第 2 節）,RL 約 14 萬 GPU 小時 ÷ 預訓練約 97.7 萬（未含中段訓練，偏高估）；開放報告
+ext_grok4,xAI Grok 4,1,口徑不明（「約達預訓練規模」）,Interested-party,SRC_MOD_036（training 輸入 anchor_grok4_rl_over_pre）,xAI 宣稱；只能轉述

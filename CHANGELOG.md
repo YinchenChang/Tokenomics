@@ -2,6 +2,12 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-12 各晶片產出頁 v2（呈現；不改數值；疊在改值 PR #250 上）
+
+- 分支 `claude/stage1-html-v2`；報告 `docs/reports/20261212_第1階段_各晶片產出_v2.md`；頁面 `docs/reports/20261212_第1階段_各晶片產出_v2.html`（v1 移 `docs/reports/_舊版/`）。**不自行合併**。
+- 內容：結論寫明 2026-12-12 改值與改前改後；加入 Rubin Ultra（Analogy、無獨立區間）；窄複核 P9-V 六項建議（含 `calib_fit_settings.csv` 來源欄依更正例外改寫、`dims.csv`／`evidence_inferencex.csv`／`modules.csv` 說明文字、校準台檢視頁重產；結果檔 0 變動）。
+- 新增核對程式 `tools/stage1_html_check.py`（頁面數字 1,496 個，找不到 0）與 `tests/calc/test_stage1_html_v2.py`；`pytest tests/calc` 656 passed。
+
 ## 2026-12-12 改值：非 NVIDIA 借用效率改 8 位元等價基準（文字資料庫 `perf_nonnv`；判斷類，Andy 2026-12-12 21:49 決定；Excel 不涉及）
 
 - 分支 `claude/value-nonnv-eta8`；工作單 `docs/workorders/20261212_改值_非NVIDIA借用效率8位元基準.md`；報告 `docs/reports/20261212_改值_非NVIDIA借用效率8位元基準.md`。**不自行合併**（chat 端派未參與代理核對後合併）。

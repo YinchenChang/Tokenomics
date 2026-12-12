@@ -1,4 +1,4 @@
-"""樣本外驗證：三組校準參數在 v22.6 Checks V 節驗證點上的 模型÷實測，與寫回停損判定（段 1B-2 第三輪）。
+"""既有驗證點檢驗：三組校準參數在 v22.6 Checks V 節驗證點上的 模型÷實測，與寫回停損判定（段 1B-2 第三輪）。
 
 用法：python3 tools/calib_vp_eval.py        → 寫 data/results/calib_vp_eval.csv
 
@@ -6,7 +6,7 @@
 - old：v22.6 校準值（凍結基線 tests/calc/baseline_v22_6/）。
 - fit8：8 位元、運作範圍內擬合（calib_fit.csv section recommend8）的 base；VR200 沿用 GB300。
 - fit4：GB300、GB200 用 4 位元擬合（section recommend）的 base；VR200 沿用 GB300；H100 維持 v22.6（不改中心值）。
-停損判定（chat 端事先寫定；每顆晶片分開）：只把該晶片（GB300 連同沿用它的 VR200）換成 fit4，其餘維持 old，
+停損判定（chat 端寫定，規則與結果同一次提交；每顆晶片分開）：只把該晶片（GB300 連同沿用它的 VR200）換成 fit4，其餘維持 old，
 (a) 4 位元範圍內殘差 ≤ 8 位元範圍內殘差的兩倍（倍數讀 calib_fit_settings.csv 的 stop_resid_ratio_max）；
 (b) 該晶片計入的驗證點通過項數不少於 old，且（GB300）V4-Pro 兩錨點的 模型÷實測 落在其通過帶內。
 H100 的 high：解「讓活頁簿的獨立 Hopper 點（V7、V15、V22）模型÷實測＝1 所需的 η_d」（每層延遲維持 v22.6），

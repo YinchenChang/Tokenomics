@@ -89,7 +89,7 @@ def test_results_up_to_date(nx):
 
 
 @pytest.mark.parametrize("fname,allowed", [
-    ("tools/stage1_html.py", {0, 1, 2, 10, 100}),  # 10：10^10（百萬 token → 京）；100：百分比與顯示位數
+    ("tools/stage1_html.py", {0, 1, 2, 10, 100}),  # 10：10^10（百萬 token → 萬兆 token）；100：百分比與顯示位數
 ])
 def test_no_numeric_parameters_in_new_tools(fname, allowed):
     tree = ast.parse(open(os.path.join(REPO, fname), encoding="utf-8").read())

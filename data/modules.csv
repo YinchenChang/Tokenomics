@@ -8,3 +8,4 @@ arch,,,v22.6 Arch 頁搬家（段 1D）；不讀橋接檔
 serving,,,v22.6 Serving 頁搬家（段 1D）；不讀橋接檔
 training_cards,,,預訓練規格卡（段 1E）：OpenAI、Anthropic 各家一級模型訓練算力外部錨點，與 training 模組現值以跨模組引用 training.名稱 並列；不讀橋接檔
 tech_registry,,,v22.6 Tech_Registry 頁搬家（段 2A）：技術登錄、有效倍數與掛鉤彙總；不讀橋接檔
+har_in,,har_in_bridge,v22.6 Har_In 頁搬家（段 2A）：harness 檔案、成功率參數與證據；T12 開關以跨模組引用 tech_registry 讀取；LN 算式格讀 har_in_bridge

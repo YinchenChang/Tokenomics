@@ -1,0 +1,5 @@
+name,metrm,value,unit,tag,low,high,source,date,note_zh
+hi_metr_beta,gpt5,0.729508833472708,x,Derived,,,v22.6 活頁簿 Har_In!F77,2026-12-12,過渡期橋接（計算器表達不了：計算器沒有對應的函式 LN()）；活頁簿算式 =LN(4)/LN(E77)
+hi_metr_beta,gpt52,0.704064962010379,x,Derived,,,v22.6 活頁簿 Har_In!F78,2026-12-12,過渡期橋接（計算器表達不了：計算器沒有對應的函式 LN()）；活頁簿算式 =LN(4)/LN(E78)
+hi_metr_beta,gpt54,0.751042537338987,x,Derived,,,v22.6 活頁簿 Har_In!F79,2026-12-12,過渡期橋接（計算器表達不了：計算器沒有對應的函式 LN()）；活頁簿算式 =LN(4)/LN(E79)
+hi_metr_beta,gem31,1.02074679522957,x,Derived,,,v22.6 活頁簿 Har_In!F80,2026-12-12,過渡期橋接（計算器表達不了：計算器沒有對應的函式 LN()）；活頁簿算式 =LN(4)/LN(E80)

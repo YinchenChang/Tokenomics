@@ -1,0 +1,6 @@
+consumer,sheet,header_rows,row_labels,defined_names,note_zh
+anthropic,NonNV,4,Google TPU v7 Ironwood|AWS Trainium3|AMD MI455X（Helios）,,anthropic/builder/tk_link.py read_nonnv：NonNV 頁以 A 欄標籤＋第 4 列表頭讀產出比、持有比（非具名）
+anthropic,Inputs,3,PUE,,anthropic/builder/tk_link.py TABLE_ROWS：Inputs 頁 PUE 列（非具名）
+zhipu,Cap_In,,GLM-5.3|GLM-5.3-Flash,,zhipu/builder/tk_link.py TABLE_ROWS：Cap_In F 表 GLM 列（表頭以 A、B 欄文字判定）
+zhipu,Price_Frontier,,GLM-5.3|GLM-5.3-Flash|中國廠商 合格者最低 混合單價|中國廠商 合格者最低 模型|中國合格者最低 ÷ OpenAI 層級模型,,zhipu/builder/tk_link.py TABLE_ROWS：Price_Frontier A、B 表（表頭以 A、B 欄文字判定）
+anthropic,Cap_In,31,,B4_MixPaid,anthropic/builder/tk_link.py V19B_NAMES 的 B4_MixPaid（Cap_In!C31:E31；不是契約前綴，另列於此）

@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-13 下游切換 第 2 段：快照加「讀表」節（**工程類；不改值**）
+
+- 分支 `claude/snapshot-tables`。`names_snapshot*.json` 新增 `tables`：Anthropic 讀的 NonNV 頁（TPU v7、Trainium3、MI455X 產出比與持有比）、Inputs 頁 PUE 列、Cap_In 第 31 列（B4_MixPaid）；智譜讀的 Cap_In F 表 GLM 列、Price_Frontier A、B 表。設定 `data/names/_snapshot_tables.csv`；數字格由 `tests/calc/*cellmap*.csv` 對到文字資料庫取值（4 頁共 88 格，0 格沿用活頁簿數字）。company-models 端以 v22.6 基線快照代替活頁簿：Anthropic 108 名＋讀表 21 格、智譜 77 名＋讀表 7 列與讀活頁簿逐字相同。
+
 ## 2026-12-13 下游切換 第 1 段：發布名稱快照（**工程類；不改值**）
 
 - 分支 `claude/names-snapshot-publish`；報告 `docs/reports/20261213_下游切換_名稱快照發布.md`。`textdb_snapshot.py --publish` 寫 `data/results/names_snapshot.json`（現行）與 `names_snapshot_v22_6.json`（v22.6 基線）；新增 rowText／flat／flatCells 三欄；RNG_ 單位改取所屬名稱。之後改值 PR 須重跑 --publish（測試守護）。

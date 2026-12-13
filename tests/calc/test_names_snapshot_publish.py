@@ -26,7 +26,7 @@ def _strip(d):
 def test_published_snapshot_up_to_date(path, baseline):
     with open(os.path.join(REPO, path), encoding="utf-8") as f:
         committed = json.load(f)
-    assert _strip(S.build_snapshot(None, set(), baseline)) == _strip(committed), f"{path} 過期：請跑 python3 tools/textdb_snapshot.py --publish"
+    assert _strip(S.build_snapshot(None, set(), baseline, publish_tables=True)) == _strip(committed), f"{path} 過期：請跑 python3 tools/textdb_snapshot.py --publish"
 
 
 def test_rng_units_follow_target():

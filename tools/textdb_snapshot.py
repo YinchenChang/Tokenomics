@@ -298,6 +298,61 @@ def extract(wb, names, optional, tdb, nmap, cmap):
     return {n: items[n] for n in names}, generations
 
 
+TABLES_CFG = "data/names/_snapshot_tables.csv"
+
+
+def load_cellmaps():
+    """tests/calc/*cellmap*.csv：活頁簿格 → 文字資料庫名稱（status ok／data 才算有對應）。"""
+    import glob
+    out = {}
+    for path in sorted(glob.glob(rel("tests/calc/*cellmap*.csv"))):
+        for r in read_csv(path):
+            st = r.get("status") or r.get("kind")      # 1f 的欄名是 kind（data＝輸入格）
+            if st in ("ok", "data") and r.get("module") and r.get("name"):
+                sel = ",".join(x for x in (r.get("coords") or "").split(";") if x)
+                out.setdefault((r["sheet"], r["cell"]), f'{r["module"]}.{r["name"]}' + (f"[{sel}]" if sel else ""))
+    return out
+
+
+def extract_tables(wb, tdb):
+    """下游以列標籤讀的表（非具名；_snapshot_tables.csv）：A、B 欄全部文字、宣告的表頭列、宣告標籤所在列的全部格。
+    數字格：有 cellmap 對應的取文字資料庫值；沒有對應的照活頁簿（記在 xlsxNumeric，給下游與測試看得見）。"""
+    cmap = load_cellmaps()
+    out = {}
+    for cfg in read_csv(rel(TABLES_CFG)):
+        sh = cfg["sheet"]
+        ws = wb.wv[sh]
+        t = out.setdefault(sh, {"max_row": ws.max_row, "max_column": ws.max_column, "cells": {}, "source": {}, "xlsxNumeric": [],
+                                "consumers": []})
+        t["consumers"].append(cfg["consumer"])
+        for dn_ in (x for x in cfg.get("defined_names", "").split("|") if x):
+            t.setdefault("definedNames", {})[dn_] = wb.wv.defined_names[dn_].attr_text
+        labels = set(x for x in cfg["row_labels"].split("|") if x)
+        rows = set(int(x) for x in cfg["header_rows"].split("|") if x)
+        for r in range(1, ws.max_row + 1):
+            for c in (1, 2):
+                v = ws.cell(r, c).value
+                if v is not None:
+                    t["cells"][f"{get_column_letter(c)}{r}"] = v
+            if str(ws.cell(r, 1).value).strip() in labels:
+                rows.add(r)
+        for r in sorted(rows):
+            for c in range(1, ws.max_column + 1):
+                a = f"{get_column_letter(c)}{r}"
+                v = ws.cell(r, c).value
+                key = (sh, a)
+                if key in cmap:
+                    v = tdb.value(cmap[key])
+                    t["source"][a] = "textdb:" + cmap[key]
+                elif isinstance(v, (int, float)) and not isinstance(v, bool):
+                    t["xlsxNumeric"].append(a)
+                if v is not None:
+                    t["cells"][a] = v
+    for t in out.values():
+        t["consumers"] = sorted(set(t["consumers"]))
+    return out
+
+
 def git_head():
     try:
         return subprocess.run(['git', '-C', REPO, 'rev-parse', 'HEAD'], capture_output=True, text=True,
@@ -306,7 +361,7 @@ def git_head():
         return None
 
 
-def build_snapshot(names=None, optional=(), baseline=False, xlsx=None):
+def build_snapshot(names=None, optional=(), baseline=False, xlsx=None, publish_tables=False):
     cur = open(rel("model/CURRENT"), encoding="utf-8").read().strip()
     xlsx = xlsx or rel(f"model/{cur}")
     if names is None:
@@ -327,6 +382,7 @@ def build_snapshot(names=None, optional=(), baseline=False, xlsx=None):
                        'repo': 'YinchenChang/Tokenomics', 'recalculated': False,
                        'optional': [n for n in names if n in optional], 'generations': gens, 'note': NOTE},
             'items': items,
+            'tables': extract_tables(wb, tdb) if publish_tables else {},
             'textdb': {'generator': 'Tokenomics tools/textdb_snapshot.py（文字資料庫 段 2B）',
                        'mode': 'baseline' if baseline else 'live',
                        'map': 'data/names/_interface_map.csv',
@@ -367,7 +423,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.publish:
         for path, bl in ((PUBLISH_LIVE, False), (PUBLISH_BASE, True)):
-            snap = build_snapshot(None, set(), bl)
+            snap = build_snapshot(None, set(), bl, publish_tables=True)
             write_snapshot(snap, rel(path))
             print(f"快照：{path}（{len(snap['items'])} 個名稱；模式 {snap['textdb']['mode']}）")
         return 0

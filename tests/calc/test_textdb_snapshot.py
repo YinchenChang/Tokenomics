@@ -32,7 +32,8 @@ def read(path):
 
 def strip(x):
     if isinstance(x, dict):
-        return {k: strip(v) for k, v in x.items() if k != "valueSource"}
+        # rowText、flat、flatCells：2026-12-13 起給下游 tk_link 改讀快照用的附加欄（import_tokenomics 沒有）
+        return {k: strip(v) for k, v in x.items() if k not in ("valueSource", "rowText", "flat", "flatCells")}
     if isinstance(x, list):
         return [strip(v) for v in x]
     return x

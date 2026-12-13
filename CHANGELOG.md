@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-13 下游切換 第 1 段：發布名稱快照（**工程類；不改值**）
+
+- 分支 `claude/names-snapshot-publish`；報告 `docs/reports/20261213_下游切換_名稱快照發布.md`。`textdb_snapshot.py --publish` 寫 `data/results/names_snapshot.json`（現行）與 `names_snapshot_v22_6.json`（v22.6 基線）；新增 rowText／flat／flatCells 三欄；RNG_ 單位改取所屬名稱。之後改值 PR 須重跑 --publish（測試守護）。
+
 ## 2026-12-13 區間端點重產 B 段：現行輸入重產 871 格（**衍生值；下游 5 個 RNG_ 名稱變動**）
 
 - 分支 `claude/textdb-ranges-regen-B`；報告 `docs/reports/20261213_區間端點重產_B段_現行輸入重產.md`。區間時效「區間過期」→「一致」；RNG_IF_AllocQ1 0.153–0.190 → 0.088–0.102、RNG_IF_AllocRDGW 0.162–0.211 → 0.086–0.102（基準值因 12-12 訓練頁改值已降到約 0.100）。v22.6 端點凍結在 `data/gov/v22_6/`、`tests/calc/baseline_v22_6/alloc.csv`。`tests/calc` 694 通過、2 略過。

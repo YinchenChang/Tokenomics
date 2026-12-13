@@ -3,8 +3,8 @@
   "file": "20261212_Tokenomics_v22.6.xlsx",
   "current": "20261212_Tokenomics_v22.6.xlsx",
   "version": "v22.6",
-  "commit": "0b9c1776caac514375d47173b052adb3d66318e3",
-  "extractedAt": "2026-12-13",
+  "commit": "a5be5eea53849a63bc3d652cc3ace31962c1d2ba",
+  "extractedAt": "2026-12-14",
   "repo": "YinchenChang/Tokenomics",
   "recalculated": false,
   "optional": [],
@@ -14515,6 +14515,106 @@
    ],
    "valueSource": "textdb:perf.tok_gw_year;perf.tok_gw_year_ru"
   },
+  "IF_TokGW_Terra": {
+   "sheet": "Interface",
+   "ref": "Interface!C388:Q388",
+   "label": "Terra（中低層）｜每 GW 總產出（100%）（對應 B 節）",
+   "unit": "M tok/年",
+   "kind": "gen_cost",
+   "values": {
+    "Hopper H100": {
+     "低成本": 52587970408.163605,
+     "基準": 52587970408.163605,
+     "高成本": 52587970408.163605
+    },
+    "GB200 NVL72": {
+     "低成本": 263335794093.936,
+     "基準": 263335794093.936,
+     "高成本": 263335794093.936
+    },
+    "GB300 NVL72": {
+     "低成本": 341044383278.8143,
+     "基準": 341044383278.8143,
+     "高成本": 341044383278.8143
+    },
+    "VR200 NVL72": {
+     "低成本": 510837493320.11163,
+     "基準": 510837493320.11163,
+     "高成本": 510837493320.11163
+    },
+    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
+     "低成本": 693955877006.1635,
+     "基準": 693955877006.1635,
+     "高成本": 693955877006.1635
+    }
+   },
+   "cells": {
+    "Hopper H100": {
+     "低成本": "Interface!C388",
+     "基準": "Interface!D388",
+     "高成本": "Interface!E388"
+    },
+    "GB200 NVL72": {
+     "低成本": "Interface!F388",
+     "基準": "Interface!G388",
+     "高成本": "Interface!H388"
+    },
+    "GB300 NVL72": {
+     "低成本": "Interface!I388",
+     "基準": "Interface!J388",
+     "高成本": "Interface!K388"
+    },
+    "VR200 NVL72": {
+     "低成本": "Interface!L388",
+     "基準": "Interface!M388",
+     "高成本": "Interface!N388"
+    },
+    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
+     "低成本": "Interface!O388",
+     "基準": "Interface!P388",
+     "高成本": "Interface!Q388"
+    }
+   },
+   "rowText": {
+    "A": "Terra（中低層）｜每 GW 總產出（100%）（對應 B 節）　[IF_TokGW_Terra]",
+    "B": "M tok/年"
+   },
+   "flat": [
+    52587970408.163605,
+    52587970408.163605,
+    52587970408.163605,
+    263335794093.936,
+    263335794093.936,
+    263335794093.936,
+    341044383278.8143,
+    341044383278.8143,
+    341044383278.8143,
+    510837493320.11163,
+    510837493320.11163,
+    510837493320.11163,
+    693955877006.1635,
+    693955877006.1635,
+    693955877006.1635
+   ],
+   "flatCells": [
+    "Interface!C388",
+    "Interface!D388",
+    "Interface!E388",
+    "Interface!F388",
+    "Interface!G388",
+    "Interface!H388",
+    "Interface!I388",
+    "Interface!J388",
+    "Interface!K388",
+    "Interface!L388",
+    "Interface!M388",
+    "Interface!N388",
+    "Interface!O388",
+    "Interface!P388",
+    "Interface!Q388"
+   ],
+   "valueSource": "textdb:perf.tok_gw_year;perf.tok_gw_year_ru"
+  },
   "IF_TrainCost_Astra": {
    "sheet": "Interface",
    "ref": "Interface!C73:Q73",
@@ -18877,7 +18977,7 @@
   "mode": "live",
   "map": "data/names/_interface_map.csv",
   "valueSourceCounts": {
-   "textdb": 259
+   "textdb": 260
   }
  }
 }

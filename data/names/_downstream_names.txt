@@ -1,4 +1,4 @@
-# 下游實際讀取的 Tokenomics 名稱（259 個；取自 P4-A 下游名稱盤點第 2 節大表，2026-12-12，company-models 7bb498c2 × Tokenomics 54698f4）
+# 下游實際讀取的 Tokenomics 名稱（260 個；2026-12-14 加 IF_TokGW_Terra（Anthropic EtaDiag 第 4 層）；原 259 個取自 P4-A 下游名稱盤點第 2 節大表，2026-12-12，company-models 7bb498c2 × Tokenomics 54698f4）
 IFC_Conf
 IFC_Layer
 IFC_Updated
@@ -145,6 +145,7 @@ IF_TokGWPaidMix
 IF_TokGW_Astra
 IF_TokGW_Luna
 IF_TokGW_Sol
+IF_TokGW_Terra
 IF_TrainCost_Astra
 IF_TrainCost_Luna
 IF_TrainCost_Sol

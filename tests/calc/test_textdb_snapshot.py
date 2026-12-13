@@ -84,7 +84,7 @@ def test_map_regenerates():
 def test_map_complete():
     names = [ln.split("#")[0].strip() for ln in open(os.path.join(REPO, "data", "names", "_downstream_names.txt"), encoding="utf-8")]
     names = [n for n in names if n]
-    assert len(names) == len(set(names)) == 259
+    assert len(names) == len(set(names)) == 260   # 2026-12-14 加 IF_TokGW_Terra
     rows = read(os.path.join(REPO, "data", "names", "_interface_map.csv"))
     assert [r["ext_name"] for r in rows] == names
     assert all(r["class"] in ("常數", "轉接", "另有運算", "來源紀錄") for r in rows)

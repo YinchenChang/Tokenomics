@@ -147,7 +147,7 @@ def test_stale_flag_producible_and_all_names():
     names = _rows("data/names/_interface_map.csv")
     row = next(r for r in names if r["ext_name"] == "RNG_StaleFlag")
     assert row["producible"] == "yes" and row["textdb_names"] == "rng.stale_flag"
-    assert len(names) == 259 and all(r["producible"] == "yes" for r in names)
+    assert len(names) == 260 and all(r["producible"] == "yes" for r in names)
 
 
 # ---------------------------------------------------------------- B. Checks

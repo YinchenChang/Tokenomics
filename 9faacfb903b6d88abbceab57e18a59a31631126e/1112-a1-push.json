@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "9faacfb903b6d88abbceab57e18a59a31631126e",
+ "github_sha": "9faacfb903b6d88abbceab57e18a59a31631126e",
+ "ref": "refs/heads/claude/snapshot-add-tokgw-terra",
+ "event": "push",
+ "run_id": 49148184664,
+ "run_number": 1112,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 151188688378,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-13T18:39:35Z",
+   "completed_at": "2026-12-13T19:38:29Z",
+   "seconds": 3534,
+   "python": "3.11.18"
+  },
+  {
+   "id": 151188688632,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-13T18:39:35Z",
+   "completed_at": "2026-12-13T18:40:46Z",
+   "seconds": 71,
+   "python": "3.11.18"
+  },
+  {
+   "id": 151208719793,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-13T19:38:32Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-13T19:38:42Z",
+ "errors": []
+}

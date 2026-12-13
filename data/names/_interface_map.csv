@@ -145,6 +145,7 @@ IF_TokGWPaidMix,IF,Interface,Interface!C361:Q361,15,另有運算,另有運算=15
 IF_TokGW_Astra,IF,Interface,Interface!C41:Q41,15,轉接,轉接=15,Perf,15/15,yes,perf.tok_gw_year;perf.tok_gw_year_ru,perf.tok_gw_year[tier=Astra],,
 IF_TokGW_Luna,IF,Interface,Interface!C21:Q21,15,轉接,轉接=15,Perf,15/15,yes,perf.tok_gw_year;perf.tok_gw_year_ru,perf.tok_gw_year[tier=Luna],,
 IF_TokGW_Sol,IF,Interface,Interface!C31:Q31,15,轉接,轉接=15,Perf,15/15,yes,perf.tok_gw_year;perf.tok_gw_year_ru,perf.tok_gw_year[tier=Sol],,
+IF_TokGW_Terra,IF,Interface,Interface!C388:Q388,15,轉接,轉接=15,Perf,15/15,yes,perf.tok_gw_year;perf.tok_gw_year_ru,perf.tok_gw_year[tier=Terra],,
 IF_TrainCost_Astra,IF,Interface,Interface!C73:Q73,15,另有運算,另有運算=15,,15/15,yes,amortize.am_train_cost,amortize.am_train_cost[tier=Astra];training.final_gpuh[tier=Astra],,
 IF_TrainCost_Luna,IF,Interface,Interface!C55:Q55,15,另有運算,另有運算=15,,15/15,yes,amortize.am_train_cost,amortize.am_train_cost[tier=Luna];training.final_gpuh[tier=Luna],,
 IF_TrainCost_Sol,IF,Interface,Interface!C64:Q64,15,另有運算,另有運算=15,,15/15,yes,amortize.am_train_cost,amortize.am_train_cost[tier=Sol];training.final_gpuh[tier=Sol],,

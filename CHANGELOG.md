@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-14 下游切換 第 4 段：快照加 IF_TokGW_Terra（**工程類；契約加一個名稱，不改值**）
+
+- 分支 `claude/snapshot-add-tokgw-terra`。Anthropic v0.2.6 的 EtaDiag 要依 B4_MixPaid 四層（Luna／Sol／Terra／Astra）加權，需要三級每 GW 產出 `IF_TokGW_Terra`（Interface!C388:Q388；v22.6 活頁簿已有，下游名稱清單原本沒收）。`_downstream_names.txt` 加入，對照表重產（260 名、全部可由文字資料庫產生；對應 `perf.tok_gw_year[tier=Terra]`），快照重發布；基線值等於 v22.6 活頁簿。名稱數測試 259→260。
+
 ## 2026-12-13 下游切換 第 3 段：快照 rowText 只收文字（**工程類；不改值**）
 
 - 分支 `claude/snapshot-rowtext-textonly`。依 OpenAI v0.6.8 獨立核對建議：rowText 原本會帶到 L1 頁 F 欄（高值）等數字格的 v22.6 舊值，雖會被範圍值覆蓋但易誤用；改為只收文字。三家下游以 v22.6 基線快照代替活頁簿仍逐字相同（OpenAI 88 名、Anthropic 108 名＋21 格、智譜 77 名＋7 列）。

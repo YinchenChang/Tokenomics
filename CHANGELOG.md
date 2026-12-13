@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-13 下游切換 第 3 段：快照 rowText 只收文字（**工程類；不改值**）
+
+- 分支 `claude/snapshot-rowtext-textonly`。依 OpenAI v0.6.8 獨立核對建議：rowText 原本會帶到 L1 頁 F 欄（高值）等數字格的 v22.6 舊值，雖會被範圍值覆蓋但易誤用；改為只收文字。三家下游以 v22.6 基線快照代替活頁簿仍逐字相同（OpenAI 88 名、Anthropic 108 名＋21 格、智譜 77 名＋7 列）。
+
 ## 2026-12-13 下游切換 第 2 段：快照加「讀表」節（**工程類；不改值**）
 
 - 分支 `claude/snapshot-tables`。`names_snapshot*.json` 新增 `tables`：Anthropic 讀的 NonNV 頁（TPU v7、Trainium3、MI455X 產出比與持有比）、Inputs 頁 PUE 列、Cap_In 第 31 列（B4_MixPaid）；智譜讀的 Cap_In F 表 GLM 列、Price_Frontier A、B 表。設定 `data/names/_snapshot_tables.csv`；數字格由 `tests/calc/*cellmap*.csv` 對到文字資料庫取值（4 頁共 88 格，0 格沿用活頁簿數字）。company-models 端以 v22.6 基線快照代替活頁簿：Anthropic 108 名＋讀表 21 格、智譜 77 名＋讀表 7 列與讀活頁簿逐字相同。

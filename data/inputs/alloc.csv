@@ -1,8 +1,8 @@
 name,rngcase,value,unit,tag,low,high,source,date,note_zh
-al_rng_q1_lo,,0.08783131977457045,,,,,v22.6 活頁簿 Alloc!C192；來源欄：A 欄：IF_AllocQ1｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
-al_rng_q1_hi,,0.102243315345948,,,,,v22.6 活頁簿 Alloc!C194；來源欄：A 欄：IF_AllocQ1｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
-al_rng_rd_gw_lo,,0.08647629949932886,,,,,v22.6 活頁簿 Alloc!C201；來源欄：A 欄：IF_AllocRDGW｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
-al_rng_rd_gw_hi,,0.1022819786185854,,,,,v22.6 活頁簿 Alloc!C203；來源欄：A 欄：IF_AllocRDGW｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
+al_rng_q1_lo,,0.08783131977457045,,,,,v22.6 活頁簿 Alloc!C192；來源欄：A 欄：IF_AllocQ1｜B 欄：下限 Lo,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.153096029718054（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
+al_rng_q1_hi,,0.102243315345948,,,,,v22.6 活頁簿 Alloc!C194；來源欄：A 欄：IF_AllocQ1｜B 欄：上限 Hi,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.190421309098234（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
+al_rng_rd_gw_lo,,0.08647629949932886,,,,,v22.6 活頁簿 Alloc!C201；來源欄：A 欄：IF_AllocRDGW｜B 欄：下限 Lo,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.162350116320994（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
+al_rng_rd_gw_hi,,0.1022819786185854,,,,,v22.6 活頁簿 Alloc!C203；來源欄：A 欄：IF_AllocRDGW｜B 欄：上限 Hi,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.211241538967691（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
 al_rngcase_eta_gb200,hi,1.59,,,,,v22.6 活頁簿 Alloc!C170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_eta_gb200,lo,2.64,,,,,v22.6 活頁簿 Alloc!C171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_eta_gb200,gb200_lo_only,2.64,,,,,v22.6 活頁簿 Alloc!C172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
@@ -18,16 +18,16 @@ al_rngcase_c68,lo,1.5,,,,,v22.6 活頁簿 Alloc!E171；來源欄：A 欄：低�
 al_rngcase_c68,gb200_lo_only,1.5,,,,,v22.6 活頁簿 Alloc!E172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_c68,hopper_lo_only,1.5,,,,,v22.6 活頁簿 Alloc!E173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_c68,c68_one,1.0,,,,,v22.6 活頁簿 Alloc!E174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_rd_gw,hi,0.211628,,,,,v22.6 活頁簿 Alloc!F170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_rd_gw,lo,0.162639,,,,,v22.6 活頁簿 Alloc!F171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_rd_gw,gb200_lo_only,0.197284,,,,,v22.6 活頁簿 Alloc!F172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_rd_gw,hopper_lo_only,0.166391,,,,,v22.6 活頁簿 Alloc!F173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_rd_gw,c68_one,0.199906,,,,,v22.6 活頁簿 Alloc!F174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_q1,hi,0.190703,,,,,v22.6 活頁簿 Alloc!G170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_q1,lo,0.153327,,,,,v22.6 活頁簿 Alloc!G171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_q1,gb200_lo_only,0.180105,,,,,v22.6 活頁簿 Alloc!G172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_q1,hopper_lo_only,0.156311,,,,,v22.6 活頁簿 Alloc!G173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
-al_rngcase_q1,c68_one,0.182063,,,,,v22.6 活頁簿 Alloc!G174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_rd_gw,hi,0.211628,,,,,v22.6 活頁簿 Alloc!F170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_rd_gw,lo,0.162639,,,,,v22.6 活頁簿 Alloc!F171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_rd_gw,gb200_lo_only,0.197284,,,,,v22.6 活頁簿 Alloc!F172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_rd_gw,hopper_lo_only,0.166391,,,,,v22.6 活頁簿 Alloc!F173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_rd_gw,c68_one,0.199906,,,,,v22.6 活頁簿 Alloc!F174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_q1,hi,0.190703,,,,,v22.6 活頁簿 Alloc!G170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_q1,lo,0.153327,,,,,v22.6 活頁簿 Alloc!G171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_q1,gb200_lo_only,0.180105,,,,,v22.6 活頁簿 Alloc!G172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_q1,hopper_lo_only,0.156311,,,,,v22.6 活頁簿 Alloc!G173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
+al_rngcase_q1,c68_one,0.182063,,,,,v22.6 活頁簿 Alloc!G174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空。【2026-12-13：本列是 v22.6 Alloc N 節舊情境表，凍結在 v22.6 值，未隨區間端點重產更新（現行輸入下已過期）；不是下游名稱；重產另列待辦】
 al_src_dem_010,,6.0,B tok/min,Interested-party,,,SRC_DEM_010（SRC 表 v22.6 活頁簿 SRC_Demand!C14）：Altman，DevDay 2025（TechCrunch 2025-10-06 報導；Epoch usage reports 收錄）,2025-10-06,SRC_DEM_010（OpenAI API 處理量）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
 al_src_dem_012,,2.5,B 則/日,Interested-party,,,SRC_DEM_012（SRC 表 v22.6 活頁簿 SRC_Demand!C16）：OpenAI 告知 Axios（TechCrunch 2025-07-21 報導）,2025-07-21,SRC_DEM_012（ChatGPT 每日提示數）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
 al_src_dem_006,,12.0,$B,Interested-party,,,SRC_DEM_006（SRC 表 v22.6 活頁簿 SRC_Demand!C10）：openai_token_revenue.json,2025,SRC_DEM_006（OpenAI 2025 訓練支出）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）

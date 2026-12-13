@@ -199,6 +199,8 @@ def main(argv=None):
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     keep = {r["key"]: r for r in meta}
     keep["rng_version"]["value"] = cur
+    keep["rng_version"]["note_zh"] = ("區間端點產生時 model/CURRENT 的檔名主幹（v22.6 時＝活頁簿版本 Alloc!C177，RNG_Version）；與 model/CURRENT 不同＝區間過期。"
+                                      "2026-12-13 起活頁簿不再換版，過期改靠「基準落在區間外」與指紋兩項偵測（指紋 925 格中 686 格可比）")
     for k, v, note in (("rng_source", "textdb", "端點由 tools/textdb_ranges.py 以文字資料庫重算（不是活頁簿）"),
                        ("rng_base_commit", commit, "重算時 repo 的 commit（重算前）"),
                        ("rng_date", datetime.date.today().isoformat(), "重算日期")):

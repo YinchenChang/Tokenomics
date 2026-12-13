@@ -274,6 +274,20 @@ def extract(wb, names, optional, tdb, nmap, cmap):
                 rng = [(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)]
                 it['values'] = [val(sh, r, c) for r, c in rng]
                 it['cells'] = [f'{sh}!{get_column_letter(c)}{r}' for r, c in rng]
+        # 2026-12-13 下游切換：附該列 A、B、F、G 欄原文（活頁簿的標籤文字），以及多格名稱依儲存格順序的值，
+        # 讓下游 tk_link 改讀本快照時，能照它原本讀活頁簿的規則逐字重現標籤、單位與值的順序
+        it['rowText'] = {col: ws.cell(r1, ci).value for col, ci in (("A", 1), ("B", 2), ("F", 6), ("G", 7))}
+        if (c1, r1) != (c2, r2):
+            fl = [(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)]
+            it['flat'] = [val(sh, r, c) for r, c in fl]
+            it['flatCells'] = [f'{sh}!{get_column_letter(c)}{r}' for r, c in fl]
+        if n.startswith('RNG_') and n != 'RNG_StaleFlag':
+            # 單位：取所屬名稱的單位（例 IF_AllocQ1 為 %、IF_AllocRDGW 為 GW·年）；原本寫成「下限 Lo／上限 Hi」
+            base = n[4:].rsplit('_', 1)[0]
+            if base in dn:
+                bsh, _, br1, _, _ = dn[base]
+                it['label'] = f"{ws.cell(r1, 1).value} {ws.cell(r1, 2).value or ''}".strip()
+                it['unit'] = ws_v[bsh].cell(br1, 2).value
         if use_tdb and not used:
             raise SystemExit(f'{n}：對照表標為可由文字資料庫產生，但沒有任何格取到文字資料庫的值')
         it['valueSource'] = ("textdb:" + ";".join(dict.fromkeys(used))) if use_tdb else XLSX_TAG
@@ -320,6 +334,17 @@ def build_snapshot(names=None, optional=(), baseline=False, xlsx=None):
     return snap
 
 
+PUBLISH_LIVE = "data/results/names_snapshot.json"
+PUBLISH_BASE = "data/results/names_snapshot_v22_6.json"
+
+
+def write_snapshot(snap, path):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(snap, f, ensure_ascii=False, indent=1)
+        f.write('\n')
+
+
 def write_coverage(snap, path):
     nmap, _ = load_map()
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -332,12 +357,22 @@ def write_coverage(snap, path):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--out', required=True)
+    ap.add_argument('--out', help='輸出路徑；與 --publish 擇一')
+    ap.add_argument('--publish', action='store_true',
+                    help=f'寫出下游讀的兩份快照：{PUBLISH_LIVE}（現行）與 {PUBLISH_BASE}（v22.6 基線）')
     ap.add_argument('--names')
     ap.add_argument('--optional', help='逗號分隔')
     ap.add_argument('--baseline', action='store_true')
     ap.add_argument('--coverage', help='另寫覆蓋報告 CSV（例 data/results/_snapshot_coverage.csv）')
     a = ap.parse_args(argv)
+    if a.publish:
+        for path, bl in ((PUBLISH_LIVE, False), (PUBLISH_BASE, True)):
+            snap = build_snapshot(None, set(), bl)
+            write_snapshot(snap, rel(path))
+            print(f"快照：{path}（{len(snap['items'])} 個名稱；模式 {snap['textdb']['mode']}）")
+        return 0
+    if not a.out:
+        ap.error('需要 --out 或 --publish')
     names, optional = None, set()
     if a.names:
         req, opt = read_names(a.names)
@@ -348,10 +383,7 @@ def main(argv=None):
         names += [x for x in extra if x not in names]
         optional |= set(extra)
     snap = build_snapshot(names, optional, a.baseline)
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    with open(a.out, 'w', encoding='utf-8') as f:
-        json.dump(snap, f, ensure_ascii=False, indent=1)
-        f.write('\n')
+    write_snapshot(snap, a.out)
     if a.coverage:
         write_coverage(snap, a.coverage)
     print(f"快照：{a.out}（{snap['source']['file']}；{len(snap['items'])} 個名稱；模式 {snap['textdb']['mode']}；"

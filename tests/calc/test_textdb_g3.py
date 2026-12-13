@@ -54,7 +54,7 @@ def gov():
 def test_rng_endpoints_verbatim_and_complete(wv, wf):
     """端點表：活頁簿 O 節每一個有值的下限、上限都在表裡，數值逐位元相同；每個名稱三列齊全。"""
     ws = wv["Alloc"]
-    ends = _rows("data/gov/rng_endpoints.csv")
+    ends = _rows("data/gov/v22_6/rng_endpoints.csv")
     seen = set()
     for e in ends:
         cell = e["cell"].split("!")[1]
@@ -66,7 +66,7 @@ def test_rng_endpoints_verbatim_and_complete(wv, wf):
     want = {(r, c) for r in range(183, 444) for c in range(3, 18)
             if ws.cell(r, 2).value == "基準（即時）" and wf["Alloc"].cell(r, c).value is not None}
     assert seen == want and len(ends) == 871 and len({e["name"] for e in ends}) == 87
-    meta = {r["key"]: r["value"] for r in _rows("data/gov/rng_meta.csv")}
+    meta = {r["key"]: r["value"] for r in _rows("data/gov/v22_6/rng_meta.csv")}
     assert meta["rng_version"] == ws["C177"].value
 
 
@@ -83,7 +83,7 @@ def test_rng_live_values_cellwise(wv, gov):
 def test_rng_fingerprint(wv, wf, gov):
     """(乙) 指紋 925 格：記錄值與活頁簿 D 欄逐位元相同；能對到輸入表的格以基線輸入比對，不符 0（＝活頁簿 C452）。"""
     ws = wv["Alloc"]
-    rows = _rows("data/gov/rng_fingerprint.csv")
+    rows = _rows("data/gov/v22_6/rng_fingerprint.csv")
     assert len(rows) == ws["C451"].value == 925
     for i, r in enumerate(rows):
         x = 455 + i
@@ -323,7 +323,7 @@ def test_deps_table_is_current():
 
 def test_rerun_extraction_is_stable():
     """重跑抽取工具：資料檔逐字不變。"""
-    files = ["data/gov/rng_meta.csv", "data/gov/rng_endpoints.csv", "data/gov/rng_fingerprint.csv", "data/gov/checks_rules.csv",
+    files = ["data/gov/v22_6/rng_meta.csv", "data/gov/v22_6/rng_endpoints.csv", "data/gov/v22_6/rng_fingerprint.csv", "data/gov/checks_rules.csv",
              "data/gov/checks_verify.csv", "data/gov/gov_map.csv", "data/gov/decisions.csv", "data/names/_gov_input_map.csv",
              "data/names/_checks_map.csv", "data/names/_interface_gov_targets.csv", "data/names/_bridge_targets.csv",
              "tests/calc/textdb_g3_cellmap.csv"]

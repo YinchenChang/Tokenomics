@@ -1,8 +1,8 @@
 name,rngcase,value,unit,tag,low,high,source,date,note_zh
-al_rng_q1_lo,,0.153096029718054,,,,,v22.6 活頁簿 Alloc!C192；來源欄：A 欄：IF_AllocQ1｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
-al_rng_q1_hi,,0.190421309098234,,,,,v22.6 活頁簿 Alloc!C194；來源欄：A 欄：IF_AllocQ1｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
-al_rng_rd_gw_lo,,0.162350116320994,,,,,v22.6 活頁簿 Alloc!C201；來源欄：A 欄：IF_AllocRDGW｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
-al_rng_rd_gw_hi,,0.211241538967691,,,,,v22.6 活頁簿 Alloc!C203；來源欄：A 欄：IF_AllocRDGW｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
+al_rng_q1_lo,,0.08783131977457045,,,,,v22.6 活頁簿 Alloc!C192；來源欄：A 欄：IF_AllocQ1｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
+al_rng_q1_hi,,0.102243315345948,,,,,v22.6 活頁簿 Alloc!C194；來源欄：A 欄：IF_AllocQ1｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
+al_rng_rd_gw_lo,,0.08647629949932886,,,,,v22.6 活頁簿 Alloc!C201；來源欄：A 欄：IF_AllocRDGW｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
+al_rng_rd_gw_hi,,0.1022819786185854,,,,,v22.6 活頁簿 Alloc!C203；來源欄：A 欄：IF_AllocRDGW｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_eta_gb200,hi,1.59,,,,,v22.6 活頁簿 Alloc!C170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_eta_gb200,lo,2.64,,,,,v22.6 活頁簿 Alloc!C171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_eta_gb200,gb200_lo_only,2.64,,,,,v22.6 活頁簿 Alloc!C172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空

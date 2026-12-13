@@ -34,7 +34,13 @@ GOV_DIR = os.path.join(REPO, "data", "gov")
 REL_TOL, ABS_TOL = 1e-9, 1e-12   # 活頁簿 Alloc O 節 R 欄、P 節 E 欄公式裡的容差（原文 0.000000001、0.000000000001）
 
 
-def gpath(name):
+RNG_FILES = ("rng_meta.csv", "rng_endpoints.csv", "rng_fingerprint.csv")
+
+
+def gpath(name, baseline=False):
+    """baseline＝True 時，區間三檔讀 v22.6 凍結副本 data/gov/v22_6/（2026-12-13 起現行檔由 tools/textdb_ranges.py 重產）。"""
+    if baseline and name in RNG_FILES:
+        return os.path.join(GOV_DIR, "v22_6", name)
     return os.path.join(GOV_DIR, name)
 
 
@@ -77,6 +83,10 @@ class Gov:
         self._ast = {}
         self._verify = None
         self._govmap = None
+
+    def _baseline(self):
+        tdb = getattr(self, "tdb", None)
+        return bool(getattr(tdb, "baseline", False))
 
     # ------------------------------------------------------------ 取值
     def _lookup(self, rn, sel, coords=None):
@@ -163,7 +173,7 @@ class Gov:
     def rng_endpoints(self):
         """每一格：基準（即時）是否落在［下限, 上限］之外（活頁簿 R 欄的算法與容差）。"""
         out = []
-        for r in read_csv(gpath("rng_endpoints.csv")):
+        for r in read_csv(gpath("rng_endpoints.csv", self._baseline())):
             lo, hi = float(r["lo"]), float(r["hi"])
             live, err = self.try_eval(r["live"])
             if err is None and isnum(live):
@@ -178,7 +188,7 @@ class Gov:
         """每一格：現在的輸入值與產生端點時記錄的值是否不同（活頁簿 P 節 E 欄的算法與容差）。"""
         out = []
         bands = {v["xlsx_row"]: v for v in read_csv(gpath("checks_verify.csv"))}
-        for r in read_csv(gpath("rng_fingerprint.csv")):
+        for r in read_csv(gpath("rng_fingerprint.csv", self._baseline())):
             rec = float(r["recorded"])
             if r["kind"] == "verify_band":
                 # 驗證項目的通過帶（活頁簿 Checks H、I 欄）：現值＝checks_verify.csv 的 lo／hi 欄
@@ -200,7 +210,7 @@ class Gov:
     def rng_status(self):
         """RNG_Version／RNG_Current／RNG_OutCount／指紋不符格數／RNG_StaleFlag（Alloc C177:C180、C452）。"""
         if not hasattr(self, "_rng"):
-            meta = {r["key"]: r["value"] for r in read_csv(gpath("rng_meta.csv"))}
+            meta = {r["key"]: r["value"] for r in read_csv(gpath("rng_meta.csv", self._baseline()))}
             cur = open(os.path.join(REPO, "model", "CURRENT"), encoding="utf-8").read().strip()
             cur = cur[:-5] if cur.endswith(".xlsx") else cur
             ends = self.rng_endpoints()

@@ -1,0 +1,40 @@
+name,rngcase,value,unit,tag,low,high,source,date,note_zh
+al_rng_q1_lo,,0.153096029718054,,,,,v22.6 活頁簿 Alloc!C192；來源欄：A 欄：IF_AllocQ1｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
+al_rng_q1_hi,,0.190421309098234,,,,,v22.6 活頁簿 Alloc!C194；來源欄：A 欄：IF_AllocQ1｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
+al_rng_rd_gw_lo,,0.162350116320994,,,,,v22.6 活頁簿 Alloc!C201；來源欄：A 欄：IF_AllocRDGW｜B 欄：下限 Lo,,活頁簿此列沒有標記欄，tag 留空
+al_rng_rd_gw_hi,,0.211241538967691,,,,,v22.6 活頁簿 Alloc!C203；來源欄：A 欄：IF_AllocRDGW｜B 欄：上限 Hi,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_gb200,hi,1.59,,,,,v22.6 活頁簿 Alloc!C170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_gb200,lo,2.64,,,,,v22.6 活頁簿 Alloc!C171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_gb200,gb200_lo_only,2.64,,,,,v22.6 活頁簿 Alloc!C172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_gb200,hopper_lo_only,2.05,,,,,v22.6 活頁簿 Alloc!C173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_gb200,c68_one,2.05,,,,,v22.6 活頁簿 Alloc!C174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_hopper,hi,1.0,,,,,v22.6 活頁簿 Alloc!D170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_hopper,lo,3.74,,,,,v22.6 活頁簿 Alloc!D171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_hopper,gb200_lo_only,1.0,,,,,v22.6 活頁簿 Alloc!D172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_hopper,hopper_lo_only,3.74,,,,,v22.6 活頁簿 Alloc!D173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_eta_hopper,c68_one,1.0,,,,,v22.6 活頁簿 Alloc!D174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_c68,hi,1.5,,,,,v22.6 活頁簿 Alloc!E170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_c68,lo,1.5,,,,,v22.6 活頁簿 Alloc!E171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_c68,gb200_lo_only,1.5,,,,,v22.6 活頁簿 Alloc!E172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_c68,hopper_lo_only,1.5,,,,,v22.6 活頁簿 Alloc!E173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_c68,c68_one,1.0,,,,,v22.6 活頁簿 Alloc!E174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_rd_gw,hi,0.211628,,,,,v22.6 活頁簿 Alloc!F170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_rd_gw,lo,0.162639,,,,,v22.6 活頁簿 Alloc!F171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_rd_gw,gb200_lo_only,0.197284,,,,,v22.6 活頁簿 Alloc!F172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_rd_gw,hopper_lo_only,0.166391,,,,,v22.6 活頁簿 Alloc!F173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_rd_gw,c68_one,0.199906,,,,,v22.6 活頁簿 Alloc!F174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_q1,hi,0.190703,,,,,v22.6 活頁簿 Alloc!G170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_q1,lo,0.153327,,,,,v22.6 活頁簿 Alloc!G171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_q1,gb200_lo_only,0.180105,,,,,v22.6 活頁簿 Alloc!G172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_q1,hopper_lo_only,0.156311,,,,,v22.6 活頁簿 Alloc!G173；來源欄：A 欄：GB200 2.05、Hopper 3.74（只加 Hopper）,,活頁簿此列沒有標記欄，tag 留空
+al_rngcase_q1,c68_one,0.182063,,,,,v22.6 活頁簿 Alloc!G174；來源欄：A 欄：C68＝1.0（GB200 2.05、Hopper 1；服務端 L1_MFleet 也會改變）,,活頁簿此列沒有標記欄，tag 留空
+al_src_dem_010,,6.0,B tok/min,Interested-party,,,SRC_DEM_010（SRC 表 v22.6 活頁簿 SRC_Demand!C14）：Altman，DevDay 2025（TechCrunch 2025-10-06 報導；Epoch usage reports 收錄）,2025-10-06,SRC_DEM_010（OpenAI API 處理量）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_dem_012,,2.5,B 則/日,Interested-party,,,SRC_DEM_012（SRC 表 v22.6 活頁簿 SRC_Demand!C16）：OpenAI 告知 Axios（TechCrunch 2025-07-21 報導）,2025-07-21,SRC_DEM_012（ChatGPT 每日提示數）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_dem_006,,12.0,$B,Interested-party,,,SRC_DEM_006（SRC 表 v22.6 活頁簿 SRC_Demand!C10）：openai_token_revenue.json,2025,SRC_DEM_006（OpenAI 2025 訓練支出）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_dem_004,,8.4,$B,Interested-party,7.5,8.8,"SRC_DEM_004（SRC 表 v22.6 活頁簿 SRC_Demand!C8）：The Information〈Why OpenAI, Anthropic Missed Their Own Gross Margin Forecasts〉（約 2026-02-24，付費牆未讀，R4）；BigGo、Longbridge、Sacra 轉述同值（R3，同源）",2025,SRC_DEM_004（OpenAI 2025 推論支出）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_dem_018,,12.6,$B,Interested-party,12.3,13.0,SRC_DEM_018（SRC 表 v22.6 活頁簿 SRC_Demand!C22）：Where's Your Ed At《The OpenAI documents》（https://www.wheresyoured.at/oai_docs/，2025-11-12；文件為該刊所見，未公開；FT 報導雙方未評論）；chat 端 2026-10-08 讀取（二手）,2025,SRC_DEM_018（Microsoft 端推論類工作負載（含研究推論；Azure 帳單，全年推估））為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_dem_005,,3.9,$B,Interested-party,,,"SRC_DEM_005（SRC 表 v22.6 活頁簿 SRC_Demand!C9）：The Information〈Why OpenAI, Anthropic Missed Their Own Gross Margin Forecasts〉（約 2026-02-24，付費牆未讀，R4）；BigGo、Longbridge、Sacra 轉述同值（R3，同源）",2025,SRC_DEM_005（OpenAI 2025 非付費用戶推論支出）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_dem_004_lo,,7.5,$B,Interested-party,,,"SRC_DEM_004_Lo（SRC 表 v22.6 活頁簿 SRC_Demand!D8）：The Information〈Why OpenAI, Anthropic Missed Their Own Gross Margin Forecasts〉（約 2026-02-24，付費牆未讀，R4）；BigGo、Longbridge、Sacra 轉述同值（R3，同源）",2025,SRC_DEM_004_Lo（OpenAI 2025 推論支出）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_dem_004_hi,,8.8,$B,Interested-party,,,"SRC_DEM_004_Hi（SRC 表 v22.6 活頁簿 SRC_Demand!E8）：The Information〈Why OpenAI, Anthropic Missed Their Own Gross Margin Forecasts〉（約 2026-02-24，付費牆未讀，R4）；BigGo、Longbridge、Sacra 轉述同值（R3，同源）",2025,SRC_DEM_004_Hi（OpenAI 2025 推論支出）為 Alloc 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_perf_024,,250634.0,tok/s（72 GPU；輸出 token）,Interested-party,,,SRC_PERF_024（SRC 表 v22.6 活頁簿 SRC_Perf!C28）：NVIDIA 資料中心推論效能頁；NVIDIA 技術部落格,2026-04-01,SRC_PERF_024（MLPerf v6.0 DeepSeek-R1 interactive：GB300 NVL72）為 L1 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）
+al_src_perf_025,,240318.0,tok/s（72 GPU；輸出 token）,Interested-party,,,SRC_PERF_025（SRC 表 v22.6 活頁簿 SRC_Perf!C29）：NVIDIA 資料中心推論效能頁；NVIDIA 技術部落格,2026-04-01,SRC_PERF_025（MLPerf v6.0 DeepSeek-R1 interactive：GB200 NVL72）為 L1 頁算式的運算元；SRC 來源等級 2、立場 利害關係方、狀態 Active；tag 由 SRC 立場／等級機械對應（規格 8.3，待 Project 確認）

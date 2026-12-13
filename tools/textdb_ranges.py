@@ -110,7 +110,8 @@ def inside(x, lo, hi):
 def compute():
     sc = scenarios()
     jobs = [("base", None)] + list(sc.items())
-    with ThreadPoolExecutor(max_workers=2) as ex:
+    # 現行輸入下每個情境約 2–3 GB 記憶體；預設一次一個（TEXTDB_RANGES_WORKERS 可調）
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("TEXTDB_RANGES_WORKERS", "1"))) as ex:
         res = dict(ex.map(run, jobs))
     eh, ends = read_csv(os.path.join(GOV, "rng_endpoints.csv"))
     _, names = read_csv(os.path.join(GOV, "rng_names.csv"))
@@ -128,7 +129,8 @@ def compute():
             lo, hi = min(va, vb), max(va, vb)
         cin = {s: inside(res[s]["live"][i], lo, hi) for s in checks}
         nr = dict(r)
-        nr["lo"], nr["hi"] = fmt(lo), fmt(hi)
+        nr["lo"] = r["lo"] if float(r["lo"]) == lo else fmt(lo)
+        nr["hi"] = r["hi"] if float(r["hi"]) == hi else fmt(hi)
         new_ends.append(nr)
         detail.append({"name": r["name"], "col": r["col"], "cell": r["cell"], "source": src[r["name"]],
                        "lo_before": r["lo"], "hi_before": r["hi"], "lo": fmt(lo), "hi": fmt(hi),
@@ -143,7 +145,7 @@ def compute():
         if v is not None:
             if not num(v):
                 problems.append(f"指紋 {r['sheet']}!{r['cell']}：現值不是數字（{v!r}）；沿用記錄值")
-            else:
+            elif float(r["recorded"]) != v:      # 值相同時保留原寫法（例 "1" 不改寫成 "1.0"），差異檔才看得出真正變動的格
                 nr["recorded"] = fmt(v)
         new_fps.append(nr)
     return (eh, new_ends), (fh, new_fps), detail, problems

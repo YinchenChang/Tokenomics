@@ -85,6 +85,9 @@ def src_typed(field, text):
 
 
 # ---------------------------------------------------------------- 文字資料庫的值
+BASELINE_INPUT_MODULES = {"alloc"}
+
+
 class TextDB:
     def __init__(self, baseline):
         from calc import load
@@ -118,6 +121,10 @@ class TextDB:
         if mod not in self.models:
             if self.baseline and mod == "perf":
                 m = self._perf_baseline()
+            elif self.baseline and mod in BASELINE_INPUT_MODULES:
+                # 2026-12-13：輸入表已因區間端點重產而改值的模組，基線改讀 tests/calc/baseline_v22_6/<模組>.csv
+                m = self._load(mod, REPO, inputs_dir=rel("tests/calc/baseline_v22_6"))
+                self._to_baseline(m)
             else:
                 m = self._load(mod, REPO)
                 if self.baseline:

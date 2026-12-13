@@ -1,2 +1,5 @@
 key,value,note_zh
 rng_version,20261212_Tokenomics_v22.6,區間端點產生時的活頁簿版本（v22.6 Alloc!C177，RNG_Version）；與 model/CURRENT 的檔名主幹不同＝區間過期
+rng_source,textdb,端點由 tools/textdb_ranges.py 以文字資料庫重算（不是活頁簿）
+rng_base_commit,086ec54,重算時 repo 的 commit（重算前）
+rng_date,2026-12-13,重算日期

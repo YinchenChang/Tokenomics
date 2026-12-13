@@ -4,7 +4,7 @@
 用法：python3 tools/textdb_extract_g3.py [--xlsx model/<活頁簿>.xlsx]
 
 寫出：
-  data/gov/rng_meta.csv、rng_endpoints.csv、rng_fingerprint.csv   Alloc O、P 節
+  data/gov/v22_6/rng_meta.csv、rng_endpoints.csv、rng_fingerprint.csv   Alloc O、P 節（2026-12-13 起寫到 v22_6 凍結副本；data/gov/ 的現行檔由 tools/textdb_ranges.py 重產）
   data/gov/checks_rules.csv、checks_verify.csv                    Checks 頁
   data/gov/gov_map.csv                                            Gov_Map 判斷欄（原值逐字）
   data/names/_gov_input_map.csv                                   Gov_Map 登錄格 ↔ 文字資料庫輸入表的列
@@ -345,9 +345,9 @@ def extract_rng(wb, tr, cellmap):
             note = f"文字資料庫沒有對應的輸入列（該列標籤：{str(lab)[:40] if lab else '—'}）"
         fps.append({"sheet": sh, "cell": ce, "recorded": fmt_num(rec), "kind": kind, "textdb": target, "note_zh": note})
         kinds[kind] = kinds.get(kind, 0) + 1
-    write(rel("data/gov/rng_meta.csv"), meta, ["key", "value", "note_zh"])
-    write(rel("data/gov/rng_endpoints.csv"), ends, ["name", "col", "col_label_zh", "cell", "lo", "hi", "live", "note_zh"])
-    write(rel("data/gov/rng_fingerprint.csv"), fps, ["sheet", "cell", "recorded", "kind", "textdb", "note_zh"])
+    write(rel("data/gov/v22_6/rng_meta.csv"), meta, ["key", "value", "note_zh"])
+    write(rel("data/gov/v22_6/rng_endpoints.csv"), ends, ["name", "col", "col_label_zh", "cell", "lo", "hi", "live", "note_zh"])
+    write(rel("data/gov/v22_6/rng_fingerprint.csv"), fps, ["sheet", "cell", "recorded", "kind", "textdb", "note_zh"])
     print(f"區間端點 {len(ends)} 格（{len({e['name'] for e in ends})} 個名稱）；指紋 {len(fps)} 格 {kinds}")
 
 

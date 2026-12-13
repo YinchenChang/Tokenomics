@@ -44,14 +44,17 @@ def split(s):
 
 
 def lo_of(vals):
-    xs = [v for v, _ in vals if num(v)]
-    if not xs:
-        return vals[0]
+    """取悲觀端：任一端是「不可達」等字串時保留該字串（最悲觀），不讓數字蓋掉它。"""
+    for p in vals:
+        if not num(p[0]):
+            return p
+    xs = [v for v, _ in vals]
     m = min(xs)
     return next(p for p in vals if p[0] == m)
 
 
 def hi_of(vals):
+    """取樂觀端：數字之中取最大；全部是字串時回傳第一個。"""
     xs = [v for v, _ in vals if num(v)]
     if not xs:
         return vals[0]
@@ -82,9 +85,7 @@ def chip_rows(rules):
     ru_eff = {}
     for side in ("low", "high"):
         mult = float(cal[side]) / cal["_value"]
-        ov = dict(perf.case_overrides(side)[0])
-        ov["calib_eta_d_ru"] = {(): eta0 * mult}
-        ru_eff[side] = perf.compute(overrides=ov)
+        ru_eff[side] = perf.compute(overrides={"calib_eta_d_ru": {(): eta0 * mult}})
     perf.compute()
     for t in TIERS:
         for mt in CHIP_METRICS:

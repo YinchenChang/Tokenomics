@@ -70,13 +70,19 @@ def test_centers_unchanged(regen):
 
 
 def test_rollback_equals_before(regen, off):
+    """全部關掉＝改前：晶片直接與既有結果檔 perf_nonnv_cases.csv 比（不用工具自己的 low_before）。"""
+    xc = {(r["case"], r["name"], r["nx_chip"], r["tier"]): r["value"]
+          for r in read(os.path.join(REPO, "data", "results", "perf_nonnv_cases.csv"))}
     assert len(off) == len(regen)
     for a, b in zip(off, regen):
         assert a["center"] == b["center"]
         if a["item"] in ("1", "4"):
             assert a["low"] == a["high"] == ""           # 改前沒有這一帶／沒有區間
         else:
-            assert a["low"] == b["low_before"] and a["high"] == b["high_before"]
+            lo = xc[("low", f"nx_{a['metric']}_lo", a["subject"], a["tier"])]
+            hi = xc[("high", f"nx_{a['metric']}_hi", a["subject"], a["tier"])]
+            assert a["low"] == lo or float(a["low"]) == float(lo)
+            assert a["high"] == hi or float(a["high"]) == float(hi)
 
 
 def test_andy_numbers(regen):
@@ -93,10 +99,19 @@ def test_andy_numbers(regen):
 
 
 def test_ru_ends_are_wider_of_two(regen):
+    """數值檢查：低＝兩法較小、高＝兩法較大（兩法各自只開一條規則算出）。"""
+    rows = {}
+    for rid in ("R4_ru_eff", "R4_ru_vr200rel"):
+        rules = copy.deepcopy(RD.read_rules())
+        for k in ("R4_ru_eff", "R4_ru_vr200rel"):
+            rules[k]["on"] = "1" if k == rid else "0"
+        rows[rid] = {(r[2], r[3], r[4]): r for r in RD.chip_rows(rules) if r[2] == "RU"}
     for t in RD.TIERS:
-        x = pick(regen, "RU", t, "tok_gw_year")
-        assert float(x["low"]) <= float(x["center"]) <= float(x["high"])
-        assert x["low_from"] in ("ru_eff_mult_low", "vr200_relative_low")
+        for mt in RD.CHIP_METRICS:
+            x = pick(regen, "RU", t, mt)
+            a, b = rows["R4_ru_eff"][("RU", t, mt)], rows["R4_ru_vr200rel"][("RU", t, mt)]
+            assert float(x["low"]) == min(a[6], b[6]) and float(x["high"]) == max(a[7], b[7])
+            assert float(x["low"]) <= float(x["center"]) <= float(x["high"])
 
 
 def test_ru_mult_from_inputs():
@@ -105,7 +120,7 @@ def test_ru_mult_from_inputs():
     assert (cal["_value"], float(cal["low"]), float(cal["high"])) == (1.0, 0.8, 1.6)
 
 
-def test_trn2_unaffected_by_r3(regen):
-    for r in regen:
-        if r["subject"] == "Trn2":
-            assert r["low"] == r["low_before"] and r["high"] == r["high_before"]
+def test_unreachable_kept_pessimistic():
+    assert RD.lo_of([("TTFT 不可達", "a"), (1.0, "b")])[0] == "TTFT 不可達"
+    assert RD.lo_of([(2.0, "a"), ("TTFT 不可達", "b")])[0] == "TTFT 不可達"
+    assert RD.hi_of([("TTFT 不可達", "a"), (1.0, "b")])[0] == 1.0

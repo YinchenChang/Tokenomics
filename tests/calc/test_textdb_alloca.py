@@ -54,7 +54,9 @@ def _to_baseline(m, training_cases, done):
 def baseline_model(mod):
     sys.path.insert(0, os.path.join(REPO, "tools"))
     import training_cases
-    m = load(mod, REPO)
+    bdir = os.path.join(REPO, "tests", "calc", "baseline_v22_6")
+    # 2026-12-13：alloc 的區間端點輸入（al_rng_*）已重產；與活頁簿比對時讀 v22.6 凍結副本
+    m = load(mod, REPO, inputs_dir=bdir) if os.path.exists(os.path.join(bdir, f"{mod}.csv")) else load(mod, REPO)
     _to_baseline(m, training_cases, {})
     m.compute()
     return m
@@ -202,7 +204,9 @@ def test_no_bridge_and_no_module_cycle():
 
 @pytest.mark.parametrize("mod", MODS)
 def test_inputs_equal_their_source_cells(wb, mod):
-    for row in _rows(os.path.join(REPO, "data", "inputs", f"{mod}.csv")):
+    bpath = os.path.join(REPO, "tests", "calc", "baseline_v22_6", f"{mod}.csv")
+    path = bpath if os.path.exists(bpath) else os.path.join(REPO, "data", "inputs", f"{mod}.csv")
+    for row in _rows(path):
         m = SRC_ADDR.search(row["source"])
         assert m, f"{row['name']} source 沒有活頁簿位址"
         assert same(float(row["value"]), float(wb[m.group(1)][m.group(2)].value)), (row["name"], m.groups())

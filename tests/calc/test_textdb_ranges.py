@@ -43,3 +43,24 @@ def test_baseline_reproduces_v22_6():
     r = subprocess.run([sys.executable, os.path.join(REPO, "tools", "textdb_ranges.py"), "--check", "--baseline"],
                        cwd=REPO, capture_output=True, text=True)
     assert "端點與現有檔不同 0 格" in r.stdout, r.stdout + r.stderr
+
+
+def test_current_endpoints_consistent():
+    """現行輸入下：區間時效＝一致（基準在區間內、指紋相符）；下游讀的四個 RNG_ 輸入（alloc.csv）＝重產端點。"""
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    from textdb_gov import Gov
+    rs = Gov(baseline=False).rng_status()
+    assert rs["stale_flag"] == "一致" and rs["out_count"] == 0 and rs["fp_mismatch"] == 0
+    _, ends = TR.read_csv(os.path.join(TR.GOV, "rng_endpoints.csv"))
+    ups = TR.alloc_updates(ends)
+    _, arows = TR.read_csv(os.path.join(REPO, "data", "inputs", "alloc.csv"))
+    have = {r["name"]: r["value"] for r in arows}
+    assert len(ups) == 4 and all(float(have[k]) == float(v) for k, v in ups.items())
+
+
+def test_regen_detail_file():
+    """rng_regen.csv：871 格；基準與三個交叉角落全部落在新端點內。"""
+    _, rows = TR.read_csv(os.path.join(REPO, "data", "results", "rng_regen.csv"))
+    assert len(rows) == 871
+    assert all(r["base_inside"] == "True" for r in rows)
+    assert all("False" not in r["corners_inside"] for r in rows)

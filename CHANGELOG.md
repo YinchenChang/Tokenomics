@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-13 區間端點重產 B 段：現行輸入重產 871 格（**衍生值；下游 5 個 RNG_ 名稱變動**）
+
+- 分支 `claude/textdb-ranges-regen-B`；報告 `docs/reports/20261213_區間端點重產_B段_現行輸入重產.md`。區間時效「區間過期」→「一致」；RNG_IF_AllocQ1 0.153–0.190 → 0.088–0.102、RNG_IF_AllocRDGW 0.162–0.211 → 0.086–0.102（基準值因 12-12 訓練頁改值已降到約 0.100）。v22.6 端點凍結在 `data/gov/v22_6/`、`tests/calc/baseline_v22_6/alloc.csv`。`tests/calc` 694 通過、2 略過。
+
 ## 2026-12-13 區間端點重產 A 段：training 改讀 perf_batch、文字資料庫版重產工具（**工程類；不改值**）
 
 - 分支 `claude/textdb-ranges-regen`；報告 `docs/reports/20261213_區間端點重產_A段_橋接改引用與重產工具.md`。training 的四個 Perf_Batch 名稱由凍結橋接改為 `perf_batch.` 引用（最大相對差 5.7e-15）；新增 `tools/textdb_ranges.py`，以 v22.6 基線輸入重算 871 格端點全部重現 v22.6。`tests/calc` 690 通過、1 略過。

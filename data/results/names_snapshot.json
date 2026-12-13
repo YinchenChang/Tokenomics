@@ -3,7 +3,7 @@
   "file": "20261212_Tokenomics_v22.6.xlsx",
   "current": "20261212_Tokenomics_v22.6.xlsx",
   "version": "v22.6",
-  "commit": "81140fb85999204b3dcc079bcc3039e8074b0eec",
+  "commit": "0b9c1776caac514375d47173b052adb3d66318e3",
   "extractedAt": "2026-12-13",
   "repo": "YinchenChang/Tokenomics",
   "recalculated": false,
@@ -757,9 +757,7 @@
    },
    "rowText": {
     "A": "每 GW 機架數",
-    "B": "架",
-    "F": 6969,
-    "G": 6969
+    "B": "架"
    },
    "flat": [
     "B",
@@ -2403,9 +2401,7 @@
    },
    "rowText": {
     "A": "每 GW 機架數",
-    "B": "架",
-    "F": 6969,
-    "G": 6969
+    "B": "架"
    },
    "flat": [
     "—",
@@ -4049,9 +4045,7 @@
    },
    "rowText": {
     "A": "每 GW 機架數",
-    "B": "架",
-    "F": 6969,
-    "G": 6969
+    "B": "架"
    },
    "flat": [
     "2026-10-20",
@@ -5695,9 +5689,7 @@
    },
    "rowText": {
     "A": "每 GW 機架數",
-    "B": "架",
-    "F": 6969,
-    "G": 6969
+    "B": "架"
    },
    "flat": [
     "情境、相對比較、反轉門檻",
@@ -6679,9 +6671,7 @@
    },
    "rowText": {
     "A": "付費服務營收合計（層級組合）— OpenAI 有效單價（理想上限）｜100%（D 節列 ÷ IF_Util）　[IFW_RevGWFleet_100]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$B/年",
-    "F": 46.2946514381325,
-    "G": 46.2946514381325
+    "B": "$B/年"
    },
    "flat": [
     9.383805074262623,
@@ -6781,9 +6771,7 @@
    },
    "rowText": {
     "A": "付費服務營收合計（層級組合）— OpenAI 有效單價（理想上限）｜× L × m（＝Prod 列 × CTL_PriceLife × CTL_Monetize；H 節 _Life 不含折減，並列保留）　[IFW_RevGWFleet_Life]",
-    "B": "$B/年",
-    "F": 22.136039286493,
-    "G": 22.136039286493
+    "B": "$B/年"
    },
    "flat": [
     4.20320429139283,
@@ -6883,9 +6871,7 @@
    },
    "rowText": {
     "A": "付費服務營收合計（層級組合）— OpenAI 有效單價（理想上限）｜× CTL_ProdDerate（＝G 節第 210 列：重解 SLO 後的值）　[IFW_RevGWFleet_Prod]",
-    "B": "$B/年",
-    "F": 22.136039286493,
-    "G": 22.136039286493
+    "B": "$B/年"
    },
    "flat": [
     4.20320429139283,
@@ -6985,9 +6971,7 @@
    },
    "rowText": {
     "A": "付費服務營收合計（層級組合）— OpenAI 有效單價（理想上限）｜× IF_Util　[IFW_RevGWFleet_Util]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$B/年",
-    "F": 27.7767908628795,
-    "G": 27.7767908628795
+    "B": "$B/年"
    },
    "flat": [
     5.630283044557574,
@@ -7199,9 +7183,7 @@
    },
    "rowText": {
     "A": "平均用電 ÷ 配電設計功率　[IF_AvgDraw]",
-    "B": "%",
-    "F": 0.7,
-    "G": 0.8
+    "B": "%"
    },
    "flat": [
     0.7,
@@ -7301,9 +7283,7 @@
    },
    "rowText": {
     "A": "每 GW 資本支出 — 廠房",
-    "B": "$B",
-    "F": 10.212,
-    "G": 12.67
+    "B": "$B"
    },
    "flat": [
     10.212000000000002,
@@ -7403,9 +7383,7 @@
    },
    "rowText": {
     "A": "每 GW 資本支出 — IT 設備",
-    "B": "$B",
-    "F": 20.6393904,
-    "G": 24.015174
+    "B": "$B"
    },
    "flat": [
     21.420269400000002,
@@ -7505,9 +7483,7 @@
    },
    "rowText": {
     "A": "每 GW 資本支出 — 合計",
-    "B": "$B",
-    "F": 30.8513904,
-    "G": 36.685174
+    "B": "$B"
    },
    "flat": [
     31.632269400000006,
@@ -7607,9 +7583,7 @@
    },
    "rowText": {
     "A": "快取命中 prefill $/M（經濟、100%）　[IF_CostCache_Astra]",
-    "B": "$/M",
-    "F": 0.000240676503089255,
-    "G": 0.000321353759443325
+    "B": "$/M"
    },
    "flat": [
     0.00017274317762922445,
@@ -7709,9 +7683,7 @@
    },
    "rowText": {
     "A": "快取命中 prefill $/M（經濟、100%）　[IF_CostCache_Luna]",
-    "B": "$/M",
-    "F": 1.16786601759456e-05,
-    "G": 1.55934680146544e-05
+    "B": "$/M"
    },
    "flat": [
     8.382242733918096e-06,
@@ -7811,9 +7783,7 @@
    },
    "rowText": {
     "A": "快取命中 prefill $/M（經濟、100%）　[IF_CostCache_Sol]",
-    "B": "$/M",
-    "F": 1.65674016449461e-05,
-    "G": 2.21209662533469e-05
+    "B": "$/M"
    },
    "flat": [
     1.1891088529511718e-05,
@@ -7913,9 +7883,7 @@
    },
    "rowText": {
     "A": "decode（含思考 token）$/M（經濟、100%）　[IF_CostDec_Astra]",
-    "B": "$/M",
-    "F": 1.54620311196135,
-    "G": 2.06450640803718
+    "B": "$/M"
    },
    "flat": [
     7.373250712191143,
@@ -8015,9 +7983,7 @@
    },
    "rowText": {
     "A": "decode（含思考 token）$/M（經濟、100%）　[IF_CostDec_Luna]",
-    "B": "$/M",
-    "F": 0.0741384249037195,
-    "G": 0.0989903927313647
+    "B": "$/M"
    },
    "flat": [
     0.34351955787634336,
@@ -8117,9 +8083,7 @@
    },
    "rowText": {
     "A": "decode（含思考 token）$/M（經濟、100%）　[IF_CostDec_Sol]",
-    "B": "$/M",
-    "F": 0.296890256417977,
-    "G": 0.39641094505444
+    "B": "$/M"
    },
    "flat": [
     1.3339407488185735,
@@ -8219,9 +8183,7 @@
    },
    "rowText": {
     "A": "新鮮 prefill $/M（經濟、100%）　[IF_CostPre_Astra]",
-    "B": "$/M",
-    "F": 0.061357276139298,
-    "G": 0.0819248705356724
+    "B": "$/M"
    },
    "flat": [
     0.4452838986013841,
@@ -8321,9 +8283,7 @@
    },
    "rowText": {
     "A": "新鮮 prefill $/M（經濟、100%）　[IF_CostPre_Luna]",
-    "B": "$/M",
-    "F": 0.00455715785202805,
-    "G": 0.00608476435933084
+    "B": "$/M"
    },
    "flat": [
     0.03307234516548696,
@@ -8423,9 +8383,7 @@
    },
    "rowText": {
     "A": "新鮮 prefill $/M（經濟、100%）　[IF_CostPre_Sol]",
-    "B": "$/M",
-    "F": 0.018495300150885,
-    "G": 0.0246951163043756
+    "B": "$/M"
    },
    "flat": [
     0.13422465720759194,
@@ -8485,9 +8443,7 @@
    ],
    "rowText": {
     "A": "每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）　[IF_CostSuccVR_Astra]",
-    "B": "$",
-    "F": 0.0299285159241019,
-    "G": 0.142811041402312
+    "B": "$"
    },
    "flat": [
     0.0012991776003451634,
@@ -8527,9 +8483,7 @@
    ],
    "rowText": {
     "A": "每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）　[IF_CostSuccVR_Luna]",
-    "B": "$",
-    "F": 0.00311014391289319,
-    "G": 0.0234859310798811
+    "B": "$"
    },
    "flat": [
     7.544305877721408e-05,
@@ -8569,9 +8523,7 @@
    ],
    "rowText": {
     "A": "每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）　[IF_CostSuccVR_Sol]",
-    "B": "$",
-    "F": 0.00720786503479934,
-    "G": 0.0399390829605138
+    "B": "$"
    },
    "flat": [
     0.00028227146675048153,
@@ -8611,9 +8563,7 @@
    ],
    "rowText": {
     "A": "Terra（中低層）｜每成功任務成本 — VR200（現行；經濟、基準成本、基準利用率）（對應 E 節）　[IF_CostSuccVR_Terra]",
-    "B": "$",
-    "F": 0.00479816462145432,
-    "G": 0.0277868210739721
+    "B": "$"
    },
    "flat": [
     0.00017709259085654626,
@@ -8693,9 +8643,7 @@
    },
    "rowText": {
     "A": "每 GW 廠房折舊（土地不折舊）　[IF_DeprFac]",
-    "B": "$B/年",
-    "F": 0.507733333333333,
-    "G": 0.634416666666667
+    "B": "$B/年"
    },
    "flat": [
     0.5077333333333334,
@@ -8795,9 +8743,7 @@
    },
    "rowText": {
     "A": "每 GW IT 折舊　[IF_DeprIT]",
-    "B": "$B/年",
-    "F": 3.4398984,
-    "G": 4.002529
+    "B": "$B/年"
    },
    "flat": [
     3.5700449000000005,
@@ -8897,9 +8843,7 @@
    },
    "rowText": {
     "A": "IT 折舊年限　[IF_DeprLifeIT]",
-    "B": "年",
-    "F": 6,
-    "G": 6
+    "B": "年"
    },
    "flat": [
     6.0,
@@ -9015,9 +8959,7 @@
    },
    "rowText": {
     "A": "每 IT GW 對應設施電力",
-    "B": "GW",
-    "F": 1.1,
-    "G": 1.2
+    "B": "GW"
    },
    "flat": [
     1.1,
@@ -9197,9 +9139,7 @@
    },
    "rowText": {
     "A": "全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）　[IF_FullCostDefault_Astra]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$/M",
-    "F": 1.49972466710797,
-    "G": 2.00216522140605
+    "B": "$/M"
    },
    "flat": [
     6.7179206096047555,
@@ -9299,9 +9239,7 @@
    },
    "rowText": {
     "A": "全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）　[IF_FullCostDefault_Luna]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$/M",
-    "F": 0.0321021303988127,
-    "G": 0.0428567499832247
+    "B": "$/M"
    },
    "flat": [
     0.22610452452109425,
@@ -9401,9 +9339,7 @@
    },
    "rowText": {
     "A": "全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）　[IF_FullCostDefault_Sol]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$/M",
-    "F": 0.134805834937012,
-    "G": 0.179977031128122
+    "B": "$/M"
    },
    "flat": [
     0.8579502850109725,
@@ -9503,9 +9439,7 @@
    },
    "rowText": {
     "A": "Terra（中低層）｜全成本 $/M（服務＋快取儲存＋K6 預設攤提；基準利用率；下游預設）（對應 D 節）　[IF_FullCostDefault_Terra]",
-    "B": "$/M",
-    "F": 0.156944300486118,
-    "G": 0.209528772784709
+    "B": "$/M"
    },
    "flat": [
     1.1494571780103877,
@@ -9605,9 +9539,7 @@
    },
    "rowText": {
     "A": "全成本 $/M（服務＋快取儲存＋自下而上攤提；基準利用率）　[IF_FullCost_Astra]",
-    "B": "$/M",
-    "F": 0.518673216881828,
-    "G": 0.692463019384381
+    "B": "$/M"
    },
    "flat": [
     3.1359018985301064,
@@ -9707,9 +9639,7 @@
    },
    "rowText": {
     "A": "全成本 $/M（服務＋快取儲存＋自下而上攤提；基準利用率）　[IF_FullCost_Luna]",
-    "B": "$/M",
-    "F": 0.0192836140973719,
-    "G": 0.0257440501112886
+    "B": "$/M"
    },
    "flat": [
     0.1266044677247591,
@@ -9809,9 +9739,7 @@
    },
    "rowText": {
     "A": "全成本 $/M（服務＋快取儲存＋自下而上攤提；基準利用率）　[IF_FullCost_Sol]",
-    "B": "$/M",
-    "F": 0.0783340525410404,
-    "G": 0.104587287054003
+    "B": "$/M"
    },
    "flat": [
     0.4884908988871943,
@@ -9911,9 +9839,7 @@
    },
    "rowText": {
     "A": "Terra（中低層）｜全成本 $/M（服務＋快取儲存＋自下而上攤提；基準利用率）（對應 D 節）　[IF_FullCost_Terra]",
-    "B": "$/M",
-    "F": 0.0606253576626821,
-    "G": 0.0809431298164694
+    "B": "$/M"
    },
    "flat": [
     0.4875072642970202,
@@ -10013,9 +9939,7 @@
    },
    "rowText": {
     "A": "每 GPU 小時持有成本 — 經濟",
-    "B": "$/GPU-hr",
-    "F": 1.50422814430785,
-    "G": 2.00846099652078
+    "B": "$/GPU-hr"
    },
    "flat": [
     1.079644860182653,
@@ -10115,9 +10039,7 @@
    },
    "rowText": {
     "A": "每 GW GPU 數",
-    "B": "顆",
-    "F": 501768,
-    "G": 501768
+    "B": "顆"
    },
    "flat": [
     718048.0,
@@ -10463,9 +10385,7 @@
    },
    "rowText": {
     "A": "每 GW 年持有成本 — 會計口徑",
-    "B": "$B/年",
-    "F": 5.04951503784896,
-    "G": 6.44917840537967
+    "B": "$B/年"
    },
    "flat": [
     5.190003772415867,
@@ -10565,9 +10485,7 @@
    },
    "rowText": {
     "A": "每 GW 年持有成本 — 經濟口徑",
-    "B": "$B/年",
-    "F": 6.6118162762144,
-    "G": 8.82816556596761
+    "B": "$B/年"
    },
    "flat": [
     6.791074653264437,
@@ -10763,9 +10681,7 @@
    },
    "rowText": {
     "A": "每 GW 廠房維護　[IF_MaintFac]",
-    "B": "$B/年",
-    "F": 0.15318,
-    "G": 0.2534
+    "B": "$B/年"
    },
    "flat": [
     0.15318,
@@ -10865,9 +10781,7 @@
    },
    "rowText": {
     "A": "每 GW IT 維護　[IF_MaintIT]",
-    "B": "$B/年",
-    "F": 0.211437133315623,
-    "G": 0.377638868712999
+    "B": "$B/年"
    },
    "flat": [
     0.2194367308825336,
@@ -10967,9 +10881,7 @@
    },
    "rowText": {
     "A": "每 GW IT 維護 — 保固期滿後（＝IT 資本 × 保固期滿後費率）　[IF_MaintITPost]",
-    "B": "$B/年",
-    "F": 0.412787808,
-    "G": 0.72045522
+    "B": "$B/年"
    },
    "flat": [
     0.42840538800000005,
@@ -11069,9 +10981,7 @@
    },
    "rowText": {
     "A": "每 GW IT 維護 — 保固期內（＝IT 資本 × 保固期內費率）　[IF_MaintITWarr]",
-    "B": "$B/年",
-    "F": 0.051598476,
-    "G": 0.12007587
+    "B": "$B/年"
    },
    "flat": [
     0.05355067350000001,
@@ -11775,9 +11685,7 @@
    },
    "rowText": {
     "A": "每 GW 營運費用小計（不含折舊；含電費）　[IF_OpexGW]",
-    "B": "$B/年",
-    "F": 1.10188330451562,
-    "G": 1.812232738713
+    "B": "$B/年"
    },
    "flat": [
     1.1122255390825337,
@@ -11877,9 +11785,7 @@
    },
    "rowText": {
     "A": "其中：每 GW 年電費",
-    "B": "$B/年",
-    "F": 0.404712,
-    "G": 0.672768
+    "B": "$B/年"
    },
    "flat": [
     0.40471200000000007,
@@ -11979,9 +11885,7 @@
    },
    "rowText": {
     "A": "電價　[IF_PowerPrice]",
-    "B": "$/kWh",
-    "F": 0.06,
-    "G": 0.08
+    "B": "$/kWh"
    },
    "flat": [
     0.06,
@@ -12417,9 +12321,7 @@
    },
    "rowText": {
     "A": "研發計畫占 1 GW 一年　[IF_ProgGWyr_Astra]",
-    "B": "%",
-    "F": 0.0578355294019958,
-    "G": 0.0578355294019958
+    "B": "%"
    },
    "flat": [
     0.0880315485651582,
@@ -12519,9 +12421,7 @@
    },
    "rowText": {
     "A": "研發計畫占 1 GW 一年　[IF_ProgGWyr_Luna]",
-    "B": "%",
-    "F": 0.00268687931602744,
-    "G": 0.00268687931602744
+    "B": "%"
    },
    "flat": [
     0.008694433478737447,
@@ -12621,9 +12521,7 @@
    },
    "rowText": {
     "A": "研發計畫占 1 GW 一年　[IF_ProgGWyr_Sol]",
-    "B": "%",
-    "F": 0.00887775506681788,
-    "G": 0.00887775506681788
+    "B": "%"
    },
    "flat": [
     0.02421285092070427,
@@ -12803,9 +12701,7 @@
    },
    "rowText": {
     "A": "機架價格（買方取得價，CSP／hyperscaler 口徑；涵蓋範圍＝Spec_Rack 第 14 列：Hopper＝8 GPU 伺服器＋CPU、NIC、機內儲存（HGX ×4＝32 GPU 為一架）；GB200／GB300＝運算匣＋NVLink 交換匣＋機架內冷卻；VR200＝運算匣＋交換匣＋冷卻＋約 $1M NAND，是否含部分網路待查；Rubin Ultra＝72 封裝單架，價格為 VR200 機架價 × 倍數（Assumed，無公開報價）；基準倍數 2.0（Spec_Rack G12＝F12 × 2）；標記（Spec_Rack 第 17 列，依世代）：Hopper Analogy；GB200 Interested-party；GB300 Derived／Interested-party；VR200 Interested-party；Rubin Ultra Derived／Assumed；低成本／基準／高成本＝Spec_Rack 第 11／12／13 列）　[IF_RackPrice]",
-    "B": "$M/架",
-    "F": 2.8,
-    "G": 3.1
+    "B": "$M/架"
    },
    "flat": [
     0.9,
@@ -12905,9 +12801,7 @@
    },
    "rowText": {
     "A": "每 GW 機架數",
-    "B": "架",
-    "F": 6969,
-    "G": 6969
+    "B": "架"
    },
    "flat": [
     22439.0,
@@ -13007,9 +12901,7 @@
    },
    "rowText": {
     "A": "付費服務營收合計（層級組合）— OpenAI 有效單價（理想上限）　[IF_RevGWFleet]",
-    "B": "$B/年",
-    "F": 27.7767908628795,
-    "G": 27.7767908628795
+    "B": "$B/年"
    },
    "flat": [
     5.630283044557574,
@@ -13109,9 +13001,7 @@
    },
    "rowText": {
     "A": "每 GW 理論營收 — OpenAI 有效單價（理想上限）　[IF_RevGW_Astra]",
-    "B": "$B/年",
-    "F": 126.724938194997,
-    "G": 126.724938194997
+    "B": "$B/年"
    },
    "flat": [
     25.62372553678845,
@@ -13211,9 +13101,7 @@
    },
    "rowText": {
     "A": "每 GW 理論營收 — OpenAI 有效單價（理想上限）　[IF_RevGW_Luna]",
-    "B": "$B/年",
-    "F": 31.6861768612369,
-    "G": 31.6861768612369
+    "B": "$B/年"
    },
    "flat": [
     6.370321048331316,
@@ -13313,9 +13201,7 @@
    },
    "rowText": {
     "A": "每 GW 理論營收 — OpenAI 有效單價（理想上限）　[IF_RevGW_Sol]",
-    "B": "$B/年",
-    "F": 154.023872127777,
-    "G": 154.023872127777
+    "B": "$B/年"
    },
    "flat": [
     31.643729278671007,
@@ -13415,9 +13301,7 @@
    },
    "rowText": {
     "A": "Terra（中低層）｜每 GW 理論營收 — OpenAI 有效單價（理想上限）（對應 D 節）　[IF_RevGW_Terra]",
-    "B": "$B/年",
-    "F": 123.873157541788,
-    "G": 123.873157541788
+    "B": "$B/年"
    },
    "flat": [
     24.73738128000016,
@@ -13517,9 +13401,7 @@
    },
    "rowText": {
     "A": "Scale-out 網路 ÷ 機架價格（來源 Inputs 第 13 列，Analogy；來源不分世代，各世代相同；低成本 0.05／基準 0.10／高成本 0.15，低成本／基準／高成本＝Inputs D13／E13／F13；比例單位＝÷ 機架價）　[IF_ScaleOutShare]",
-    "B": "比例（÷ 機架價）",
-    "F": 0.05,
-    "G": 0.1
+    "B": "比例（÷ 機架價）"
    },
    "flat": [
     0.05,
@@ -13635,9 +13517,7 @@
    },
    "rowText": {
     "A": "每 GW 人員、軟體、水與耗材（站點營運；不含平台研發）　[IF_StaffSW]",
-    "B": "$B/年",
-    "F": 0.24,
-    "G": 0.325
+    "B": "$B/年"
    },
    "flat": [
     0.24,
@@ -13737,9 +13617,7 @@
    },
    "rowText": {
     "A": "儲存與管理設備（來源 Inputs 第 14 列，Assumed；每 GPU；來源不分世代，各世代相同；低成本 300／基準 500／高成本 800，低成本／基準／高成本＝Inputs D14／E14／F14）　[IF_StoragePerGPU]",
-    "B": "$/GPU",
-    "F": 300,
-    "G": 500
+    "B": "$/GPU"
    },
    "flat": [
     300.0,
@@ -13799,9 +13677,7 @@
    ],
    "rowText": {
     "A": "任務長度（人類完成時間）　[IF_TaskLen]",
-    "B": "hr",
-    "F": 2,
-    "G": 8
+    "B": "hr"
    },
    "flat": [
     0.02,
@@ -13841,9 +13717,7 @@
    ],
    "rowText": {
     "A": "成功率 p（現行）　[IF_TaskSucc_Astra]",
-    "B": "%",
-    "F": 0.826293243415818,
-    "G": 0.627115119175411
+    "B": "%"
    },
    "flat": [
     0.993396032445753,
@@ -13883,9 +13757,7 @@
    ],
    "rowText": {
     "A": "成功率 p（現行）　[IF_TaskSucc_Luna]",
-    "B": "%",
-    "F": 0.446267899285204,
-    "G": 0.221752565013566
+    "B": "%"
    },
    "flat": [
     0.9622437250447121,
@@ -13925,9 +13797,7 @@
    ],
    "rowText": {
     "A": "成功率 p（現行）　[IF_TaskSucc_Sol]",
-    "B": "%",
-    "F": 0.738796125036259,
-    "G": 0.5
+    "B": "%"
    },
    "flat": [
     0.9889432780222538,
@@ -13967,9 +13837,7 @@
    ],
    "rowText": {
     "A": "Terra（中低層）｜成功率 p（現行）（對應 E 節）　[IF_TaskSucc_Terra]",
-    "B": "%",
-    "F": 0.695076124968439,
-    "G": 0.446267899285204
+    "B": "%"
    },
    "flat": [
     0.9863171786619096,
@@ -14009,9 +13877,7 @@
    ],
    "rowText": {
     "A": "每次嘗試 快取輸入 token（現行）　[IF_TaskTokCached]",
-    "B": "tok",
-    "F": 73440,
-    "G": 1263600
+    "B": "tok"
    },
    "flat": [
     1000.0,
@@ -14051,9 +13917,7 @@
    ],
    "rowText": {
     "A": "每次嘗試 decode token（思考＋可見；現行）　[IF_TaskTokDec]",
-    "B": "tok",
-    "F": 9600,
-    "G": 30000
+    "B": "tok"
    },
    "flat": [
     500.0,
@@ -14093,9 +13957,7 @@
    ],
    "rowText": {
     "A": "每次嘗試 新鮮輸入 token（現行）　[IF_TaskTokFresh]",
-    "B": "tok",
-    "F": 27360,
-    "G": 200400
+    "B": "tok"
    },
    "flat": [
     1500.0,
@@ -14135,9 +13997,7 @@
    ],
    "rowText": {
     "A": "任務總 token ÷ 一般聊天總 token（欄 C–G＝Workload 任務，同 E 節 IF_HdrTask；任務別，非模型層級；token 類型＝總 token：新鮮輸入＋快取輸入＋decode，混合）　[IF_TaskTokMult]",
-    "B": "x",
-    "F": 36.8,
-    "G": 498
+    "B": "x"
    },
    "flat": [
     1.0,
@@ -14217,9 +14077,7 @@
    },
    "rowText": {
     "A": "每 GW 財產稅與保險　[IF_TaxIns]",
-    "B": "$B/年",
-    "F": 0.0925541712,
-    "G": 0.18342587
+    "B": "$B/年"
    },
    "flat": [
     0.09489680820000002,
@@ -14319,9 +14177,7 @@
    },
    "rowText": {
     "A": "付費層級組合下每 GW 年產能（100% 利用、全部付費；層級占比調和平均；實際＝× 服務占比 IF_ServeShare ×（1 − 免費占比 IF_FreeShare）× 實際利用率 × 生產折減；欄 C–Q＝5 世代 × 3 成本情境，同 IF_TokGW_*；v22.0 起四層級 Luna／Sol／Astra／Terra；token 類型＝付費 token 混合：新鮮輸入＋快取輸入＋輸出）　[IF_TokGWPaidMix]",
-    "B": "M tok/GW/年",
-    "F": 133957296442.326,
-    "G": 133957296442.326
+    "B": "M tok/GW/年"
    },
    "flat": [
     27152794524.652046,
@@ -14421,9 +14277,7 @@
    },
    "rowText": {
     "A": "每 GW 總產出（100%）　[IF_TokGW_Astra]",
-    "B": "M tok/年",
-    "F": 33674781620.6943,
-    "G": 33674781620.6943
+    "B": "M tok/年"
    },
    "flat": [
     6809025705.991828,
@@ -14523,9 +14377,7 @@
    },
    "rowText": {
     "A": "每 GW 總產出（100%）　[IF_TokGW_Luna]",
-    "B": "M tok/年",
-    "F": 657207761225.876,
-    "G": 657207761225.876
+    "B": "M tok/年"
    },
    "flat": [
     132127787230.32318,
@@ -14625,9 +14477,7 @@
    },
    "rowText": {
     "A": "每 GW 總產出（100%）　[IF_TokGW_Sol]",
-    "B": "M tok/年",
-    "F": 163715850475.954,
-    "G": 163715850475.954
+    "B": "M tok/年"
    },
    "flat": [
     33634916325.117992,
@@ -14727,9 +14577,7 @@
    },
    "rowText": {
     "A": "最終訓練成本 — 經濟（依成本情境）　[IF_TrainCost_Astra]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$M",
-    "F": 47.799736830449,
-    "G": 63.8227036445258
+    "B": "$M"
    },
    "flat": [
     74.7286022685579,
@@ -14829,9 +14677,7 @@
    },
    "rowText": {
     "A": "最終訓練成本 — 經濟（依成本情境）　[IF_TrainCost_Luna]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$M",
-    "F": 2.22064404924176,
-    "G": 2.96502693220801
+    "B": "$M"
    },
    "flat": [
     7.380568352743454,
@@ -14931,9 +14777,7 @@
    },
    "rowText": {
     "A": "最終訓練成本 — 經濟（依成本情境）　[IF_TrainCost_Sol]｜v15.0 O12 口徑：機隊占比取 2025 OpenAI 推論 ÷（推論＋訓練）支出比（B4_Serve×(1−B4_Free)，全部世代同值，Assumed）；訓練成本以 100% 利用率計、服務以 ÷IF_Util 計；縮放倍數與隱含家族計畫數為 Assumed，接受為決策（Decisions SL46-16）",
-    "B": "$M",
-    "F": 7.33726068087892,
-    "G": 9.79678644799702
+    "B": "$M"
    },
    "flat": [
     20.55390977135816,
@@ -15093,7 +14937,6 @@
    "rowText": {
     "A": "L1_Ans3",
     "B": "問 3：研發占整體成本 Q3（算力部分）",
-    "F": 13.3237204235984,
     "G": "$B/年"
    },
    "valueSource": "textdb:alloc.al_rd_cost;alloc_sens.l1_rd_cost_sens_min;alloc_sens.l1_rd_cost_sens_max;src.SRC_Demand.SRC_DEM_006"
@@ -15124,7 +14967,6 @@
    "rowText": {
     "A": "L1_Ans3",
     "B": "問 3：研發占整體成本 Q3（算力部分）",
-    "F": 13.3237204235984,
     "G": "$B/年"
    },
    "valueSource": "textdb:alloc_sens.l1_rd_cost_sens_max;alloc_sens.l1_rd_cost_sens_min;src.SRC_Demand.SRC_DEM_006"
@@ -15155,7 +14997,6 @@
    "rowText": {
     "A": "L1_Ans3",
     "B": "問 3：研發占整體成本 Q3（算力部分）",
-    "F": 13.3237204235984,
     "G": "$B/年"
    },
    "valueSource": "textdb:alloc_sens.l1_rd_cost_sens_min;alloc_sens.l1_rd_cost_sens_max;src.SRC_Demand.SRC_DEM_006"
@@ -15186,7 +15027,6 @@
    "rowText": {
     "A": "L1_FacCapexMW",
     "B": "每 MW IT 廠房資本支出",
-    "F": 16.186,
     "G": "$M/MW"
    },
    "valueSource": "textdb:dc_cost.dcc_facility_capex_per_mw;dc_cost.dcc_fac_capex_mw_ext_lo;dc_cost.dcc_fac_capex_mw_ext_hi"
@@ -15217,7 +15057,6 @@
    "rowText": {
     "A": "L1_GPUhr_GB200",
     "B": "每 GPU 小時持有成本 — 經濟（GB200）",
-    "F": 2.9620315435371,
     "G": "$/GPU-hr"
    },
    "valueSource": "textdb:dc_cost.dcc_gpu_hr_econ;src.SRC_DC.SRC_DC_012"
@@ -15248,7 +15087,6 @@
    "rowText": {
     "A": "L1_GPUhr_GB200_vsCW",
     "B": "每 GPU 小時持有成本 — 經濟（GB200）對 CoreWeave 隨需牌價",
-    "F": 2.9620315435371,
     "G": "$/GPU-hr"
    },
    "valueSource": "textdb:dc_cost.dcc_gpu_hr_econ;dc_cost.dcc_gpu_hr_gb200_vs_cw_ext"
@@ -15279,7 +15117,6 @@
    "rowText": {
     "A": "L1_GPUhr_GB300",
     "B": "每 GPU 小時持有成本 — 經濟（GB300）",
-    "F": 3.91195781275103,
     "G": "$/GPU-hr"
    },
    "valueSource": "textdb:dc_cost.dcc_gpu_hr_econ;src.SRC_DC.SRC_DC_013"
@@ -15310,7 +15147,6 @@
    "rowText": {
     "A": "L1_GPUhr_GB300_vsBE",
     "B": "每 GPU 小時持有成本 — 經濟（GB300）對新雲損益兩平租金",
-    "F": 3.91195781275103,
     "G": "$/GPU-hr"
    },
    "valueSource": "textdb:dc_cost.dcc_gpu_hr_econ;dc_cost.dcc_gpu_hr_gb300_vs_be_ext"
@@ -15336,7 +15172,6 @@
    "rowText": {
     "A": "L1_GPUhr_Hopper",
     "B": "每 GPU 小時持有成本 — 經濟（Hopper）",
-    "F": 2.39436290422003,
     "G": "$/GPU-hr"
    },
    "valueSource": "textdb:dc_cost.dcc_gpu_hr_econ"
@@ -15362,7 +15197,6 @@
    "rowText": {
     "A": "L1_GPUhr_VR200",
     "B": "每 GPU 小時持有成本 — 經濟（VR200）",
-    "F": 6.9443510287568,
     "G": "$/GPU-hr"
    },
    "valueSource": "textdb:dc_cost.dcc_gpu_hr_econ"
@@ -15388,7 +15222,6 @@
    "rowText": {
     "A": "L1_GapISL",
     "B": "落差分解 3：請求形狀（1 ÷ κ；v5.36 起取代 ISL 4K 讀法）",
-    "F": 1.53846153846154,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_gap_isl;alloc_in.al_gap_isl_lo;alloc_in.al_gap_isl_hi"
@@ -15414,7 +15247,6 @@
    "rowText": {
     "A": "L1_GapISL",
     "B": "落差分解 3：請求形狀（1 ÷ κ；v5.36 起取代 ISL 4K 讀法）",
-    "F": 1.53846153846154,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_gap_isl_hi;alloc_in.al_gap_isl_lo"
@@ -15440,7 +15272,6 @@
    "rowText": {
     "A": "L1_GapISL",
     "B": "落差分解 3：請求形狀（1 ÷ κ；v5.36 起取代 ISL 4K 讀法）",
-    "F": 1.53846153846154,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_gap_isl_lo;alloc_in.al_gap_isl_hi"
@@ -15471,7 +15302,6 @@
    "rowText": {
     "A": "L1_GapProduct",
     "B": "落差分解乘積（已解釋部分）：四項口徑差之積（對照 L1_ScaleServe2000＝τ 2,000 基準的支出 ÷ token 路線服務 GW）；未解釋部分見 L1_GapUnexplained（本分解不是定義式）",
-    "F": 19.5204915241737,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.l1_gap_product;cap_in_b.l1_gap_product_lo;cap_in_b.l1_gap_product_hi;cap_in_b.ci_r253"
@@ -15502,7 +15332,6 @@
    "rowText": {
     "A": "L1_GapProduct",
     "B": "落差分解乘積（已解釋部分）：四項口徑差之積（對照 L1_ScaleServe2000＝τ 2,000 基準的支出 ÷ token 路線服務 GW）；未解釋部分見 L1_GapUnexplained（本分解不是定義式）",
-    "F": 19.5204915241737,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.l1_gap_product_hi;cap_in_b.l1_gap_product_lo;cap_in_b.ci_r253"
@@ -15533,7 +15362,6 @@
    "rowText": {
     "A": "L1_GapProduct",
     "B": "落差分解乘積（已解釋部分）：四項口徑差之積（對照 L1_ScaleServe2000＝τ 2,000 基準的支出 ÷ token 路線服務 GW）；未解釋部分見 L1_GapUnexplained（本分解不是定義式）",
-    "F": 19.5204915241737,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.l1_gap_product_lo;cap_in_b.l1_gap_product_hi;cap_in_b.ci_r253"
@@ -15564,7 +15392,6 @@
    "rowText": {
     "A": "L1_GapPrompt",
     "B": "落差分解 1：每則提示 token 數的有效倍數（token 路線服務 GW：τ＝Alloc_In C15 ÷ τ＝v5.28 基準 2,000；v5.36 B5 取代 τ 比值）",
-    "F": 2.34458077545782,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r251;cap_in_b.ci_r251_lo;cap_in_b.ci_r251_hi;cap_in_b.l1_gap_prompt_ext"
@@ -15595,7 +15422,6 @@
    "rowText": {
     "A": "L1_GapPrompt",
     "B": "落差分解 1：每則提示 token 數的有效倍數（token 路線服務 GW：τ＝Alloc_In C15 ÷ τ＝v5.28 基準 2,000；v5.36 B5 取代 τ 比值）",
-    "F": 2.34458077545782,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r251_hi;cap_in_b.ci_r251_lo;cap_in_b.l1_gap_prompt_ext"
@@ -15626,7 +15452,6 @@
    "rowText": {
     "A": "L1_GapPrompt",
     "B": "落差分解 1：每則提示 token 數的有效倍數（token 路線服務 GW：τ＝Alloc_In C15 ÷ τ＝v5.28 基準 2,000；v5.36 B5 取代 τ 比值）",
-    "F": 2.34458077545782,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r251_lo;cap_in_b.ci_r251_hi;cap_in_b.l1_gap_prompt_ext"
@@ -15652,7 +15477,6 @@
    "rowText": {
     "A": "L1_GapSpendBasis",
     "B": "落差分解 2：推論支出計價 ÷ 持有成本（Azure 計價含利潤與資本回收）",
-    "F": 2.3,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_spendbasis;alloc_in.al_spendbasis_lo;alloc_in.al_spendbasis_hi"
@@ -15678,7 +15502,6 @@
    "rowText": {
     "A": "L1_GapSpendBasis",
     "B": "落差分解 2：推論支出計價 ÷ 持有成本（Azure 計價含利潤與資本回收）",
-    "F": 2.3,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_spendbasis_hi;alloc_in.al_spendbasis_lo"
@@ -15704,7 +15527,6 @@
    "rowText": {
     "A": "L1_GapSpendBasis",
     "B": "落差分解 2：推論支出計價 ÷ 持有成本（Azure 計價含利潤與資本回收）",
-    "F": 2.3,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_spendbasis_lo;alloc_in.al_spendbasis_hi"
@@ -15735,7 +15557,6 @@
    "rowText": {
     "A": "L1_GapUnexplained",
     "B": "落差分解 5：未解釋＝實際缺口 ÷ 四項乘積（L1_ScaleServe2000 ÷ L1_GapProduct）；本分解不是定義式，未解釋部分的來源不可由本表得知",
-    "F": 13.8762936190981,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.l1_gap_unexplained;cap_in_b.l1_gap_unexplained_lo;cap_in_b.l1_gap_unexplained_hi;cap_in_b.l1_ext_none"
@@ -15766,7 +15587,6 @@
    "rowText": {
     "A": "L1_GapUnexplained",
     "B": "落差分解 5：未解釋＝實際缺口 ÷ 四項乘積（L1_ScaleServe2000 ÷ L1_GapProduct）；本分解不是定義式，未解釋部分的來源不可由本表得知",
-    "F": 13.8762936190981,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.l1_gap_unexplained_hi;cap_in_b.l1_gap_unexplained_lo;cap_in_b.l1_ext_none"
@@ -15797,7 +15617,6 @@
    "rowText": {
     "A": "L1_GapUnexplained",
     "B": "落差分解 5：未解釋＝實際缺口 ÷ 四項乘積（L1_ScaleServe2000 ÷ L1_GapProduct）；本分解不是定義式，未解釋部分的來源不可由本表得知",
-    "F": 13.8762936190981,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.l1_gap_unexplained_lo;cap_in_b.l1_gap_unexplained_hi;cap_in_b.l1_ext_none"
@@ -15828,7 +15647,6 @@
    "rowText": {
     "A": "L1_GapUtil",
     "B": "落差分解 4：利用率（IF_Util ÷（實際利用率 × 生產折減 CTL_ProdDerate）；與機隊路線 Cap_In 第 114、255 列同口徑）",
-    "F": 2.35294117647059,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_gap_util;alloc_in.al_gap_util_lo;alloc_in.al_gap_util_hi;cap_in_px.l1_ext_none"
@@ -15859,7 +15677,6 @@
    "rowText": {
     "A": "L1_GapUtil",
     "B": "落差分解 4：利用率（IF_Util ÷（實際利用率 × 生產折減 CTL_ProdDerate）；與機隊路線 Cap_In 第 114、255 列同口徑）",
-    "F": 2.35294117647059,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_gap_util_hi;alloc_in.al_gap_util_lo;cap_in_px.l1_ext_none"
@@ -15890,7 +15707,6 @@
    "rowText": {
     "A": "L1_GapUtil",
     "B": "落差分解 4：利用率（IF_Util ÷（實際利用率 × 生產折減 CTL_ProdDerate）；與機隊路線 Cap_In 第 114、255 列同口徑）",
-    "F": 2.35294117647059,
     "G": "x"
    },
    "valueSource": "textdb:alloc_in.al_gap_util_lo;alloc_in.al_gap_util_hi;cap_in_px.l1_ext_none"
@@ -15921,7 +15737,6 @@
    "rowText": {
     "A": "L1_GenPxThr_Pay_VR200",
     "B": "世代回本餘裕持平所需的年價格變化率（GB300→VR200）｜固定模型口徑（模型變大見 `ARCH_ScaleGen`／情境 `d1_model_scale`）",
-    "F": 0.32264239874984,
     "G": "%/年（小數）"
    },
    "valueSource": "textdb:sens_perf_l1.l1_gen_px_thr_pay_vr200;sens_perf_l1.l1_gen_px_thr_pay_vr200_lo;sens_perf_l1.l1_gen_px_thr_pay_vr200_hi;cap_in_px.l1_ext_none"
@@ -15952,7 +15767,6 @@
    "rowText": {
     "A": "L1_GenPxThr_Pay_VR200",
     "B": "世代回本餘裕持平所需的年價格變化率（GB300→VR200）｜固定模型口徑（模型變大見 `ARCH_ScaleGen`／情境 `d1_model_scale`）",
-    "F": 0.32264239874984,
     "G": "%/年（小數）"
    },
    "valueSource": "textdb:sens_perf_l1.l1_gen_px_thr_pay_vr200_hi;sens_perf_l1.l1_gen_px_thr_pay_vr200_lo;cap_in_px.l1_ext_none"
@@ -15983,7 +15797,6 @@
    "rowText": {
     "A": "L1_GenPxThr_Pay_VR200",
     "B": "世代回本餘裕持平所需的年價格變化率（GB300→VR200）｜固定模型口徑（模型變大見 `ARCH_ScaleGen`／情境 `d1_model_scale`）",
-    "F": 0.32264239874984,
     "G": "%/年（小數）"
    },
    "valueSource": "textdb:sens_perf_l1.l1_gen_px_thr_pay_vr200_lo;sens_perf_l1.l1_gen_px_thr_pay_vr200_hi;cap_in_px.l1_ext_none"
@@ -16014,7 +15827,6 @@
    "rowText": {
     "A": "L1_GenPxThr_Rev_VR200",
     "B": "世代每 MW 收入持平所需的年價格變化率（GB300→VR200）｜固定模型口徑（模型變大見 `ARCH_ScaleGen`／情境 `d1_model_scale`）",
-    "F": 0.191390865746128,
     "G": "%/年（小數）"
    },
    "valueSource": "textdb:sens_perf_l1.l1_gen_px_thr_rev_vr200;sens_perf_l1.l1_gen_px_thr_rev_vr200_lo;sens_perf_l1.l1_gen_px_thr_rev_vr200_hi;cap_in_px.l1_ext_none"
@@ -16045,7 +15857,6 @@
    "rowText": {
     "A": "L1_GenPxThr_Rev_VR200",
     "B": "世代每 MW 收入持平所需的年價格變化率（GB300→VR200）｜固定模型口徑（模型變大見 `ARCH_ScaleGen`／情境 `d1_model_scale`）",
-    "F": 0.191390865746128,
     "G": "%/年（小數）"
    },
    "valueSource": "textdb:sens_perf_l1.l1_gen_px_thr_rev_vr200_hi;sens_perf_l1.l1_gen_px_thr_rev_vr200_lo;cap_in_px.l1_ext_none"
@@ -16076,7 +15887,6 @@
    "rowText": {
     "A": "L1_GenPxThr_Rev_VR200",
     "B": "世代每 MW 收入持平所需的年價格變化率（GB300→VR200）｜固定模型口徑（模型變大見 `ARCH_ScaleGen`／情境 `d1_model_scale`）",
-    "F": 0.191390865746128,
     "G": "%/年（小數）"
    },
    "valueSource": "textdb:sens_perf_l1.l1_gen_px_thr_rev_vr200_lo;sens_perf_l1.l1_gen_px_thr_rev_vr200_hi;cap_in_px.l1_ext_none"
@@ -16102,7 +15912,6 @@
    "rowText": {
     "A": "L1_HoldEconGW_GB200",
     "B": "每 GW 年經濟持有成本（GB200）",
-    "F": 13.0195731573887,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16128,7 +15937,6 @@
    "rowText": {
     "A": "L1_HoldEconGW_GB300",
     "B": "每 GW 年經濟持有成本（GB300）",
-    "F": 16.6891556141369,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16154,7 +15962,6 @@
    "rowText": {
     "A": "L1_HoldEconGW_Hopper",
     "B": "每 GW 年經濟持有成本（Hopper）",
-    "F": 15.0607832531286,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16180,7 +15987,6 @@
    "rowText": {
     "A": "L1_HoldEconGW_VR200",
     "B": "每 GW 年經濟持有成本（VR200）",
-    "F": 17.7475212596345,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16206,7 +16012,6 @@
    "rowText": {
     "A": "L1_HoldEconGW_VR200",
     "B": "每 GW 年經濟持有成本（VR200）",
-    "F": 17.7475212596345,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16232,7 +16037,6 @@
    "rowText": {
     "A": "L1_HoldEconGW_VR200",
     "B": "每 GW 年經濟持有成本（VR200）",
-    "F": 17.7475212596345,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16258,7 +16062,6 @@
    "rowText": {
     "A": "L1_HoldEconMW_GB200",
     "B": "每 MW 年經濟持有成本（GB200；數值＝每 GW 的 $B：1 $B/GW＝1 $M/MW；v5.30 X15 (b) 更正）",
-    "F": 13.0195731573887,
     "G": "$M/MW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16284,7 +16087,6 @@
    "rowText": {
     "A": "L1_HoldEconMW_GB300",
     "B": "每 MW 年經濟持有成本（GB300；數值＝每 GW 的 $B：1 $B/GW＝1 $M/MW；v5.30 X15 (b) 更正）",
-    "F": 16.6891556141369,
     "G": "$M/MW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16310,7 +16112,6 @@
    "rowText": {
     "A": "L1_HoldEconMW_Hopper",
     "B": "每 MW 年經濟持有成本（Hopper；數值＝每 GW 的 $B：1 $B/GW＝1 $M/MW；v5.30 X15 (b) 更正）",
-    "F": 15.0607832531286,
     "G": "$M/MW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16336,7 +16137,6 @@
    "rowText": {
     "A": "L1_HoldEconMW_VR200",
     "B": "每 MW 年經濟持有成本（VR200；數值＝每 GW 的 $B：1 $B/GW＝1 $M/MW；v5.30 X15 (b) 更正）",
-    "F": 17.7475212596345,
     "G": "$M/MW/年"
    },
    "valueSource": "textdb:dc_cost.dcc_hold_econ_per_gw"
@@ -16367,7 +16167,6 @@
    "rowText": {
     "A": "L1_LReqFleet_Full",
     "B": "回本所需 L — 全部算力持有成本口徑（v20.0 起主口徑）",
-    "F": 0.894521671581471,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r339;cap_in_b.ci_r339_lo;cap_in_b.ci_r339_hi;cap_in_b.l1_ext_none"
@@ -16398,7 +16197,6 @@
    "rowText": {
     "A": "L1_LReqFleet_Full",
     "B": "回本所需 L — 全部算力持有成本口徑（v20.0 起主口徑）",
-    "F": 0.894521671581471,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r339_hi;cap_in_b.ci_r339_lo;cap_in_b.l1_ext_none"
@@ -16429,7 +16227,6 @@
    "rowText": {
     "A": "L1_LReqFleet_Full",
     "B": "回本所需 L — 全部算力持有成本口徑（v20.0 起主口徑）",
-    "F": 0.894521671581471,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r339_lo;cap_in_b.ci_r339_hi;cap_in_b.l1_ext_none"
@@ -16460,7 +16257,6 @@
    "rowText": {
     "A": "L1_LTotalDisc",
     "B": "壽命期價格係數 L — 折現版（2025＝第 0 年；F2 已採用＝v17.0 起 L 用折現版，未回應依預設，可撤回。回本判讀主口徑是世代起點＋折現 L1_LTotalFleetVDisc，本列為其分項對照；WACC 折現）",
-    "F": 1.09414441323696,
     "G": "x"
    },
    "valueSource": "textdb:cap_in.ci_r314;cap_in_px.px_l_total_disc_lo;cap_in.ci_r314_hi;cap_in_px.l1_ext_none"
@@ -16491,7 +16287,6 @@
    "rowText": {
     "A": "L1_LTotalDisc",
     "B": "壽命期價格係數 L — 折現版（2025＝第 0 年；F2 已採用＝v17.0 起 L 用折現版，未回應依預設，可撤回。回本判讀主口徑是世代起點＋折現 L1_LTotalFleetVDisc，本列為其分項對照；WACC 折現）",
-    "F": 1.09414441323696,
     "G": "x"
    },
    "valueSource": "textdb:cap_in.ci_r314_hi;cap_in_px.px_l_total_disc_lo;cap_in_px.l1_ext_none"
@@ -16522,7 +16317,6 @@
    "rowText": {
     "A": "L1_LTotalDisc",
     "B": "壽命期價格係數 L — 折現版（2025＝第 0 年；F2 已採用＝v17.0 起 L 用折現版，未回應依預設，可撤回。回本判讀主口徑是世代起點＋折現 L1_LTotalFleetVDisc，本列為其分項對照；WACC 折現）",
-    "F": 1.09414441323696,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_px.px_l_total_disc_lo;cap_in.ci_r314_hi;cap_in_px.l1_ext_none"
@@ -16553,7 +16347,6 @@
    "rowText": {
     "A": "L1_LTotalFleetVDisc",
     "B": "壽命期價格係數 L — 機隊折現 L（世代起點＋折現；錨點 2025；v17.0 判讀主口徑）",
-    "F": 1.13827219966509,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r325;cap_in_b.ci_r325_lo;cap_in_b.ci_r325_hi;cap_in_b.l1_ext_none"
@@ -16584,7 +16377,6 @@
    "rowText": {
     "A": "L1_LTotalFleetVDisc",
     "B": "壽命期價格係數 L — 機隊折現 L（世代起點＋折現；錨點 2025；v17.0 判讀主口徑）",
-    "F": 1.13827219966509,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r325_hi;cap_in_b.ci_r325_lo;cap_in_b.l1_ext_none"
@@ -16615,7 +16407,6 @@
    "rowText": {
     "A": "L1_LTotalFleetVDisc",
     "B": "壽命期價格係數 L — 機隊折現 L（世代起點＋折現；錨點 2025；v17.0 判讀主口徑）",
-    "F": 1.13827219966509,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r325_lo;cap_in_b.ci_r325_hi;cap_in_b.l1_ext_none"
@@ -16646,7 +16437,6 @@
    "rowText": {
     "A": "L1_M",
     "B": "收入面 m — 主口徑（J1：2026 Q2 年化；替代 FY2026 待 Andy 提供『市場預估 360 億』出處）",
-    "F": 2.00351953446843,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_px.px_m_overall_q2_2026;alloc.l1_m_2026q2_lo;alloc.l1_m_2026q2_hi;cap_in_px.l1_ext_none"
@@ -16708,7 +16498,6 @@
    "rowText": {
     "A": "L1_NvContentGW_VR200",
     "B": "每 GW NVIDIA 內容（機架，VR200）",
-    "F": 36.8732,
     "G": "$B/GW"
    },
    "valueSource": "textdb:dc_cost.dcc_nv_content_per_gw_vr200;dc_cost.dcc_nv_content_per_gw_vr200_lo;dc_cost.dcc_nv_content_per_gw_vr200_hi;src.SRC_DC.SRC_DC_011"
@@ -16739,7 +16528,6 @@
    "rowText": {
     "A": "L1_PayRatio25",
     "B": "回本比（全部算力）＝2025 營收 ÷ 全部算力年持有成本（實際 ÷ 所需）",
-    "F": 1.39739487562114,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r337;cap_in_b.ci_r337_lo;cap_in_b.ci_r337_hi;cap_in_b.l1_ext_none"
@@ -16770,7 +16558,6 @@
    "rowText": {
     "A": "L1_PayRatio25",
     "B": "回本比（全部算力）＝2025 營收 ÷ 全部算力年持有成本（實際 ÷ 所需）",
-    "F": 1.39739487562114,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r337_hi;cap_in_b.ci_r337_lo;cap_in_b.l1_ext_none"
@@ -16801,7 +16588,6 @@
    "rowText": {
     "A": "L1_PayRatio25",
     "B": "回本比（全部算力）＝2025 營收 ÷ 全部算力年持有成本（實際 ÷ 所需）",
-    "F": 1.39739487562114,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r337_lo;cap_in_b.ci_r337_hi;cap_in_b.l1_ext_none"
@@ -16832,7 +16618,6 @@
    "rowText": {
     "A": "L1_PriceReqBE",
     "B": "回本所需實收單價（L＝L1_LTotalFleetVDisc，世代起點＋折現主口徑；v20.1 起）",
-    "F": 2.5857904070303,
     "G": "$/M"
    },
    "valueSource": "textdb:cap_in_b.l1_price_req_be;cap_in_b.l1_price_req_be_lo;cap_in_b.l1_price_req_be_hi;cap_in_b.l1_price_real_fleet"
@@ -16858,7 +16643,6 @@
    "rowText": {
     "A": "L1_RevGW_Fleet_VR200",
     "B": "1 GW 參考機隊付費營收（理想上限，VR200）",
-    "F": 74.4429111006291,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:theory_rev.tr_fleet_rev_total;sens_rev.l1_rev_gw_fleet_vr200_util_lo;sens_rev.l1_rev_gw_fleet_vr200_util_hi"
@@ -16889,7 +16673,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200",
     "B": "VR200 每 GW 營收 P × Q — 第一年（主口徑 m＝L1_M，2026 Q2）",
-    "F": 82.0439310725628,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200;alloc_prod.l1_rev_gw_pq_vr200_lo;alloc_prod.l1_rev_gw_pq_vr200_hi;alloc_prod.l1_ext_none"
@@ -16920,7 +16703,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200_FY",
     "B": "VR200 每 GW 營收 P × Q — 第一年（m 改用 FY2026：L1_M_FY2026）",
-    "F": 87.4494309880212,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_fy;alloc_prod.l1_rev_gw_pq_vr200_fy_lo;alloc_prod.l1_rev_gw_pq_vr200_fy_hi;alloc_prod.l1_ext_none"
@@ -16951,7 +16733,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200_FY",
     "B": "VR200 每 GW 營收 P × Q — 第一年（m 改用 FY2026：L1_M_FY2026）",
-    "F": 87.4494309880212,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_fy_hi;alloc_prod.l1_rev_gw_pq_vr200_fy_lo;alloc_prod.l1_ext_none"
@@ -16982,7 +16763,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200_FY",
     "B": "VR200 每 GW 營收 P × Q — 第一年（m 改用 FY2026：L1_M_FY2026）",
-    "F": 87.4494309880212,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_fy_lo;alloc_prod.l1_rev_gw_pq_vr200_fy_hi;alloc_prod.l1_ext_none"
@@ -17013,7 +16793,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200",
     "B": "VR200 每 GW 營收 P × Q — 第一年（主口徑 m＝L1_M，2026 Q2）",
-    "F": 82.0439310725628,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_hi;alloc_prod.l1_rev_gw_pq_vr200_lo;alloc_prod.l1_ext_none"
@@ -17044,7 +16823,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200_Life",
     "B": "VR200 每 GW 營收 P × Q — 壽命期年均（第一年 × L1_LTotalDisc；假設 m 不變）",
-    "F": 89.7679088230426,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_life;alloc_prod.l1_rev_gw_pq_vr200_life_lo;alloc_prod.l1_rev_gw_pq_vr200_life_hi;alloc_prod.l1_ext_none"
@@ -17075,7 +16853,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200_Life",
     "B": "VR200 每 GW 營收 P × Q — 壽命期年均（第一年 × L1_LTotalDisc；假設 m 不變）",
-    "F": 89.7679088230426,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_life_hi;alloc_prod.l1_rev_gw_pq_vr200_life_lo;alloc_prod.l1_ext_none"
@@ -17106,7 +16883,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200_Life",
     "B": "VR200 每 GW 營收 P × Q — 壽命期年均（第一年 × L1_LTotalDisc；假設 m 不變）",
-    "F": 89.7679088230426,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_life_lo;alloc_prod.l1_rev_gw_pq_vr200_life_hi;alloc_prod.l1_ext_none"
@@ -17137,7 +16913,6 @@
    "rowText": {
     "A": "L1_RevGW_PQ_VR200",
     "B": "VR200 每 GW 營收 P × Q — 第一年（主口徑 m＝L1_M，2026 Q2）",
-    "F": 82.0439310725628,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:alloc_prod.l1_rev_gw_pq_vr200_lo;alloc_prod.l1_rev_gw_pq_vr200_hi;alloc_prod.l1_ext_none"
@@ -17168,7 +16943,6 @@
    "rowText": {
     "A": "L1_RevPerGW25",
     "B": "每上線 GW 營收（2025；$B/GW/年）＝SRC_DEM_007 ÷ 平均上線 GW",
-    "F": 13.07,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:cap_in_b.ci_r338;cap_in_b.ci_r338_lo;cap_in_b.ci_r338_hi;cap_in_b.l1_ext_none"
@@ -17199,7 +16973,6 @@
    "rowText": {
     "A": "L1_RevPerGW25",
     "B": "每上線 GW 營收（2025；$B/GW/年）＝SRC_DEM_007 ÷ 平均上線 GW",
-    "F": 13.07,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:cap_in_b.ci_r338_hi;cap_in_b.ci_r338_lo;cap_in_b.l1_ext_none"
@@ -17230,7 +17003,6 @@
    "rowText": {
     "A": "L1_RevPerGW25",
     "B": "每上線 GW 營收（2025；$B/GW/年）＝SRC_DEM_007 ÷ 平均上線 GW",
-    "F": 13.07,
     "G": "$B/GW/年"
    },
    "valueSource": "textdb:cap_in_b.ci_r338_lo;cap_in_b.ci_r338_hi;cap_in_b.l1_ext_none"
@@ -17261,7 +17033,6 @@
    "rowText": {
     "A": "L1_ScaleServe2000",
     "B": "服務端規模係數（τ＝2,000 基準）：支出路線服務 GW ÷ token 路線服務 GW（τ＝CST_TokPerPromptV528）",
-    "F": 10.6740720146909,
     "G": "x"
    },
    "valueSource": "textdb:cap_in_b.ci_r253;cap_in_b.ci_r253_lo;cap_in_b.ci_r253_hi;cap_in_b.l1_ext_none"
@@ -17323,7 +17094,6 @@
    "rowText": {
     "A": "L1_TokGW_PaidPQ_VR200",
     "B": "VR200 每 GW 付費 token 實際產出 Q（M tok／年）",
-    "F": 31152985295.1727,
     "G": "M tok/年"
    },
    "valueSource": "textdb:alloc_prod.l1_tok_gw_paid_pq_vr200;alloc_prod.l1_tok_gw_paid_pq_vr200_lo;alloc_prod.l1_tok_gw_paid_pq_vr200_hi;alloc_prod.l1_ext_none"
@@ -17354,7 +17124,6 @@
    "rowText": {
     "A": "L1_TokGW_PaidPQ_VR200",
     "B": "VR200 每 GW 付費 token 實際產出 Q（M tok／年）",
-    "F": 31152985295.1727,
     "G": "M tok/年"
    },
    "valueSource": "textdb:alloc_prod.l1_tok_gw_paid_pq_vr200_hi;alloc_prod.l1_tok_gw_paid_pq_vr200_lo;alloc_prod.l1_ext_none"
@@ -17385,7 +17154,6 @@
    "rowText": {
     "A": "L1_TokGW_PaidPQ_VR200",
     "B": "VR200 每 GW 付費 token 實際產出 Q（M tok／年）",
-    "F": 31152985295.1727,
     "G": "M tok/年"
    },
    "valueSource": "textdb:alloc_prod.l1_tok_gw_paid_pq_vr200_lo;alloc_prod.l1_tok_gw_paid_pq_vr200_hi;alloc_prod.l1_ext_none"
@@ -17442,7 +17210,6 @@
    "rowText": {
     "A": "L1_TokMW_Gen_ratio_GB200",
     "B": "相鄰世代每 GW（每 MW）總產出比：GB200 ÷ Hopper（Sol，100%）｜固定模型口徑（2026 Arch 快照，跨世代同一模型）；模型隨世代變大見 `ARCH_ScaleGen` 與情境 `d1_model_scale`",
-    "F": 4.86743742405845,
     "G": "x"
    },
    "valueSource": "textdb:alloc.l1_tok_gen_ratio_gb200"
@@ -17473,7 +17240,6 @@
    "rowText": {
     "A": "L1_TokMW_Gen_ratio_GB300",
     "B": "相鄰世代每 GW（每 MW）總產出比：GB300 ÷ GB200（Sol，100%）｜固定模型口徑（2026 Arch 快照，跨世代同一模型）；模型隨世代變大見 `ARCH_ScaleGen` 與情境 `d1_model_scale`",
-    "F": 1.29696862462975,
     "G": "x"
    },
    "valueSource": "textdb:alloc.l1_tok_gen_ratio_gb300;alloc.l1_tok_gen_ratio_gb300_ext"
@@ -17504,7 +17270,6 @@
    "rowText": {
     "A": "L1_TokMW_Gen_ratio_VR200",
     "B": "相鄰世代每 GW（每 MW）總產出比：VR200 ÷ GB300（Sol，100%）｜固定模型口徑（2026 Arch 快照，跨世代同一模型）；模型隨世代變大見 `ARCH_ScaleGen` 與情境 `d1_model_scale`",
-    "F": 2.07173470422836,
     "G": "x"
    },
    "valueSource": "textdb:sens_perf_l1.l1_tok_gen_ratio_vr200;sens_perf_l1.l1_tok_gen_ratio_vr200_lo;sens_perf_l1.l1_tok_gen_ratio_vr200_hi;sens_perf_l1.l1_tok_gen_ratio_vr200_ext"
@@ -17535,7 +17300,6 @@
    "rowText": {
     "A": "L1_TokMW_Gen_ratio_VR200",
     "B": "相鄰世代每 GW（每 MW）總產出比：VR200 ÷ GB300（Sol，100%）｜固定模型口徑（2026 Arch 快照，跨世代同一模型）；模型隨世代變大見 `ARCH_ScaleGen` 與情境 `d1_model_scale`",
-    "F": 2.07173470422836,
     "G": "x"
    },
    "valueSource": "textdb:sens_perf_l1.l1_tok_gen_ratio_vr200_hi;sens_perf_l1.l1_tok_gen_ratio_vr200_lo;sens_perf_l1.l1_tok_gen_ratio_vr200_ext"
@@ -17566,7 +17330,6 @@
    "rowText": {
     "A": "L1_TokMW_Gen_ratio_VR200",
     "B": "相鄰世代每 GW（每 MW）總產出比：VR200 ÷ GB300（Sol，100%）｜固定模型口徑（2026 Arch 快照，跨世代同一模型）；模型隨世代變大見 `ARCH_ScaleGen` 與情境 `d1_model_scale`",
-    "F": 2.07173470422836,
     "G": "x"
    },
    "valueSource": "textdb:sens_perf_l1.l1_tok_gen_ratio_vr200_lo;sens_perf_l1.l1_tok_gen_ratio_vr200_hi;sens_perf_l1.l1_tok_gen_ratio_vr200_ext"

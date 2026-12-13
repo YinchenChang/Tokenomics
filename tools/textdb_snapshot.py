@@ -276,7 +276,9 @@ def extract(wb, names, optional, tdb, nmap, cmap):
                 it['cells'] = [f'{sh}!{get_column_letter(c)}{r}' for r, c in rng]
         # 2026-12-13 下游切換：附該列 A、B、F、G 欄原文（活頁簿的標籤文字），以及多格名稱依儲存格順序的值，
         # 讓下游 tk_link 改讀本快照時，能照它原本讀活頁簿的規則逐字重現標籤、單位與值的順序
-        it['rowText'] = {col: ws.cell(r1, ci).value for col, ci in (("A", 1), ("B", 2), ("F", 6), ("G", 7))}
+        # 只收文字（含空白）：數字格可能是活頁簿 v22.6 的舊值（例 L1 頁 F 欄＝高值），不可放進標籤欄
+        it['rowText'] = {col: v for col, ci in (("A", 1), ("B", 2), ("F", 6), ("G", 7))
+                         for v in [ws.cell(r1, ci).value] if not isinstance(v, (int, float)) or isinstance(v, bool)}
         if (c1, r1) != (c2, r2):
             fl = [(r, c) for r in range(r1, r2 + 1) for c in range(c1, c2 + 1)]
             it['flat'] = [val(sh, r, c) for r, c in fl]

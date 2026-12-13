@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-13 改值：Andy 四項區間決定（**判斷類；只動區間端點；中心值、輸入、算式、既有結果檔 0 變動**）
+
+- 分支 `claude/value-ranges-4decisions`；工作單 `docs/workorders/20261213_改值_四項區間決定.md`；報告 `docs/reports/20261213_改值_四項區間決定.md`。Andy 2026-12-13 07:46 決定：(1) 強化學習 VR200 二到四級加「併發上限假設帶」1.55–3.64／1.54–4.71／1.52–7.74；(2) Trainium3 維持甲乙兩法包絡；(3) 舊 4 位元基準作悲觀端（Trainium3 二級 3.86–17.01）；(4) Rubin Ultra 接效率倍數 0.8–1.6，並與 VR200 同等級相對幅度取較寬（二級 25.7–72.8）。新增 6 檔（`data/gov/range_rules.csv`、`tools/range_decisions.py`、`data/results/range_decisions.csv`、`tests/calc/test_range_decisions.py`、工作單、報告）。`tests/calc` 695 通過、1 略過。
+
 ## 2026-12-12 強化學習算力頁 v3（**工程類呈現；不改任何數值與算式**）
 
 - 分支 `claude/rl-page-v3`（疊在 `claude/value-rl-consistent`）；報告 `docs/reports/20261212_強化學習算力頁_v3.md`。頁面 `docs/reports/20261212_強化學習算力_rollout對trainer_v3.html`（v2 移到 `_舊版/`）：結論區改為採用值 2.31、改前 0.78、H100 1.82、限制、對照表與再調條件；`tools/rl_report_html.py` 改產 v3、`tools/rl_html_check.py` 改核 v3（重點數字 61 項）。`tests/calc` 661 通過。

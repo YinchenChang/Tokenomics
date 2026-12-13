@@ -67,8 +67,8 @@ fleet_rev_over_hold,,frontier_px,,—,x
 fleet_rev_over_hold,,cap_x7,,12.082812365885657,x
 life_scn_months,,,life_lo,6.0,月
 life_scn_months,,,life_hi,24.0,月
-sol_amort_bu_at_life,,,life_lo,0.013894378499281719,$/M
-sol_amort_bu_at_life,,,life_hi,0.0034735946248204298,$/M
+sol_amort_bu_at_life,,,life_lo,0.013894378499281742,$/M
+sol_amort_bu_at_life,,,life_hi,0.0034735946248204354,$/M
 sol_amort_bu_vs_base,,,life_lo,2.0,x
 sol_amort_bu_vs_base,,,life_hi,0.5,x
 l1_rev_gw_vr200_util_lo,Luna,,,39.5115048200585,$B/GW/年

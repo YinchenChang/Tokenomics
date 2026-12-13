@@ -2,6 +2,10 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-13 區間端點重產 A 段：training 改讀 perf_batch、文字資料庫版重產工具（**工程類；不改值**）
+
+- 分支 `claude/textdb-ranges-regen`；報告 `docs/reports/20261213_區間端點重產_A段_橋接改引用與重產工具.md`。training 的四個 Perf_Batch 名稱由凍結橋接改為 `perf_batch.` 引用（最大相對差 5.7e-15）；新增 `tools/textdb_ranges.py`，以 v22.6 基線輸入重算 871 格端點全部重現 v22.6。`tests/calc` 690 通過、1 略過。
+
 ## 2026-12-13 改值：Andy 四項區間決定（**判斷類；只動區間端點；中心值、輸入、算式、既有結果檔 0 變動**）
 
 - 分支 `claude/value-ranges-4decisions`；工作單 `docs/workorders/20261213_改值_四項區間決定.md`；報告 `docs/reports/20261213_改值_四項區間決定.md`。Andy 2026-12-13 07:46 決定：(1) 強化學習 VR200 二到四級加「併發上限假設帶」1.55–3.64／1.54–4.71／1.52–7.74；(2) Trainium3 維持甲乙兩法包絡；(3) 舊 4 位元基準作悲觀端（Trainium3 二級 3.86–17.01）；(4) Rubin Ultra 接效率倍數 0.8–1.6，並與 VR200 同等級相對幅度取較寬（二級 25.7–72.8）。新增 6 檔（`data/gov/range_rules.csv`、`tools/range_decisions.py`、`data/results/range_decisions.csv`、`tests/calc/test_range_decisions.py`、工作單、報告）。`tests/calc` 695 通過、1 略過。

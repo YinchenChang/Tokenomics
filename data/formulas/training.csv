@@ -90,3 +90,7 @@ k_post_backprop,"tier,gen",sft_gpuh + rl_trainer_gpuh + student_update_gpuh,GPU-
 k_synth_eval,"tier,gen","where(isnum(synth_eval_gpuh), synth_eval_gpuh, ""SLO 不可達"")",GPU-hr,用途×型態：合成資料與評測｜推論型；第 128 列｜活頁簿 W 欄：顯示用：C128:V128（K 節『用途×型態』GPU 小時表的一列；各列合計等於 IF_TrainGPUh 與 IF_ProgGPUh）
 k_rd_exp,"tier,gen","where(isnum(rd_exp_gpuh), rd_exp_gpuh, ""SLO 不可達"")",GPU-hr,用途×型態：研發實驗｜未拆分；第 129 列｜活頁簿 W 欄：顯示用：C129:V129（K 節『用途×型態』GPU 小時表的一列；各列合計等於 IF_TrainGPUh 與 IF_ProgGPUh）
 anchor_r1_rl_over_v3_pre,,anchor_r1_rl_gpuh_m / anchor_v3_pre_gpuh_m,x,外部錨點：DeepSeek R1 RL GPU 小時 ÷ V3 預訓練；Train_In!C44（Checks 用，不進推導）
+pb_gpu_s_per_m_prefill,"tier,gen",perf_batch.gpu_s_per_m_prefill,GPU-s/M,2026-12-13 橋接改引用（工程類，不改值）：原為過渡期橋接 data/inputs/_bridge_Perf_Batch.csv 的凍結值（v22.6 Perf_Batch 第 101 列）；perf_batch 已搬家，改為跨模組引用，與 training_prod、sens_train 同法。改前改後最大相對差 5.6e-15
+pb_flops_prefill_g,"tier,gen",perf_batch.flops_prefill_g,GFLOP,2026-12-13 橋接改引用（工程類，不改值）：原為過渡期橋接 data/inputs/_bridge_Perf_Batch.csv 的凍結值（v22.6 Perf_Batch 第 67 列）；perf_batch 已搬家，改為跨模組引用，與 training_prod、sens_train 同法。改前改後最大相對差 5.6e-15
+pb_gpu_s_per_m_decode,"tier,gen",perf_batch.gpu_s_per_m_decode,GPU-s/M,2026-12-13 橋接改引用（工程類，不改值）：原為過渡期橋接 data/inputs/_bridge_Perf_Batch.csv 的凍結值（v22.6 Perf_Batch 第 103 列）；perf_batch 已搬家，改為跨模組引用，與 training_prod、sens_train 同法。改前改後最大相對差 5.6e-15
+pb_flops_decode_g,"tier,gen",perf_batch.flops_decode_g,GFLOP,2026-12-13 橋接改引用（工程類，不改值）：原為過渡期橋接 data/inputs/_bridge_Perf_Batch.csv 的凍結值（v22.6 Perf_Batch 第 65 列）；perf_batch 已搬家，改為跨模組引用，與 training_prod、sens_train 同法。改前改後最大相對差 5.6e-15

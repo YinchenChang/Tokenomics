@@ -1,0 +1,19 @@
+scenario,role,input_file,input_name,input_key,gm_id,gm_field,note_zh
+hi,batch,calib_v22_bridge.csv,ci_batch_eta_mult_gb200,,GM685,low,批次端點情境「高」：GB200 批次口徑 η_d 倍數取 Gov_Map GM685 的下限（v22.6 為 1.59；活頁簿 gen_ranges END_HI）；Hopper 不動
+hi,batch,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=GB200,GM685,low,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+lo,batch,calib_v22_bridge.csv,ci_batch_eta_mult_gb200,,GM685,high,批次端點情境「低」：GB200 取 GM685 上限（2.64）
+lo,batch,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=GB200,GM685,high,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+lo,batch,calib_v22.csv,ci_batch_eta_mult_h100,,GM687,high,批次端點情境「低」：Hopper 同時取 GM687 上限（3.74；gen_ranges END_LO）
+lo,batch,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=H100,GM687,high,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+vr200_lo,vr200,calib_v22.csv,ci_batch_eta_mult_vr200,,GM595,low,VR200 端點情境：VR200 批次口徑倍數取 GM595 下限（0.70）
+vr200_lo,vr200,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=VR200,GM595,low,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+vr200_hi,vr200,calib_v22.csv,ci_batch_eta_mult_vr200,,GM595,high,VR200 端點情境：取 GM595 上限（1.0）
+vr200_hi,vr200,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=VR200,GM595,high,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+corner_gb200_lo_hopper_hi,check,calib_v22_bridge.csv,ci_batch_eta_mult_gb200,,GM685,low,交叉角落檢查（不決定端點）：GB200 1.59 × Hopper 3.74
+corner_gb200_lo_hopper_hi,check,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=GB200,GM685,low,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+corner_gb200_lo_hopper_hi,check,calib_v22.csv,ci_batch_eta_mult_h100,,GM687,high,同上
+corner_gb200_lo_hopper_hi,check,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=H100,GM687,high,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+corner_gb200_hi_hopper_1,check,calib_v22_bridge.csv,ci_batch_eta_mult_gb200,,GM685,high,交叉角落檢查：GB200 2.64、Hopper 不動
+corner_gb200_hi_hopper_1,check,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=GB200,GM685,high,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）
+hopper_hi_only,check,calib_v22.csv,ci_batch_eta_mult_h100,,GM687,high,交叉角落檢查：只動 Hopper 3.74
+hopper_hi_only,check,_bridge_Calib_perf_batch.csv,pbc_cal_batch_eta_d,gen=H100,GM687,high,同上（過渡期橋接：Perf_Batch 讀的 Calib!C156:G156 副本，須與 calib_v22 同步改）

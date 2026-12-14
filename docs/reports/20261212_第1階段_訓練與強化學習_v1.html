@@ -12,16 +12,16 @@ code{background:#f6f6f6;padding:1px 4px;border-radius:3px;font-size:12px}
 <p class='muted'>2026-12-12；文字資料庫段 1E；世代 VR200；等級：一級＝Astra、二級＝Sol、三級＝Terra、四級＝Luna。每個數字的算式寫在表下，輸入的來源見 (a) 與 <code>data/inputs/training.csv</code>。適用高不確定性預估工作原則：沒有證據的輸入只給區間。</p>
 <h2>結論先講</h2><div class='box'><ul>
 <li>強化學習改成由下而上：<b>rollout 輸出 token ＝ 題數 × 每題樣本數 × 每次輸出長度 × 輪數</b>。一級模型的新值是 1.32 T（全部取低端 0.0136 T、全部取高端 128 T），原本倒推的值是 9.6 T。</li>
-<li>一級模型強化學習 ÷ 預訓練：GPU 小時 0.195（0.00147–49.1），FLOP 0.0515（0.00046–7.11）；原值 1.13／0.378。區間跨三個數量級以上，因為四項輸入的區間相乘；base 只是讓計算能跑的中心值。</li>
+<li>一級模型強化學習 ÷ 預訓練：GPU 小時 0.195（0.00146–49.1），FLOP 0.0514（0.00046–7.1）；原值 1.13／0.378。區間跨三個數量級以上，因為四項輸入的區間相乘；base 只是讓計算能跑的中心值。</li>
 <li>要讓新算法等於原倒推值 9.6 T：題數 100,000、每題 16 個樣本、每次 32,768 token 時，每題要重複 <b>183 輪</b>；只跑 1 輪則要 1,831 萬題。公開的題庫約 8.5 萬到 10 萬題、R1-Zero 只重複 1 次，所以原倒推值沒有證據支持。</li>
-<li>一級模型最終訓練合計 FLOP：7.84e+25（7.49e+25–5.62e+26），原值 1.01e+26。預訓練的兩家外部錨點分開並列、不選邊（見 (d)）。</li>
+<li>一級模型最終訓練合計 FLOP：7.84e+25（7.48e+25–5.61e+26），原值 1.01e+26。預訓練的兩家外部錨點分開並列、不選邊（見 (d)）。</li>
 <li>新增兩列：trainer 等資料的閒置（掛帳 GPU 小時 ＝ 有效小時 ÷（1 − 閒置比例））與環境 CPU（只當對照列，不進合計）。</li>
 </ul></div>
 <h2>(a) 強化學習四項輸入：現值、區間、證據</h2>
 <table><tr><th class='l'>輸入</th><th>現值（base）</th><th>低</th><th>高</th><th class='l'>標記</th><th class='l'>v22.6</th><th class='l'>證據與說明</th></tr>
 <tr><td class='l'>題數<br><code>rl_tasks</code></td><td>291,548</td><td>85,000</td><td>1,000,000</td><td class='l'>Analogy</td><td class='l'>（新增）</td><td class='l'>RL 題數（每輪用到的不同題目數）。下緣 8.5 萬＝DeepSeek V3.2 代理題、Olmo 3 約 10 萬題；上緣 100 萬是往前緣模型的外推，沒有直接證據。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）；無分層證據，四層暫用同值<br><span class='muted'>來源：P0-G 查證（docs/evidence/20261212_第0階段_P0-G/README.md 第 2 節）：DeepSeek-V3.2 arXiv 2512.02556v1（代理任務 85,000 題）；Olmo 3 arXiv 2512.13961（約 10 萬題）</span></td></tr>
 <tr><td class='l'>每題樣本數<br><code>grpo_group</code></td><td>32</td><td>16</td><td>64</td><td class='l'>Analogy</td><td class='l'>16.0</td><td class='l'>段 1E（2026-12-12）改值：v22.6 值 16、區間 8–64 → 值 32、區間 16–64。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）。證據：R1-Zero 每題 16 個樣本（Interested-party）；Epoch〈State of RL envs〉訪談：64 或 128 次 rollout 至少成功 1 次才可用（Analogy）（docs/evidence/20261212_第0階段_P0-G/README.md 第 2 節）。本名稱即 RL 每題樣本數（rl_samples_per_task），沿用原名稱與來源。原說明：low／high 取自 Train_In H 欄文字「區間…」<br><span class='muted'>來源：v22.6 活頁簿 Train_In!C12；來源欄：D 欄（標記）：Analogy｜H 欄：DeepSeekMath／R1 GRPO 群組 16；區間 8–64</span></td></tr>
-<tr><td class='l'>每次輸出長度（tok）<br><code>rollout_ref_osl</code></td><td>31,623</td><td>10,000</td><td>100,000</td><td class='l'>Assumed</td><td class='l'>一級 32,768／二級 16,384／三級 16,384／四級 8,192</td><td class='l'>段 1E（2026-12-12）改值：v22.6 值 32768.0 tok（區間 無–無）→ 值 31623、區間 10000–100000。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）；無分層證據，四層暫用同值（v22.6 各層級現值只作參考）。證據：R1-Zero 平均約 6–7 千（Interested-party）；Olmo 3 推理模型平均超過 1 萬、最長 3.2 萬；DeepSeek V4 程式代理最長 512K、500 步；代理任務更長（docs/evidence/20261212_第0階段_P0-G/README.md 第 2 節）。原說明：區間待補<br><span class='muted'>來源：v22.6 活頁簿 Train_In!E33；來源欄：H 欄：Assumed：推理與代理任務的長輸出</span></td></tr>
+<tr><td class='l'>每次輸出長度（tok）<br><code>rollout_ref_osl</code></td><td>31,623</td><td>10,000</td><td>100,000</td><td class='l'>Assumed</td><td class='l'>一級 32,768／二級 16,384／三級 16,384／四級 8,192</td><td class='l'>2026-12-15 單一來源（第二個 commit）：本輸入同時由 training 與 perf_batch 讀取（data/modules.csv）；原 perf_batch 抄本 ti_rollout_osl（Astra）v22.6 值 32768 tok 已刪（原列逐字見 data/gov/textdb_decisions.csv 的 TD-20261215-02）。以下為原說明：段 1E（2026-12-12）改值：v22.6 值 32768.0 tok（區間 無–無）→ 值 31623、區間 10000–100000。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）；無分層證據，四層暫用同值（v22.6 各層級現值只作參考）。證據：R1-Zero 平均約 6–7 千（Intereste<br><span class='muted'>來源：v22.6 活頁簿 Train_In!E33；來源欄：H 欄：Assumed：推理與代理任務的長輸出</span></td></tr>
 <tr><td class='l'>每次輸入長度（tok）<br><code>rollout_ref_isl</code></td><td>15,811</td><td>5,000</td><td>50,000</td><td class='l'>Assumed</td><td class='l'>一級 16,384／二級 8,192／三級 8,192／四級 4,096</td><td class='l'>2026-12-15 單一來源：本輸入同時由 training 與 perf_batch 讀取（data/modules.csv 兩處登記本檔）；原 perf_batch 抄本 ti_rollout_isl（Astra）v22.6 值 16384 tok 已刪（原列逐字見 data/gov/textdb_decisions.csv 的 TD-20261215-01）。以下為段 1E 原說明：段 1E（2026-12-12）改值：v22.6 值 16384.0 tok（區間 無–無）→ 值 15811、區間 5000–50000。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）；無分層證據，四層暫用同值（v22.6 各層級現值只作參考）。輸入＝輸出的一半（v22.6 四個層級皆為此比例），區間跟著輸出<br><span class='muted'>來源：v22.6 活頁簿 Train_In!E32；來源欄：H 欄：Assumed</span></td></tr>
 <tr><td class='l'>每題重複幾輪<br><code>rl_epochs</code></td><td>4.472</td><td>1</td><td>20</td><td class='l'>Assumed</td><td class='l'>（新增）</td><td class='l'>每題重複幾輪。下緣 1＝R1-Zero；上緣 20 沒有證據。base＝low 與 high 的幾何平均（工作單段 1E 的 base 規則：有區間而沒有理由偏向任一端時取幾何平均；只是讓計算能跑的中心值，結果一律以 low–high 呈現）；無分層證據，四層暫用同值<br><span class='muted'>來源：P0-G 查證（docs/evidence/20261212_第0階段_P0-G/README.md 第 2 節）：R1-Zero 每批資料重複使用 1 次（LessWrong 轉述 R1 論文附錄 B.4.4）</span></td></tr>
 <tr><td class='l'>trainer 閒置比例<br><code>rl_trainer_idle_frac</code></td><td>0.375</td><td>0</td><td>0.75</td><td class='l'>Analogy</td><td class='l'>（新增；v22.6 等於 0）</td><td class='l'>trainer 等 rollout 資料的閒置比例（占 trainer 掛帳 GPU 小時）。上緣 0.75＝Olmo 3 實測，只有一筆、非前緣模型；下緣 0＝完全不等。base 取 0.375＝算術中點（含 0，幾何平均不適用）。各層級無分層證據，暫用一個值<br><span class='muted'>來源：P0-G 查證（docs/evidence/20261212_第0階段_P0-G/README.md 第 2、6 節）：Olmo 3 arXiv 2512.13961，learner &quot;spends 75% of the time waiting for data&quot;</span></td></tr>
@@ -32,22 +32,22 @@ code{background:#f6f6f6;padding:1px 4px;border-radius:3px;font-size:12px}
 <tr><td class='l'>二級</td><td class='l'>rollout 輸出 token</td><td>2.36 T</td><td>0.0136 T</td><td>1.32 T</td><td>128 T</td></tr>
 <tr><td class='l'>三級</td><td class='l'>rollout 輸出 token</td><td>2.36 T</td><td>0.0136 T</td><td>1.32 T</td><td>128 T</td></tr>
 <tr><td class='l'>四級</td><td class='l'>rollout 輸出 token</td><td>2.36 T</td><td>0.0136 T</td><td>1.32 T</td><td>128 T</td></tr>
-<tr><td class='l'>一級</td><td class='l'>rollout GPU 小時</td><td>3.33 百萬</td><td>4,695</td><td>0.455 百萬</td><td>44.1 百萬</td></tr>
-<tr><td class='l'>二級</td><td class='l'>rollout GPU 小時</td><td>0.192 百萬</td><td>1,112</td><td>0.108 百萬</td><td>10.5 百萬</td></tr>
-<tr><td class='l'>三級</td><td class='l'>rollout GPU 小時</td><td>0.11 百萬</td><td>638</td><td>61,872</td><td>6 百萬</td></tr>
-<tr><td class='l'>四級</td><td class='l'>rollout GPU 小時</td><td>45,471</td><td>264</td><td>25,596</td><td>2.48 百萬</td></tr>
+<tr><td class='l'>一級</td><td class='l'>rollout GPU 小時</td><td>3.33 百萬</td><td>4,669</td><td>0.453 百萬</td><td>43.9 百萬</td></tr>
+<tr><td class='l'>二級</td><td class='l'>rollout GPU 小時</td><td>0.192 百萬</td><td>1,116</td><td>0.108 百萬</td><td>10.5 百萬</td></tr>
+<tr><td class='l'>三級</td><td class='l'>rollout GPU 小時</td><td>0.11 百萬</td><td>641</td><td>62,117</td><td>6.02 百萬</td></tr>
+<tr><td class='l'>四級</td><td class='l'>rollout GPU 小時</td><td>45,471</td><td>266</td><td>25,791</td><td>2.5 百萬</td></tr>
 <tr><td class='l'>一級</td><td class='l'>trainer GPU 小時（含閒置）</td><td>2.71 百萬</td><td>3,173</td><td>0.591 百萬</td><td>219 百萬</td></tr>
 <tr><td class='l'>二級</td><td class='l'>trainer GPU 小時（含閒置）</td><td>0.185 百萬</td><td>1,061</td><td>0.166 百萬</td><td>41.2 百萬</td></tr>
 <tr><td class='l'>三級</td><td class='l'>trainer GPU 小時（含閒置）</td><td>0.108 百萬</td><td>621</td><td>97,180</td><td>24.2 百萬</td></tr>
 <tr><td class='l'>四級</td><td class='l'>trainer GPU 小時（含閒置）</td><td>45,456</td><td>262</td><td>41,130</td><td>10.3 百萬</td></tr>
-<tr><td class='l'>一級</td><td class='l'>強化學習 GPU 小時合計</td><td>6.05 百萬</td><td>7,868</td><td>1.05 百萬</td><td>263 百萬</td></tr>
-<tr><td class='l'>二級</td><td class='l'>強化學習 GPU 小時合計</td><td>0.377 百萬</td><td>2,173</td><td>0.274 百萬</td><td>51.7 百萬</td></tr>
-<tr><td class='l'>三級</td><td class='l'>強化學習 GPU 小時合計</td><td>0.218 百萬</td><td>1,259</td><td>0.159 百萬</td><td>30.2 百萬</td></tr>
-<tr><td class='l'>四級</td><td class='l'>強化學習 GPU 小時合計</td><td>90,928</td><td>526</td><td>66,725</td><td>12.8 百萬</td></tr>
-<tr><td class='l'>一級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1.23</td><td>1.48</td><td>0.77</td><td>0.201</td></tr>
-<tr><td class='l'>二級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1.04</td><td>1.05</td><td>0.649</td><td>0.253</td></tr>
-<tr><td class='l'>三級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1.02</td><td>1.03</td><td>0.637</td><td>0.248</td></tr>
-<tr><td class='l'>四級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1</td><td>1.01</td><td>0.622</td><td>0.241</td></tr>
+<tr><td class='l'>一級</td><td class='l'>強化學習 GPU 小時合計</td><td>6.05 百萬</td><td>7,842</td><td>1.04 百萬</td><td>263 百萬</td></tr>
+<tr><td class='l'>二級</td><td class='l'>強化學習 GPU 小時合計</td><td>0.377 百萬</td><td>2,177</td><td>0.274 百萬</td><td>51.7 百萬</td></tr>
+<tr><td class='l'>三級</td><td class='l'>強化學習 GPU 小時合計</td><td>0.218 百萬</td><td>1,262</td><td>0.159 百萬</td><td>30.2 百萬</td></tr>
+<tr><td class='l'>四級</td><td class='l'>強化學習 GPU 小時合計</td><td>90,928</td><td>528</td><td>66,920</td><td>12.8 百萬</td></tr>
+<tr><td class='l'>一級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1.23</td><td>1.47</td><td>0.765</td><td>0.2</td></tr>
+<tr><td class='l'>二級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1.04</td><td>1.05</td><td>0.652</td><td>0.254</td></tr>
+<tr><td class='l'>三級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1.02</td><td>1.03</td><td>0.639</td><td>0.249</td></tr>
+<tr><td class='l'>四級</td><td class='l'>rollout ÷ trainer（GPU 小時）</td><td>1</td><td>1.01</td><td>0.627</td><td>0.243</td></tr>
 </table>
 <p>算式：<br><code>rl_rollout_out_tokens = rl_tasks * grpo_group * rl_sample_osl * rl_epochs / 1e12</code><br><code>rl_samples = rl_rollout_out_tokens * 1e12 / rl_sample_osl</code><br><code>rl_prefill_fresh_t = rl_samples * rl_sample_isl / grpo_group / 1e12</code><br><code>rl_rollout_gpuh = where(isnum(pb_gpu_s_per_m_decode), (rl_rollout_out_tokens * 1e6 * pb_gpu_s_per_m_decode + rl_prefill_fresh_t * 1e6 * pb_gpu_s_per_m_prefill) / 3600 / rollout_eff, &quot;SLO 不可達&quot;)</code><br><code>rl_trainer_gpuh_eff = rl_trainer_flops / (train_peak_pf * 1e15 * mfu_pre * rl_trainer_mfu_coef * goodput) / 3600</code><br><code>rl_trainer_gpuh = rl_trainer_gpuh_eff / (1 - rl_trainer_idle_frac)</code><br><code>rl_gpuh = where(isnum(rl_rollout_gpuh), rl_rollout_gpuh + rl_trainer_gpuh + ref_fwd_gpuh, &quot;SLO 不可達&quot;)</code><br><code>rl_rollout_over_trainer_gpuh = where(isnum(rl_rollout_gpuh), rl_rollout_gpuh / rl_trainer_gpuh, &quot;SLO 不可達&quot;)</code></p>
 <p class='muted'>「全部取低端／高端」：題數、樣本數、輸出與輸入長度、輪數、閒置比例六項同時取低或同時取高。rollout 效率與 trainer MFU 係數不放進同向區間（它們的低端使 GPU 小時變大），只列在敏感度表。rollout ÷ trainer 的外部證據：Olmo 3 以 GPU 數 2.5 倍、以算力約 5 倍（單一來源、非前緣模型）；新算法 base 低於 1，主因是加入了 trainer 閒置，且 rollout 每 M token GPU 秒仍是 v22.6 長度下算的值（見 (f)）。</p>
@@ -79,14 +79,14 @@ code{background:#f6f6f6;padding:1px 4px;border-radius:3px;font-size:12px}
 </table>
 <h2>(c) 強化學習 ÷ 預訓練：新區間與外部各點</h2>
 <table><tr><th class='l'>等級</th><th class='l'>口徑</th><th>原值</th><th>全部取低端</th><th>base</th><th>全部取高端</th></tr>
-<tr><td class='l'>一級</td><td class='l'>GPU 小時</td><td>1.13</td><td>0.00147</td><td>0.195</td><td>49.1</td></tr>
-<tr><td class='l'>一級</td><td class='l'>FLOP</td><td>0.378</td><td>0.00046</td><td>0.0515</td><td>7.11</td></tr>
-<tr><td class='l'>二級</td><td class='l'>GPU 小時</td><td>0.371</td><td>0.00214</td><td>0.27</td><td>51</td></tr>
-<tr><td class='l'>二級</td><td class='l'>FLOP</td><td>0.134</td><td>0.000773</td><td>0.0752</td><td>7.43</td></tr>
-<tr><td class='l'>三級</td><td class='l'>GPU 小時</td><td>0.346</td><td>0.00199</td><td>0.252</td><td>47.8</td></tr>
-<tr><td class='l'>三級</td><td class='l'>FLOP</td><td>0.126</td><td>0.000726</td><td>0.0708</td><td>7</td></tr>
-<tr><td class='l'>四級</td><td class='l'>GPU 小時</td><td>0.322</td><td>0.00186</td><td>0.236</td><td>45.3</td></tr>
-<tr><td class='l'>四級</td><td class='l'>FLOP</td><td>0.119</td><td>0.000685</td><td>0.0669</td><td>6.66</td></tr>
+<tr><td class='l'>一級</td><td class='l'>GPU 小時</td><td>1.13</td><td>0.00146</td><td>0.195</td><td>49.1</td></tr>
+<tr><td class='l'>一級</td><td class='l'>FLOP</td><td>0.378</td><td>0.00046</td><td>0.0514</td><td>7.1</td></tr>
+<tr><td class='l'>二級</td><td class='l'>GPU 小時</td><td>0.371</td><td>0.00215</td><td>0.27</td><td>51</td></tr>
+<tr><td class='l'>二級</td><td class='l'>FLOP</td><td>0.134</td><td>0.000773</td><td>0.0753</td><td>7.44</td></tr>
+<tr><td class='l'>三級</td><td class='l'>GPU 小時</td><td>0.346</td><td>0.002</td><td>0.252</td><td>47.9</td></tr>
+<tr><td class='l'>三級</td><td class='l'>FLOP</td><td>0.126</td><td>0.000727</td><td>0.0708</td><td>7.01</td></tr>
+<tr><td class='l'>四級</td><td class='l'>GPU 小時</td><td>0.322</td><td>0.00187</td><td>0.237</td><td>45.3</td></tr>
+<tr><td class='l'>四級</td><td class='l'>FLOP</td><td>0.119</td><td>0.000686</td><td>0.067</td><td>6.66</td></tr>
 </table><p>算式：<code>rl_over_pre_gpuh = where(isnum(rl_gpuh), rl_gpuh / pre_gpuh, &quot;SLO 不可達&quot;)</code><br><code>rl_over_pre_flops = rl_flops / pre_flops</code></p>
 <table><tr><th class='l'>外部點</th><th>值</th><th class='l'>口徑</th><th class='l'>標記</th><th class='l'>來源與說明</th></tr>
 <tr><td class='l'>GPT-4.5</td><td>0.01</td><td class='l'>成本比（後訓練 ÷ 預訓練）</td><td class='l'>Analogy</td><td class='l'>Epoch〈Why GPT-5 used less training compute than GPT-4.5〉2025-09-26（P0-G 第 2 節）；後訓練約 200 萬美元 ÷ 預訓練約 2 億美元；Epoch 舉例用的數字；後訓練不只 RL</td></tr>
@@ -96,12 +96,12 @@ code{background:#f6f6f6;padding:1px 4px;border-radius:3px;font-size:12px}
 <tr><td class='l'>xAI Grok 4</td><td>1</td><td class='l'>口徑不明（「約達預訓練規模」）</td><td class='l'>Interested-party</td><td class='l'>SRC_MOD_036（training 輸入 anchor_grok4_rl_over_pre）；xAI 宣稱；只能轉述</td></tr>
 </table><p class='muted'>成本比與 GPU 小時比不完全可比：成本比含每小時價格差異；GPT-4.5 與 V3.2 是「後訓練」整體，不只強化學習。</p>
 <h3>一次只動一項（一級模型，GPU 小時口徑）</h3><table><tr><th class='l'>輸入</th><th>取低端</th><th>base</th><th>取高端</th></tr>
-<tr><td class='l'><code>rl_tasks</code></td><td>0.0569</td><td>0.195</td><td>0.669</td></tr>
-<tr><td class='l'><code>grpo_group</code></td><td>0.0976</td><td>0.195</td><td>0.39</td></tr>
-<tr><td class='l'><code>rollout_ref_osl</code></td><td>0.0802</td><td>0.195</td><td>0.632</td></tr>
+<tr><td class='l'><code>rl_tasks</code></td><td>0.0568</td><td>0.195</td><td>0.668</td></tr>
+<tr><td class='l'><code>grpo_group</code></td><td>0.0974</td><td>0.195</td><td>0.389</td></tr>
+<tr><td class='l'><code>rollout_ref_osl</code></td><td>0.08</td><td>0.195</td><td>0.631</td></tr>
 <tr><td class='l'><code>rollout_ref_isl</code></td><td>0.165</td><td>0.195</td><td>0.308</td></tr>
-<tr><td class='l'><code>rl_epochs</code></td><td>0.0436</td><td>0.195</td><td>0.873</td></tr>
-<tr><td class='l'><code>rl_trainer_idle_frac</code></td><td>0.154</td><td>0.195</td><td>0.361</td></tr>
+<tr><td class='l'><code>rl_epochs</code></td><td>0.0435</td><td>0.195</td><td>0.871</td></tr>
+<tr><td class='l'><code>rl_trainer_idle_frac</code></td><td>0.153</td><td>0.195</td><td>0.36</td></tr>
 <tr><td class='l'><code>rollout_eff_base</code></td><td>0.213</td><td>0.195</td><td>0.186</td></tr>
 <tr><td class='l'><code>rl_trainer_mfu_coef</code></td><td>0.25</td><td>0.195</td><td>0.158</td></tr>
 </table><p class='muted'>完整敏感度表（四個等級、五個世代、五個輸出）：<code>data/results/training_cases_sens.csv</code>。</p>
@@ -115,10 +115,10 @@ code{background:#f6f6f6;padding:1px 4px;border-radius:3px;font-size:12px}
 <h2>(e) 環境 CPU（對照列，不進合計）</h2>
 <p>環境 CPU 與沙盒成本占 GPU 成本：base 2.61%（1.7%–4.0%），Verified，P0-G 查證（docs/evidence/20261212_第0階段_P0-G/README.md 第 3 節）：Amazon〈Sandman: A Sandbox Service for Production Agentic RL〉arXiv 2610.39711：&quot;sandbox resource costs at 1.7–4.0% of GPU costs&quot;。每個沙盒 2 vCPU、8 GiB（對照輸入）。</p>
 <table><tr><th class='l'>等級</th><th>以原 RL GPU 小時</th><th>全部取低端</th><th>base</th><th>全部取高端</th></tr>
-<tr><td class='l'>一級</td><td>75.4 萬美元</td><td>0.0981 萬美元</td><td>13.1 萬美元</td><td>3.29e+03 萬美元</td></tr>
-<tr><td class='l'>二級</td><td>4.7 萬美元</td><td>0.0271 萬美元</td><td>3.42 萬美元</td><td>645 萬美元</td></tr>
-<tr><td class='l'>三級</td><td>2.72 萬美元</td><td>0.0157 萬美元</td><td>1.98 萬美元</td><td>377 萬美元</td></tr>
-<tr><td class='l'>四級</td><td>1.13 萬美元</td><td>0.00656 萬美元</td><td>0.832 萬美元</td><td>160 萬美元</td></tr>
+<tr><td class='l'>一級</td><td>75.4 萬美元</td><td>0.0978 萬美元</td><td>13 萬美元</td><td>3.28e+03 萬美元</td></tr>
+<tr><td class='l'>二級</td><td>4.7 萬美元</td><td>0.0272 萬美元</td><td>3.42 萬美元</td><td>645 萬美元</td></tr>
+<tr><td class='l'>三級</td><td>2.72 萬美元</td><td>0.0157 萬美元</td><td>1.99 萬美元</td><td>377 萬美元</td></tr>
+<tr><td class='l'>四級</td><td>1.13 萬美元</td><td>0.00659 萬美元</td><td>0.835 萬美元</td><td>160 萬美元</td></tr>
 </table><p>算式：<code>rl_env_cost_usd = where(isnum(rl_gpuh), rl_gpuh * gpu_hr_cost_econ * rl_env_cost_frac_of_gpu, &quot;SLO 不可達&quot;)</code></p><p class='muted'>比例固定取 base；只有 RL GPU 小時隨情境變動。用每 GPU 小時的經濟成本（與 P0-G 的 49–116 萬美元同口徑）；Sandman 原文以隨需牌價計。</p>
 <h2>(f) 哪些格只能假設、缺哪一項資料</h2><table><tr><th class='l'>輸入</th><th class='l'>狀態</th><th class='l'>缺什麼</th></tr>
 <tr><td class='l'>題數 rl_tasks</td><td class='l'>下緣有開源證據（8.5 萬、10 萬題）；上緣 100 萬是外推</td><td class='l'>任何閉源前緣模型的 RL 題數</td></tr>

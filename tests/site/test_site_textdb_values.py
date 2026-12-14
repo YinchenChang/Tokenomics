@@ -20,22 +20,22 @@ def near(a, b, tol):
 
 
 def test_m1_l1_values(wb):
-    assert near(wb.get("L1", "D42"), 0.08122, 5e-5)      # Ans6（2026-12-15 rollout 參考輸入合一：0.08115 → 0.08122）
-    assert near(wb.get("L1", "D51"), 0.22784, 5e-5)      # Ans6_GPUh（2026-12-15 合一：0.2276 → 0.22784）
+    assert near(wb.get("L1", "D42"), 0.08127, 5e-5)      # Ans6（2026-12-15 rollout 參考輸入合一 ISL＋OSL：0.08115 → 0.08127）
+    assert near(wb.get("L1", "D51"), 0.22810, 5e-5)      # Ans6_GPUh（2026-12-15 合一：0.2276 → 0.22810）
     assert near(wb.get("L1", "D50"), 0.9023, 5e-5)       # FullMargin base
 
 
 def test_m2_ratio_and_verdict(wb):
-    assert near(wb.get("L1", "O33"), 0.19515, 5e-5)  # 2026-12-15 合一：0.1956 → 0.19515
+    assert near(wb.get("L1", "O33"), 0.19469, 5e-5)  # 2026-12-15 合一：0.1956 → 0.19469
     assert "差距 >20%" in str(wb.get("L1", "P33"))
-    assert near(wb.get("L1", "O32"), 4.8904, 2e-3)  # 4.884 → 4.8904
-    assert near(wb.get("L1", "O39"), 0.07819, 5e-5)  # 0.0783 → 0.07819
-    assert near(wb.get("L1", "D68"), 12.7898, 5e-3)  # 12.78 → 12.7898
+    assert near(wb.get("L1", "O32"), 4.8973, 2e-3)  # 4.884 → 4.8973
+    assert near(wb.get("L1", "O39"), 0.07811, 5e-5)  # 0.0783 → 0.07811
+    assert near(wb.get("L1", "D68"), 12.8022, 5e-3)  # 12.78 → 12.8022
 
 
 def test_m3_range_endpoints(wb):
     assert near(wb.get("Alloc", "C192"), 0.0878, 5e-5)
-    assert near(wb.get("Alloc", "C194"), 0.10215, 5e-5)  # 0.1022 → 0.10215（區間上緣重產）
+    assert near(wb.get("Alloc", "C194"), 0.10205, 5e-5)  # 0.1022 → 0.10205（區間上緣重產）
     assert wb.get("Alloc", "C179") == 0
 
 

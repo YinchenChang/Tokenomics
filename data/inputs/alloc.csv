@@ -1,8 +1,8 @@
 name,rngcase,value,unit,tag,low,high,source,date,note_zh
-al_rng_q1_lo,,0.08779981834542493,,,,,v22.6 活頁簿 Alloc!C192；來源欄：A 欄：IF_AllocQ1｜B 欄：下限 Lo,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.153096029718054（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
-al_rng_q1_hi,,0.10214667560490723,,,,,v22.6 活頁簿 Alloc!C194；來源欄：A 欄：IF_AllocQ1｜B 欄：上限 Hi,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.190421309098234（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
-al_rng_rd_gw_lo,,0.08644229880458836,,,,,v22.6 活頁簿 Alloc!C201；來源欄：A 欄：IF_AllocRDGW｜B 欄：下限 Lo,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.162350116320994（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
-al_rng_rd_gw_hi,,0.10217430369808662,,,,,v22.6 活頁簿 Alloc!C203；來源欄：A 欄：IF_AllocRDGW｜B 欄：上限 Hi,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.211241538967691（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
+al_rng_q1_lo,,0.08776812435498406,,,,,v22.6 活頁簿 Alloc!C192；來源欄：A 欄：IF_AllocQ1｜B 欄：下限 Lo,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.153096029718054（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
+al_rng_q1_hi,,0.10204985310717554,,,,,v22.6 活頁簿 Alloc!C194；來源欄：A 欄：IF_AllocQ1｜B 欄：上限 Hi,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.190421309098234（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
+al_rng_rd_gw_lo,,0.08640809264090965,,,,,v22.6 活頁簿 Alloc!C201；來源欄：A 欄：IF_AllocRDGW｜B 欄：下限 Lo,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.162350116320994（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
+al_rng_rd_gw_hi,,0.10206644839442139,,,,,v22.6 活頁簿 Alloc!C203；來源欄：A 欄：IF_AllocRDGW｜B 欄：上限 Hi,2026-12-13,活頁簿此列沒有標記欄，tag 留空。【2026-12-13 由 tools/textdb_ranges.py 以現行輸入重產（PR #258）；v22.6 原值 0.211241538967691（凍結於 tests/calc/baseline_v22_6/alloc.csv）】
 al_rngcase_eta_gb200,hi,1.59,,,,,v22.6 活頁簿 Alloc!C170；來源欄：A 欄：高端（GB200 1.59、Hopper 1）,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_eta_gb200,lo,2.64,,,,,v22.6 活頁簿 Alloc!C171；來源欄：A 欄：低端（GB200 2.64、Hopper 3.74）,,活頁簿此列沒有標記欄，tag 留空
 al_rngcase_eta_gb200,gb200_lo_only,2.64,,,,,v22.6 活頁簿 Alloc!C172；來源欄：A 欄：GB200 2.64、Hopper 1,,活頁簿此列沒有標記欄，tag 留空

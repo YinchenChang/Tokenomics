@@ -275,7 +275,7 @@ def test_inputs_equal_their_source_cells(wbv):
                 assert m, f"{fn}：{row['name']} source 沒有活頁簿位址"
                 assert same(float(row["value"]), float(wbv[m.group(1)][m.group(2)].value)), (fn, row["name"])
                 n += 1
-    assert n == 8 + 4 + 68 + 20  # 2026-12-15：perf_batch.csv 刪 ti_rollout_isl 4 列（12 → 8）
+    assert n == 0 + 4 + 68 + 20  # 2026-12-15：perf_batch.csv 的三組 Train_In 抄本（12 列）全部刪除，改讀 rollout_ref.csv
 
 
 def test_results_up_to_date(models):

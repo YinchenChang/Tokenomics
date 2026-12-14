@@ -36,10 +36,10 @@ full_attn_frac,tier,arch.ar_full_attn_frac,%,全注意力層比例。v22.6 Perf_
 full_attn_span,tier,arch.ar_full_attn_span,tok,全注意力跨度上限。v22.6 Perf_Batch 第 37 列
 other_compress,tier,arch.ar_other_compress,x,其他層壓縮比。v22.6 Perf_Batch 第 38 列
 other_window,tier,arch.ar_other_window,tok,其他層滑動窗。v22.6 Perf_Batch 第 39 列
-slo_tps,tier,ti_batch_tps_floor,tok/s,SLO：每用戶 decode 速度下限。v22.6 Perf_Batch 第 41 列；與 Perf 不同：讀 Train_In 第 31 列（批次推論速度下限），不讀 Serving SLO
+slo_tps,tier,batch_tps_floor,tok/s,SLO：每用戶 decode 速度下限。v22.6 Perf_Batch 第 41 列；與 Perf 不同：讀 Train_In 第 31 列（批次推論速度下限），不讀 Serving SLO。2026-12-15 起讀共用輸入 batch_tps_floor（抄本 ti_batch_tps_floor 已刪）
 ttft_max_s,tier,serving.sv_ttft_max_s,s,TTFT 上限。v22.6 Perf_Batch 第 42 列
 isl,tier,rollout_ref_isl,tok,參考 ISL。v22.6 Perf_Batch 第 43 列；與 Perf 不同：讀 Train_In 第 32 列（rollout 參考輸入）。2026-12-15 起改讀共用輸入 rollout_ref_isl（與 training 同一列輸入；原抄本 ti_rollout_isl 已刪）
-osl,tier,ti_rollout_osl,tok,參考 OSL（含思考）。v22.6 Perf_Batch 第 44 列；與 Perf 不同：讀 Train_In 第 33 列（rollout 參考輸出）
+osl,tier,rollout_ref_osl,tok,參考 OSL（含思考）。v22.6 Perf_Batch 第 44 列；與 Perf 不同：讀 Train_In 第 33 列（rollout 參考輸出）。2026-12-15 起讀共用輸入 rollout_ref_osl（抄本 ti_rollout_osl 已刪）
 ctx_decode,tier,@perf.ctx_decode,tok,decode 平均上下文。v22.6 Perf_Batch 第 45 列；算式沿用 perf.ctx_decode（與 Perf 第 45 列相同）
 ctx_prefill,tier,@perf.ctx_prefill,tok,prefill 平均位置。v22.6 Perf_Batch 第 46 列；算式沿用 perf.ctx_prefill（與 Perf 第 46 列相同）
 mtp_drafts,,serving.sv_mtp_drafts,tok,MTP 草稿數。v22.6 Perf_Batch 第 47 列

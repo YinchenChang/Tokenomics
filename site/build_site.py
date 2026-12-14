@@ -345,7 +345,8 @@ def page_payback(cx: Ctx):
     rows = [r for r in rows if any(x != "" for x in r)]
     if rows:
         nn = pd.DataFrame(rows[1:], columns=[str(x) for x in rows[0]])
-        parts.append(section("6. 非 NVIDIA 晶片（相對 VR200）", table(fmt_df(nn), index=False), note(str(eng.get("NonNV", "A2")))))
+        parts.append(section("6. 非 NVIDIA 晶片（相對 VR200）", table(fmt_df(nn), index=False), note(str(eng.get("NonNV", "A2"))),
+                                      sub=("本節為 v22.6 凍結值，尚未反映 12-12 的 8 位元基準改值（#250）。" if hasattr(eng, "source_label") else "")))
     return "回本判讀 — m、L、每 GW 營收 P × Q", "".join(parts), None
 
 
@@ -905,7 +906,7 @@ def render_page(key: str, nav_title: str, path: str, body_title: str, body: str,
         dt_version, dt_excel = "資料來源", "版面與文字"
         nfb = meta.get("fallback", {}).get(key)
         foot = (f"研究整理，非投資建議。{e(meta['version'])}；「—」＝該格空白。選擇器只切換預先產生的版本，網站不重算。改值一律改 data/ 的輸入 CSV。"
-                f"<br>本頁有 {nfb if nfb is not None else '—'} 個數字格尚未搬入文字資料庫、沿用 {e(meta['layout'])} 活頁簿值。")
+                f"<br>本頁有 {nfb if nfb is not None else '—'} 個數字沿用 {e(meta['layout'])} 活頁簿（尚未搬入文字資料庫）。")
     else:
         hdr_src = "本站只呈現 Excel 經 LibreOffice 重算後存下的值，"
         dt_version, dt_excel = "模型版本", "Excel"

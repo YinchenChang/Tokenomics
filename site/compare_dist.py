@@ -10,7 +10,7 @@ from pathlib import Path
 
 TOK = re.compile(r"<[^>]*>|[^<]+")
 NUM = re.compile(r"^\s*([+-]?[\d,]*\.?\d+(?:[eE][+-]?\d+)?)\s*(%|[A-Za-z$/·]*)\s*$")
-SRC_MARK = ("Tokenomics_v22", "資料來源", "LibreOffice", "文字資料庫", "版面與文字", "模型版本", "沿用 v22.6", "model/CURRENT", "改值一律改")
+SRC_MARK = ("Tokenomics_v22", "資料來源", "LibreOffice", "文字資料庫", "版面與文字", "模型版本", "沿用 v22.6", "model/CURRENT", "改值一律改", "建置自分支")
 
 
 def tokens(text):

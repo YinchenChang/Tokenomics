@@ -6,8 +6,12 @@
 - 哪些格改用文字資料庫的值，沿用 tools/textdb_snapshot.py 的判定（直接 import，不另寫一套）：
     (1) load_cellmaps()：tests/calc/*cellmap*.csv 中 status／kind 為 ok 或 data 的格（與快照的非具名表同一規則）；
     (2) load_map()：data/names/_interface_map_cells.csv 中，名稱在 _interface_map.csv 標為 producible=yes 的格
-        （與快照的具名項同一規則；含 Interface、L1、SRC_ 與治理欄）。
-  兩者同一格取 (1)；兩者對同一格指向不同目標時記入 conflicts（應為 0）。
+        （與快照的具名項同一規則；含 Interface、L1、SRC_ 與治理欄）；
+    (3) 列對照表 tests/calc/perf_rowmap.csv、training_rowmap.csv（只認 kind=data 的列；欄→世代、層級由活頁簿第 6、7 列索引
+        與 data/dims.csv 對出，沿用 tools/textdb_interface_map.py 的 text_index）；
+    (4) Interface／L1 上「單純轉接」的格（=頁!格、=INDEX(範圍, 索引)），沿轉接鏈追到 (1)(3) 已對應的格，取同一個文字資料庫值
+        （鏈的解析沿用 tools/textdb_interface_map.py 的 resolve）。
+  同一格先取 (1)，再 (2)(3)(4)；各套對同一格指向不同目標時記入 conflicts（應為 0）。
 - 沒有對應的數字格照活頁簿，並記錄（fallback_cells）；網站每頁頁尾顯示該頁讀到幾格。
 - baseline=True：文字模組一律以 v22.6 凍結輸入重算（同 textdb_snapshot --baseline），用來和 v22.6 活頁簿逐項對照。
 - 不寫回任何檔案，不改任何輸入或算式。
@@ -24,6 +28,7 @@ from openpyxl.utils import get_column_letter, range_boundaries
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 import textdb_snapshot as TS  # noqa: E402  # 沿用快照的判定規則與取值
+import textdb_interface_map as TIM  # noqa: E402  # 列對照（rowmap）→ 格、Interface／L1 的轉接鏈解析
 
 LAYOUT_VERSION = "v22.6"
 
@@ -64,6 +69,9 @@ class TextDBWorkbook(Workbook):
         self.path = SourcePath(self.source_label, f"textdb:{'baseline' if baseline else 'live'}:{sha}")
         self._tdb = TS.TextDB(baseline)
         self._over, self.conflicts = self._build_overlay()
+        self._tim = TIM.Workbook(self.xlsx_path)
+        self._add_rowmaps()
+        self._fwd: dict = {}
         self._memo: dict = {}
         self.begin_page("")
 
@@ -83,10 +91,45 @@ class TextDBWorkbook(Workbook):
             over.setdefault(key, target)
         return over, conflicts
 
+    def _add_rowmaps(self):
+        """(3) 列對照表（Perf、Training）。"""
+        self.rowmap_cells = 0
+        for (sh, cell), (mod, name, coords, why) in TIM.text_index(self._tim).items():
+            if "rowmap" not in why:
+                continue
+            sel = ",".join(f"{d}={k}" for d, k in coords.items())
+            tgt = f"{mod}.{name}" + (f"[{sel}]" if sel else "")
+            old = self._over.get((sh, cell))
+            if old is not None and old != tgt:
+                self.conflicts.append((sh, cell, old, tgt))
+            elif old is None:
+                self._over[(sh, cell)] = tgt
+                self.rowmap_cells += 1
+
+    def _forward_target(self, sheet: str, cell: str):
+        """(4) Interface／L1 的單純轉接格 → 轉接鏈終點已對應的目標；沒有則 None。"""
+        key = (sheet, cell)
+        if key not in self._fwd:
+            tgt = None
+            if sheet in TIM.FACE:
+                from openpyxl.utils.cell import coordinate_from_string
+                from openpyxl.utils import column_index_from_string
+                col, row = coordinate_from_string(cell)
+                r = TIM.resolve(self._tim, sheet, column_index_from_string(col), row)
+                if r.get("cls") == "forward" and r.get("final"):
+                    fs, fc, fr = r["final"]
+                    tgt = self._over.get((fs, f"{get_column_letter(fc)}{fr}"))
+            self._fwd[key] = tgt
+        return self._fwd[key]
+
     # ── 取值 ──
     def _cell(self, sheet: str, cell: str):
         key = (sheet, cell)
         tgt = self._over.get(key)
+        if tgt is None:
+            raw = self._wb[sheet][cell].value
+            if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+                tgt = self._forward_target(sheet, cell)
         if tgt is not None:
             if key not in self._memo:
                 self._memo[key] = norm(_py(self._tdb.value(tgt)))

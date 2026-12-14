@@ -42,9 +42,35 @@ def dists(tmp_path_factory):
     return out
 
 
+def _tail_only(a: str, b: str, rel: float = 1e-9) -> bool:
+    """多值格（「、」分隔）逐值比對，相對誤差 ≤ rel 視為尾數。"""
+    pa, pb = a.split("、"), b.split("、")
+    if len(pa) != len(pb):
+        return False
+    for x, y in zip(pa, pb):
+        if x == y:
+            continue
+        nx, ny = compare_dist.num(x), compare_dist.num(y)
+        if not (nx and ny and nx[1] == ny[1] and abs(nx[0] - ny[0]) <= rel * max(abs(nx[0]), abs(ny[0]))):
+            return False
+    return True
+
+
+INSERT_OK = ("<br>", '<p class="lede">', "</p>", "本節為 v22.6 凍結值，尚未反映 12-12 的 8 位元基準改值（#250）。")
+
+
 def test_baseline_equals_xlsx(dists):
+    """除來源標示、頁尾分行、NonNV 節說明句（純插入）與 ≤1e-9 的尾數差外，0 差異。"""
     diffs = compare_dist.compare(dists["xlsx"][0], dists["base"][0], 1e-9)
-    bad = [d for d in diffs if d["kind"] not in ("來源標示",) and not (d["kind"] == "文字" and d["a"] in ("", "<br>") and d["b"] in ("", "<br>"))]
+    bad = []
+    for d in diffs:
+        if d["kind"] in ("來源標示", "尾數"):
+            continue
+        if d["a"] == "" and d["b"] in INSERT_OK:
+            continue
+        if d["kind"] == "文字" and _tail_only(d["a"], d["b"]):
+            continue
+        bad.append(d)
     assert not bad, f"{len(bad)} 項差異，例：{bad[:5]}"
 
 
@@ -64,7 +90,7 @@ def test_labels_and_footer(dists):
         for k, _, path in PAGES:
             fn = "index.html" if path == PAGES[0][2] else f"{path}.html"
             html = (d / fn).read_text(encoding="utf-8")
-            m = re.search(r"本頁有 (\d+) 個數字格尚未搬入文字資料庫、沿用 v22\.6 活頁簿值", html)
+            m = re.search(r"本頁有 (\d+) 個數字沿用 v22\.6 活頁簿（尚未搬入文字資料庫）", html)
             assert m and int(m.group(1)) == meta["fallback"][k], (key, k)
         fb = json.loads((d / "fallback_cells.json").read_text(encoding="utf-8"))
         assert {k: len(v) for k, v in fb.items()} == meta["fallback"]

@@ -11,7 +11,10 @@
         與 data/dims.csv 對出，沿用 tools/textdb_interface_map.py 的 text_index）；
     (4) Interface／L1 上「單純轉接」的格（=頁!格、=INDEX(範圍, 索引)），沿轉接鏈追到 (1)(3) 已對應的格，取同一個文字資料庫值
         （鏈的解析沿用 tools/textdb_interface_map.py 的 resolve）。
-  同一格先取 (1)，再 (2)(3)(4)；各套對同一格指向不同目標時記入 conflicts（應為 0）。
+    (5) cellmap 中 status=face 的格（Interface／L1 上另有運算、公式已就地翻成模組算式，快照以名稱取用；這裡補上不在下游名單的名稱）；
+        另補 IF_ProgCost_<層級>：與 IF_TrainCost_<層級> 同版面、同欄、同維度，算式為 amortize.am_prog_cost（第 53 列的同型公式；
+        v22.6 的 Interface 公式只是把 Training 第 120 列乘以 Unit_Cost 第 8 列），以 baseline 對 xlsx 逐格相同驗收。
+  同一格先取 (1)，再 (2)(3)(4)(5)；各套對同一格指向不同目標時記入 conflicts（應為 0）。
 - 沒有對應的數字格照活頁簿，並記錄（fallback_cells）；網站每頁頁尾顯示該頁讀到幾格。
 - baseline=True：文字模組一律以 v22.6 凍結輸入重算（同 textdb_snapshot --baseline），用來和 v22.6 活頁簿逐項對照。
 - 不寫回任何檔案，不改任何輸入或算式。
@@ -71,6 +74,7 @@ class TextDBWorkbook(Workbook):
         self._over, self.conflicts = self._build_overlay()
         self._tim = TIM.Workbook(self.xlsx_path)
         self._add_rowmaps()
+        self._add_progcost()
         self._fwd: dict = {}
         self._memo: dict = {}
         self.begin_page("")
@@ -89,6 +93,16 @@ class TextDBWorkbook(Workbook):
             if key in over and over[key].split("[")[0] != target.split("[")[0]:
                 conflicts.append((sh, cell, over[key], target))
             over.setdefault(key, target)
+        import glob
+        for path in sorted(glob.glob(TS.rel("tests/calc/*cellmap*.csv"))):
+            for r in TS.read_csv(path):
+                if r.get("status") == "face" and r.get("module") and r.get("name") and r["sheet"] in TIM.FACE:
+                    sel = ",".join(x for x in (r.get("coords") or "").split(";") if x)
+                    tgt = f'{r["module"]}.{r["name"]}' + (f"[{sel}]" if sel else "")
+                    key = (r["sheet"], r["cell"])
+                    if key in over and over[key] != tgt:
+                        conflicts.append((key[0], key[1], over[key], tgt))
+                    over.setdefault(key, tgt)
         return over, conflicts
 
     def _add_rowmaps(self):
@@ -105,6 +119,27 @@ class TextDBWorkbook(Workbook):
             elif old is None:
                 self._over[(sh, cell)] = tgt
                 self.rowmap_cells += 1
+
+    def _add_progcost(self):
+        """(5) IF_ProgCost_<層級>：版面同 IF_TrainCost_<層級>（face 對應已在 overlay），模組算式 am_prog_cost。"""
+        import re
+        n = 0
+        for tier in ("Luna", "Sol", "Astra", "Terra"):
+            if f"IF_TrainCost_{tier}" not in self.names or f"IF_ProgCost_{tier}" not in self.names:
+                continue
+            sh_t, ref_t = self.name_ref(f"IF_TrainCost_{tier}")
+            sh_p, ref_p = self.name_ref(f"IF_ProgCost_{tier}")
+            row_t, row_p = re.search(r"\d+", ref_t).group(), re.search(r"\d+", ref_p).group()
+            c1, _, c2, _ = range_boundaries(ref_t)
+            for c in range(c1, c2 + 1):
+                L = get_column_letter(c)
+                tgt = self._over.get((sh_t, f"{L}{row_t}"))
+                if tgt and tgt.startswith("amortize.am_train_cost["):
+                    key = (sh_p, f"{L}{row_p}")
+                    if key not in self._over:
+                        self._over[key] = tgt.replace("am_train_cost", "am_prog_cost", 1)
+                        n += 1
+        self.progcost_cells = n
 
     def _forward_target(self, sheet: str, cell: str):
         """(4) Interface／L1 的單純轉接格 → 轉接鏈終點已對應的目標；沒有則 None。"""

@@ -77,7 +77,7 @@ def test_baseline_equals_xlsx(dists):
 def test_live_differs_only_where_values_changed(dists):
     diffs = compare_dist.compare(dists["base"][0], dists["live"][0], 1e-9)
     pages = {d["page"] for d in diffs if d["kind"] in ("數值",)}
-    assert pages <= {"alloc.html", "block3.html", "block4.html", "governance.html", "lookup.html", "qa.html"}, pages
+    assert pages <= {"alloc.html", "block3.html", "block4.html", "governance.html", "lookup.html", "qa.html", "overview.html"}, pages
     assert any(d["kind"] == "數值" for d in diffs)          # 現行輸入確實改過值（12-12 訓練頁、#250、#251、#256、#258）
 
 

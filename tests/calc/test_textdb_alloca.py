@@ -48,7 +48,7 @@ def _to_baseline(m, training_cases, done):
         if name == "training":
             child.compute(training_cases.baseline_overrides(child, BASELINE))
         else:
-            child.compute()
+            child.compute(training_cases.baseline_overrides(child, BASELINE))  # 2026-12-15：共用輸入 rollout_ref_isl 回基線
 
 
 def baseline_model(mod):

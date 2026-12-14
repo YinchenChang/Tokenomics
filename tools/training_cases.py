@@ -49,6 +49,15 @@ def baseline_overrides(m, baseline_dir=BASELINE_DIR):
     - 基線檔中是輸入、現在改由算式產生的名稱（rl_rollout_out_tokens）：以覆寫方式餵回同一個名稱（算完後取代）；
     - 現行新增、基線沒有的輸入：依 training_neutral.csv 給「與 v22.6 機制相同」的值（空白＝不影響活頁簿列，不覆寫）。"""
     ov = {}
+    if m.module != "training":
+        # 2026-12-15：共用輸入檔（rollout_ref.csv：training 與 perf_batch 同讀 rollout_ref_isl）。training 以外的模組，
+        # 凡輸入來自共用檔（來源檔不是 <本模組>.csv）且名稱在基線 training.csv 出現者，以基線值覆寫；其餘不動。
+        with open(os.path.join(baseline_dir, "training.csv"), encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                n = r["name"]
+                if n in m.inputs and all(os.path.basename(x) != f"{m.module}.csv" for x in m.inputs[n]["files"]):
+                    ov.setdefault(n, {})[_coords(m, n, r)] = float(r["value"])
+        return ov
     with open(os.path.join(baseline_dir, "training.csv"), encoding="utf-8") as f:
         for r in csv.DictReader(f):
             n = r["name"]
@@ -61,6 +70,19 @@ def baseline_overrides(m, baseline_dir=BASELINE_DIR):
                 n = r["name"]
                 ov[n] = {c: float(r["value"]) for c in m.inputs[n]["cells"]}
     return ov
+
+
+def compute_with(m, ov=None, flow=True):
+    """m.compute(ov)，並讓共用輸入檔的值一併流到子模組（2026-12-15：rollout_ref_isl 由 training 與 perf_batch 同讀）。
+    子模組若有來源不是自己的輸入檔的輸入（共用輸入），先以 ov 中同名的覆寫重算，再算 m；沒有覆寫就回到現行值。
+    flow=False：子模組一律回到現行值，不讓 ov 流過去（訓練的低／高情境與敏感度用這個，維持「只動 training 自己的輸入」；
+    若讓區間端點流進批次引擎，VR 以前世代的 Astra 在輸入長度上端會「SLO 不可達」——見 2026-12-15 報告待判斷）。"""
+    ov = ov or {}
+    for c in m.ext.values():
+        shared = [n for n, e in c.inputs.items() if all(os.path.basename(x) != f"{c.module}.csv" for x in e["files"])]
+        if shared:
+            c.compute({n: ov[n] for n in shared if n in ov} if flow else None)
+    return m.compute(ov)
 
 
 def end_overrides(m, names, end):
@@ -85,12 +107,12 @@ def val(vals, m, name, tier, gen):
 
 def run():
     m = load("training", REPO)
-    base = m.compute()
+    base = compute_with(m)
     base = {k: dict(v) for k, v in base.items()}
-    orig = m.compute(baseline_overrides(m))
+    orig = compute_with(m, baseline_overrides(m))
     orig = {k: dict(v) for k, v in orig.items()}
-    low = {k: dict(v) for k, v in m.compute(end_overrides(m, CASE_INPUTS, "low")).items()}
-    high = {k: dict(v) for k, v in m.compute(end_overrides(m, CASE_INPUTS, "high")).items()}
+    low = {k: dict(v) for k, v in compute_with(m, end_overrides(m, CASE_INPUTS, "low"), flow=False).items()}
+    high = {k: dict(v) for k, v in compute_with(m, end_overrides(m, CASE_INPUTS, "high"), flow=False).items()}
     tiers, gens = m.dim_keys["tier"], m.dim_keys["gen"]
     units = {n: m.formulas[n]["unit"] for n in METRICS}
 
@@ -104,8 +126,8 @@ def run():
 
     srows = []
     for inp in CASE_INPUTS + SENS_ONLY:
-        lo = {k: dict(v) for k, v in m.compute(end_overrides(m, [inp], "low")).items()}
-        hi = {k: dict(v) for k, v in m.compute(end_overrides(m, [inp], "high")).items()}
+        lo = {k: dict(v) for k, v in compute_with(m, end_overrides(m, [inp], "low"), flow=False).items()}
+        hi = {k: dict(v) for k, v in compute_with(m, end_overrides(m, [inp], "high"), flow=False).items()}
         for n in SENS_METRICS:
             for g in gens:
                 for t in tiers:
@@ -122,7 +144,7 @@ def run():
     def tok(t, tasks, samples, osl, epochs):
         ov = {"rl_tasks": {(t,): tasks}, "grpo_group": {(): samples},
               "rollout_ref_osl": {(t,): osl}, "rl_epochs": {(t,): epochs}}
-        return m.compute(ov)["rl_rollout_out_tokens"][(t,)]
+        return compute_with(m, ov, flow=False)["rl_rollout_out_tokens"][(t,)]
 
     nrows = []
     for t in tiers:

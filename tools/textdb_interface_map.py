@@ -319,16 +319,26 @@ def text_index(wb):
             put(row["sheet"], row["cell"], row["module"], row["name"], coords, os.path.relpath(path, REPO))
     # 輸入表 source 欄寫的活頁簿位址（例 Train_In!C13）；橋接檔不算
     dimnames = {r["dim"] for r in read_csv(rel("data/dims.csv"))}
+    # 共用輸入檔（2026-12-15：rollout_ref.csv 由 training 與 perf_batch 同讀）：不是模組；歸給 data/modules.csv 中
+    # 最先登記它的模組（training），名稱仍寫成 training.<名稱>，與搬出前相同
+    shared_owner, shared_cnt = {}, {}
+    for r in read_csv(rel("data/modules.csv")):
+        for x in (r.get("inputs") or "").split(";"):
+            if x.strip():
+                shared_owner.setdefault(x.strip(), r["module"])
+                shared_cnt[x.strip()] = shared_cnt.get(x.strip(), 0) + 1
+    shared_owner = {k: v for k, v in shared_owner.items() if shared_cnt[k] >= 2}  # 只有兩個以上模組同讀的檔才算共用
     for path in sorted(glob.glob(rel("data/inputs/*.csv"))):
         mod = os.path.splitext(os.path.basename(path))[0]
         if mod.startswith("_"):
             continue
+        mod = shared_owner.get(mod, mod)
         for row in read_csv(path):
             m = re.search(r"v22\.6 活頁簿 ([A-Za-z_0-9]+)!([A-Z]+[0-9]+)", row.get("source", ""))
             if not m:
                 continue
             coords = {d: row[d] for d in row if d in dimnames and row[d]}
-            put(m.group(1), m.group(2), mod, row["name"], coords, f"data/inputs/{mod}.csv")
+            put(m.group(1), m.group(2), mod, row["name"], coords, f"data/inputs/{os.path.basename(path)}")
     # 來源登錄（段 2B-A，data/src）：數值、低、高三欄
     cols = {}
     for r in read_csv(rel("data/src/_columns.csv")):

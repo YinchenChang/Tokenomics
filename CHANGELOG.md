@@ -2,6 +2,11 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-15 改值：rollout 參考輸入合一（**判斷類；單一來源，不新增參數；未合併、未發布**）
+
+- 分支 `claude/rollout-isl-unify`；改值 commit `bd99f24`；報告 `docs/reports/20261215_改值_rollout參考輸入合一.md`。training 與 perf_batch 同讀共用輸入檔 `data/inputs/rollout_ref.csv` 的 `rollout_ref_isl`（15,811.388，12-12 已採用）；刪 perf_batch 抄本 `ti_rollout_isl` 四列（原值逐字在 `data/gov/textdb_decisions.csv` TD-20261215-01）。
+- 變動：281 個模組結果名稱（全在 perf_batch.isl 依賴閉包內）；下游 260 名稱中 26 個變動，最大 0.26%；區間端點重產（869 格、85 個名稱），`RNG_StaleFlag`＝一致；基線仍全部等於 v22.6。`tests/calc` 702 通過；`tests/app tests/site` 62 通過。
+
 ## 2026-12-14 網站改讀文字資料庫（**工程類；不改任何輸入值、算式、區間；不合併、不發布**）
 
 - 分支 `claude/site-textdb`；報告 `docs/reports/20261214_網站改讀文字資料庫.md`。新增 `app/textdb_workbook.py`（介面同 `app/workbook.py`；版面與文字取 v22.6 活頁簿，數字取文字資料庫，判定沿用 `tools/textdb_snapshot.py`）；`site/build_site.py` 加 `--source {textdb,xlsx}`（預設 textdb）與 `--baseline`；`site/publish_to_company_models_pages.sh` 預設 textdb（`--source xlsx` 重現舊版）；新增 `site/compare_dist.py`、`tests/site/test_site_textdb.py`。`--source xlsx` 建出的 11 頁與 master 逐位元組相同。

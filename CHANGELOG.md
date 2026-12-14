@@ -2,6 +2,11 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-14 網站改讀文字資料庫（**工程類；不改任何輸入值、算式、區間；不合併、不發布**）
+
+- 分支 `claude/site-textdb`；報告 `docs/reports/20261214_網站改讀文字資料庫.md`。新增 `app/textdb_workbook.py`（介面同 `app/workbook.py`；版面與文字取 v22.6 活頁簿，數字取文字資料庫，判定沿用 `tools/textdb_snapshot.py`）；`site/build_site.py` 加 `--source {textdb,xlsx}`（預設 textdb）與 `--baseline`；`site/publish_to_company_models_pages.sh` 預設 textdb（`--source xlsx` 重現舊版）；新增 `site/compare_dist.py`、`tests/site/test_site_textdb.py`。`--source xlsx` 建出的 11 頁與 master 逐位元組相同。
+- 驗收：baseline 模式對 xlsx 0 差異（除來源標示）；`tests/app tests/site` 49 通過；`tests/calc` 698 通過、1 略過；Playwright 22 張截圖檢查通過。
+
 ## 2026-12-14 下游切換 第 4 段：快照加 IF_TokGW_Terra（**工程類；契約加一個名稱，不改值**）
 
 - 分支 `claude/snapshot-add-tokgw-terra`。Anthropic v0.2.6 的 EtaDiag 要依 B4_MixPaid 四層（Luna／Sol／Terra／Astra）加權，需要三級每 GW 產出 `IF_TokGW_Terra`（Interface!C388:Q388；v22.6 活頁簿已有，下游名稱清單原本沒收）。`_downstream_names.txt` 加入，對照表重產（260 名、全部可由文字資料庫產生；對應 `perf.tok_gw_year[tier=Terra]`），快照重發布；基線值等於 v22.6 活頁簿。名稱數測試 259→260。

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Tokenomics 靜態網站（GitHub Pages 唯讀版）建置程式。
 
-用法：python3 site/build_site.py [--out site/dist]
+用法：python3 site/build_site.py [--out site/dist] [--source {textdb,xlsx}] [--baseline]
 
-- 讀 model/CURRENT 指向的活頁簿（openpyxl data_only=True：LibreOffice 重算後存下的值；app/workbook.py）。
+- 資料來源（2026-12-14 起預設 textdb）：
+  textdb：版面、標籤、文字取 model/CURRENT 的 v22.6 活頁簿，數字取文字資料庫（calc）算出的現行值（app/textdb_workbook.py）；
+          無 cellmap 對應的數字格沿用活頁簿值，並於每頁頁尾標示格數。--baseline 以 v22.6 凍結輸入重算（供與 xlsx 版對照）。
+  xlsx：讀 model/CURRENT 指向的活頁簿（openpyxl data_only=True：LibreOffice 重算後存下的值；app/workbook.py），重現舊版。
 - 取數與表格組成全部沿用 Streamlit 網站的 app/common.py 與 app/views/*（同一批函式），本程式只把結果轉成 HTML：
   表格 → 靜態表；圖 → inline SVG；選擇器（層級、成本情境、世代、任務、工作表）→ 預先產生每個組合，以小段 inline JS 切換。
 - 不做任何計算（含比值）；Excel 沒有的數字，網站不顯示。頁名取自 app/nav.py（與 Streamlit 共用）。
@@ -39,6 +42,7 @@ from app.views import alloc as v_alloc  # noqa: E402
 from app.views import lookup as v_lookup  # noqa: E402
 from app.views import payback as v_payback  # noqa: E402
 from app.views import qa as v_qa  # noqa: E402
+from app.textdb_workbook import TextDBWorkbook  # noqa: E402
 from app.workbook import Workbook  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -341,7 +345,8 @@ def page_payback(cx: Ctx):
     rows = [r for r in rows if any(x != "" for x in r)]
     if rows:
         nn = pd.DataFrame(rows[1:], columns=[str(x) for x in rows[0]])
-        parts.append(section("6. 非 NVIDIA 晶片（相對 VR200）", table(fmt_df(nn), index=False), note(str(eng.get("NonNV", "A2")))))
+        parts.append(section("6. 非 NVIDIA 晶片（相對 VR200）", table(fmt_df(nn), index=False), note(str(eng.get("NonNV", "A2"))),
+                                      sub=("本節為 v22.6 凍結值，尚未反映 12-12 的 8 位元基準改值（#250）。" if hasattr(eng, "source_label") else "")))
     return "回本判讀 — m、L、每 GW 營收 P × Q", "".join(parts), None
 
 
@@ -886,11 +891,65 @@ def git_meta() -> dict:
     return out
 
 
+# 文字資料庫來源的頁面用語（M4）：資料來自文字資料庫、版面與文字沿用 v22.6 活頁簿；xlsx 模式保留原句
+TEXTDB_WORDING = [
+    ("本網站只呈現 Excel 經 LibreOffice 重算後存下的值（唯讀），不含任何自有計算或參數。",
+     "本網站的數字取自 Tokenomics 文字資料庫（唯讀）；版面與文字沿用 v22.6 活頁簿。少數由 v22.6 公式推得的格（比值、判讀、區間時效、檢查計數）照原公式用現行值重算，不含任何自有參數。"),
+    ("（L1 頁與輸入頁；LibreOffice 重算後的值）", "（L1 頁與輸入頁的各列）"),
+    ("低／高為 Excel 的區間欄。", "低／高為區間欄。"),
+    ("兩者的比值不是 Excel 的具名範圍，本頁不另算。", "兩者的比值不是具名範圍，本頁不另算。"),
+    ("改這些值一律改 Excel，網站不提供改值。", "改這些值一律改 data/ 的輸入 CSV，網站不提供改值。"),
+    ("全部取自 Excel L1 頁。", "全部取自文字資料庫的 L1 各列（版面沿用 v22.6 的 L1 頁）。讀法欄文字撰寫於 v22.6，內含數字以本列數值為準。"),
+    ("每一列的條件、區間的定義與讀法（點開）", "每一列的條件、區間的定義與讀法（點開；讀法欄文字撰寫於 v22.6，內含數字以本列數值為準）"),
+    ("皆取自 Excel Interface 頁；", "皆取自文字資料庫（版面沿用 v22.6 的 Interface 頁）；"),
+    ("資料只來自 Excel 的具名範圍。", "資料來自文字資料庫（以 v22.6 具名範圍的位置呈現）。"),
+    ("由上而下依 Excel Training 頁列序", "由上而下依 v22.6 Training 頁列序"),
+    ("技術開關、採用比例與倍數只能在 Excel（Project 端）修改並升版；", "技術開關、採用比例與倍數只能在文字資料庫的輸入 CSV（Project 端）修改；"),
+    ("國別欄取自 Excel", "國別欄取自 v22.6 活頁簿的文字"),
+    ("各列的指數版本以 Excel 為準", "各列的指數版本以來源紀錄為準"),
+    ("每一步都是 Excel 既有具名範圍的值", "每一步都是既有具名範圍的值"),
+    ("p_min 為 Excel 輸入（B5_PFloor）", "p_min 為輸入（B5_PFloor）"),
+    ("本頁只顯示 Excel 的前緣", "本頁只顯示前緣"),
+    ("輸入在 Excel 的 Alloc_In（Project 端修改）", "輸入在文字資料庫的 Alloc 輸入表（Project 端修改）"),
+    ("答案、區間、讀法與缺口全部來自 Excel 的 L1 頁；本頁唯讀。", "答案、區間與缺口來自文字資料庫的 L1 各列（版面沿用 v22.6 的 L1 頁）；讀法欄文字撰寫於 v22.6，內含數字以本列數值為準；本頁唯讀。"),
+    ("本頁只呈現 Excel 的內容，不提供編輯。", "本頁呈現 v22.6 活頁簿 DB_Evidence 的內容，不提供編輯。"),
+    ("新增或修改證據請在 Excel（Project 端）進行並升版。", "新增或修改證據請在 Project 端進行。"),
+    ("本頁唯讀，只呈現 Excel 的內容；新增或修改請在 Excel（Project 端）進行並升版。", "本頁唯讀；數字取自文字資料庫，版面與文字沿用 v22.6 活頁簿；新增或修改請在 Project 端進行。"),
+    ("基準值、低、高皆為 Excel 即時公式。", "基準值、低、高為文字資料庫現行值（或照 v22.6 公式以現行值重算）；讀法欄文字撰寫於 v22.6，內含數字以本列數值為準。"),
+    ('title="Excel 該格空白"', 'title="該格空白"'),
+    ("項目（Excel 標籤）", "項目（標籤）"),
+    ("表頭取自 Excel", "表頭取自 v22.6 版面"),
+]
+
+
+def textdb_wording(html_text: str) -> str:
+    for a, b in TEXTDB_WORDING:
+        html_text = html_text.replace(e(a), e(b)).replace(a, b)
+    return html_text
+
+
+def git_short_for_meta() -> str:
+    from app.textdb_workbook import git_short
+    return git_short(ROOT)
+
+
 def render_page(key: str, nav_title: str, path: str, body_title: str, body: str, spec, meta: dict) -> str:
     links = "".join(
         f'<li><a href="{page_file(p)}"{" aria-current=\"page\"" if k == key else ""}>{e(t)}</a></li>' for k, t, p in PAGES)
     commit = meta["master"] + ("" if meta["on_master"] else f"（建置自分支 commit {meta['head']}）")
     ctl = controls(spec) if spec else ""
+    if meta.get("source") == "textdb":
+        body = textdb_wording(body)
+        hdr_src = "本站的數字取自 Tokenomics 文字資料庫（data/ 的輸入 CSV，由 calc 程式算出），版面與文字沿用 v22.6 活頁簿，"
+        dt_version, dt_excel = "資料來源", "版面與文字"
+        nfb = meta.get("fallback", {}).get(key)
+        foot = (f"研究整理，非投資建議。{e(meta['version'])}；「—」＝該格空白。選擇器只切換預先產生的版本，網站不重算。改值一律改 data/ 的輸入 CSV。"
+                f"<br>本頁有 {nfb if nfb is not None else '—'} 個數字沿用 {e(meta['layout'])} 活頁簿（尚未搬入文字資料庫）。")
+    else:
+        hdr_src = "本站只呈現 Excel 經 LibreOffice 重算後存下的值，"
+        dt_version, dt_excel = "模型版本", "Excel"
+        foot = (f"研究整理，非投資建議。數字全部取自 {e(meta['excel'])}（LibreOffice 重算後存下的值）；「—」＝Excel 該格空白。"
+                "\n選擇器只切換預先產生的版本，網站不重算。改值一律改 Excel 並升版。")
     sub = f'<p class="ptsub">{e(body_title)}</p>' if body_title else ""
     return f"""<!doctype html>
 <html lang="zh-Hant">
@@ -898,17 +957,17 @@ def render_page(key: str, nav_title: str, path: str, body_title: str, body: str,
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>{e(nav_title)}｜Tokenomics {e(meta['version'])}</title>
+<title>{e(nav_title)}｜Tokenomics {e(meta.get('title_tag', meta['version']))}</title>
 <style>{CSS}</style>
 </head>
 <body>
 <header class="mast"><div class="in">
 <div class="eyebrow">算力收支｜第 0 層模型｜唯讀靜態版</div>
 <h1>Tokenomics</h1>
-<p>AI 資料中心的 token 經濟學：由物理量推到每 GW 的產能、成本、營收與回本。本站只呈現 Excel 經 LibreOffice 重算後存下的值，不做任何計算、不可調整。</p>
+<p>AI 資料中心的 token 經濟學：由物理量推到每 GW 的產能、成本、營收與回本。{hdr_src}{('不新增任何計算或參數；少數沿用格照 v22.6 原公式以現行值重算；不可調整。' if meta.get('source')=='textdb' else '不做任何計算、不可調整。')}</p>
 <dl class="meta">
-<div><dt>模型版本</dt><dd id="meta-version">{e(meta['version'])}</dd></div>
-<div><dt>Excel</dt><dd id="meta-excel">{e(meta['excel'])}</dd></div>
+<div><dt>{dt_version}</dt><dd id="meta-version">{e(meta['version'].removeprefix("資料來源：") if meta.get("source") == "textdb" else meta['version'])}</dd></div>
+<div><dt>{dt_excel}</dt><dd id="meta-excel">{e(meta['excel'])}</dd></div>
 <div><dt>master commit</dt><dd id="meta-commit">{e(commit)}</dd></div>
 <div><dt>建置日期</dt><dd id="meta-date">{e(meta['date'])}</dd></div>
 </dl>
@@ -921,27 +980,48 @@ def render_page(key: str, nav_title: str, path: str, body_title: str, body: str,
 {body}
 </main>
 </div>
-<footer><div class="in">研究整理，非投資建議。數字全部取自 {e(meta['excel'])}（LibreOffice 重算後存下的值）；「—」＝Excel 該格空白。
-選擇器只切換預先產生的版本，網站不重算。改值一律改 Excel 並升版。</div></footer>
+<footer><div class="in">{foot}</div></footer>
 <script>{JS}</script>
 </body>
 </html>
 """
 
 
-def build(out: Path = DEFAULT_OUT, model: Path | None = None) -> dict:
-    eng = Workbook(model)
-    m = re.search(r"_(v[\d.]+)\.xlsx$", eng.path.name)
+def build(out: Path = DEFAULT_OUT, model: Path | None = None, source: str = "textdb", baseline: bool = False) -> dict:
+    import streamlit as st
+    date = dt.datetime.now(TZ_TPE).strftime("%Y-%m-%d")
+    if source == "textdb":
+        eng = TextDBWorkbook(model, baseline=baseline, label_date=date)
+    elif source == "xlsx":
+        eng = Workbook(model)
+    else:
+        raise ValueError(f"--source 只接受 textdb 或 xlsx：{source!r}")
     g = git_meta()
-    meta = {"version": m.group(1) if m else "", "excel": eng.path.name, "date": dt.datetime.now(TZ_TPE).strftime("%Y-%m-%d"),
-            "head": g["head"], "master": g["master"], "on_master": g["on_master"]}
+    if source == "textdb":
+        sha = git_short_for_meta()
+        meta = {"source": "textdb", "baseline": baseline, "layout": "v22.6",
+                "version": f"資料來源：{eng.source_label}", "title_tag": f"文字資料庫 {sha}", "excel": eng.xlsx_path.name,
+                "date": date, "head": g["head"], "master": g["master"], "on_master": g["on_master"], "fallback": {}}
+    else:
+        m = re.search(r"_(v[\d.]+)\.xlsx$", eng.path.name)
+        meta = {"source": "xlsx", "version": m.group(1) if m else "", "excel": eng.path.name, "date": date,
+                "head": g["head"], "master": g["master"], "on_master": g["on_master"]}
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.html"):
-        old.unlink()
+    for old in list(out.glob("*.html")) + [out / "fallback_cells.json"]:
+        if old.exists():
+            old.unlink()
     cx = Ctx(eng)
     files = {}
+    fb_cells = {}
     for key, title, path in PAGES:
+        if source == "textdb":
+            st.cache_data.clear()                       # 每頁重讀，才能分頁統計沿用活頁簿值的數字格
+            eng.begin_page(key)
         body_title, body, spec = BUILDERS[key](cx)
+        if source == "textdb":
+            meta["fallback"][key] = len(eng.fallback_cells)
+            meta.setdefault("recomputed", {})[key] = len(eng.page_recomputed)
+            fb_cells[key] = [f"{s_}!{c_}" for s_, c_ in eng.fallback_cells]
         if key == PAGES[0][0]:                              # 只有首頁（回本判讀）：頁面標題之後、第一節之前
             body = trend_band() + body
         fn = page_file(path)
@@ -950,6 +1030,17 @@ def build(out: Path = DEFAULT_OUT, model: Path | None = None) -> dict:
     meta["pages"] = [{"key": k, "title": t, "file": files[k]} for k, t, _ in PAGES]
     if TREND_CURRENT.exists():
         meta["trend"] = TREND_CURRENT.read_text(encoding="utf-8").strip()
+    if source == "textdb":
+        bad = eng.audit()
+        meta["auditViolations"] = len(bad)
+        meta["recomputedTotal"] = len(eng.recomputed)
+        if bad:
+            for c, why in bad[:50]:
+                print(f"建置檢查失敗：{c}：{why}", file=sys.stderr)
+            raise SystemExit(f"建置檢查（沿用 v22.6 的格不得在改值路徑上）失敗：{len(bad)} 格")
+        meta["fallbackTotal"] = len({c for v in fb_cells.values() for c in v})
+        meta["conflicts"] = len(eng.conflicts)
+        (out / "fallback_cells.json").write_text(json.dumps(fb_cells, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out / "build.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return meta
 
@@ -957,9 +1048,11 @@ def build(out: Path = DEFAULT_OUT, model: Path | None = None) -> dict:
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--model", type=Path, default=None, help="預設讀 model/CURRENT")
+    ap.add_argument("--model", type=Path, default=None, help="預設讀 model/CURRENT（版面與文字來源）")
+    ap.add_argument("--source", choices=("textdb", "xlsx"), default="textdb", help="數字來源：textdb（預設）或 xlsx（重現舊版）")
+    ap.add_argument("--baseline", action="store_true", help="textdb 模式：以 v22.6 凍結輸入重算（與 xlsx 版對照用）")
     a = ap.parse_args()
-    meta = build(a.out, a.model)
+    meta = build(a.out, a.model, a.source, a.baseline)
     sizes = {p["file"]: (a.out / p["file"]).stat().st_size for p in meta["pages"]}
     print(f"已建置 {len(sizes)} 頁 → {a.out}（{meta['excel']}，{meta['version']}，master {meta['master']}，{meta['date']}）")
     for f, s in sizes.items():

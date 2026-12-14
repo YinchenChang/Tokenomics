@@ -11,17 +11,20 @@
 # 用法（在 Tokenomics repo 任一工作目錄）：
 #   bash site/publish_to_company_models_pages.sh                    # dry run
 #   bash site/publish_to_company_models_pages.sh --push             # 發布
-# 選項：--company-models <路徑>（預設 $COMPANY_MODELS，或與 Tokenomics 同層的 company-models）；--skip-build（直接用現有 site/dist）
+# 選項：--company-models <路徑>（預設 $COMPANY_MODELS，或與 Tokenomics 同層的 company-models）；--skip-build（直接用現有 site/dist）；
+#       --source {textdb,xlsx}（預設 textdb：數字取文字資料庫；xlsx 重現舊版，讀 model/CURRENT 活頁簿的存值）
 set -euo pipefail
 
 PUSH=0
 BUILD=1
+SOURCE=textdb
 TK_ROOT=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
 CM="${COMPANY_MODELS:-$TK_ROOT/../company-models}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --push) PUSH=1 ;;
     --skip-build) BUILD=0 ;;
+    --source) SOURCE="$2"; shift ;;
     --company-models) CM="$2"; shift ;;
     *) echo "未知選項：$1" >&2; exit 2 ;;
   esac
@@ -30,9 +33,9 @@ done
 CM=$(git -C "$CM" rev-parse --show-toplevel)
 DIST="$TK_ROOT/site/dist"
 
-# 1) 建置（讀 model/CURRENT）並檢查頁面齊全
+# 1) 建置（預設數字取文字資料庫、版面取 model/CURRENT）並檢查頁面齊全
 if [ "$BUILD" = 1 ]; then
-  python3 "$TK_ROOT/site/build_site.py" --out "$DIST"
+  python3 "$TK_ROOT/site/build_site.py" --out "$DIST" --source "$SOURCE"
 fi
 python3 - "$DIST" <<'PY'
 import json, os, sys
@@ -41,7 +44,7 @@ meta = json.load(open(os.path.join(d, "build.json"), encoding="utf-8"))
 missing = [p["file"] for p in meta["pages"] if not os.path.exists(os.path.join(d, p["file"]))]
 if missing or not os.path.exists(os.path.join(d, "index.html")):
     sys.exit(f"停止：site/dist 缺頁：{missing or ['index.html']}")
-extra = sorted(set(os.listdir(d)) - {p["file"] for p in meta["pages"]} - {"build.json"})
+extra = sorted(set(os.listdir(d)) - {p["file"] for p in meta["pages"]} - {"build.json", "fallback_cells.json"})
 if extra:
     sys.exit(f"停止：site/dist 有清單外的檔案（請重建）：{extra}")
 print(f"頁面檢查通過：{len(meta['pages'])} 頁（{meta['excel']}，{meta['version']}，master {meta['master']}，建置 {meta['date']}）")

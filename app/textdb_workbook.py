@@ -1,0 +1,119 @@
+"""網站的資料來源（文字資料庫版）：版面、標籤、文字取 v22.6 活頁簿；數字取文字資料庫（calc）算出的現行值。
+
+2026-12-14（CLAUDE.md 修訂十二第 0 節）：Excel 不再是事實來源。下游三家公司模型已改讀名稱快照
+（data/results/names_snapshot.json，tools/textdb_snapshot.py），網站必須顯示同一批數字。
+- 介面與 app/workbook.py 的 Workbook 完全相同（path、names、sheetnames、get、get_name、name_ref、row_values、max_row）。
+- 哪些格改用文字資料庫的值，沿用 tools/textdb_snapshot.py 的判定（直接 import，不另寫一套）：
+    (1) load_cellmaps()：tests/calc/*cellmap*.csv 中 status／kind 為 ok 或 data 的格（與快照的非具名表同一規則）；
+    (2) load_map()：data/names/_interface_map_cells.csv 中，名稱在 _interface_map.csv 標為 producible=yes 的格
+        （與快照的具名項同一規則；含 Interface、L1、SRC_ 與治理欄）。
+  兩者同一格取 (1)；兩者對同一格指向不同目標時記入 conflicts（應為 0）。
+- 沒有對應的數字格照活頁簿，並記錄（fallback_cells）；網站每頁頁尾顯示該頁讀到幾格。
+- baseline=True：文字模組一律以 v22.6 凍結輸入重算（同 textdb_snapshot --baseline），用來和 v22.6 活頁簿逐項對照。
+- 不寫回任何檔案，不改任何輸入或算式。
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+from .workbook import REPO_ROOT, Workbook, norm, parse_ref  # noqa: F401
+from openpyxl.utils import get_column_letter, range_boundaries
+
+sys.path.insert(0, str(REPO_ROOT))
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+import textdb_snapshot as TS  # noqa: E402  # 沿用快照的判定規則與取值
+
+LAYOUT_VERSION = "v22.6"
+
+
+class SourcePath:
+    """取代 Workbook.path：頁面文字用 .name 顯示來源；str() 當快取鍵（baseline／現行不同）。"""
+
+    def __init__(self, name: str, key: str):
+        self.name, self._key = name, key
+
+    def __str__(self) -> str:
+        return self._key
+
+    __fspath__ = __str__
+
+
+def _py(v):
+    """numpy 純量 → Python 內建型別。"""
+    return v.item() if hasattr(v, "item") and not isinstance(v, (str, bytes)) else v
+
+
+def git_short(root: Path = REPO_ROOT) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(root), "rev-parse", "--short=7", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+class TextDBWorkbook(Workbook):
+    def __init__(self, xlsx_path: str | Path | None = None, baseline: bool = False, label_date: str = ""):
+        super().__init__(xlsx_path)
+        self.xlsx_path = self.path
+        self.baseline = baseline
+        sha = git_short()
+        mode = "baseline：v22.6 凍結輸入" if baseline else "現行輸入"
+        self.source_label = (f"Tokenomics 文字資料庫（commit {sha}，{label_date}；{mode}）；版面與文字沿用 {LAYOUT_VERSION}")
+        self.path = SourcePath(self.source_label, f"textdb:{'baseline' if baseline else 'live'}:{sha}")
+        self._tdb = TS.TextDB(baseline)
+        self._over, self.conflicts = self._build_overlay()
+        self._memo: dict = {}
+        self.begin_page("")
+
+    # ── 對應表 ──
+    @staticmethod
+    def _build_overlay():
+        over = dict(TS.load_cellmaps())                      # (sheet, cell) → 目標
+        conflicts = []
+        nmap, cells = TS.load_map()
+        for (ext, ref), target in cells.items():
+            if nmap.get(ext, {}).get("producible") != "yes":
+                continue
+            sh, cell = ref.split("!")
+            key = (sh, cell)
+            if key in over and over[key].split("[")[0] != target.split("[")[0]:
+                conflicts.append((sh, cell, over[key], target))
+            over.setdefault(key, target)
+        return over, conflicts
+
+    # ── 取值 ──
+    def _cell(self, sheet: str, cell: str):
+        key = (sheet, cell)
+        tgt = self._over.get(key)
+        if tgt is not None:
+            if key not in self._memo:
+                self._memo[key] = norm(_py(self._tdb.value(tgt)))
+            return self._memo[key]
+        v = norm(self._wb[sheet][cell].value)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            self._fallback.add(key)
+        return v
+
+    def begin_page(self, page: str):
+        self.page = page
+        self._fallback: set = set()
+
+    @property
+    def fallback_cells(self) -> list:
+        return sorted(self._fallback)
+
+    def ported_cell_count(self) -> int:
+        return len(self._memo)
+
+    def get(self, sheet: str, ref: str):
+        if ":" not in ref:
+            return self._cell(sheet, ref)
+        c1, r1, c2, r2 = range_boundaries(ref)
+        return [[self._cell(sheet, f"{get_column_letter(c)}{r}") for c in range(c1, c2 + 1)] for r in range(r1, r2 + 1)]
+
+    def row_values(self, sheet: str, row: int, max_col: int | None = None) -> list:
+        mc = self._wb[sheet].max_column
+        n = min(max_col, mc) if max_col else mc
+        return [self._cell(sheet, f"{get_column_letter(c)}{row}") for c in range(1, n + 1)]

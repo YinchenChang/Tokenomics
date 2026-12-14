@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+import csv
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,8 @@ sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 import textdb_snapshot as TS  # noqa: E402  # 沿用快照的判定規則與取值
 import textdb_interface_map as TIM  # noqa: E402  # 列對照（rowmap）→ 格、Interface／L1 的轉接鏈解析
+import textdb_gov as TG  # noqa: E402  # 區間端點、指紋的資料表（data/gov）與即時值規則
+from .xl_eval import Evaluator, Graph, Unsupported, XlError  # noqa: E402
 
 LAYOUT_VERSION = "v22.6"
 
@@ -62,8 +65,9 @@ def git_short(root: Path = REPO_ROOT) -> str:
 
 
 class TextDBWorkbook(Workbook):
-    def __init__(self, xlsx_path: str | Path | None = None, baseline: bool = False, label_date: str = ""):
+    def __init__(self, xlsx_path: str | Path | None = None, baseline: bool = False, label_date: str = "", force_recompute: bool = False):
         super().__init__(xlsx_path)
+        self.force_recompute = force_recompute      # 測試用：每個公式格都照公式重算（baseline 下應與 v22.6 存值相同，驗證求值器）
         self.xlsx_path = self.path
         self.baseline = baseline
         sha = git_short()
@@ -76,7 +80,20 @@ class TextDBWorkbook(Workbook):
         self._add_rowmaps()
         self._add_progcost()
         self._fwd: dict = {}
+        self._const: dict = {}       # (頁, 格) → 常數（區間端點、指紋記錄值；取自 data/gov）
+        self._live: dict = {}        # (頁, 格) → 即時值規則（data/gov/rng_endpoints.csv 的 live 欄）
+        self._add_gov()
+        self._names_up = {n.upper(): d.attr_text for n, d in self._tim.wf.defined_names.items()}
+        self._chg: dict = {}
+        self._rc: dict = {}          # 重算過的格
+        self.recomputed: set = set()
+        self.stale_failures: list = []
+        self._gov = None
+        self._graph = Graph(self._tim.wf, self._names_up, self._is_changed, self._is_seeded)
+        self._ev = Evaluator(self._cell, self._names_up, self._graph.formula)
         self._memo: dict = {}
+        self._cached_formula: set = set()
+        self._in_eval = 0
         self.begin_page("")
 
     # ── 對應表 ──
@@ -119,6 +136,70 @@ class TextDBWorkbook(Workbook):
             elif old is None:
                 self._over[(sh, cell)] = tgt
                 self.rowmap_cells += 1
+        # 輸入表 source 欄寫的活頁簿位址（Train_In!C12 等輸入格）：text_index 的 data/inputs 項，取文字資料庫輸入值
+        self.input_cells = 0
+        for (sh, cell), (mod, name, coords, why) in TIM.text_index(self._tim).items():
+            if not why.startswith("data/inputs/"):
+                continue
+            sel = ",".join(f"{d}={k}" for d, k in coords.items())
+            tgt = f"{mod}.{name}" + (f"[{sel}]" if sel else "")
+            old = self._over.get((sh, cell))
+            if old is not None and old != tgt:
+                self.conflicts.append((sh, cell, old, tgt))
+            elif old is None:
+                raw = self._wb[sh][cell].value
+                if isinstance(raw, (int, float)) and not isinstance(raw, bool):   # 只取數字輸入格（文字標記欄不覆蓋）
+                    self._over[(sh, cell)] = tgt
+                    self.input_cells += 1
+
+    def _add_gov(self):
+        """區間端點（M3）：Alloc O 節每個名稱三列（下限、基準（即時）、上限），cell＝基準列；P 節指紋記錄值（D 欄）。
+        取 data/gov（baseline 模式取 v22_6 凍結副本），不用 v22.6 活頁簿的常數。"""
+        self.gov_cells = 0
+        for r in TG.read_csv(TG.gpath("rng_endpoints.csv", self.baseline)):
+            sh, cell = r["cell"].split("!")
+            col, row = "".join(ch for ch in cell if ch.isalpha()), int("".join(ch for ch in cell if ch.isdigit()))
+            self._const[(sh, f"{col}{row - 1}")] = float(r["lo"])
+            self._const[(sh, f"{col}{row + 1}")] = float(r["hi"])
+            self._live[(sh, cell)] = r["live"]
+            self.gov_cells += 3
+        for i, r in enumerate(TG.read_csv(TG.gpath("rng_fingerprint.csv", self.baseline))):
+            self._const[("Alloc", f"D{455 + i}")] = float(r["recorded"])
+            self.gov_cells += 1
+
+    def _gov_eval(self, expr):
+        if self._gov is None:
+            self._gov = TG.Gov(tdb=self._tdb)
+        v, err = self._gov.try_eval(expr)
+        if err:
+            raise Unsupported(f"區間即時值 {expr}：{err}")
+        return v
+
+    def _seeded_value(self, key):
+        if key in self._const:
+            return self._const[key]
+        if key in self._live:
+            return norm(_py(self._gov_eval(self._live[key])))
+        return norm(_py(self._tdb.value(self._over[key])))
+
+    def _is_seeded(self, sheet, cell):
+        k = (sheet, cell)
+        return k in self._const or k in self._live or k in self._over
+
+    def _is_changed(self, sheet, cell):
+        k = (sheet, cell)
+        if k not in self._chg:
+            try:
+                nv = self._seeded_value(k)
+            except Exception:
+                self._chg[k] = False
+                return False
+            ov = norm(self._wb[sheet][cell].value)
+            if isinstance(nv, (int, float)) and isinstance(ov, (int, float)) and not isinstance(nv, bool):
+                self._chg[k] = abs(nv - ov) > 1e-9 * max(abs(ov), abs(nv), 1e-300)
+            else:
+                self._chg[k] = (nv != ov) and not (nv in (None, "") and ov in (None, ""))
+        return self._chg[k]
 
     def _add_progcost(self):
         """(5) IF_ProgCost_<層級>：版面同 IF_TrainCost_<層級>（face 對應已在 overlay），模組算式 am_prog_cost。"""
@@ -160,23 +241,70 @@ class TextDBWorkbook(Workbook):
     # ── 取值 ──
     def _cell(self, sheet: str, cell: str):
         key = (sheet, cell)
-        tgt = self._over.get(key)
-        if tgt is None:
-            raw = self._wb[sheet][cell].value
-            if isinstance(raw, (int, float)) and not isinstance(raw, bool):
-                tgt = self._forward_target(sheet, cell)
-        if tgt is not None:
-            if key not in self._memo:
-                self._memo[key] = norm(_py(self._tdb.value(tgt)))
+        if key in self._memo:
             return self._memo[key]
-        v = norm(self._wb[sheet][cell].value)
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            self._fallback.add(key)
+        if key in self._const or key in self._live or key in self._over:
+            v = self._seeded_value(key)
+            self._memo[key] = v
+            return v
+        if key in self._rc and self._rc[key] and self._rc[key][0] == "ok":
+            self._note_rc(key)
+            return self._rc[key][1]
+        tgt = None
+        raw = self._wb[sheet][cell].value
+        if isinstance(raw, (int, float)) and not isinstance(raw, bool):
+            tgt = self._forward_target(sheet, cell)
+        if tgt is not None:
+            self._over[key] = tgt
+            v = norm(_py(self._tdb.value(tgt)))
+            self._memo[key] = v
+            return v
+        # 公式格：上游若有「文字資料庫現行值 ≠ v22.6」的格，照 v22.6 公式文字用現行上游值重算（不沿用舊值）
+        f = self._graph.formula(sheet, cell)
+        if f is not None and (self.force_recompute or self._graph.tainted(sheet, cell)):
+            if key not in self._rc:
+                self._rc[key] = None
+                self._in_eval += 1
+                try:
+                    self._rc[key] = ("ok", norm(self._ev.evaluate(sheet, f)))
+                except (Unsupported, XlError, RecursionError, ValueError, KeyError, TypeError) as e:
+                    self._rc[key] = ("fail", norm(self._wb[sheet][cell].value))
+                    self.stale_failures.append((f"{sheet}!{cell}", f"{type(e).__name__}: {e}"))
+                finally:
+                    self._in_eval -= 1
+            st, v = self._rc[key]
+            if st == "ok":
+                self._note_rc(key)
+            return v
+        v = norm(raw)
+        if f is not None:
+            self._cached_formula.add(key)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and not self._in_eval:
+            self._fallback.add(key)      # 重算時為了算別格而讀的上游不算「頁面顯示的格」
         return v
+
+    def _note_rc(self, key):
+        self.recomputed.add(key)
+        self._pg_rc.add(key)
+
+    @property
+    def page_recomputed(self) -> list:
+        return sorted(self._pg_rc)
+
+    def audit(self) -> list:
+        """建置檢查（a）：頁面讀到的格若沿用 v22.6 存值，其公式上游不得含「文字資料庫現行值 ≠ v22.6」的格。
+        受影響的格都已照公式重算；重算不了（求值器不支援）的列在 stale_failures。回傳違規清單（空＝通過）。"""
+        bad = [(c, f"無法重算：{why}") for c, why in self.stale_failures]
+        for (sh, c) in self._cached_formula:
+            t = self._graph.tainted(sh, c)
+            if t:
+                bad.append((f"{sh}!{c}", f"沿用 v22.6 存值，但上游 {t} 已改值"))
+        return bad
 
     def begin_page(self, page: str):
         self.page = page
         self._fallback: set = set()
+        self._pg_rc: set = set()
 
     @property
     def fallback_cells(self) -> list:

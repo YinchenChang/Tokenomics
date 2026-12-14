@@ -5,7 +5,7 @@
 ## 2026-12-15 改值：rollout 參考輸入合一（**判斷類；單一來源，不新增參數；未合併、未發布**）
 
 - 分支 `claude/rollout-isl-unify`；改值 commit `bd99f24`；報告 `docs/reports/20261215_改值_rollout參考輸入合一.md`。training 與 perf_batch 同讀共用輸入檔 `data/inputs/rollout_ref.csv` 的 `rollout_ref_isl`（15,811.388，12-12 已採用）；刪 perf_batch 抄本 `ti_rollout_isl` 四列（原值逐字在 `data/gov/textdb_decisions.csv` TD-20261215-01）。
-- 變動：281 個模組結果名稱（全在 perf_batch.isl 依賴閉包內）；下游 260 名稱中 26 個變動，最大 0.26%；區間端點重產（869 格、85 個名稱），`RNG_StaleFlag`＝一致；基線仍全部等於 v22.6。`tests/calc` 702 通過；`tests/app tests/site` 62 通過。
+- 變動：281 個模組結果名稱（全在 perf_batch.isl 依賴閉包內）；下游 260 名稱中 26 個變動，最大 0.26%（ISL 單獨）；**第二個 commit `c3deb53`**：OSL（`ti_rollout_osl`→`rollout_ref_osl`）與批次速度下限（`ti_batch_tps_floor`→`batch_tps_floor`，同值 20）也併入共用輸入，同樣 26 個名稱，累計最大 0.52%；區間端點重產（869 格、85 個名稱），`RNG_StaleFlag`＝一致；基線仍全部等於 v22.6。`tests/calc` 702 通過；`tests/app tests/site` 62 通過。
 
 ## 2026-12-14 網站改讀文字資料庫（**工程類；不改任何輸入值、算式、區間；不合併、不發布**）
 

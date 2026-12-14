@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "repo": "YinchenChang/Tokenomics",
+ "sha": "7094e7bb84c39f7e11c1f8a09ac6841fdea41449",
+ "github_sha": "7094e7bb84c39f7e11c1f8a09ac6841fdea41449",
+ "ref": "refs/heads/claude/rollout-isl-unify",
+ "event": "push",
+ "run_id": 49351810618,
+ "run_number": 1125,
+ "run_attempt": 1,
+ "overall": "success",
+ "jobs": [
+  {
+   "id": 151874830612,
+   "name": "governance（GOV_Errors 必須為 0；匯出 CSV）",
+   "conclusion": "success",
+   "started_at": "2026-12-14T17:46:11Z",
+   "completed_at": "2026-12-14T17:47:27Z",
+   "seconds": 76,
+   "python": "3.11.18"
+  },
+  {
+   "id": 151874831103,
+   "name": "parity",
+   "conclusion": "success",
+   "started_at": "2026-12-14T17:46:10Z",
+   "completed_at": "2026-12-14T18:41:53Z",
+   "seconds": 3343,
+   "python": "3.11.18"
+  },
+  {
+   "id": 151916203030,
+   "name": "ci-status（結果寫回 ci-status 分支）",
+   "conclusion": "in_progress",
+   "started_at": "2026-12-14T18:41:55Z",
+   "completed_at": null,
+   "seconds": null,
+   "python": "3.14.4"
+  }
+ ],
+ "failures": [],
+ "log_excerpts": {},
+ "recalc_seconds": null,
+ "generated_at": "2026-12-14T18:42:07Z",
+ "errors": []
+}

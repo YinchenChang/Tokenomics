@@ -964,7 +964,7 @@ def render_page(key: str, nav_title: str, path: str, body_title: str, body: str,
 <header class="mast"><div class="in">
 <div class="eyebrow">算力收支｜第 0 層模型｜唯讀靜態版</div>
 <h1>Tokenomics</h1>
-<p>AI 資料中心的 token 經濟學：由物理量推到每 GW 的產能、成本、營收與回本。{hdr_src}不做任何計算、不可調整。</p>
+<p>AI 資料中心的 token 經濟學：由物理量推到每 GW 的產能、成本、營收與回本。{hdr_src}{('不新增任何計算或參數；少數沿用格照 v22.6 原公式以現行值重算；不可調整。' if meta.get('source')=='textdb' else '不做任何計算、不可調整。')}</p>
 <dl class="meta">
 <div><dt>{dt_version}</dt><dd id="meta-version">{e(meta['version'].removeprefix("資料來源：") if meta.get("source") == "textdb" else meta['version'])}</dd></div>
 <div><dt>{dt_excel}</dt><dd id="meta-excel">{e(meta['excel'])}</dd></div>

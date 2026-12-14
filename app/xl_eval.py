@@ -119,6 +119,12 @@ def _binop(op, a, b):
     if op == "&":
         return _text(a) + _text(b)
     if op in ("=", "<>", "<", ">", "<=", ">="):
+        if _isnum(a) and _isnum(b):
+            x, y = float(a), float(b)
+            eq = abs(x - y) <= 1e-15 * max(abs(x), abs(y))   # 與試算表一致：容許約 15 位有效數字內的差
+            lt = x < y and not eq
+            gt = x > y and not eq
+            return {"=": eq, "<>": not eq, "<": lt, ">": gt, "<=": lt or eq, ">=": gt or eq}[op]
         ka, kb = _cmp_key(a), _cmp_key(b)
         return {"=": ka == kb, "<>": ka != kb, "<": ka < kb, ">": ka > kb, "<=": ka <= kb, ">=": ka >= kb}[op]
     x, y = _num(a), _num(b)

@@ -65,9 +65,11 @@ def _compute_tree(m, training_cases, derate_off):
         m.compute(training_cases.baseline_overrides(m, BASELINE))
     elif derate_off and m.module in SWITCH_MODS:
         sv = m.ext["serving"]
-        m.compute({"prod_derate": {(): sv.values["sv_prod_derate"][()]}})
+        ov = training_cases.baseline_overrides(m, BASELINE)  # 2026-12-15：共用輸入 rollout_ref_isl 回基線
+        ov["prod_derate"] = {(): sv.values["sv_prod_derate"][()]}
+        m.compute(ov)
     else:
-        m.compute()
+        m.compute(training_cases.baseline_overrides(m, BASELINE))
 
 
 def _tree(derate_off):

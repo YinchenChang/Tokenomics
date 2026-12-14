@@ -47,9 +47,9 @@ def wbf():
 @pytest.fixture(scope="module")
 def model():
     """凍結的 v22.6 輸入（以覆寫方式）＋現行算式表。"""
-    from tools.training_cases import baseline_overrides
+    from tools.training_cases import baseline_overrides, compute_with
     m = load("training", REPO)
-    m.compute(baseline_overrides(m, BASELINE))
+    compute_with(m, baseline_overrides(m, BASELINE))  # 2026-12-15：共用輸入 rollout_ref_isl 也讓 perf_batch 回基線
     return m
 
 
@@ -68,7 +68,8 @@ def test_baseline_new_inputs_listed(live):
         base_names = {r["name"] for r in csv.DictReader(f)}
     with open(os.path.join(BASELINE, "training_neutral.csv"), encoding="utf-8") as f:
         neutral = {r["name"] for r in csv.DictReader(f)}
-    cur = {n for n, e in live.inputs.items() if os.path.join("data", "inputs", "training.csv") in e["files"]}
+    cur = {n for n, e in live.inputs.items() if os.path.join("data", "inputs", "training.csv") in e["files"]
+           or os.path.join("data", "inputs", "rollout_ref.csv") in e["files"]}  # 2026-12-15：rollout_ref_isl 搬到共用檔
     assert cur - base_names == neutral
     assert base_names - cur == {"rl_rollout_out_tokens"}
     assert "rl_rollout_out_tokens" in live.formulas

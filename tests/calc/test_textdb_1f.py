@@ -65,6 +65,27 @@ def models():
     return out
 
 
+@pytest.fixture(scope="module")
+def bmodels():
+    """與 v22.6 活頁簿比對用：共用輸入 rollout_ref_isl（2026-12-15 起 training 與 perf_batch 同讀，現行值 15811）回 v22.6 基線值。"""
+    import sys
+    sys.path.insert(0, os.path.join(REPO, "tools"))
+    from training_cases import baseline_overrides
+    base = os.path.join(REPO, "tests", "calc", "baseline_v22_6")
+    out = {}
+
+    def tree(m):
+        for c in m.ext.values():
+            if not c.values:
+                tree(c)
+        m.compute(baseline_overrides(m, base))
+    for m in MODS:
+        mod = load(m, REPO)
+        tree(mod)
+        out[m] = mod
+    return out
+
+
 def cellmap():
     with open(CELLMAP, encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -92,13 +113,13 @@ def row_of(cell):
 
 # ---------------------------------------------------------------- 逐格比對
 @pytest.mark.parametrize("sheet", ["Perf_Batch", "Inputs"])
-def test_every_data_cell_matches_workbook(models, wbv, sheet):
+def test_every_data_cell_matches_workbook(bmodels, wbv, sheet):
     bad, n_num, n_txt = [], 0, 0
     for r in cellmap():
         if r["sheet"] != sheet or r["kind"] not in ("data", "mirror"):
             continue
         want = wbv[sheet][r["cell"]].value
-        got = value_at(models[r["module"]], r["name"], r["_coords"])
+        got = value_at(bmodels[r["module"]], r["name"], r["_coords"])
         if isinstance(want, str):
             n_txt += 1
         else:
@@ -254,7 +275,7 @@ def test_inputs_equal_their_source_cells(wbv):
                 assert m, f"{fn}：{row['name']} source 沒有活頁簿位址"
                 assert same(float(row["value"]), float(wbv[m.group(1)][m.group(2)].value)), (fn, row["name"])
                 n += 1
-    assert n == 12 + 4 + 68 + 20
+    assert n == 8 + 4 + 68 + 20  # 2026-12-15：perf_batch.csv 刪 ti_rollout_isl 4 列（12 → 8）
 
 
 def test_results_up_to_date(models):
@@ -303,9 +324,9 @@ def _consistency(models, files, sheet):
     return n
 
 
-def test_training_bridge_consistency(models):
+def test_training_bridge_consistency(bmodels):
     """training 的 _bridge_Perf_Batch.csv（80 格）每一格等於 perf_batch 的對應結果。"""
-    n = _consistency(models, [os.path.join(REPO, "data", "inputs", "_bridge_Perf_Batch.csv")], "Perf_Batch")
+    n = _consistency(bmodels, [os.path.join(REPO, "data", "inputs", "_bridge_Perf_Batch.csv")], "Perf_Batch")
     assert n == 80
 
 

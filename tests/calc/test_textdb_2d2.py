@@ -40,6 +40,9 @@ def baseline_model(mod):
     m = load(mod, REPO)
     if "training" in m.ext:
         t = m.ext["training"]
+        for k, c in t.ext.items():
+            if k != "perf":
+                c.compute(baseline_overrides(c, BASELINE))  # 2026-12-15：perf_batch 等共用 rollout_ref_isl 的子模組
         t.compute(baseline_overrides(t, BASELINE))
     if "perf" in m.ext:
         p = load("perf", REPO, inputs_dir=BASELINE)

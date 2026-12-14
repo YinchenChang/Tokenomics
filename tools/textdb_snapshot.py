@@ -102,6 +102,12 @@ class TextDB:
             self.models["perf@baseline"] = self._load("perf", REPO, inputs_dir=rel("tests/calc/baseline_v22_6"))
         return self.models["perf@baseline"]
 
+    @staticmethod
+    def _shared_baseline(m):
+        """共用輸入檔（rollout_ref.csv；2026-12-15）：training 以外的模組以基線值覆寫（見 training_cases.baseline_overrides）。"""
+        from training_cases import baseline_overrides
+        return baseline_overrides(m, rel("tests/calc/baseline_v22_6")) or None
+
     def _to_baseline(self, m):
         """把 m 的整棵上游（含上游的上游）換成 v22.6 基線並由最上游往下重算：perf 讀基線輸入、training 以基線覆寫。
         段 2F：theory_rev、amortize 等經 fleet_1gw、training 讀到改過值的輸入，只換 perf 不夠。"""
@@ -115,7 +121,7 @@ class TextDB:
             if k == "training":
                 child.compute(baseline_overrides(child, rel("tests/calc/baseline_v22_6")))
             else:
-                child.compute()
+                child.compute(self._shared_baseline(child))
 
     def model(self, mod):
         if mod not in self.models:
@@ -132,6 +138,8 @@ class TextDB:
             if self.baseline and mod == "training":
                 from training_cases import baseline_overrides
                 m.compute(baseline_overrides(m, rel("tests/calc/baseline_v22_6")))
+            elif self.baseline:
+                m.compute(self._shared_baseline(m))
             else:
                 m.compute()
             self.models[mod] = m

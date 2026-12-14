@@ -1038,6 +1038,10 @@ def build(out: Path = DEFAULT_OUT, model: Path | None = None, source: str = "tex
             for c, why in bad[:50]:
                 print(f"建置檢查失敗：{c}：{why}", file=sys.stderr)
             raise SystemExit(f"建置檢查（沿用 v22.6 的格不得在改值路徑上）失敗：{len(bad)} 格")
+        missing = sorted(set(eng._text_over) - eng.text_overrides_applied)
+        if missing:
+            raise SystemExit(f"文字更正表有列沒有被任何頁面讀到：{missing}")
+        meta["textOverrides"] = len(eng.text_overrides_applied)
         meta["fallbackTotal"] = len({c for v in fb_cells.values() for c in v})
         meta["conflicts"] = len(eng.conflicts)
         (out / "fallback_cells.json").write_text(json.dumps(fb_cells, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

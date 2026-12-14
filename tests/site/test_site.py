@@ -47,7 +47,7 @@ def _load_builder():
 @pytest.fixture(scope="module")
 def site(tmp_path_factory):
     out = tmp_path_factory.mktemp("dist")
-    meta = _load_builder().build(out)
+    meta = _load_builder().build(out, source="xlsx")      # 本檔核對「網站＝活頁簿存值」，故用 xlsx 來源；文字資料庫來源見 test_site_textdb.py
     return out, meta
 
 

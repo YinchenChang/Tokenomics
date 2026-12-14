@@ -2,7 +2,7 @@
 """比對兩份 site/dist（例：--source xlsx 與 --source textdb）：逐頁逐 token 比較，列出差異。
 
 用法：python3 site/compare_dist.py <A資料夾> <B資料夾> [--csv 輸出.csv] [--rel 1e-9]
-分類：來源標示（含活頁簿檔名、「資料來源」、LibreOffice、頁尾）／尾數（相對誤差 ≤ --rel）／數值（其餘）。
+分類：來源標示（含活頁簿檔名、「資料來源」、LibreOffice、頁尾）／圖形（SVG 內的座標與刻度）／尾數（相對誤差 ≤ --rel）／數值（其餘）。
 以 <tag> 與文字為 token 對位；token 數不同時以 difflib 對齊。每筆差異附上所在表格的表頭、列標籤（取同列第一個文字格）以便定位。
 """
 import argparse, csv, difflib, re, sys
@@ -25,6 +25,18 @@ def num(s):
         return float(m.group(1).replace(",", "")), m.group(2)
     except ValueError:
         return None
+
+
+def svg_flags(toks):
+    """每個 token 是否位於 <svg>…</svg> 內（圖的座標與刻度由數字推得，單獨分類）。"""
+    out, depth = [], 0
+    for t in toks:
+        if t.startswith("<svg"):
+            depth += 1
+        out.append(depth > 0)
+        if t.startswith("</svg"):
+            depth -= 1
+    return out
 
 
 def context(toks, i):
@@ -74,6 +86,7 @@ def compare(a_dir, b_dir, rel):
     for fa in sorted(Path(a_dir).glob("*.html")):
         fb = Path(b_dir) / fa.name
         ta, tb = tokens(fa.read_text(encoding="utf-8")), tokens(fb.read_text(encoding="utf-8"))
+        sa, sb = svg_flags(ta), svg_flags(tb)
         pairs = []
         if len(ta) == len(tb):
             pairs = [(i, i) for i in range(len(ta)) if ta[i] != tb[i]]
@@ -86,6 +99,8 @@ def compare(a_dir, b_dir, rel):
             y = tb[j] if j is not None else ""
             if any(m in x or m in y for m in SRC_MARK):
                 kind = "來源標示"
+            elif (i is not None and sa[i]) or (j is not None and sb[j]):
+                kind = "圖形"
             else:
                 nx, ny = num(x), num(y)
                 if nx and ny and nx[1] == ny[1]:

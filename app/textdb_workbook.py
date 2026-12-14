@@ -79,6 +79,8 @@ class TextDBWorkbook(Workbook):
         self._tim = TIM.Workbook(self.xlsx_path)
         self._add_rowmaps()
         self._add_progcost()
+        self._text_over = {} if baseline else self._load_text_overrides()   # baseline 要與 v22.6 活頁簿逐位相同，不套用
+        self.text_overrides_applied: set = set()
         self._fwd: dict = {}
         self._const: dict = {}       # (頁, 格) → 常數（區間端點、指紋記錄值；取自 data/gov）
         self._live: dict = {}        # (頁, 格) → 即時值規則（data/gov/rng_endpoints.csv 的 live 欄）
@@ -95,6 +97,16 @@ class TextDBWorkbook(Workbook):
         self._cached_formula: set = set()
         self._in_eval = 0
         self.begin_page("")
+
+    @staticmethod
+    def _load_text_overrides():
+        """data/site/text_overrides.csv：固定文字（非公式）裡引用的數字或定性比較已與現值不符者的更正表（2026-12-15）。
+        只在 textdb 現行模式套用；原文必須逐字相同才換（活頁簿文字若變了，建置失敗而不是悄悄套錯）。"""
+        path = REPO_ROOT / "data" / "site" / "text_overrides.csv"
+        if not path.exists():
+            return {}
+        with open(path, encoding="utf-8", newline="") as f:
+            return {(r["sheet"], r["cell"]): r for r in csv.DictReader(f)}
 
     # ── 對應表 ──
     @staticmethod
@@ -277,6 +289,14 @@ class TextDBWorkbook(Workbook):
                 self._note_rc(key)
             return v
         v = norm(raw)
+        if key in self._text_over and f is None:
+            r = self._text_over[key]
+            if v != r["original_text"]:
+                raise RuntimeError(f"文字更正表 {sheet}!{cell} 的原文與活頁簿不符：{v!r}")
+            v = r["new_text"]
+            self.text_overrides_applied.add(key)
+            self._memo[key] = v
+            return v
         if f is not None:
             self._cached_formula.add(key)
         if isinstance(v, (int, float)) and not isinstance(v, bool) and not self._in_eval:

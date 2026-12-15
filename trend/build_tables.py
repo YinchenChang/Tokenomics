@@ -123,12 +123,12 @@ def build_tables(cm_root: Path, t1_reading: str | None = None):
     tid = "表1"
     tables.append(dict(表號=tid, 標題="一 GW 一年能產出多少 token？各晶片、各等級怎麼比？", 原理類別="P", 屬性="最重要",
                        摘要="每一列是同一 GW 電力換成不同晶片，四個等級一年各能產出多少 token（滿載）。VR200 是「標準 GW」的定義；最後一欄＝該晶片的二級產出 ÷ VR200 的二級產出。",
-                       欄名="晶片｜一級 Astra｜二級 Sol｜三級 Terra｜四級 Luna｜等於幾個標準 GW（二級）", 資料至="2026-12",
+                       欄名="晶片｜一級 Astra（萬兆 token／GW／年）｜二級 Sol（萬兆）｜三級 Terra（萬兆）｜四級 Luna（萬兆）｜等於幾個標準 GW（二級）", 資料至="2026-12",
                        圖說=("單位：萬兆 token／GW／年（1 萬兆＝10¹⁶ token），滿載（100% 利用率）、IT 關鍵電力口徑。NVIDIA 五列取自 Tokenomics 文字資料庫名稱快照 IF_TokGW_<等級>（"
                              "每種晶片各自由下而上：一顆晶片 → 機架 → 1 GW）；TPU v7、Trainium3、Trainium2 取自文字資料庫 perf_nonnv 結果表的 nx_tok_gw_year_mid（中心值；"
                              "Trainium2 一級在延遲要求下『TTFT 不可達』＝做不到，不是 0）。非 NVIDIA 晶片節在網站上仍標「v22.6 凍結」，本表讀的是文字資料庫現值（含 12-12 #250 的 8 位元等價基準），"
                              "與網站內頁可能不同。標準 GW 一欄是兩個由下而上結果相除（規則第 27 條：比例只能是算出來的結果，兩個絕對數字寫在旁邊）。"
-                             "區間（各晶片產出 v2 報告）：Trainium3 二級 4.43–17.01、Trainium2 二級 0.64–7.82、TPU v7 二級 1.57–5.70，本表只列中心值。"),
+                             "區間（各晶片產出 v2 報告）：Trainium3 二級 3.86–17.01（下緣保留舊 4 位元基準，Andy 12-13 決定；data/results/range_decisions.csv）、Trainium2 二級 0.64–7.82、TPU v7 二級 1.57–5.70，本表只列中心值。"),
                        內頁錨點="block2.html"))
     base_sol = "SNAP:IF_TokGW_Sol[VR200 NVL72]"
     r = 0
@@ -156,7 +156,7 @@ def build_tables(cm_root: Path, t1_reading: str | None = None):
     # ── 表2 每 GW 要花多少錢、一年持有成本多少 ─────────────────────────
     tid = "表2"
     tables.append(dict(表號=tid, 標題="蓋 1 GW 要花多少錢？一年的持有成本是多少？", 原理類別="A", 屬性="最重要",
-                       摘要="每一列是一個世代、1 GW（IT 關鍵電力）。資本支出＝IT 設備＋廠房；持有成本＝折舊或資金成本＋維護＋電費等每年要付的錢。新世代每 GW 更貴，但每顆晶片產出更多。",
+                       摘要="每列是一個世代、1 GW（IT 關鍵電力）。資本支出＝IT 設備＋廠房；持有成本＝每年要付的折舊或資金成本、維護與電費。每 GW 資本支出不是逐代上升：GB200 比 H100 低，之後各代再升。",
                        欄名="世代｜每 GW GPU 顆數｜IT 設備（億美元）｜廠房（億美元）｜資本支出合計（億美元）｜年持有成本：會計（億美元）｜年持有成本：經濟（億美元）｜其中年電費（億美元）",
                        資料至="2026-12",
                        圖說=("取自 Tokenomics 文字資料庫名稱快照（基準成本情境）：IF_GPUsPerGW、IF_CapexIT、IF_CapexFacility、IF_CapexTotal、IF_HoldAcct、IF_HoldEcon、IF_PowerCost；"
@@ -174,10 +174,10 @@ def build_tables(cm_root: Path, t1_reading: str | None = None):
     # ── 表3 賣一百萬 token 收多少、成本多少 ───────────────────────────
     tid = "表3"
     tables.append(dict(表號=tid, 標題="賣一百萬個 token 收多少錢？用 VR200 與 H100 生產各要多少成本？", 原理類別="I", 屬性="最需追蹤",
-                       摘要="牌價是 OpenAI 有效牌價（表列 × (1 − 折扣)），全成本含服務、快取儲存與訓練攤提，以基準利用率計。最後兩欄是牌價 ÷ 全成本：大於 1 表示這個等級每賣一單位 token 賺得回成本。",
-                       欄名="等級｜有效牌價（美元／百萬 token）｜全成本 VR200｜全成本 H100｜牌價 ÷ 全成本（VR200）｜牌價 ÷ 全成本（H100）",
+                       摘要="牌價是 OpenAI 有效牌價（表列 × (1 − 折扣)），全成本含服務、快取儲存與訓練攤提，利用率 60%；兩者都是參考請求（多輸入、少輸出）的混合單價。最後兩欄大於 1 表示這個等級賣 token 賺得回成本。",
+                       欄名="等級｜有效牌價（美元／百萬 token，參考請求混合）｜全成本 VR200（美元／百萬 token）｜全成本 H100（美元／百萬 token）｜牌價 ÷ 全成本（VR200）｜牌價 ÷ 全成本（H100）",
                        資料至="2026-12",
-                       圖說=("取自名稱快照 IF_PriceRef_<等級>（參考請求混合單價，OpenAI 有效）與 IF_FullCostDefault_<等級>（全成本＝服務＋快取儲存＋訓練攤提；基準利用率 IF_Util；"
+                       圖說=("參考請求＝16,384 輸入＋2,048 輸出 token；輸入便宜，所以混合單價比圖 T4 的每百萬輸出 token 成本（滿載、只算算力）低。取自名稱快照 IF_PriceRef_<等級>（參考請求混合單價，OpenAI 有效）與 IF_FullCostDefault_<等級>（全成本＝服務＋快取儲存＋訓練攤提；基準利用率 IF_Util；"
                              "機隊占比口徑沿用 v15.0 O12）。比值是兩格相除（Derived）。牌價採 OpenAI，Anthropic 同級牌價約為兩倍（Claude Opus 5.5 4／0.20／20 對 GPT-6.2 Sol 2／0.10／10），"
                              "所以同一顆晶片賣給誰、賣哪一家的模型，比值差很多——公司差異放在兩家個股模型。"
                              "三級 Terra 的全成本高於二級 Sol，不是錯誤：Terra 的服務成本較低（VR200 約 0.040 對 0.064），但訓練與研發攤提到每 token 較高（約 0.157 對 0.089，data/results/amortize.csv am_serve_cost、am_amort_default），合計反而較貴。"
@@ -203,21 +203,21 @@ def build_tables(cm_root: Path, t1_reading: str | None = None):
     tid = "表4"
     of, af = S.cm_file("openai").name, S.cm_file("anthropic").name
     tables.append(dict(表號=tid, 標題="兩家模型商的營收、毛利與虧損，個股模型怎麼估？", 原理類別="A", 屬性="最需追蹤",
-                       摘要="重建後 Tokenomics 的核心輸入就是這兩家的個股模型。2025 年是實績，2026、2027 年是個股模型基準情境。兩家營收規模接近，但 Anthropic 毛利率高、虧損較小。",
+                       摘要="重建後的核心輸入。2025 年為實績，2026、2027 年為個股模型基準情境。2025 年 OpenAI 營收較大；個股模型估 2026 年起 Anthropic 超過 OpenAI，且毛利率較高、虧損較小。",
                        欄名="項目｜OpenAI｜Anthropic", 資料至="2026-12",
-                       圖說=(f"取自 company-models 個股模型 dist 活頁簿的 PL 頁（OpenAI：{of}；Anthropic：{af}）。單位十億美元；毛利率、營業利益率為比例。"
+                       圖說=(f"取自 company-models 個股模型 dist 活頁簿的 PL 頁（OpenAI：{of}；Anthropic：{af}）。金額單位億美元，毛利率單位 %。"
                              "OpenAI 2025 年為外流財報經二手轉載；Anthropic 2025 年為上市申報（S-1/A）。2026、2027 年為各模型基準情境（Anthropic 情境 B），不是公司指引。"
                              "兩家年度不完全同口徑（OpenAI 為 FY 欄、Anthropic 為曆年）。時點讀數另見頁內證據：OpenAI 11 月底年化營收約 500 億美元、比內部目標低近 20%；"
                              "Anthropic 10 月底年化約 810 億美元——年化是當月 × 12，不能和全年營收直接比。規則第 23 條：兩家說法矛盾時先過物理檢查，其餘以 Anthropic 為主。"),
                        內頁錨點=""))
-    items = [("營收 2025（實績）", "PL!E6", "PL!E7", "Verified、Interested-party"),
-             ("營收 2026（模型）", "PL!F6", "PL!G7", "Derived"),
-             ("營收 2027（模型）", "PL!G6", "PL!H7", "Derived"),
-             ("毛利率 2026（模型）", "PL!F10", "PL!G11", "Derived"),
-             ("營業利益 2026（模型）", "PL!F12", "PL!G13", "Derived"),
-             ("營業利益 2027（模型）", "PL!G12", "PL!H13", "Derived")]
+    items = [("營收 2025（實績；OpenAI 為外流財報；億美元）", "PL!E6", "PL!E7", "Verified、Interested-party"),
+             ("營收 2026（模型；億美元）", "PL!F6", "PL!G7", "Derived"),
+             ("營收 2027（模型；億美元）", "PL!G6", "PL!H7", "Derived"),
+             ("毛利率 2026（模型；%）", "PL!F10", "PL!G11", "Derived"),
+             ("營業利益 2026（模型；億美元）", "PL!F12", "PL!G13", "Derived"),
+             ("營業利益 2027（模型；億美元）", "PL!G12", "PL!H13", "Derived")]
     for r, (lab, oref, aref, tag) in enumerate(items, 1):
-        rows.append(dict(表號=tid, 列序=r, 欄1=lab, 欄2=g(tid, r, "欄2", f"CM:openai|{oref}"), 欄3=g(tid, r, "欄3", f"CM:anthropic|{aref}"),
+        rows.append(dict(表號=tid, 列序=r, 欄1=lab, 欄2=g(tid, r, "欄2", f"CM:openai|{oref}", scale=0.01 if "%" in lab else 0.1), 欄3=g(tid, r, "欄3", f"CM:anthropic|{aref}", scale=0.01 if "%" in lab else 0.1),
                          強調="是" if r == 2 else "", 標記=tag, 來源=f"OpenAI {of} {oref}；Anthropic {af} {aref}", 備註=""))
 
     # ── 表5 承重輸入 ─────────────────────────────────────────────────
@@ -229,8 +229,8 @@ def build_tables(cm_root: Path, t1_reading: str | None = None):
                              "折扣 0.2：Batch 半價為已證實、企業折扣為類比；免費占比 0.46：OpenAI 2025 年非付費用戶推論支出 39 億 ÷ 84 億美元（The Information 轉述）；"
                              "牌價年變動 −9%：由歷史牌價推得；WACC 10%：與擁有者無關的單一假設，下游覆寫。"),
                        內頁錨點="governance.html"))
-    inputs = [("實際利用率", "alloc_in", "al_utilactual", "x", "每 GW 實際產出與營收", "Assumed"),
-              ("生產折減（重解延遲要求後）", "cap_in", "al_prodderate", "x", "每 GW 實際產出", "Assumed"),
+    inputs = [("實際利用率", "alloc_in", "al_utilactual", "比例（1＝滿載）", "每 GW 實際產出與營收", "Assumed"),
+              ("生產折減（重解延遲要求後）", "cap_in", "al_prodderate", "比例（1＝不折減）", "每 GW 實際產出", "Assumed"),
               ("企業折扣", "cap_in", "b4_disc", "比例", "有效牌價", "Assumed"),
               ("免費占服務算力", "cap_in", "b4_free", "比例", "付費 token 量", "Interested-party"),
               ("對外服務占機隊", "cap_in", "b4_serve", "比例", "可賣 token 的 GW", "Derived"),
@@ -258,9 +258,9 @@ def build_tables(cm_root: Path, t1_reading: str | None = None):
     vr_sol, h_sol = cv("表1", 4, "欄3"), cv("表1", 1, "欄3")
     capex_vr = cv("表2", 4, "欄5")
     util = cv("表5", 1, "欄2")
-    intro = (f"一 GW 的 VR200 一年可產出約 {fmt(vr_sol)} 萬兆個二級 token，H100 只有 {fmt(h_sol)} 萬兆；蓋 1 GW 約要 {fmt(capex_vr)} 億美元。"
-             + (f"OpenAI 營收 ÷ 全部算力持有成本約 {t1_reading}，略高於 1、升降分不出來。" if t1_reading else "")
-             + f"最承重的是實際利用率 {fmt(util)}，沒有直接量測。")
+    intro = (f"VR200 滿載時 1 GW 一年產出約 {fmt(vr_sol)} 萬兆個二級 token（H100 {fmt(h_sol)} 萬兆），建置約 {fmt(capex_vr)} 億美元。"
+             + (f"OpenAI 營收 ÷ 全部算力持有成本約 {t1_reading}，略高於 1。" if t1_reading else "")
+             + f"最承重的實際利用率 {fmt(util)} 沒有直接量測；乘上生產折減，實際產出約為滿載的 {fmt(util * cv('表5', 2, '欄2') * 100)}%。")
     return tables, rows, intro, cells
 
 

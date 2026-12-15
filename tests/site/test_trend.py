@@ -23,11 +23,11 @@ import openpyxl
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "site"))
 
-# 權威版：repo YinchenChang/company-models tools/trend_charts/（v1.1，2026-12-04，分支 trend-v11，commit 870718d）
+# 權威版：repo YinchenChang/company-models tools/trend_charts/（v2.0，2026-12-15，五圖五表；分支 claude/project-thread-5xfdjl）
 SHARED_SHA256 = {
-    "trend_svg.py": "fe5ba86e3cd1cbce1a01a76aa65cc581d97f511177ea4761d8d8978c0bb1157f",
-    "trend_xlsx.py": "103dd97c22a0ec62fea6570aaaab2d6a1f3212e73a4540f44e0bf76acec37c2e",
-    "check_trend.py": "f24177afa8ea8731b324b2fb5f4e55d5417e15213efff875caf8fd5c17d72310",
+    "trend_svg.py": "72603ce0c113e999df19e6ef2e8ea1d172fc3c07c03f270aea4f6fb77d46992e",
+    "trend_xlsx.py": "e97c9f291cafc8d75280e0c58175b4274432a518f185242bdef6c80885992957",
+    "check_trend.py": "4641b8909566bc8c3848a9e0df13657b3b5c8dacd2936680167392713f2daef0",
 }
 
 
@@ -62,7 +62,7 @@ def test_seed_rows_have_sources_and_workbook_has_no_formulas():
         rows = list(csv.DictReader(f))
     assert rows and all(r["來源"].strip() and r["標記"].strip() and r["性質"].strip() for r in rows)
     wb = openpyxl.load_workbook(_current())                               # 不帶 data_only：公式會以 '=' 開頭的字串出現
-    assert wb.sheetnames == ["README", "Trend_Charts", "Trend"] and not list(wb.defined_names)
+    assert wb.sheetnames == ["README", "Trend_Charts", "Trend", "Trend_Tables", "Trend_TableRows", "Trend_TableCells"] and not list(wb.defined_names)   # v2.0：另有五張表與逐格算式
     for ws in wb.worksheets:
         for row in ws.iter_rows(values_only=True):
             assert not any(isinstance(v, str) and v.startswith("=") for v in row), ws.title
@@ -128,3 +128,18 @@ def test_external_data_rows_are_sourced():
 
 def test_only_current_trend_workbook_is_kept():
     assert [p.name for p in (ROOT / "trend").glob("*_Trend_*.xlsx")] == [_current().name]
+
+
+def test_five_tables_recheck_cell_by_cell():
+    """v2.0 五張表：每個數字格由 trend/build_tables.py 的獨立重算對回文字資料庫與個股模型。"""
+    sys.path.insert(0, str(ROOT / "trend"))
+    import build_tables
+    wb = openpyxl.load_workbook(_current())
+    assert len(list(wb["Trend_Tables"].iter_rows(min_row=2, values_only=True))) == 5
+    hdr, *cells = list(wb["Trend_TableCells"].iter_rows(values_only=True))
+    assert cells
+    cm = ROOT.parent / "company-models"
+    if not cm.exists():
+        import pytest
+        pytest.skip("company-models 不在同層，略過個股模型格的重算")
+    assert build_tables.recheck_cells([dict(zip(hdr, c)) for c in cells], cm) == []

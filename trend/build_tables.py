@@ -259,8 +259,8 @@ def build_tables(cm_root: Path, t1_reading: str | None = None):
     capex_vr = cv("表2", 4, "欄5")
     util = cv("表5", 1, "欄2")
     intro = (f"VR200 滿載時 1 GW 一年產出約 {fmt(vr_sol)} 萬兆個二級 token（H100 {fmt(h_sol)} 萬兆），建置約 {fmt(capex_vr)} 億美元。"
-             + (f"OpenAI 2026Q2 年化營收 ÷ 全部算力持有成本約 {t1_reading}。" if t1_reading else "")
-             + f"最承重的實際利用率 {fmt(util)} 沒有直接量測；乘上生產折減，實際產出約為滿載的 {fmt(util * cv('表5', 2, '欄2') * 100)}%。")
+             + (f"OpenAI 2026Q2 年化營收 ÷ 算力持有成本約 {t1_reading}。" if t1_reading else "")
+             + f"最承重的實際利用率 {fmt(util)} 無直接量測；乘上生產折減，實際產出約為滿載的 {fmt(util * cv('表5', 2, '欄2') * 100)}%。")
     return tables, rows, intro, cells
 
 

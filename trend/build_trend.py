@@ -40,6 +40,7 @@ from openpyxl.utils import range_boundaries
 ROOT = Path(__file__).resolve().parent.parent
 TREND_DIR = ROOT / "trend"
 sys.path.insert(0, str(ROOT / "site"))
+sys.path.insert(0, str(ROOT / "trend"))
 from trend_svg import CHART_COLS, POINT_COLS, fmt, load_trend  # noqa: E402
 from trend_xlsx import write_trend_xlsx  # noqa: E402
 
@@ -747,11 +748,60 @@ def verify(b: Base, seed: list[dict], trend_path: Path, openai: Path | None) -> 
                 errs.append(f"{want['圖號']} 圖卡「{col}」：趨勢活頁簿 {have[col]!r} ≠ 重新產生 {want[col]!r}")
     if openai:
         errs += check_openai(seed, b, openai)
+    # 三、v2.0 五張表：Trend_TableCells 逐格重讀來源重算；再重新產生表，逐欄比對 Trend_TableRows
+    errs += verify_tables(trend_path, t, charts)
     for e in errs:
         print("ERROR", e)
     print(f"verify：{trend_path.name} 對 {b.path.name}｜{len(got)} 點｜" + "、".join(f"{k} {v}" for k, v in sorted(counts.items())) +
           f"｜OpenAI 個股模型點{'已' if openai else '未'}對回原檔｜ERROR {len(errs)}")
     return 1 if errs else 0
+
+
+CM_ROOT = ROOT.parent / "company-models"
+
+
+def t1_reading(charts) -> str:
+    return next(c["讀數"] for c in charts if c["圖號"] == "T1")
+
+
+def verify_tables(trend_path: Path, t: dict, charts) -> list[str]:
+    from build_tables import build_tables, recheck_cells
+    from trend_svg import TROW_COLS, TABLE_COLS
+    errs = []
+    if not t.get("tables"):
+        return ["v2.0：趨勢活頁簿沒有 Trend_Tables"]
+    wb = openpyxl.load_workbook(trend_path, data_only=True)
+    if "Trend_TableCells" not in wb.sheetnames:
+        return ["v2.0：趨勢活頁簿沒有 Trend_TableCells"]
+    hdr, *body = list(wb["Trend_TableCells"].iter_rows(values_only=True))
+    cells = [dict(zip(hdr, r)) for r in body if r and r[0]]
+    errs += recheck_cells(cells, CM_ROOT)
+    tabs, trows, intro, _ = build_tables(CM_ROOT, t1_reading(charts))
+    have = [r for x in t["tables"] for r in x["rows"]]
+    if len(have) != len(trows):
+        errs.append(f"表列數不同：活頁簿 {len(have)}、重新產生 {len(trows)}")
+    for want, got in zip(trows, have):
+        for col in TROW_COLS:
+            if not same(want.get(col), got.get(col)):
+                errs.append(f"{want['表號']}／第 {want['列序']} 列「{col}」：活頁簿 {got.get(col)!r} ≠ 重新產生 {want.get(col)!r}")
+    for want, got in zip(tabs, t["tables"]):
+        for col in TABLE_COLS:
+            if not same(want.get(col), got.get(col)):
+                errs.append(f"{want['表號']}「{col}」：活頁簿與重新產生不同")
+    if t["meta"].get("導讀") != intro:
+        errs.append("導讀與重新產生不同")
+    print(f"verify 表：{len(cells)} 個數字格逐格重算、{len(have)} 列逐欄比對｜ERROR {len(errs)}")
+    return errs
+
+
+def write_cells_sheet(path: Path, cells: list[dict]):
+    wb = openpyxl.load_workbook(path)
+    ws = wb.create_sheet("Trend_TableCells")
+    cols = ["表號", "列序", "欄", "值", "算式", "來源"]
+    ws.append(cols)
+    for c in cells:
+        ws.append([c[k] for k in cols])
+    wb.save(path)
 
 
 def main():
@@ -775,9 +825,15 @@ def main():
             print(*("ERROR " + e for e in errs), sep="\n")
             sys.exit(1)
     charts, points, notes = build(b, seed)
+    from build_tables import build_tables
+    tables, trows, intro, cells = build_tables(CM_ROOT, t1_reading(charts))
+    notes = notes + ["v2.0 五張表（2026-12-15）：表上數字取自文字資料庫名稱快照 data/results/names_snapshot.json、結果表與輸入表 data/*/、"
+                     "company-models 兩家個股模型 dist 活頁簿 PL 頁；Trend_TableCells 逐格記來源與算式，--verify 逐格重算。"
+                     "五張圖仍由 v22.6 活頁簿產生（圖的資料在重建後未變；T1 讀 OpenAI 個股模型 PxQ 頁）。"]
     ver = re.search(r"_(v[\d.]+)\.xlsx$", b.path.name).group(1)
     name = f"{a.date}_{LAYER}_Trend_{ver}-t{a.serial}.xlsx"
-    write_trend_xlsx(str(TREND_DIR / name), LAYER, b.path.name, charts, points, notes)
+    write_trend_xlsx(str(TREND_DIR / name), LAYER, b.path.name, charts, points, notes, tables=tables, table_rows=trows, intro=intro)
+    write_cells_sheet(TREND_DIR / name, cells)
     (TREND_DIR / "CURRENT").write_text(name + "\n", encoding="utf-8")
     print(f"已寫 trend/{name}（{len(charts)} 張圖、{len(points)} 點；基準 {b.path.name}）；trend/CURRENT 已更新")
     for c in charts:

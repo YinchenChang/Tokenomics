@@ -408,8 +408,10 @@ def test_index_has_trend_band_and_other_pages_do_not(site):
     assert 3 <= len(charts) <= 5 and meta["trend"] == name
     html = (out / "index.html").read_text(encoding="utf-8")
     assert html.count("id='trend-band'") == 1 and name in html
-    assert len(re.findall(r"<article class='tb-card'", html)) == len(charts)          # 圖數＝趨勢活頁簿
-    assert [m for m in re.findall(r"<article class='tb-card' id='tb-(\w+)'", html)] == [c["圖號"] for c in charts]
+    assert len(re.findall(r"<article class='tb-card' id='tb-T", html)) == len(charts)   # 圖數＝趨勢活頁簿
+    assert [m for m in re.findall(r"<article class='tb-card' id='tb-(T\w+)'", html)] == [c["圖號"] for c in charts]
+    assert re.findall(r"<article class='tb-card' id='tb-(表\d)'", html) == [f"表{i}" for i in range(1, 6)]   # v2.0：五張表接在五張圖之後
+    assert html.index("id='tb-T5'") < html.index("id='tb-表1'")
     for c in charts:                                                                  # 標題與讀數逐字取自趨勢活頁簿
         assert f"<p class='tb-read'>{c['讀數']}<small>" in html, c["圖號"]
         assert c["標題"] in html, c["圖號"]

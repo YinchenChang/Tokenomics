@@ -34,7 +34,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
-          python-version: "3.11"
+          # 3.13：與產生 data/results 的環境相同。Python 3.12 起 sum() 改用補償加總，3.11 算出的末位（1e-16）會不同，
+          # 而 test_rl_consistent、test_rl_page_v2 是逐字比對結果檔（2026-12-16 首次執行在 3.11 上因此失敗 2 項）。
+          python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt

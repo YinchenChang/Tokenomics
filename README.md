@@ -101,6 +101,8 @@ bash site/publish_to_company_models_pages.sh                 # dry run：列出 
 bash site/publish_to_company_models_pages.sh --push          # 發布（需 Andy 明確指示；Project Instructions 第 6 條）
 ```
 
+**2026-12-16 起 `tokenomics/index.html` 不由本程式發布**：它是 Tokenomics 閱讀頁，由 company-models 的 `tools/nomics_pages/` 產生與發布（讀本 repo 的 `data/results/names_snapshot_v22_6.json` 副本）；發布程式保留 gh-pages 上現有的那一份，只更新其餘頁面。
+
 發布程式在最新 `origin/gh-pages` 上追加一個 commit，只新增或取代 `tokenomics/`（有其他目錄變動即停止），一般 push、不 force；
 company-models 的位置預設為同層的 `../company-models`（或環境變數 `COMPANY_MODELS`、選項 `--company-models`）。
 **注意**：company-models 的 `markets/invest_map/publish_pages.sh` 會以全新歷史 force 覆寫整個 gh-pages，執行後 `tokenomics/` 會消失，須再跑一次本發布程式。

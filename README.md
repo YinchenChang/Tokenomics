@@ -105,9 +105,11 @@ bash site/publish_to_company_models_pages.sh --push          # 發布（需 Andy
 
 發布程式在最新 `origin/gh-pages` 上追加一個 commit，只新增或取代 `tokenomics/`（有其他目錄變動即停止），一般 push、不 force；
 company-models 的位置預設為同層的 `../company-models`（或環境變數 `COMPANY_MODELS`、選項 `--company-models`）。
-**注意**：company-models 的 `markets/invest_map/publish_pages.sh` 會以全新歷史 force 覆寫整個 gh-pages，執行後 `tokenomics/` 會消失，須再跑一次本發布程式。
+**注意**：company-models 的 `markets/invest_map/publish_pages.sh` 會以全新歷史 force 覆寫整個 gh-pages；它會把現有的 `tokenomics/` 原樣帶過來（含閱讀頁）。萬一 gh-pages 上的 `tokenomics/` 不見了：先跑本發布程式補回其餘頁面，再到 company-models 跑 `tools/nomics_pages/publish_nomics_pages.sh` 補回 `tokenomics/index.html`（本程式不發布首頁）。
 
 ### 趨勢帶（首頁開頭的 5 張趨勢圖）
+
+> 2026-12-16：帶趨勢帶的首頁（`site/dist/index.html`）已不上網站，網站首頁改為 company-models `tools/nomics_pages/` 的閱讀頁。下面的程式與測試仍在本 repo、仍可建置；company-models 的 `tools/trend_charts/` 與 `docs/plan/nomics趨勢圖規格.md` 已自該 repo 移除（在其 git 歷史），本節提到它們的地方是當時的紀錄，`site/` 的三個副本現在是僅存的一份。
 
 規格在 company-models `docs/plan/nomics趨勢圖規格.md`（v1.1，2026-12-04），同時適用同 repo `docs/plan/高不確定性預估工作原則.md`：
 實績與本庫基準分開畫，證據到哪，線畫到哪。首頁（回本判讀）標題下方、既有內容之前有一條趨勢帶；其他十頁沒有。

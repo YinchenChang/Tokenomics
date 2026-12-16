@@ -3,6 +3,8 @@
 #   https://yinchenchang.github.io/company-models/tokenomics/
 # 做法同 company-models 的 markets/invest_map/publish_map_only.sh：在最新 origin/gh-pages 上「追加一個 commit」，
 # 只新增或取代 tokenomics/，不 force、不動其他目錄（index.html、models/、wattonomics/、siliconomics/）。
+# 例外（2026-12-16 起）：tokenomics/index.html 不由本程式發布。它是 Tokenomics 閱讀頁，由 company-models 的 tools/nomics_pages/ 產生與發布；
+# 本程式保留 gh-pages 上現有的那一份，只更新 tokenomics/ 底下的其他頁面。
 # 不可改用 company-models 的 publish_pages.sh：它以全新歷史 force 覆寫整個 gh-pages。
 #
 # 預設為 dry run：建置 → 在臨時 worktree 放入 tokenomics/ → 列出 gh-pages 上會變動的檔案 → 停止（不 commit、不 push）。
@@ -58,9 +60,17 @@ BASE=$(git -C "$CM" rev-parse --short origin/gh-pages)
 WT=$(mktemp -d)
 git -C "$CM" worktree add -q --detach "$WT" origin/gh-pages
 trap 'git -C "$CM" worktree remove --force "$WT" >/dev/null 2>&1 || true; rm -rf "$WT"' EXIT
+# tokenomics/index.html 是 Tokenomics 閱讀頁，由 company-models 的 tools/nomics_pages/ 產生與發布（2026-12-16 起）：
+# 本程式不發布 site/dist/index.html，並把 gh-pages 上現有的 index.html 原樣留下。其餘頁面照常取代。
+KEEP=$(mktemp)
+HAVE_INDEX=0
+if [ -f "$WT/tokenomics/index.html" ]; then cp "$WT/tokenomics/index.html" "$KEEP"; HAVE_INDEX=1; fi
 rm -rf "$WT/tokenomics"
 mkdir -p "$WT/tokenomics"
 cp "$DIST"/*.html "$DIST/build.json" "$WT/tokenomics/"
+rm -f "$WT/tokenomics/index.html"
+if [ "$HAVE_INDEX" = 1 ]; then cp "$KEEP" "$WT/tokenomics/index.html"; else echo "提醒：gh-pages 上沒有 tokenomics/index.html；閱讀頁請用 company-models 的 tools/nomics_pages/publish_nomics_pages.sh 發布。"; fi
+rm -f "$KEEP"
 git -C "$WT" add -A tokenomics
 
 # 3) 安全檢查：變動只能在 tokenomics/ 之內

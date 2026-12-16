@@ -2,6 +2,11 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-16 發布程式：保留 Tokenomics 閱讀頁（工程類；不改任何數值）
+
+- `site/publish_to_company_models_pages.sh`：不再發布 `site/dist/index.html`，並保留 gh-pages 上現有的 `tokenomics/index.html`（Tokenomics 閱讀頁，由 company-models 的 `tools/nomics_pages/` 產生與發布）；其餘頁面照常取代。原因：閱讀頁 2026-12-16 已換上網站，舊發布程式重跑會把它蓋回去。
+- 檢查：dry run 的變動清單不含 `tokenomics/index.html`。
+
 ## 2026-12-15 改值：rollout 參考輸入合一（**判斷類；單一來源，不新增參數；未合併、未發布**）
 
 - 分支 `claude/rollout-isl-unify`；改值 commit `bd99f24`；報告 `docs/reports/20261215_改值_rollout參考輸入合一.md`。training 與 perf_batch 同讀共用輸入檔 `data/inputs/rollout_ref.csv` 的 `rollout_ref_isl`（15,811.388，12-12 已採用）；刪 perf_batch 抄本 `ti_rollout_isl` 四列（原值逐字在 `data/gov/textdb_decisions.csv` TD-20261215-01）。

@@ -23,16 +23,38 @@ name: parity
 # 原本 `bash tools/install_libreoffice.sh | tee …` 的結束碼取自 tee（0），安裝失敗仍繼續到測試才因找不到 soffice 失敗（v5.25 run 207／208、v5.26 run 214）。
 # 腳本另在成功分支以 command -v soffice 驗證；apt 單次逾時 90／180 → 180／420 秒、嘗試次數 2 → 3。
 # v5.27（工作單 3.2）：ci-status 的 failures 只彙整本次嘗試（GITHUB_RUN_ATTEMPT）上傳的 artifact，不再列出前次嘗試的失敗。
+# 2026-12-16（工程類）：Tokenomics 已改為文字資料庫（CLAUDE.md 修訂十二），現行的計算檢查是 tests/calc，由新的 calc.yml 在每個 PR 與 master 的 push 執行（約 7 分鐘）。
+# 本檔是舊活頁簿（model/、builder/）的 LibreOffice 重算檢查，全套約 50 分鐘；活頁簿已不是事實來源（第 0 節第 4 條：搬家後 Excel 公式頁停止維護），
+# 因此改為只在會影響它的路徑有變動時執行，另加每週一次與手動觸發作為保底。分支上的 push 不再觸發（原本同一個提交在分支 push 與 PR 各跑一次）；
+# 同一個 PR 推了新提交時取消舊一輪。檢查內容、斷言與門檻都沒有改。
 on:
   push:
-    branches-ignore: [ci-status]
+    branches: [master]
     tags: ["**"]
-    paths-ignore:          # v5.24：只改文件的 push 不觸發（pull_request 不加，合併門檻 parity 每個 PR 都要出現）
-      - "docs/**"
-      - "CHANGELOG.md"
-      - "README.md"        # 只指根目錄 README（不含 docs/ 以外子目錄的 README）
-      - "CLAUDE.md"
+    paths:
+      - "model/**"
+      - "builder/**"
+      - "legacy/**"
+      - "tests/parity/**"
+      - "tools/**"
+      - "requirements*.txt"
+      - ".github/workflows/parity.yml"
   pull_request:
+    paths:
+      - "model/**"
+      - "builder/**"
+      - "legacy/**"
+      - "tests/parity/**"
+      - "tools/**"
+      - "requirements*.txt"
+      - ".github/workflows/parity.yml"
+  schedule:
+    - cron: "37 18 * * 6"   # 每週日 02:37（台北）
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   # 沿用 job 名稱 parity（ci-status 與既有檢查名稱不變）。

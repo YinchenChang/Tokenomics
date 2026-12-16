@@ -155,7 +155,8 @@ python3 site/build_site.py && python -m pytest tests/site                       
 ```bash
 sudo apt-get install -y libreoffice-calc      # 重算用
 pip install -r requirements-dev.txt
-python -m pytest tests/parity                  # 全套約 60 分鐘；超過 2 分鐘請背景執行
+python -m pytest tests/calc                    # 文字資料庫計算檢查，約 7 分鐘，不需要 LibreOffice；CI（calc.yml）在每個 PR 與 master 的 push 執行
+python -m pytest tests/parity                  # 全套約 60 分鐘；超過 2 分鐘請背景執行；CI（parity.yml）自 2026-12-16 起只在 model/、builder/、legacy/、tests/parity/、tools/ 變動時、每週一次或手動觸發時執行
 python -m pytest tests/app                     # 網站：各頁渲染＋全部具名範圍與 LibreOffice 重算逐格相同（約 1 分鐘）
 ```
 

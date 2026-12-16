@@ -1,0 +1,42 @@
+name: calc
+
+# 2026-12-16（工程類）：文字資料庫的計算檢查（tests/calc：輸入 CSV → 算式表 → 程式計算，對照基準值、名稱快照、區間與各模組搬家驗收）。
+# 不需要 LibreOffice，約 7 分鐘。每個 PR 與 master 的 push 執行；只改文件時不跑。
+# 舊活頁簿的 LibreOffice 重算檢查在 parity.yml（只在 model/、builder/ 等路徑變動時、每週一次、或手動觸發時執行）。
+on:
+  push:
+    branches: [master]
+    paths-ignore:
+      - "docs/**"
+      - "CHANGELOG.md"
+      - "README.md"
+      - "CLAUDE.md"
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "CHANGELOG.md"
+      - "README.md"
+      - "CLAUDE.md"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  calc:
+    name: calc（文字資料庫計算檢查）
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: 文字資料庫計算檢查（tests/calc）
+        run: python -m pytest tests/calc -q --tb=short -p no:cacheprovider

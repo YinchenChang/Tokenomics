@@ -4,6 +4,7 @@
 
 ## 2026-12-16 發布程式：保留 Tokenomics 閱讀頁（工程類；不改任何數值）
 
+- 分支 `claude/project-thread-sa8qz7`；commit `b6d69ca`（PR #269）；報告 `docs/reports/20261216_發布程式保留閱讀頁.md`。後續小修（README「注意」段更正、暫存檔納入結束時清理）見 PR #270。
 - `site/publish_to_company_models_pages.sh`：不再發布 `site/dist/index.html`，並保留 gh-pages 上現有的 `tokenomics/index.html`（Tokenomics 閱讀頁，由 company-models 的 `tools/nomics_pages/` 產生與發布）；其餘頁面照常取代。原因：閱讀頁 2026-12-16 已換上網站，舊發布程式重跑會把它蓋回去。
 - 檢查：dry run 的變動清單不含 `tokenomics/index.html`。
 

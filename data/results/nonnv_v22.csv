@@ -14,7 +14,7 @@ nv_best,oai_broadcom,0.7777777777777777,x
 nv_best,ascend_910c,3.0,x
 nv_best,maia_200,0.5333333333333333,x
 nv_worst,amd_mi455x,1.6000000000000003,x
-nv_worst,tpu_v7,2.5714285714285716,x
+nv_worst,tpu_v7,5.625,x
 nv_worst,trn3,4.999999999999999,x
 nv_worst,cerebras_wse3,5.999999999999999,x
 nv_worst,oai_broadcom,2.5,x

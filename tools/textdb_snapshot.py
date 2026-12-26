@@ -371,6 +371,21 @@ def git_head():
         return None
 
 
+TEXT_OVERRIDES = "data/names/_snapshot_text_overrides.csv"
+
+
+def apply_text_overrides(items):
+    """現行快照的標籤／條件文字更正（2026-12-26）：文字取自凍結的 v22.6 活頁簿，改值或改算式後文字可能不成立。
+    原文不符即中止，避免更正套到別的文字上；基線快照不套用（要與活頁簿逐字相同）。"""
+    for r in read_csv(rel(TEXT_OVERRIDES)):
+        it = items.get(r["ext_name"])
+        if it is None:
+            continue
+        if it[r["field"]] != r["old"]:
+            raise SystemExit(f'文字更正表 {r["ext_name"]}.{r["field"]} 的原文與活頁簿不符：{it[r["field"]]!r}')
+        it[r["field"]] = r["new"]
+
+
 def build_snapshot(names=None, optional=(), baseline=False, xlsx=None, publish_tables=False):
     cur = open(rel("model/CURRENT"), encoding="utf-8").read().strip()
     xlsx = xlsx or rel(f"model/{cur}")
@@ -381,6 +396,8 @@ def build_snapshot(names=None, optional=(), baseline=False, xlsx=None, publish_t
     nmap, cmap = load_map()
     tdb = TextDB(baseline)
     items, gens = extract(wb, names, set(optional), tdb, nmap, cmap)
+    if not baseline:
+        apply_text_overrides(items)
     fname = os.path.basename(xlsx)
     m = re.search(r'_v(\d+\.\d+)\.xlsx$', fname)
     counts = {}

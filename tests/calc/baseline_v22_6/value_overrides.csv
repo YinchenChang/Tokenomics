@@ -1,0 +1,4 @@
+module,name,coords,value,note_zh
+cap_in,ci_r185_fy2026,,36.0,v22.6 Cap_In!F185（OpenAI 內部預測；2026-12-26 改為 34.9036，TD-20261226-01）
+cap_in,tok_ledger_direct,,0.0,v22.6 沒有這個開關；0＝原算式 m ÷ m_fleet（TD-20261226-02）
+nonnv_v22,nv_out_lo,tpu_v7,0.35,v22.6 NonNV!B6（2026-12-26 改為 0.16，TD-20261226-03）

@@ -50,6 +50,12 @@ def baseline_overrides(m, baseline_dir=BASELINE_DIR):
     - 現行新增、基線沒有的輸入：依 training_neutral.csv 給「與 v22.6 機制相同」的值（空白＝不影響活頁簿列，不覆寫）。"""
     ov = {}
     if m.module != "training":
+        # 2026-12-26：搬家後改過值的單格（OpenAI 2026 全年營收、token 帳算式開關、TPU v7 產出比下緣），基線取 v22.6 的值。
+        with open(os.path.join(baseline_dir, "value_overrides.csv"), encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["module"] == m.module:
+                    key = tuple(x for x in r["coords"].split(";") if x)
+                    ov.setdefault(r["name"], {})[key] = float(r["value"])
         # 2026-12-15：共用輸入檔（rollout_ref.csv：training 與 perf_batch 同讀 rollout_ref_isl）。training 以外的模組，
         # 凡輸入來自共用檔（來源檔不是 <本模組>.csv）且名稱在基線 training.csv 出現者，以基線值覆寫；其餘不動。
         with open(os.path.join(baseline_dir, "training.csv"), encoding="utf-8") as f:

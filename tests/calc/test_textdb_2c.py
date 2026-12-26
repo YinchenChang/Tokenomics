@@ -51,6 +51,32 @@ def models():
     return out
 
 
+def value_overrides():
+    """搬家後改過值的單格（tests/calc/baseline_v22_6/value_overrides.csv）：{(模組, 名稱): {座標: v22.6 值}}。"""
+    out = {}
+    with open(os.path.join(REPO, "tests", "calc", "baseline_v22_6", "value_overrides.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            out.setdefault((r["module"], r["name"]), {})[tuple(x for x in r["coords"].split(";") if x)] = float(r["value"])
+    return out
+
+
+@pytest.fixture(scope="module")
+def base_models():
+    """與 v22.6 活頁簿比對用：改過值的單格回到 v22.6 值，上游由上往下重算。"""
+    ov = value_overrides()
+
+    def to_base(m):
+        for c in m.ext.values():
+            to_base(c)
+        m.compute({n: v for (mod, n), v in ov.items() if mod == m.module})
+
+    out = {}
+    for m in PRESENT:
+        out[m] = load(m, REPO)
+        to_base(out[m])
+    return out
+
+
 @pytest.fixture(scope="module")
 def dims():
     with open(os.path.join(REPO, "data", "dims.csv"), encoding="utf-8") as f:
@@ -117,9 +143,9 @@ def test_cellmap_covers_every_number_and_formula(wbf, mod):
 
 
 @pytest.mark.parametrize("mod", PRESENT)
-def test_all_cells_match(wb, models, mod):
+def test_all_cells_match(wb, base_models, mod):
     """數值相對誤差 ≤ 1e-9、文字（算式產生的文字）逐字相同。"""
-    sheet, m = PAGE[mod], models[mod]
+    sheet, m = PAGE[mod], base_models[mod]
     bad, n = [], 0
     for r in cellmap():
         if r["module"] != mod or r["status"] != "ok":
@@ -203,8 +229,11 @@ def _input_files(mod):
 @pytest.mark.parametrize("mod", PRESENT)
 def test_inputs_equal_their_source_cells(wb, mod):
     n = 0
+    changed = {name for (m_, name) in value_overrides() if m_ == mod}
     for path in _input_files(mod):
         for row in _rows(path):
+            if row["name"] in changed and "TD-2026" in row["note_zh"] + row["source"]:
+                continue        # 改過值、且指向決策紀錄的格；它的 v22.6 值由 test_all_cells_match 比對
             m = SRC_ADDR.search(row["source"])
             assert m, f"{path}：{row['name']} source 沒有活頁簿位址"
             want = wb[m.group(1)][m.group(2)].value

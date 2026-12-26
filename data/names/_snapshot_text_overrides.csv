@@ -1,0 +1,7 @@
+ext_name,field,old,new,reason
+L1_TokLedger_2026Q2,condition,＝Cap_In!$E$209 ÷ Cap_In!$E$223；同價格基準時成立（2026 兩邊單價同為 1.961）,＝機隊付費 token（Cap_In!$E$222）÷ 需求面付費 token（Cap_In!$E$196＋$E$198），直接相除（2026-12-26 改算式；原以 m ÷ m_fleet 代替，兩邊單價自 v22.0 起不同，會高估）,算式改變
+L1_TokLedger_2026Q2,label,token 帳診斷 — 2026 Q2：模型付費 token ÷ 需求面付費 token（＝Cap_In E209 ÷ E223）,token 帳診斷 — 2026 Q2：模型付費 token ÷ 需求面付費 token（支出路線）,原括號指向舊算式
+L1_M_FY2026,label,收入面 m — FY2026（內部預測；營收為 Assumed）,收入面 m — FY2026（營收＝三季實績＋第四季推算；Derived）,營收由內部目標 36 改為實績推估 34.9
+L1_RevGW_PQ_VR200,condition,＝Q × L1_PxEff_2026 × L1_M ÷ 1E9；P＝有效單價 × m,＝Q × L1_PxEff_2026 × L1_M ÷ 1E9；P＝有效單價 × m｜2026-12-26 讀法：Q 是供給面（模型產能推算）、m 由需求面 token 算出，兩邊 token 帳沒有閉合，本列只能當上限；引用時應先除以 token 帳倍數（支出路線見 L1_TokLedger_2026Q2；GW 路線見 OpenAI 模型 PxQ 頁 token 帳）,補上限讀法
+L1_RevGW_PQ_VR200_Life,condition,＝L1_RevGW_PQ_VR200 × L1_LTotalDisc；低／高各乘 L1_LTotalDisc_Lo／_Hi,＝L1_RevGW_PQ_VR200 × L1_LTotalDisc；低／高各乘 L1_LTotalDisc_Lo／_Hi｜2026-12-26 讀法：Q 是供給面（模型產能推算）、m 由需求面 token 算出，兩邊 token 帳沒有閉合，本列只能當上限；引用時應先除以 token 帳倍數（支出路線見 L1_TokLedger_2026Q2；GW 路線見 OpenAI 模型 PxQ 頁 token 帳）,補上限讀法
+L1_RevGW_PQ_VR200_FY,condition,同 L1_RevGW_PQ_VR200，L1_M 換 L1_M_FY2026,同 L1_RevGW_PQ_VR200，L1_M 換 L1_M_FY2026｜2026-12-26 讀法：Q 是供給面（模型產能推算）、m 由需求面 token 算出，兩邊 token 帳沒有閉合，本列只能當上限；引用時應先除以 token 帳倍數（支出路線見 L1_TokLedger_2026Q2；GW 路線見 OpenAI 模型 PxQ 頁 token 帳）,補上限讀法

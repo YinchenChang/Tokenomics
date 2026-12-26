@@ -2,6 +2,12 @@
 
 每次同步 Excel 新版本記錄：Excel 版本、commit、變動摘要。
 
+## 2026-12-26 改值：token 帳算式、OpenAI 2026 全年營收、TPU v7 下緣（**判斷類；可回復**）
+
+- 分支 `claude/project-thread-s8x4rp`；報告 `docs/reports/20261226_改值_token帳算式與OpenAI全年營收.md`；決策 TD-20261226-01～03。
+- `ci_r185_fy2026` 36 → 34.9036；`L1_TokLedger_2026Q2` 改為付費 token 直接相除 3.2470 → 3.0195（開關 `tok_ledger_direct`）；`IF_NonNV_Out_TPU` 低值 0.35 → 0.16。連動 `L1_M_FY2026`、`L1_RevGW_PQ_VR200_FY`（含低高）。`L1_RevGW_PQ_VR200` 系列加註「只能當上限」。v22.6 基線不變。
+- 新增 `data/names/_snapshot_text_overrides.csv`（快照說明文字的覆寫）、`tests/calc/baseline_v22_6/value_overrides.csv`（改過值的格與 v22.6 比對時用）。趨勢活頁簿換 t2（Anthropic 欄改讀 v0.3.1）。
+
 ## 2026-12-16 發布程式：保留 Tokenomics 閱讀頁（工程類；不改任何數值）
 
 - 分支 `claude/project-thread-sa8qz7`；commit `b6d69ca`（PR #269）；報告 `docs/reports/20261216_發布程式保留閱讀頁.md`。後續小修（README「注意」段更正、暫存檔納入結束時清理）見 PR #270。
